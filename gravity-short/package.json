@@ -1,0 +1,21 @@
+{
+  "name": "gravity-100x-short",
+  "version": "1.0.0",
+  "description": "YouTube Short: I made gravity stronger every second \u2014 Three.js + Rapier physics, rendered frame-by-frame to MP4",
+  "main": "index.js",
+  "scripts": {
+    "render": "node render/render.mjs --workers 3",
+    "preview": "node render/render.mjs --preview 15,100,300,450,600,780,960,1100"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  },
+  "type": "module"
+}
