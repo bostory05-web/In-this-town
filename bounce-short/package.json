@@ -1,0 +1,17 @@
+{
+  "name": "bounce-doubles-short",
+  "version": "1.0.0",
+  "description": "YouTube Short: every bounce makes the ball 2x bigger — Three.js + Rapier, rendered frame-by-frame to MP4",
+  "type": "module",
+  "scripts": {
+    "render": "node render/render.mjs --workers 3",
+    "preview": "node render/render.mjs --preview 10,40,80,160,240,320,400,480,560,610"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}
