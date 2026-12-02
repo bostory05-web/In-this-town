@@ -1,0 +1,15 @@
+{
+  "name": "water-100x-short",
+  "version": "1.0.0",
+  "description": "YouTube Short: what if water became 100x heavier — PBF fluid + Rapier props, rendered to MP4 (no text)",
+  "type": "module",
+  "scripts": {
+    "simulate": "node sim/simulate.mjs",
+    "render": "node sim/simulate.mjs && node render/render.mjs --workers 3"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}
