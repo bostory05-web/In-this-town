@@ -16,10 +16,11 @@ const FPS = 30;
 
 // ---- the edit: video seconds -> simulation seconds (piecewise linear) ----
 export const STAGES = [
-  { N: 1, dur: 4.6, keys: [[0, 0], [4.6, 4.6]] },
-  { N: 10, dur: 4.8, keys: [[0, 0], [4.8, 4.8]] },
-  { N: 50, dur: 5.4, keys: [[0, 0], [0.2, 0.2], [1.45, 0.6], [5.4, 4.55]] },
-  { N: 100, dur: 7.7, keys: [[0, 0], [0.2, 0.2], [2.2, 0.62], [7.7, 6.12]] },
+  // brief real-time fall -> impact + splash in slow motion -> real-time aftermath
+  { N: 1, dur: 4.2, keys: [[0, 0], [0.15, 0.15], [2.6, 0.885], [4.2, 2.485]] },
+  { N: 10, dur: 4.6, keys: [[0, 0], [0.15, 0.15], [2.8, 0.9], [4.6, 2.7]] },
+  { N: 50, dur: 5.2, keys: [[0, 0], [0.15, 0.15], [3.2, 0.95], [5.2, 2.95]] },
+  { N: 100, dur: 7.0, keys: [[0, 0], [0.15, 0.15], [3.9, 1.0], [7.0, 4.1]] },
 ];
 export function simTime(st, u) {
   const k = st.keys;
