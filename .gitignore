@@ -2,3 +2,4 @@ node_modules/
 build/
 *.bak
 __pycache__/
+output/*.mp4
