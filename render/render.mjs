@@ -70,6 +70,15 @@ try {
       const data = await page.evaluate((n) => window.REF.render(n), n);
       const f = path.join(dir, `${n}.png`); fs.writeFileSync(f, Buffer.from(data.split(',')[1], 'base64')); console.log(f);
     }
+  } else if (mode === 'thumb') {
+    const dir = path.join(BUILD, 'thumb'); fs.mkdirSync(dir, { recursive: true });
+    await page.goto(page.url().replace(/index\.html.*/, 'thumbnail.html'));
+    await page.waitForFunction(() => window.THUMB && window.THUMB.ready, null, { timeout: 600000 });
+    const names = rest.length ? rest : await page.evaluate(() => window.THUMB.variants);
+    for (const n of names) {
+      const data = await page.evaluate((n) => window.THUMB.render(n), n);
+      const f = path.join(dir, `${n}.png`); fs.writeFileSync(f, Buffer.from(data.split(',')[1], 'base64')); console.log(f);
+    }
   } else if (mode === 'video') {
     const fps = +(rest[0] || 24), from = +(rest[1] || 0);
     const dur = await page.evaluate(() => window.FILM.DURATION);

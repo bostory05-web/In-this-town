@@ -18,9 +18,11 @@
   },
   "homepage": "https://github.com/bostory05-web/In-this-town#readme",
   "dependencies": {
+    "@fontsource/bangers": "^5.3.0",
     "@fontsource/homemade-apple": "^5.3.0",
     "@fontsource/im-fell-english": "^5.3.0",
     "@fontsource/im-fell-english-sc": "^5.3.0",
+    "@fontsource/luckiest-guy": "^5.3.0",
     "three": "^0.160.0"
   }
 }
