@@ -1,0 +1,310 @@
+{
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "speed": 0.9
+ },
+ "lines": [
+  {
+   "id": "c1a",
+   "text": "Imagine waking up one morning and discovering a pirate ship drifting into your harbor.",
+   "at": 2.4,
+   "dur": 5.98
+  },
+  {
+   "id": "c1b",
+   "text": "Its treasure holds a fortune.",
+   "at": 9.18,
+   "dur": 1.97
+  },
+  {
+   "id": "c1c",
+   "text": "Its cannons are loaded.",
+   "at": 11.65,
+   "dur": 1.54
+  },
+  {
+   "id": "c1d",
+   "text": "Its captain's dinner is still warm.",
+   "at": 13.69,
+   "dur": 2.2
+  },
+  {
+   "id": "c1e",
+   "text": "But every single person aboard has vanished.",
+   "at": 16.59,
+   "dur": 2.84
+  },
+  {
+   "id": "c1f",
+   "text": "That is the mystery behind the ship known as The Black Revenant.",
+   "at": 21.03,
+   "dur": 4.15
+  },
+  {
+   "id": "c2a",
+   "text": "The year was seventeen eighteen.",
+   "at": 34.68,
+   "dur": 1.95
+  },
+  {
+   "id": "c2b",
+   "text": "The Caribbean was filled with pirate vessels, merchant ships, and naval patrols.",
+   "at": 37.23,
+   "dur": 5.46
+  },
+  {
+   "id": "c2c",
+   "text": "But this particular vessel was different.",
+   "at": 43.59,
+   "dur": 2.32
+  },
+  {
+   "id": "c2d",
+   "text": "Its name had been associated with one of the most feared pirate captains in the region.",
+   "at": 46.41,
+   "dur": 5.28
+  },
+  {
+   "id": "c2e",
+   "text": "There were no signs of a battle.",
+   "at": 54.69,
+   "dur": 1.96
+  },
+  {
+   "id": "c2f",
+   "text": "No bodies. No survivors.",
+   "at": 57.35,
+   "dur": 2.24
+  },
+  {
+   "id": "c2g",
+   "text": "And strangely, almost everything appeared exactly as it had been left.",
+   "at": 60.39,
+   "dur": 4.71
+  },
+  {
+   "id": "c3a",
+   "text": "Inside the captain's cabin, investigators discovered a journal.",
+   "at": 68.7,
+   "dur": 4.33
+  },
+  {
+   "id": "c3b",
+   "text": "Most of its pages described ordinary sailing conditions.",
+   "at": 73.83,
+   "dur": 4.28
+  },
+  {
+   "id": "c3c",
+   "text": "But the final entries were completely different.",
+   "at": 78.71,
+   "dur": 2.73
+  },
+  {
+   "id": "c3d",
+   "text": "The captain described strange lights appearing beneath the ship.",
+   "at": 82.64,
+   "dur": 3.83
+  },
+  {
+   "id": "c3e",
+   "text": "At first, the crew believed they were seeing reflections.",
+   "at": 87.27,
+   "dur": 3.36
+  },
+  {
+   "id": "c3f",
+   "text": "But the lights began following them.",
+   "at": 91.23,
+   "dur": 2.06
+  },
+  {
+   "id": "c3g",
+   "text": "On the final page, one sentence had been written, again and again.",
+   "at": 94.89,
+   "dur": 4.32
+  },
+  {
+   "id": "c3w",
+   "text": "Do not follow the lights.",
+   "whisper": true,
+   "at": 100.51,
+   "dur": 2.17
+  },
+  {
+   "id": "c4a",
+   "text": "Three nights before the ship reached the harbor, the crew had entered unfamiliar waters.",
+   "at": 107.28,
+   "dur": 5.67
+  },
+  {
+   "id": "c4b",
+   "text": "The sea was unusually calm.",
+   "at": 113.95,
+   "dur": 2.15
+  },
+  {
+   "id": "c4c",
+   "text": "There was no wind. Yet the ship continued moving.",
+   "at": 116.9,
+   "dur": 3.49
+  },
+  {
+   "id": "c4d",
+   "text": "Then the sailors saw something they could not explain.",
+   "at": 122.59,
+   "dur": 3.07
+  },
+  {
+   "id": "c4e",
+   "text": "Blue lights, moving beneath the ocean.",
+   "at": 126.46,
+   "dur": 2.44
+  },
+  {
+   "id": "c4f",
+   "text": "They appeared close to the ship, disappeared, and returned farther ahead.",
+   "at": 129.7,
+   "dur": 4.58
+  },
+  {
+   "id": "c5a",
+   "text": "At midnight, the ship's bell began ringing, without anyone touching it.",
+   "at": 138.48,
+   "dur": 4.31
+  },
+  {
+   "id": "c5b",
+   "text": "The crew rushed onto the deck.",
+   "at": 144.39,
+   "dur": 1.97
+  },
+  {
+   "id": "c5c",
+   "text": "Something enormous was moving beneath them.",
+   "at": 146.96,
+   "dur": 2.9
+  },
+  {
+   "id": "c5d",
+   "text": "The captain ordered his men to abandon the deck.",
+   "at": 153.46,
+   "dur": 2.96
+  },
+  {
+   "id": "c5e",
+   "text": "But according to the final journal entry, the crew refused to move.",
+   "at": 157.22,
+   "dur": 4.41
+  },
+  {
+   "id": "c5f",
+   "text": "They were staring at something, beyond the bow.",
+   "at": 162.23,
+   "dur": 2.76
+  },
+  {
+   "id": "c6a",
+   "text": "When investigators searched the vessel, they discovered something even stranger.",
+   "at": 171.99,
+   "dur": 4.93
+  },
+  {
+   "id": "c6b",
+   "text": "Footprints covered the cabin floor.",
+   "at": 177.72,
+   "dur": 2.12
+  },
+  {
+   "id": "c6c",
+   "text": "They led toward the center of the room. But none appeared to lead back.",
+   "at": 180.44,
+   "dur": 4.15
+  },
+  {
+   "id": "c6d",
+   "text": "The ship was eventually removed from service.",
+   "at": 187.19,
+   "dur": 3.06
+  },
+  {
+   "id": "c6e",
+   "text": "Its cargo was never officially accounted for.",
+   "at": 190.85,
+   "dur": 3.17
+  },
+  {
+   "id": "c6f",
+   "text": "And the captain's journal disappeared from the harbor records.",
+   "at": 194.62,
+   "dur": 3.56
+  },
+  {
+   "id": "c7a",
+   "text": "Years later, sailors continued telling stories about a ghost ship, appearing in the same waters.",
+   "at": 202.38,
+   "dur": 6.45
+  },
+  {
+   "id": "c7b",
+   "text": "Some claimed to have seen blue lights beneath their boats.",
+   "at": 209.63,
+   "dur": 3.04
+  },
+  {
+   "id": "c7c",
+   "text": "Others swore they heard bells ringing in the middle of the night.",
+   "at": 213.27,
+   "dur": 3.52
+  },
+  {
+   "id": "c7d",
+   "text": "Was the Black Revenant a real pirate vessel?",
+   "at": 219.39,
+   "dur": 2.97
+  },
+  {
+   "id": "c7e",
+   "text": "Was its disappearance caused by a storm, a mutiny, or something nobody could explain?",
+   "at": 223.16,
+   "dur": 6.38
+  },
+  {
+   "id": "c7f",
+   "text": "Perhaps some legends were never meant to be solved.",
+   "at": 231.54,
+   "dur": 3.29
+  }
+ ],
+ "duration": 243.83,
+ "extras": [
+  {
+   "id": "x_guard",
+   "voice": "am_adam",
+   "speed": 1.05,
+   "text": "Over here! Bring the boat!",
+   "at": 47.4,
+   "gain": 0.35,
+   "pan": 0.3
+  },
+  {
+   "id": "x_capt1",
+   "voice": "bm_george",
+   "speed": 1.0,
+   "text": "Hard to starboard! Bring her about!",
+   "at": 133.7,
+   "gain": 0.33,
+   "pan": -0.2
+  },
+  {
+   "id": "x_capt2",
+   "voice": "bm_george",
+   "speed": 1.05,
+   "text": "Abandon the deck! All hands below!",
+   "at": 155.5,
+   "gain": 0.3,
+   "pan": -0.2
+  }
+ ]
+}

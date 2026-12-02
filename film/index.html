@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ship That Returned</title>
+  <style>
+    :root { --bg: #000; --fg: #d9d0bd; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+    #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+    canvas { width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; display: block; }
+    #ui { position: fixed; left: 16px; right: 16px; bottom: 12px; display: flex; gap: 12px; align-items: center; }
+    #ui[hidden] { display: none; }
+    #ui button { background: #1b1712; color: var(--fg); border: 1px solid #4a4030; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+    #ui input { flex: 1; }
+    #label { min-width: 280px; font-variant-numeric: tabular-nums; opacity: 0.8; }
+  </style>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+  <div id="wrap"><canvas id="c"></canvas></div>
+  <div id="ui" hidden>
+    <button id="play">Play</button>
+    <input id="seek" type="range" min="0" step="0.01" value="0">
+    <span id="label"></span>
+  </div>
+  <audio id="audio" src="soundtrack.m4a" preload="auto"></audio>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

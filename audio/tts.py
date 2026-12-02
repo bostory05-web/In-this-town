@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Synthesize every narration line with Kokoro (Apache-2.0) into build/narration/<id>.wav.
+Model files: kokoro-v1.0.onnx + voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases.
+Usage: python3 audio/tts.py [model_dir]"""
+import json, os, sys
+import soundfile as sf
+from kokoro_onnx import Kokoro
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+md = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('KOKORO_DIR', '/tmp/claude-0/kokoro')
+cfg = json.load(open(os.path.join(ROOT, 'script', 'narration.json')))
+k = Kokoro(os.path.join(md, 'kokoro-v1.0.onnx'), os.path.join(md, 'voices-v1.0.bin'))
+out = os.path.join(ROOT, 'build', 'narration'); os.makedirs(out, exist_ok=True)
+v = cfg['voice']; total = 0
+for L in cfg['lines']:
+    s, sr = k.create(L['text'], voice=v['name'], speed=v['speed'] * (0.85 if L.get('whisper') else 1), lang='en-us')
+    sf.write(os.path.join(out, L['id'] + '.wav'), s, sr)
+    L['dur'] = round(len(s) / sr, 2); total += L['dur']
+    print(L['id'], L['dur'])
+print('total speech', round(total, 1))
+for X in cfg.get('extras', []):  # in-world voices (guard, captain)
+    s, sr = k.create(X['text'], voice=X['voice'], speed=X['speed'], lang='en-us' if X['voice'][0] == 'a' else 'en-gb')
+    sf.write(os.path.join(out, X['id'] + '.wav'), s, sr)
+json.dump({l['id']: l['dur'] for l in cfg['lines']}, open(os.path.join(out, 'durations.json'), 'w'), indent=1)

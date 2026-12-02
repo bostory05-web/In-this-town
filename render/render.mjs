@@ -1,0 +1,93 @@
+// Offline renderer: serves film/ locally, drives it with headless Chromium and
+// pipes frames into ffmpeg.
+//   node render/render.mjs stills 0.5 6 9.5 ...     → build/stills/*.png
+//   node render/render.mjs video [fps] [from] [to]  → build/video.mp4 (silent)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(path.join(process.env.NODE_PATH || '/usr/local/lib/node_modules', 'playwright'))); }
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const FILM = path.join(ROOT, 'film');
+const BUILD = path.join(ROOT, 'build');
+const W = +(process.env.W || 1280), H = +(process.env.H || 720);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.m4a': 'audio/mp4', '.json': 'application/json' };
+
+function serve() {
+  return new Promise((res) => {
+    const srv = http.createServer((req, rsp) => {
+      const p = path.join(FILM, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+      if (!p.startsWith(FILM) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
+      rsp.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+      fs.createReadStream(p).pipe(rsp);
+    });
+    srv.listen(0, '127.0.0.1', () => res(srv));
+  });
+}
+
+async function open() {
+  const srv = await serve();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
+  page.on('pageerror', (e) => console.error('[pageerror]', e.message));
+  await page.addStyleTag({ content: '' }).catch(() => {});
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}`);
+  await page.addStyleTag({ content: 'canvas{width:100vw !important;height:100vh !important}' });
+  await page.waitForFunction(() => window.FILM && (window.FILM.ready || window.FILM.error), null, { timeout: 600000 });
+  const err = await page.evaluate(() => window.FILM.error);
+  if (err) throw new Error(err);
+  return { srv, browser, page };
+}
+
+async function grab(page, t, type = 'jpeg') {
+  await page.evaluate((t) => window.FILM.renderAt(t), t);
+  const data = await page.evaluate((type) => document.getElementById('c').toDataURL(type === 'png' ? 'image/png' : 'image/jpeg', 0.95), type);
+  return Buffer.from(data.split(',')[1], 'base64');
+}
+
+const [mode = 'stills', ...rest] = process.argv.slice(2);
+const { srv, browser, page } = await open();
+try {
+  if (mode === 'stills') {
+    const dir = path.join(BUILD, process.env.STILLS || 'stills'); fs.mkdirSync(dir, { recursive: true });
+    const times = rest.length ? rest.map(Number) : (await page.evaluate(() => window.FILM.SHOTS)).map((s) => +(s.t0 + (s.t1 - s.t0) * 0.6).toFixed(2));
+    for (const t of times) {
+      const f = path.join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`);
+      fs.writeFileSync(f, await grab(page, t, 'png'));
+      console.log(f);
+    }
+  } else if (mode === 'ref') {
+    const dir = path.join(ROOT, 'output', 'reference'); fs.mkdirSync(dir, { recursive: true });
+    await page.goto(page.url().replace(/index\.html.*/, 'reference.html'));
+    await page.waitForFunction(() => window.REF && window.REF.ready, null, { timeout: 120000 });
+    for (const n of await page.evaluate(() => window.REF.sheets)) {
+      const data = await page.evaluate((n) => window.REF.render(n), n);
+      const f = path.join(dir, `${n}.png`); fs.writeFileSync(f, Buffer.from(data.split(',')[1], 'base64')); console.log(f);
+    }
+  } else if (mode === 'video') {
+    const fps = +(rest[0] || 24), from = +(rest[1] || 0);
+    const dur = await page.evaluate(() => window.FILM.DURATION);
+    const to = +(rest[2] || dur);
+    const out = path.join(BUILD, rest[3] || 'video.mp4');
+    fs.mkdirSync(BUILD, { recursive: true });
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const n = Math.round((to - from) * fps);
+    const t0 = Date.now();
+    for (let i = 0; i < n; i++) {
+      const buf = await grab(page, from + i / fps);
+      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+      if (i % 48 === 0) console.log(`frame ${i}/${n}  ${(from + i / fps).toFixed(2)}s  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)}s/frame`);
+    }
+    ff.stdin.end();
+    await new Promise((r) => ff.on('close', r));
+    console.log('wrote', out);
+  }
+} finally {
+  await browser.close(); srv.close();
+}

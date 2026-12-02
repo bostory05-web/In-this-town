@@ -1,0 +1,89 @@
+import * as THREE from 'three';
+import { Post } from './post.js';
+import { buildHarbor, buildStorm, buildUnderwater, buildFogNight, buildInterior } from './sets.js';
+import { SHOTS, DURATION, overlay } from './shots.js';
+
+const params = new URLSearchParams(location.search);
+const RENDER = params.has('render');
+const W = +(params.get('w') || 1280), H = +(params.get('h') || 720);
+
+async function loadFonts() {
+  const fonts = [['Hand', 'fonts/hand.woff2', {}], ['Fell', 'fonts/fell-italic.woff2', { style: 'italic' }], ['Fell', 'fonts/fell-italic.woff2', {}], ['FellSC', 'fonts/fell-sc.woff2', {}]];
+  await Promise.all(fonts.map(async ([name, url, desc]) => { const f = new FontFace(name, `url(${url})`, desc); await f.load(); document.fonts.add(f); }));
+}
+
+async function init() {
+  await loadFonts();
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NoToneMapping;
+  const post = new Post(renderer, W, H);
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 1600);
+
+  const world = {
+    harbor: buildHarbor(), storm: buildStorm(), under: buildUnderwater(), fog: buildFogNight(), interior: buildInterior(),
+  };
+  const NEAR = { interior: 0.03, harbor: 0.15, storm: 0.15, under: 0.2, fog: 0.15 };
+  const P = post.U;
+  let lastText = '';
+
+  function renderAt(t) {
+    t = Math.min(Math.max(t, 0), DURATION - 1e-3);
+    const shot = SHOTS.find((s) => t >= s.t0 && t < s.t1) || SHOTS[SHOTS.length - 1];
+    const k = (t - shot.t0) / (shot.t1 - shot.t0);
+    camera.near = NEAR[shot.set]; camera.updateProjectionMatrix();
+    const o = Object.assign({ focus: 30, aperture: 0, tilt: 0, bloom: 0.35, thresh: 1.0, exposure: 1, tint: [1, 1, 1], lift: [0, 0, 0], sat: 1, contrast: 1.05, vignette: 0.4, grain: 0.045, sepia: 0, fade: 0, flash: 0, aberr: 0.0015 }, shot.run(world, t, k, camera) || {});
+    camera.updateMatrixWorld();
+    P.uFocus.value = o.focus; P.uAperture.value = o.aperture; P.uTilt.value = o.tilt;
+    P.uBloom.value = o.bloom; P.uBloomThresh.value = o.thresh; P.uExposure.value = o.exposure;
+    P.uTint.value.setRGB(...o.tint); P.uLift.value.setRGB(...o.lift); P.uSat.value = o.sat; P.uContrast.value = o.contrast;
+    P.uVignette.value = o.vignette; P.uGrain.value = o.grain; P.uSepia.value = o.sepia; P.uFade.value = o.fade; P.uFlash.value = o.flash;
+    P.uAberration.value = o.aberr; P.uTime.value = t;
+    const lines = overlay(t);
+    const key = JSON.stringify(lines);
+    if (key !== lastText) { post.setText(lines); lastText = key; }
+    P.uTextAlpha.value = lines.length ? 1 : 0;
+    post.render(world[shot.set].scene, camera);
+    return shot.name;
+  }
+
+  // Compile every set once so playback doesn't hitch on first use.
+  for (const s of SHOTS) renderAt(s.t0 + 0.01);
+  renderAt(0);
+
+  window.FILM = { renderAt, DURATION, SHOTS: SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name, set: s.set })), ready: true };
+  if (!RENDER) setupPlayer(renderAt);
+}
+
+function setupPlayer(renderAt) {
+  const ui = document.getElementById('ui');
+  ui.hidden = false;
+  const audio = document.getElementById('audio');
+  const play = document.getElementById('play'), seek = document.getElementById('seek'), label = document.getElementById('label');
+  seek.max = DURATION;
+  let playing = false, t = 0, last = performance.now(), hasAudio = false;
+  audio.addEventListener('canplay', () => { hasAudio = true; });
+  play.onclick = () => {
+    playing = !playing; play.textContent = playing ? 'Pause' : 'Play';
+    if (hasAudio) { audio.currentTime = t; playing ? audio.play() : audio.pause(); }
+    last = performance.now();
+  };
+  seek.oninput = () => { t = +seek.value; if (hasAudio) audio.currentTime = t; };
+  function frame(now) {
+    if (playing) {
+      t = hasAudio && !audio.paused ? audio.currentTime : t + (now - last) / 1000;
+      if (t >= DURATION) { playing = false; play.textContent = 'Play'; t = 0; }
+      seek.value = t;
+    }
+    last = now;
+    label.textContent = `${t.toFixed(1)}s  ·  ${renderAt(t)}`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+init().catch((e) => { console.error(e); window.FILM = { error: String(e && e.stack || e) }; });
