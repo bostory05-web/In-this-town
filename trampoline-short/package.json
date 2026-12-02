@@ -1,0 +1,18 @@
+{
+  "name": "trampoline-short",
+  "version": "1.0.0",
+  "description": "YouTube Short: giant metal ball vs trampoline — Rapier rigid bodies + mass-spring trampoline, rendered to MP4",
+  "type": "module",
+  "scripts": {
+    "simulate": "node sim/simulate.mjs",
+    "render": "node sim/simulate.mjs && node render/render.mjs --workers 3"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "delaunator": "^5.0.1",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}
