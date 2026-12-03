@@ -80,8 +80,8 @@ try {
       console.log(f);
     }
   } else if (mode === 'ref') {
-    const dir = path.join(ROOT, 'output', 'reference'); fs.mkdirSync(dir, { recursive: true });
-    await page.goto(page.url().replace(/index\.html.*/, 'reference.html'));
+    const dir = path.join(ROOT, 'output', process.env.REFDIR || 'reference'); fs.mkdirSync(dir, { recursive: true });
+    await page.goto(page.url().replace(/index\.html.*/, process.env.REFPAGE || 'reference.html'));
     await page.waitForFunction(() => window.REF && window.REF.ready, null, { timeout: 120000 });
     for (const n of await page.evaluate(() => window.REF.sheets)) {
       const data = await page.evaluate((n) => window.REF.render(n), n);
