@@ -140,6 +140,6 @@ print(f'{len(words)} words timed, {len(chunks)} caption chunks, {TOTAL:.2f}s')
 
 fonts = os.path.join(work, 'fonts')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video_in, '-i', aud, '-map', '0:v', '-map', '1:a',
-                '-vf', f"ass={ass}:fontsdir={fonts}", '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+                '-vf', f"ass={ass}:fontsdir={fonts}", '-c:v', 'libx264', '-preset', 'slow', '-b:v', '16M', '-maxrate', '22M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
                 '-profile:v', 'high', '-r', '24', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
 print('wrote', out)
