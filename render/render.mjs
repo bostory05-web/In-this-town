@@ -39,7 +39,7 @@ async function open() {
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   await page.addStyleTag({ content: '' }).catch(() => {});
-  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}${process.env.VERT ? '&vert=1' : ''}`);
   await page.addStyleTag({ content: 'canvas{width:100vw !important;height:100vh !important}' });
   await page.waitForFunction(() => window.FILM && (window.FILM.ready || window.FILM.error), null, { timeout: 600000 });
   const err = await page.evaluate(() => window.FILM.error);
@@ -141,6 +141,27 @@ try {
     }
     ff.stdin.end();
     await new Promise((r) => ff.on('close', r));
+    console.log('wrote', out);
+  } else if (mode === 'cut') {
+    // VERT=1 W=1080 H=1920 node render.mjs cut <segments.json> <out.mp4> [stills]
+    // segments: [{from, to, shift, zoom}], film times. Frames are from + i/24; one file for all segments.
+    const segs = JSON.parse(fs.readFileSync(rest[0], 'utf8'));
+    const out = path.resolve(rest[1]); const stills = rest[2] === 'stills';
+    const ff = stills ? null : spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '24', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const t0 = Date.now(); let done = 0;
+    for (const [si, s] of segs.entries()) {
+      await page.evaluate((f) => window.FILM.setFrame(f), { shift: s.shift || 0, zoom: s.zoom, rise: s.rise || 0 });
+      const n = Math.round((s.to - s.from) * 24);
+      const idx = stills ? [0, Math.floor(n / 2), n - 1] : [...Array(n).keys()];
+      for (const i of idx) {
+        const t = s.from + i / 24;
+        const buf = await grab(page, t, stills ? 'png' : 'jpeg');
+        if (stills) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, `s${si}_${t.toFixed(2)}.png`), buf); continue; }
+        if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+        if (++done % 48 === 0) console.log(`seg ${si} frame ${done}  ${t.toFixed(2)}s  ${((Date.now() - t0) / 1000 / done).toFixed(2)}s/frame`);
+      }
+    }
+    if (ff) { ff.stdin.end(); await new Promise((r) => ff.on('close', r)); }
     console.log('wrote', out);
   }
 } finally {

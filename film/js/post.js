@@ -91,8 +91,12 @@ export class Post {
   }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.scene, this.cam); }
   blur(src, a, b, w, h, spread) {
-    this.blurMat.uniforms.tSrc.value = src.texture; this.blurMat.uniforms.uDir.value.set(spread / w, 0); this.pass(this.blurMat, a);
-    this.blurMat.uniforms.tSrc.value = a.texture; this.blurMat.uniforms.uDir.value.set(0, spread / h); this.pass(this.blurMat, b);
+    // scale > 1 (a window into a larger virtual frame): repeat passes so the blur radius grows by `scale`
+    const reps = Math.max(1, Math.round((this.scale || 1) ** 2));
+    for (let i = 0; i < reps; i++) {
+      this.blurMat.uniforms.tSrc.value = (i ? b : src).texture; this.blurMat.uniforms.uDir.value.set(spread / w, 0); this.pass(this.blurMat, a);
+      this.blurMat.uniforms.tSrc.value = a.texture; this.blurMat.uniforms.uDir.value.set(0, spread / h); this.pass(this.blurMat, b);
+    }
   }
   render(scene, camera) {
     const r = this.r;

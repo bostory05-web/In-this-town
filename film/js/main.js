@@ -31,6 +31,16 @@ async function init() {
     harbor: buildHarbor(), storm: buildStorm(), under: buildUnderwater(), fog: buildFogNight(), interior: buildInterior(),
   };
   const NEAR = EPMOD.NEAR || { interior: 0.03, harbor: 0.15, storm: 0.15, under: 0.2, fog: 0.15 };
+  // Vertical mode (Shorts): the canvas is a window into a virtual 16:9 frame. `zoom` is the share of the
+  // 16:9 width the window shows, `shift` moves it sideways (fraction of that width). No bars, no titles.
+  const VERT = params.has('vert');
+  function setFrame({ shift = 0, zoom = W / (H * 16 / 9), rise = 0 } = {}) {
+    const fw = W / zoom, fh = fw * 9 / 16;
+    camera.aspect = 16 / 9;
+    camera.setViewOffset(fw, fh, (fw - W) / 2 + shift * fw, (fh - H) / 2 - rise * H, W, H);
+    post.scale = fh / 1080;
+  }
+  if (VERT) { setFrame(); post.U.uBars.value = 0; }
   const P = post.U;
   let lastText = '';
 
@@ -46,7 +56,7 @@ async function init() {
     P.uTint.value.setRGB(...o.tint); P.uLift.value.setRGB(...o.lift); P.uSat.value = o.sat; P.uContrast.value = o.contrast;
     P.uVignette.value = o.vignette; P.uGrain.value = QA ? 0 : o.grain; P.uSepia.value = o.sepia; P.uFade.value = o.fade; P.uFlash.value = o.flash;
     P.uAberration.value = o.aberr; P.uTime.value = t;
-    const lines = overlay(t);
+    const lines = VERT ? [] : overlay(t);
     const key = JSON.stringify(lines);
     if (key !== lastText) { post.setText(lines); lastText = key; }
     P.uTextAlpha.value = lines.length ? 1 : 0;
@@ -58,7 +68,7 @@ async function init() {
   for (const s of SHOTS) renderAt(s.t0 + 0.01);
   renderAt(0);
 
-  window.FILM = { EP, renderAt, DURATION, SHOTS: SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name, set: s.set })), ready: true };
+  window.FILM = { EP, renderAt, setFrame, DURATION, SHOTS: SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name, set: s.set })), ready: true };
   if (!RENDER) setupPlayer(renderAt);
 }
 
