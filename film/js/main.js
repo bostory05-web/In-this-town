@@ -11,7 +11,8 @@ const { SHOTS, DURATION, overlay } = EPMOD;
 const W = +(params.get('w') || 1280), H = +(params.get('h') || 720);
 
 async function loadFonts() {
-  const fonts = [['Hand', 'fonts/hand.woff2', {}], ['Fell', 'fonts/fell-italic.woff2', { style: 'italic' }], ['Fell', 'fonts/fell-italic.woff2', {}], ['FellSC', 'fonts/fell-sc.woff2', {}]];
+  const fonts = [['Hand', 'fonts/hand.woff2', {}], ['Fell', 'fonts/fell-italic.woff2', { style: 'italic' }], ['Fell', 'fonts/fell-italic.woff2', {}], ['FellSC', 'fonts/fell-sc.woff2', {}],
+    ['Elite', 'fonts/elite.woff2', {}], ['Anton', 'fonts/anton.woff2', {}], ['Aurore', 'fonts/aurore.woff2', {}], ['Apple', 'fonts/apple.woff2', {}]];
   await Promise.all(fonts.map(async ([name, url, desc]) => { const f = new FontFace(name, `url(${url})`, desc); await f.load(); document.fonts.add(f); }));
 }
 

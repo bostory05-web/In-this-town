@@ -1,0 +1,404 @@
+{
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "speed": 0.9
+ },
+ "lines": [
+  {
+   "id": "c1a",
+   "hold": 2.4,
+   "text": "Every sailor on the Grand Banks knew one rule.",
+   "at": 2.4,
+   "dur": 2.88
+  },
+  {
+   "id": "c1b",
+   "hold": 0.9,
+   "text": "When the fog rolls in, thick and white, and you hear someone you love calling your name from the water...",
+   "at": 6.18,
+   "dur": 6.6
+  },
+  {
+   "id": "c1c",
+   "hold": 0.7,
+   "text": "you do not answer.",
+   "at": 13.48,
+   "dur": 1.32
+  },
+  {
+   "id": "c1d",
+   "hold": 2.4,
+   "text": "In the autumn of seventeen fifty-one, the crew of the Margaret Hale forgot that rule.",
+   "at": 17.2,
+   "dur": 5.56
+  },
+  {
+   "id": "c1e",
+   "hold": 0.9,
+   "text": "Eight souls sailed into the fog.",
+   "at": 23.66,
+   "dur": 2.11
+  },
+  {
+   "id": "c1f",
+   "hold": 0.8,
+   "text": "Only one came out. And he never spoke again.",
+   "at": 26.57,
+   "dur": 3.04
+  },
+  {
+   "id": "c2a",
+   "hold": 9.0,
+   "text": "The Margaret Hale was a fishing ship out of Marblehead, working the cold waters off Newfoundland.",
+   "at": 38.61,
+   "dur": 6.85
+  },
+  {
+   "id": "c2b",
+   "hold": 0.8,
+   "text": "Her captain, Elias Crane, had sailed these waters for thirty years.",
+   "at": 46.26,
+   "dur": 4.86
+  },
+  {
+   "id": "c2c",
+   "hold": 0.9,
+   "text": "The youngest aboard was Finn, the cabin boy. He was twelve.",
+   "at": 52.02,
+   "dur": 4.17
+  },
+  {
+   "id": "c2d",
+   "hold": 1.2,
+   "text": "On the third night, old Moss the cook told him the rule. Finn laughed. So did the crew.",
+   "at": 57.39,
+   "dur": 5.63
+  },
+  {
+   "id": "c2e",
+   "hold": 1.0,
+   "text": "By morning, nobody was laughing.",
+   "at": 64.02,
+   "dur": 2.14
+  },
+  {
+   "id": "c2f",
+   "hold": 1.6,
+   "text": "The fog came in like a wall. White, silent, and so thick a man couldn't see his own hands.",
+   "at": 67.76,
+   "dur": 6.5
+  },
+  {
+   "id": "c2g",
+   "hold": 1.2,
+   "text": "The wind died. The sails went slack. And the Margaret Hale drifted, blind.",
+   "at": 75.46,
+   "dur": 5.62
+  },
+  {
+   "id": "c3a",
+   "hold": 4.4,
+   "text": "Jonah Pike had the first night watch.",
+   "at": 85.48,
+   "dur": 2.47
+  },
+  {
+   "id": "c3b",
+   "hold": 1.0,
+   "text": "Just after midnight, he heard a woman singing, somewhere out in the fog.",
+   "at": 88.95,
+   "dur": 4.47
+  },
+  {
+   "id": "c3c",
+   "hold": 2.2,
+   "text": "Then she called his name.",
+   "at": 95.62,
+   "dur": 1.55
+  },
+  {
+   "id": "c3d",
+   "hold": 3.2,
+   "text": "It was his mother's voice. But Jonah's mother lived three hundred miles away, in Salem.",
+   "at": 100.37,
+   "dur": 5.79
+  },
+  {
+   "id": "c3e",
+   "hold": 1.2,
+   "text": "He leaned over the rail. And he answered.",
+   "at": 107.36,
+   "dur": 2.61
+  },
+  {
+   "id": "c3f",
+   "hold": 3.0,
+   "text": "The others heard one splash. When they reached the rail, there was only his lantern, still swinging... and ripples, spreading on black water.",
+   "at": 112.97,
+   "dur": 9.04
+  },
+  {
+   "id": "c4a",
+   "hold": 4.4,
+   "text": "The next night, the voices came back. Not one. Dozens.",
+   "at": 126.41,
+   "dur": 3.97
+  },
+  {
+   "id": "c4b",
+   "hold": 1.0,
+   "text": "Wives. Mothers. Brothers lost at sea years before. Every man heard someone different.",
+   "at": 131.38,
+   "dur": 6.05
+  },
+  {
+   "id": "c4c",
+   "hold": 1.2,
+   "text": "Captain Crane ordered the crew to plug their ears with candle wax, and lashed the strongest men to the mast.",
+   "at": 138.63,
+   "dur": 7.14
+  },
+  {
+   "id": "c4d",
+   "hold": 2.6,
+   "text": "Haldor the bosun was the strongest man aboard.",
+   "at": 148.37,
+   "dur": 3.29
+  },
+  {
+   "id": "c4e",
+   "hold": 1.0,
+   "text": "At three in the morning, he heard his little daughter, crying for her papa.",
+   "at": 152.66,
+   "dur": 4.48
+  },
+  {
+   "id": "c4f",
+   "hold": 2.6,
+   "text": "He snapped the ropes like thread. It took four men to hold him. It wasn't enough.",
+   "at": 159.74,
+   "dur": 5.28
+  },
+  {
+   "id": "c4g",
+   "hold": 1.2,
+   "text": "He stepped off the side, smiling, and the sea closed over him without a sound.",
+   "at": 166.22,
+   "dur": 5.34
+  },
+  {
+   "id": "c5a",
+   "hold": 4.4,
+   "text": "After that, they went one by one.",
+   "at": 175.96,
+   "dur": 1.98
+  },
+  {
+   "id": "c5b",
+   "hold": 1.0,
+   "text": "Marek, the lookout, on the fourth night. Tobias Wren, the navigator, on the fifth.",
+   "at": 178.94,
+   "dur": 5.26
+  },
+  {
+   "id": "c5c",
+   "hold": 1.4,
+   "text": "Ruth Okafor stood guard by the hatch with a pistol. In the morning, the pistol was still there. She wasn't.",
+   "at": 185.6,
+   "dur": 7.19
+  },
+  {
+   "id": "c5d",
+   "hold": 1.6,
+   "text": "By the sixth night, only three were left. The captain, old Moss, and the boy.",
+   "at": 194.39,
+   "dur": 5.01
+  },
+  {
+   "id": "c6a",
+   "hold": 4.4,
+   "text": "That night, the captain sat Finn down in his cabin, and pushed the logbook across the table.",
+   "at": 203.8,
+   "dur": 5.63
+  },
+  {
+   "id": "c6b",
+   "hold": 1.0,
+   "text": "Whatever you hear, he said, write it down. Don't answer. Not ever.",
+   "at": 210.43,
+   "dur": 4.2
+  },
+  {
+   "id": "c6c",
+   "hold": 1.6,
+   "text": "Then he locked the cabin door from the inside, and gave Finn the key.",
+   "at": 216.23,
+   "dur": 4.3
+  },
+  {
+   "id": "c6d",
+   "hold": 3.0,
+   "text": "In the morning, the door was still locked. The captain's chair was empty. And the window was wide open.",
+   "at": 223.53,
+   "dur": 6.86
+  },
+  {
+   "id": "c6e",
+   "hold": 1.2,
+   "text": "Old Moss was gone too.",
+   "at": 231.59,
+   "dur": 1.73
+  },
+  {
+   "id": "c7a",
+   "hold": 4.6,
+   "text": "Nine days later, the fog lifted, and a fishing schooner found the Margaret Hale drifting, with one boy aboard.",
+   "at": 237.92,
+   "dur": 7.75
+  },
+  {
+   "id": "c7b",
+   "hold": 1.2,
+   "text": "Finn never spoke again. Not one word, for the rest of his life.",
+   "at": 246.87,
+   "dur": 4.37
+  },
+  {
+   "id": "c7c",
+   "hold": 1.2,
+   "text": "But the logbook was full. Every night, in his small, careful handwriting, the same words.",
+   "at": 252.44,
+   "dur": 5.89
+  },
+  {
+   "id": "c7d",
+   "hold": 1.0,
+   "text": "Mother is calling. She sounds so close. I will not answer. I will not answer.",
+   "at": 259.33,
+   "dur": 5.08
+  },
+  {
+   "id": "c7e",
+   "hold": 1.8,
+   "text": "And on the very last page, there was one more line. In a different hand.",
+   "at": 266.21,
+   "dur": 4.73
+  },
+  {
+   "id": "c7f",
+   "hold": 1.6,
+   "text": "Come home, Finn.",
+   "at": 272.54,
+   "dur": 1.18
+  },
+  {
+   "id": "c7g",
+   "hold": 2.0,
+   "text": "Finn's mother had died two winters before. But everyone who knew her swore it was her handwriting.",
+   "at": 275.72,
+   "dur": 6.3
+  },
+  {
+   "id": "c7h",
+   "hold": 2.4,
+   "text": "So if you are ever at sea, and the fog comes in, and someone you love calls your name...",
+   "at": 284.42,
+   "dur": 5.67
+  },
+  {
+   "id": "c7i",
+   "hold": 1.0,
+   "text": "don't answer.",
+   "at": 291.09,
+   "dur": 1.1
+  }
+ ],
+ "tail": 10.0,
+ "extras": [
+  {
+   "id": "x_jonah",
+   "voice": "af_heart",
+   "speed": 0.8,
+   "text": "Jonah... Jonah...",
+   "after": "c3c",
+   "offset": 0.4,
+   "gain": 0.5,
+   "pan": -0.3,
+   "ghost": true,
+   "at": 97.57
+  },
+  {
+   "id": "x_answer",
+   "voice": "am_adam",
+   "speed": 0.95,
+   "text": "Mother?",
+   "after": "c3e",
+   "offset": 0.3,
+   "gain": 0.42,
+   "pan": 0.1,
+   "at": 110.27
+  },
+  {
+   "id": "x_names",
+   "voice": "bf_emma",
+   "speed": 0.8,
+   "text": "Tobias... Ruth... Marek... come home...",
+   "after": "c4a",
+   "offset": 0.2,
+   "gain": 0.32,
+   "pan": 0.35,
+   "ghost": true,
+   "at": 130.58
+  },
+  {
+   "id": "x_names2",
+   "voice": "af_nicole",
+   "speed": 0.8,
+   "text": "Haldor... my love... Elias...",
+   "after": "c4b",
+   "offset": -2.6,
+   "gain": 0.3,
+   "pan": -0.4,
+   "ghost": true,
+   "at": 134.83
+  },
+  {
+   "id": "x_mast",
+   "voice": "bm_george",
+   "speed": 1.05,
+   "text": "Tie them to the mast! All of them!",
+   "after": "c4c",
+   "offset": 0.3,
+   "gain": 0.36,
+   "pan": 0.2,
+   "at": 146.07
+  },
+  {
+   "id": "x_papa",
+   "voice": "af_sky",
+   "speed": 0.9,
+   "text": "Papa? Papa, where are you?",
+   "after": "c4e",
+   "offset": 0.3,
+   "gain": 0.4,
+   "pan": -0.2,
+   "ghost": true,
+   "child": true,
+   "at": 157.44
+  },
+  {
+   "id": "x_finn",
+   "voice": "af_heart",
+   "speed": 0.75,
+   "text": "Finn...",
+   "after": "c7i",
+   "offset": 2.4,
+   "gain": 0.5,
+   "pan": 0.0,
+   "ghost": true,
+   "at": 294.59
+  }
+ ],
+ "duration": 302.19
+}

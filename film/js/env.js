@@ -39,6 +39,13 @@ export function buoyancy(x, z, heading, t, amp, length = 30, beam = 8) {
 const WAVE_GLSL = /* glsl */`
   const int NW = ${WAVES.length};
   uniform vec4 uWaves[NW];
+  uniform vec4 uRipple; // x, z, age (s), height — rings spreading from a splash (shading only)
+  float rippleH(vec2 p){
+    if (uRipple.w <= 0.0) return 0.0;
+    float d = length(p - uRipple.xy), front = uRipple.z * 1.6;
+    float env = exp(-pow((d - front) / (0.6 + uRipple.z * 0.35), 2.0)) / (1.0 + d * 0.5);
+    return uRipple.w * env * sin(d * 5.0 - uRipple.z * 8.0);
+  }
   float waveH(vec2 p, float t){
     float h = 0.0;
     for(int i=0;i<NW;i++){
@@ -102,6 +109,7 @@ export function makeEnvUniforms() {
     uDeep: { value: new THREE.Color(0.01, 0.04, 0.06) },
     uSSS: { value: new THREE.Color(0.02, 0.12, 0.12) },
     uFoam: { value: 0 },
+    uRipple: { value: new THREE.Vector4(0, 0, 0, 0) },
     uGlow: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 0)) }, // xz, radius, intensity
     uGlowColor: { value: new THREE.Color(0.2, 0.7, 1.6) },
     uBeast: { value: new THREE.Vector4(0, 0, 0, 0) }, // x, z, heading, intensity
@@ -171,9 +179,9 @@ export function createOcean(U, size = 700, seg = 320) {
         #include <logdepthbuf_fragment>
         float dist = length(cameraPosition - vW);
         float e = 0.25 + dist*0.004;
-        float h0 = waveH(vW.xz, uTime);
-        float hx = waveH(vW.xz + vec2(e,0.0), uTime);
-        float hz = waveH(vW.xz + vec2(0.0,e), uTime);
+        float h0 = waveH(vW.xz, uTime) + rippleH(vW.xz);
+        float hx = waveH(vW.xz + vec2(e,0.0), uTime) + rippleH(vW.xz + vec2(e,0.0));
+        float hz = waveH(vW.xz + vec2(0.0,e), uTime) + rippleH(vW.xz + vec2(0.0,e));
         vec3 N = normalize(vec3(-(hx-h0)/e, 1.0, -(hz-h0)/e));
         vec2 dg = detailGrad(vW.xz) * (0.35 + uAmp*0.15) / (1.0 + dist*0.02);
         N = normalize(N + vec3(-dg.x, 0.0, -dg.y));
