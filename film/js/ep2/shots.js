@@ -332,8 +332,8 @@ const SHOTS_RAW = [
     run(W, t, k, cam) {
       const C = cabin(W, t);
       C.dividers.position.set(lerp(0.0, 0.1, ease(k)), C.DY + 0.006, lerp(0.12, 0.0, ease(k)));
-      const c = V(lerp(-0.05, 0.08, ease(k)), C.DY, lerp(-1.58, -1.6, ease(k)));
-      const p = c.clone().add(V(0, lerp(1.0, 0.62, ease(k)), lerp(0.24, 0.16, ease(k))));
+      const c = V(lerp(-0.02, 0.04, ease(k)), C.DY, lerp(-1.58, -1.6, ease(k)));
+      const p = c.clone().add(V(0, lerp(0.86, 0.74, ease(k)), lerp(0.21, 0.18, ease(k))));
       camLook(cam, p, c, 40);
       return { ...G.cabin, focus: p.distanceTo(c), aperture: 0.6, bloom: 0.5 };
     } },
@@ -743,7 +743,7 @@ const SHOTS_RAW = [
     run(W, t, k, cam) {
       const C = study(W, t); mapOpen(C);
       const e = ease(k), c = W2(C, C.map, lerp(0, 0.02, e), 0, lerp(0.0, -0.02, e));
-      const p = c.clone().add(V(0, lerp(0.62, 0.3, e), lerp(0.16, 0.08, e)));
+      const p = c.clone().add(V(0, lerp(0.5, 0.41, e), lerp(0.13, 0.11, e)));
       camLook(cam, p, c, 40);
       return { ...G.study, focus: p.distanceTo(c), aperture: 0.6, bloom: 0.55 };
     } },

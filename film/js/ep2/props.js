@@ -64,14 +64,14 @@ function bold(ctx, text, x, y, size, { font = 'Hand', align = 'left', color = IN
   ctx.strokeStyle = color; ctx.lineWidth = size * 0.045; ctx.strokeText(text, 0, 0); ctx.fillText(text, 0, 0); ctx.restore();
 }
 function rose(ctx, cx, cy, R) {
-  ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = INK; ctx.lineWidth = 3;
-  for (let k = 0; k < 32; k++) { const a = (k / 32) * Math.PI * 2; ctx.globalAlpha = k % 4 ? 0.25 : 0.6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * 6, Math.sin(a) * R * 6); ctx.stroke(); }
+  ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  for (let k = 0; k < 32; k++) { const a = (k / 32) * Math.PI * 2; ctx.globalAlpha = k % 4 ? 0.14 : 0.35; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * 6, Math.sin(a) * R * 6); ctx.stroke(); }
   ctx.globalAlpha = 1;
   for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, L = k % 2 ? R * 0.55 : R; ctx.beginPath(); ctx.moveTo(Math.cos(a) * L, Math.sin(a) * L); ctx.lineTo(Math.cos(a + 0.4) * R * 0.18, Math.sin(a + 0.4) * R * 0.18); ctx.lineTo(Math.cos(a - 0.4) * R * 0.18, Math.sin(a - 0.4) * R * 0.18); ctx.closePath(); ctx.fillStyle = k % 2 ? '#7a5a30' : INK; ctx.fill(); }
   ctx.restore();
 }
 function grid(ctx, W, H, step, x0 = 0) {
-  ctx.strokeStyle = 'rgba(60,40,20,0.45)'; ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(60,40,20,0.3)'; ctx.lineWidth = 7;
   for (let x = x0; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 }
@@ -100,7 +100,7 @@ export function chartTexture() {
 export function logbookTexture(kind = 'entry') {
   return cached('ep2-log-' + kind, () => {
     const W = 1024, H = 1366, c = canvas(W, H), ctx = c.getContext('2d'); parchment(c, kind === 'entry' ? 51 : 52, 0.4);
-    ctx.strokeStyle = 'rgba(80,50,25,0.3)'; ctx.lineWidth = 3; for (let y = 230; y < H - 60; y += 96) { ctx.beginPath(); ctx.moveTo(70, y); ctx.lineTo(W - 60, y); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(80,50,25,0.22)'; ctx.lineWidth = 6; for (let y = 230; y < H - 60; y += 96) { ctx.beginPath(); ctx.moveTo(70, y); ctx.lineTo(W - 60, y); ctx.stroke(); }
     const lines = kind === 'entry'
       ? ['June the 14th, 1724', 'Island sighted at dawn', 'where none is charted.', 'Thirteen went ashore.', 'Twelve returned.', 'Mr Reed not found.', 'Lat. 24° 10′ N', 'Long. 61° 40′ W']
       : ['June the 23rd, 1724', 'Nine days searched.', 'Open sea. No bottom', 'at 200 fathoms.', 'God keep Thos. Reed.', '', 'Bearing home.', ''];
@@ -118,10 +118,10 @@ export function islandMapTexture() {
     const pts = []; for (let a = 0; a < Math.PI * 2; a += 0.05) { const rr = 1 + 0.07 * Math.sin(a * 3 + 1) + 0.04 * Math.sin(a * 7) + (r() - 0.5) * 0.02; pts.push([cx + Math.cos(a) * 520 * rr, cy + Math.sin(a) * 370 * rr]); }
     ctx.fillStyle = 'rgba(150,120,70,0.25)'; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.stroke();
-    for (let k = 1; k < 4; k++) { ctx.lineWidth = 3; ctx.globalAlpha = 0.4 - k * 0.08; ctx.beginPath(); pts.forEach(([x, y], i) => { const X = cx + (x - cx) * (1 + k * 0.06), Y = cy + (y - cy) * (1 + k * 0.08); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); ctx.stroke(); }
+    for (let k = 1; k < 4; k++) { ctx.lineWidth = 7; ctx.globalAlpha = 0.4 - k * 0.08; ctx.beginPath(); pts.forEach(([x, y], i) => { const X = cx + (x - cx) * (1 + k * 0.06), Y = cy + (y - cy) * (1 + k * 0.08); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); ctx.stroke(); }
     ctx.globalAlpha = 1;
     // little palm symbols
-    for (let k = 0; k < 40; k++) { const a = r() * 6.3, e = 0.25 + r() * 0.6, x = cx + Math.cos(a) * 520 * e, y = cy + Math.sin(a) * 370 * e; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y + 26); ctx.lineTo(x, y); for (let f = 0; f < 5; f++) { const fa = -Math.PI / 2 + (f - 2) * 0.6; ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(fa) * 14, y + Math.sin(fa) * 14 - 6, x + Math.cos(fa) * 26, y + Math.sin(fa) * 26 + 8); } ctx.stroke(); }
+    for (let k = 0; k < 40; k++) { const a = r() * 6.3, e = 0.25 + r() * 0.6, x = cx + Math.cos(a) * 520 * e, y = cy + Math.sin(a) * 370 * e; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y + 26); ctx.lineTo(x, y); for (let f = 0; f < 5; f++) { const fa = -Math.PI / 2 + (f - 2) * 0.6; ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(fa) * 14, y + Math.sin(fa) * 14 - 6, x + Math.cos(fa) * 26, y + Math.sin(fa) * 26 + 8); } ctx.stroke(); }
     // the stone circle with its spiral, at the island's heart
     ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx + 90, cy - 60, 62, 0, 7); ctx.stroke();
     ctx.beginPath(); for (let a = 0; a < Math.PI * 6; a += 0.1) { const rr = 4 + a * 2.6; const x = cx + 90 + Math.cos(a) * rr, y = cy - 60 + Math.sin(a) * rr; a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
