@@ -240,5 +240,13 @@ def fx():
     return a.x
 
 
+#  Natural, relaxed, dry narration: no pitch shifting (its artefacts read as robotic), no room reverb,
+#  warmer low-mids, softer top and sibilance, gentle compression.
+VOICE_FX = ('highpass=f=60,'
+            'equalizer=f=170:t=q:w=1.0:g=2.5,equalizer=f=420:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.6:g=0.5,'
+            'treble=g=-3:f=7000,deesser=i=0.4,'
+            'acompressor=threshold=-22dB:ratio=2:attack=20:release=250:makeup=1.5')
+
 if __name__ == '__main__':
-    B.main(score=score, fx=fx, room=0.06)
+    B.VOICE_FX = VOICE_FX
+    B.main(score=score, fx=fx, room=0.0)
