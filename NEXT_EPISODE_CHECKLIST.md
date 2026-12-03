@@ -1,5 +1,11 @@
 # Next episode: must-fix list (from viewer feedback on Ep 1–3)
 
+## Direction for Episode 4 (from the user)
+- Something NEW, not just a new crew: a treasure hunt 🪙.
+- Sunny, beautiful weather on a tropical island: bright sun, turquoise water, white sand, palms,
+  jungle. The opposite of Ep 3's cold fog. It must look different from Ep 2's island too.
+- New look, new type of story, new music feel; keep the new natural voice.
+
 Do these BEFORE making the next episode's shots.
 
 ## 1. Z-fighting / flicker: everywhere (faces, hands, props, sets)
