@@ -142,6 +142,42 @@ try {
     ff.stdin.end();
     await new Promise((r) => ff.on('close', r));
     console.log('wrote', out);
+  } else if (mode === 'zscan') {
+    // Every-frame flicker scan: QA=1 W=480 H=270 node render.mjs zscan <from> <to> [tag]
+    // Renders consecutive 1/24 s frames; a pixel that jumps and jumps back (a→b→≈a) is flicker.
+    // Also collects hand-contact gaps that shots report in window.QAC. Writes build/epN/zscan/<tag>.json
+    // and heatmaps (zNNNN.png) for frames above the threshold.
+    const from = +rest[0], to = +rest[1], tag = rest[2] || `${from}-${to}`;
+    const dir = path.join(BUILD, 'zscan'); fs.mkdirSync(dir, { recursive: true });
+    const n = Math.round((to - from) * 24), rep = []; const t0 = Date.now();
+    for (let i = 0; i < n; i++) {
+      const t = from + i / 24;
+      const r = await page.evaluate((t) => {
+        const c = document.getElementById('c'); const name = window.FILM.renderAt(t);
+        const k = window.__zk || (window.__zk = document.createElement('canvas')); k.width = c.width; k.height = c.height;
+        const x = k.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0); const d = x.getImageData(0, 0, k.width, k.height).data;
+        const L = new Uint8Array(d.length / 4); for (let j = 0; j < L.length; j++) L[j] = (d[j * 4] + d[j * 4 + 1] + d[j * 4 + 2]) / 3;
+        const H = window.__zh || (window.__zh = []); H.push({ L, name }); if (H.length > 3) H.shift();
+        const gaps = (window.QAC || []).slice();
+        if (H.length < 3 || H[0].name !== H[2].name) return { name, hot: 0, gaps };
+        const [a, b, cc] = H; let hot = 0; const flag = new Uint8Array(L.length);
+        for (let j = 0; j < L.length; j++) if (Math.abs(a.L[j] - b.L[j]) > 26 && Math.abs(b.L[j] - cc.L[j]) > 26 && Math.abs(a.L[j] - cc.L[j]) < 13) { hot++; flag[j] = 1; }
+        let png = null;
+        if (hot / L.length > 0.0004) {
+          const img = new ImageData(k.width, k.height);
+          for (let j = 0; j < L.length; j++) { const g = b.L[j] * 0.5; img.data[j * 4] = flag[j] ? 255 : g; img.data[j * 4 + 1] = flag[j] ? 0 : g; img.data[j * 4 + 2] = flag[j] ? 255 : g; img.data[j * 4 + 3] = 255; }
+          x.putImageData(img, 0, 0); png = k.toDataURL('image/png');
+        }
+        return { name: b.name, hot, frac: hot / L.length, gaps, png };
+      }, t);
+      const tm = +(t - 1 / 24).toFixed(3);
+      const g = r.gaps.length ? Math.max(...r.gaps.map((q) => q.gap)) : 0;
+      rep.push({ t: tm, name: r.name, hot: r.hot, gap: +g.toFixed(4), gapWho: r.gaps.length ? r.gaps.reduce((a, b) => (b.gap > a.gap ? b : a)).who : '' });
+      if (r.png) fs.writeFileSync(path.join(dir, `z${tm.toFixed(3).padStart(8, '0')}.png`), Buffer.from(r.png.split(',')[1], 'base64'));
+      if (i % 96 === 0) console.log(`zscan ${i}/${n}  ${t.toFixed(2)}s  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)}s/frame`);
+    }
+    fs.writeFileSync(path.join(dir, `${tag}.json`), JSON.stringify(rep));
+    console.log('wrote', path.join(dir, `${tag}.json`));
   } else if (mode === 'cut') {
     // VERT=1 W=1080 H=1920 node render.mjs cut <segments.json> <out.mp4> [stills]
     // segments: [{from, to, shift, zoom}], film times. Frames are from + i/24; one file for all segments.

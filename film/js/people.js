@@ -76,27 +76,33 @@ export function buildPerson(o = {}) {
   const bw = 1.25 * build, bz = 0.86 + belly * 0.1;
   mesh(lathe([[0.001, -0.17], [0.1, -0.165], [0.16, -0.12], [0.188, -0.04], [0.195, 0.04], [0.19, 0.08], [0.001, 0.08]], 24), TR, spine, [0, 0, 0], [bw, 1, bz]);
   mesh(lathe([[0.001, 0.04], [0.192, 0.04], [0.2 + belly * 0.045, 0.12], [0.205 + belly * 0.05, 0.2], [0.21, 0.26], [0.001, 0.26]], 24), SH, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08]);
-  mesh(lathe([[0.001, -0.04], [0.208, -0.04], [0.222, 0.06], [0.225, 0.15], [0.21, 0.23], [0.17, 0.29], [0.1, 0.325], [0.001, 0.335]], 24), SH, chest, [0, 0, 0], [bw * 1.02, 1, 0.84]);
+  // chest is deeper than the waist (z 0.9 vs 0.86) so the two shirt pieces never run parallel where they overlap
+  mesh(lathe([[0.001, -0.04], [0.208, -0.04], [0.222, 0.06], [0.225, 0.15], [0.21, 0.23], [0.17, 0.29], [0.1, 0.325], [0.001, 0.335]], 32), SH, chest, [0, 0, 0], [bw * 1.02, 1, 0.9]);
   const beltM = plain(0x23170f, 0.5);
   mesh(new THREE.TorusGeometry(0.194, 0.024, 6, 28), beltM, spine, [0, 0.06, 0], [bw, bz, 0.9], [Math.PI / 2, 0, 0]);
   mesh(new THREE.BoxGeometry(0.075, 0.06, 0.022), plain(0xb08a40, 0.35, { metalness: 0.7 }), spine, [0, 0.06, 0.194 * bz + 0.012]);
   if (sash !== null) mesh(new THREE.TorusGeometry(0.2, 0.04, 6, 28), cloth(sash), spine, [0, 0.11, 0], [bw, bz, 1], [Math.PI / 2, 0, 0]);
   const DS = (m) => { m.material.side = THREE.DoubleSide; return m; };
   if (VS) {
-    DS(mesh(lathe([[0.216, -0.05], [0.232, 0.06], [0.236, 0.15], [0.222, 0.23], [0.18, 0.29], [0.11, 0.322]], 24, Math.PI * 0.64, Math.PI * 1.72), VS, chest, [0, 0, 0], [bw * 1.02, 1, 0.86]));
-    DS(mesh(lathe([[0.2 + belly * 0.05, 0.08], [0.212 + belly * 0.05, 0.18], [0.22, 0.27]], 24, Math.PI * 0.64, Math.PI * 1.72), VS, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08 + 0.02]));
+    // open at the front (phi = 0 is +z): layers keep >= 1 cm apart from the shirt
+    DS(mesh(lathe([[0.216, -0.05], [0.232, 0.06], [0.236, 0.15], [0.222, 0.23], [0.18, 0.29], [0.11, 0.322]], 32, Math.PI * 0.14, Math.PI * 1.72), VS, chest, [0, 0, 0], [bw * 1.02, 1, 0.95]));
+    DS(mesh(lathe([[0.205 + belly * 0.05, 0.08], [0.215 + belly * 0.05, 0.18], [0.22, 0.27]], 32, Math.PI * 0.14, Math.PI * 1.72), VS, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08 + 0.03]));
   }
   if (CT) {
-    DS(mesh(lathe([[0.226, -0.05], [0.24, 0.06], [0.242, 0.15], [0.228, 0.23], [0.19, 0.29], [0.12, 0.33]], 24, Math.PI * 0.6, Math.PI * 1.8), CT, chest, [0, 0, 0], [bw * 1.02, 1, 0.87]));
-    DS(mesh(lathe([[0.215 + belly * 0.05, 0.27], [0.215 + belly * 0.05, 0.12], [0.205, 0.04]], 24, Math.PI * 0.6, Math.PI * 1.8), CT, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08 + 0.03]));
+    const coatR = [[0.226, -0.05], [0.24, 0.06], [0.242, 0.15], [0.228, 0.23], [0.19, 0.29], [0.12, 0.33]];
+    DS(mesh(lathe(coatR, 32, Math.PI * 0.1, Math.PI * 1.8), CT, chest, [0, 0, 0], [bw * 1.02, 1, 0.98]));
+    DS(mesh(lathe([[0.222 + belly * 0.05, 0.27], [0.222 + belly * 0.05, 0.12], [0.228 + belly * 0.02, 0.04]], 32, Math.PI * 0.1, Math.PI * 1.8), CT, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08 + 0.045]));
     // tails: hang from the belt, open at the front, split at the back
     for (const s of [-1, 1]) {
       DS(mesh(lathe([[0.205, 0.06], [0.215, -0.05], [0.235, -0.2 * coatLen / 0.5], [0.255, -0.36 * coatLen / 0.5]], 16, s > 0 ? Math.PI * 0.6 : Math.PI * 1.03, Math.PI * 0.37), CT, spine, [0, 0, 0], [bw * 0.98, 1, 0.95]));
     }
-    for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.075, 0.2, 0.014), CT, chest, [s * 0.085, 0.17, 0.188], null, [0.32, s * 0.12, s * 0.33]); // lapels
-    if (trim !== null) {
+    if (trim !== null) { // buttons sit ON the coat, along each front edge (half sunk, never grazing)
       const TM = plain(trim, 0.35, { metalness: 0.75 });
-      for (const s of [-1, 1]) for (let k = 0; k < 3; k++) mesh(S(0.013, 8, 6), TM, chest, [s * 0.13, -0.02 + k * 0.075, 0.185], null);
+      const rAt = (y) => { for (let i = 0; i < coatR.length - 1; i++) { const [r0, y0] = coatR[i], [r1, y1] = coatR[i + 1]; if (y <= y1) return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return coatR[coatR.length - 1][0]; };
+      for (const s of [-1, 1]) for (let k = 0; k < 3; k++) {
+        const y = -0.02 + k * 0.075, ph = Math.PI * 0.1 + 0.12, r = rAt(y);
+        mesh(S(0.013, 10, 8), TM, chest, [s * Math.sin(ph) * r * bw * 1.02, y, Math.cos(ph) * r * 0.98 + 0.002]);
+      }
     }
   }
   if (scarf !== null) {
@@ -109,17 +115,33 @@ export function buildPerson(o = {}) {
 
   // ---- head
   // one smooth head: an egg with fuller cheeks, a forward jaw and a rounded chin (no seams)
-  const hg = new THREE.SphereGeometry(0.15, 56, 40); const hp = hg.attributes.position;
   const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  for (let i = 0; i < hp.count; i++) {
-    let x = hp.getX(i), y = hp.getY(i) * 1.1, z = hp.getZ(i) * 1.02;
-    const jaw = sstep(0.0, -0.14, y), cheek = Math.exp(-(((y + 0.035) / 0.05) ** 2));
-    x *= 1 + 0.05 * cheek - 0.2 * jaw * jaw;
-    if (z > 0) z *= 1 + 0.12 * jaw + 0.04 * cheek;
-    hp.setXYZ(i, x * 0.97, y, z);
-  }
-  hg.computeVertexNormals();
-  const skull = mesh(hg, SK, hd, [0, 0.12, 0]);
+  const deformHead = (g) => {
+    const hp = g.attributes.position;
+    for (let i = 0; i < hp.count; i++) {
+      let x = hp.getX(i), y = hp.getY(i) * 1.1, z = hp.getZ(i) * 1.02;
+      const jaw = sstep(0.0, -0.14, y), cheek = Math.exp(-(((y + 0.035) / 0.05) ** 2));
+      x *= 1 + 0.05 * cheek - 0.2 * jaw * jaw;
+      if (z > 0) z *= 1 + 0.12 * jaw + 0.04 * cheek;
+      hp.setXYZ(i, x * 0.97, y, z);
+    }
+    g.computeVertexNormals(); return g;
+  };
+  const skull = mesh(deformHead(new THREE.SphereGeometry(0.15, 56, 40)), SK, hd, [0, 0.12, 0]);
+  // Hair: the skull itself, pushed out 7 mm above the hairline and sunk 4 mm inside below it, so the
+  // hair never runs parallel to the skin (the old separate dome crossed the forehead at a grazing
+  // angle and shimmered). The hairline stays above the brows; shallow grooves give clay strands.
+  const hairShell = () => {
+    const g = deformHead(new THREE.SphereGeometry(0.15, 112, 72)), p = g.attributes.position, n = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), az = Math.atan2(x, z), yy = y + 0.12;
+      const line = 0.235 - 0.205 * sstep(0.55, Math.PI, Math.abs(az));
+      const m = sstep(line - 0.004, line + 0.004, yy);
+      const off = -0.004 + m * (0.011 + 0.0016 * Math.sin(az * 34 + yy * 18));
+      p.setXYZ(i, x + n.getX(i) * off, y + n.getY(i) * off, z + n.getZ(i) * off);
+    }
+    g.computeVertexNormals(); return g;
+  };
   for (const s of [-1, 1]) mesh(S(0.034, 10, 8), SK, hd, [s * 0.138, 0.11, -0.005], [0.5, 1, 0.8]); // ears
   if (earring) mesh(new THREE.TorusGeometry(0.014, 0.004, 6, 14), plain(0xd8b050, 0.3, { metalness: 0.9 }), hd, [0.142, 0.07, 0.0], null, [0, Math.PI / 2, 0]);
   // nose
@@ -127,29 +149,43 @@ export function buildPerson(o = {}) {
   else if (nose === 'long') { mesh(cap(0.018, 0.045, 10), SK, hd, [0, 0.113, 0.155], null, [-0.6, 0, 0]); mesh(S(0.021, 12, 10), SK, hd, [0, 0.092, 0.172]); }
   else if (nose === 'hook') { mesh(cap(0.019, 0.04, 10), SK, hd, [0, 0.118, 0.155], null, [-0.45, 0, 0]); mesh(S(0.022, 12, 10), SK, hd, [0, 0.093, 0.168], [1, 1.25, 1]); }
   else mesh(S(0.024, 12, 10), SK, hd, [0, 0.1, 0.148], [1.1, 0.9, 1]); // button
-  // eyes: white, iris, pupil, catch-light; lids rotate to blink
+  // eyes: white, iris, pupil, catch-light; lids rotate to blink.
+  // Layering rule (no z-fighting, nothing poking through a closed lid): iris, pupil and catch-light
+  // are thin caps lying ON the eyeball (radii 0.0323 / 0.0326 / 0.0329, all finely tessellated
+  // so their facets never cross), every lid is >= 2 mm outside the highest cap, and the two lids
+  // are 1.2 mm apart from each other.
+  const EYE_R = 0.032;
+  const capG = (r, th, w = 40, h = 10) => { const g = new THREE.SphereGeometry(r, w, h, 0, Math.PI * 2, 0, th); g.rotateX(Math.PI / 2); return g; };
   const WHT = plain(0xf4eee2, 0.25), IR = plain(iris, 0.3), PU = plain(0x060404, 0.2), CL = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const lidM = SK, eyes = [], lids = [], brows = [];
+  const noCast = (m) => { m.castShadow = false; return m; };
   for (const s of [-1, 1]) {
+    const blind = patch && s > 0; // the patched eye is not built at all
     const sock = new THREE.Group(); sock.position.set(s * 0.055, 0.135, 0.118); hd.add(sock);
     const ball = new THREE.Group(); sock.add(ball);
-    mesh(S(0.032, 16, 12), WHT, ball);
-    const irisG = new THREE.Group(); irisG.position.z = 0.026; ball.add(irisG);
-    mesh(S(0.017, 12, 8), IR, irisG, [0, 0, 0], [1, 1, 0.45]);
-    mesh(S(0.0095, 10, 8), PU, irisG, [0, 0, 0.006], [1, 1, 0.4]);
-    mesh(S(0.004, 6, 4), CL, irisG, [0.006 * -s + 0.002, 0.006, 0.01]);
+    if (!blind) {
+      noCast(mesh(S(EYE_R, 48, 32), WHT, ball));
+      noCast(mesh(capG(EYE_R + 0.0003, 0.56), IR, ball));
+      noCast(mesh(capG(EYE_R + 0.0006, 0.29), PU, ball));
+      const cl = new THREE.Group(); cl.rotation.set(-Math.asin(0.006 / EYE_R), Math.asin((0.006 * -s + 0.002) / EYE_R), 0); ball.add(cl);
+      noCast(mesh(capG(EYE_R + 0.0009, 0.085, 16, 4), CL, cl));
+    }
     eyes.push(ball);
     const up = new THREE.Group(); sock.add(up);
-    mesh(S(0.0345, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5), lidM, up);
     const lo = new THREE.Group(); sock.add(lo);
-    mesh(S(0.0342, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5), lidM, lo, [0, 0, 0], null, [Math.PI, 0, 0]);
+    if (!blind) {
+      noCast(mesh(S(0.0362, 48, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), lidM, up));
+      noCast(mesh(S(0.0350, 48, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), lidM, lo, [0, 0, 0], null, [Math.PI, 0, 0]));
+    }
     lids.push({ up, lo });
     const b = new THREE.Group(); b.position.set(s * 0.058, 0.176, 0.134); hd.add(b);
-    mesh(cap(0.0095, 0.042, 8), HR, b, [0, 0, 0], [1, 1, 0.65], [0, 0, Math.PI / 2]);
+    noCast(mesh(cap(0.0095, 0.042, 8), HR, b, [0, 0, 0], [1, 1, 0.65], [0, 0, Math.PI / 2]));
     brows.push(b);
   }
+  // front of the skull at (x, y) in head space (same shape as the skull mesh above) — brows ride on it
+  const skullZ = (x, y) => 1.02 * Math.sqrt(Math.max(0, 0.0225 - (x / 0.97) ** 2 - ((y - 0.12) / 1.1) ** 2));
   // mouth: dark opening + upper lip line that bends into a smile or frown
-  const mouthG = new THREE.Group(); mouthG.position.set(0, 0.045, 0.137 + (beard !== null && o.beardStyle !== 'mustache' ? 0.022 : 0)); hd.add(mouthG);
+  const mouthG = new THREE.Group(); mouthG.position.set(0, 0.045, 0.137 + (beard !== null && o.beardStyle !== 'mustache' && o.beardStyle !== 'goatee' ? 0.012 : 0)); hd.add(mouthG);
   const mouthIn = mesh(S(0.03, 16, 10), plain(0x3a120c, 0.9), mouthG, [0, 0, 0], [1.2, 0.15, 0.5]);
   const teeth = mesh(new THREE.BoxGeometry(0.034, 0.007, 0.004), plain(0xeee6d4, 0.4), mouthG, [0, 0, 0]); teeth.visible = false;
   const lipM = plain(new THREE.Color(skin).multiplyScalar(0.6).getHex(), 0.6);
@@ -157,8 +193,7 @@ export function buildPerson(o = {}) {
 
   // hair
   if (hairStyle === 'short' || hairStyle === 'long' || hairStyle === 'tied') {
-    mesh(S(0.152, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), HR, hd, [0, 0.16, -0.012], [0.98, 0.85, 1.04]);
-    mesh(S(0.15, 40, 16, Math.PI * 0.85, Math.PI * 1.3, Math.PI * 0.45, Math.PI * 0.27), HR, hd, [0, 0.15, -0.01], [1.0, 1.05, 1.05]);
+    mesh(hairShell(), HR, hd, [0, 0.12, 0]);
     for (const s of [-1, 1]) mesh(S(0.04, 8, 6), HR, hd, [s * 0.128, 0.155, 0.02], [0.5, 1.1, 0.9]); // sideburn tufts
     if (hairStyle === 'tied') mesh(cap(0.03, 0.1), HR, hd, [0, 0.07, -0.15], null, [0.35, 0, 0]);
     if (hairStyle === 'long') mesh(S(0.14, 16, 10, 0, Math.PI * 2, Math.PI * 0.3, Math.PI * 0.45), HR, hd, [0, 0.12, -0.03], [1.02, 1.25, 1.0]);
@@ -173,15 +208,36 @@ export function buildPerson(o = {}) {
   // facial hair
   if (beard !== null) {
     const BD = plain(beard, 1);
+    const full = o.beardStyle !== 'goatee' && o.beardStyle !== 'mustache';
     if (o.beardStyle !== 'mustache') {
-      const full = o.beardStyle !== 'goatee';
-      mesh(S(full ? 0.13 : 0.055, 44, 22, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), BD, hd, full ? [0, 0.085, 0.02] : [0, 0.03, 0.115], full ? [1.0, 1.15, 1.12] : [1, 1.3, 0.8]);
+      // Like the hair: the skull pushed out where the beard grows and sunk inside elsewhere, so its
+      // edge crosses the cheek steeply instead of grazing it (the old half-sphere beard had a
+      // jagged, shimmering edge along the cheeks). Full beards get extra volume at the chin.
+      const g = deformHead(new THREE.SphereGeometry(0.15, 112, 72)), bp = g.attributes.position, bn = g.attributes.normal;
+      for (let i = 0; i < bp.count; i++) {
+        const x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i), az = Math.abs(Math.atan2(x, z)), yy = y + 0.12;
+        let m;
+        if (full) { const line = 0.066 + 0.022 * sstep(0.3, 0.9, az) + 0.07 * sstep(1.15, 1.5, az); m = sstep(line + 0.004, line - 0.004, yy) * sstep(1.75, 1.55, az); }
+        else m = sstep(0.036, 0.026, yy) * sstep(0.5, 0.38, az); // goatee: the chin
+        const bulk = full ? 0.022 * sstep(0.07, -0.03, yy) * sstep(1.1, 0.2, az) : 0.006 * sstep(0.02, -0.04, yy);
+        const off = -0.004 + m * (0.011 + bulk + 0.0018 * Math.sin(Math.atan2(x, z) * 40 + yy * 30));
+        bp.setXYZ(i, x + bn.getX(i) * off, y + bn.getY(i) * off, z + bn.getZ(i) * off);
+      }
+      g.computeVertexNormals(); mesh(g, BD, hd, [0, 0.12, 0]);
     }
-    for (const s of [-1, 1]) mesh(cap(0.013, 0.04, 8), BD, hd, [s * 0.024, 0.07, 0.158 + (o.beardStyle === 'mustache' ? -0.01 : 0)], null, [0, 0, s * (Math.PI / 2 - 0.4)]); // mustache
+    for (const s of [-1, 1]) mesh(cap(0.013, 0.04, 8), BD, hd, [s * 0.024, 0.07, 0.158 + (full ? 0.009 : o.beardStyle === 'mustache' ? -0.01 : 0)], null, [0, 0, s * (Math.PI / 2 - 0.4)]); // mustache
   }
   if (patch) {
-    mesh(S(0.036, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5), plain(0x0c0a08, 0.7), hd, [0.055, 0.135, 0.12], [1, 1, 0.6], [Math.PI / 2, 0, 0]);
-    mesh(new THREE.TorusGeometry(0.152, 0.004, 4, 30), plain(0x0c0a08, 0.7), hd, [0, 0.14, 0.0], null, [0.0, 0, -0.25]);
+    mesh(S(0.04, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), plain(0x0c0a08, 0.7), hd, [0.055, 0.135, 0.128], [1, 1, 0.5], [Math.PI / 2, 0, 0]);
+    // strap: a loop in a plane tilted down toward the patch, lying 6 mm off the skull all the way round
+    const th = -0.45, yc = 0.135 + 0.055 * Math.sin(-th), pts = [];
+    const inside = (v) => (v.x / (0.97 * 0.15)) ** 2 + ((v.y - 0.12) / (1.1 * 0.15)) ** 2 + (v.z / (1.04 * 0.15)) ** 2 < 1;
+    for (let k = 0; k < 48; k++) {
+      const a = (k / 48) * Math.PI * 2, d = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)).applyAxisAngle(new THREE.Vector3(0, 0, 1), th);
+      let lo = 0, hi = 0.25; for (let it = 0; it < 24; it++) { const m = (lo + hi) / 2; inside(new THREE.Vector3(0, yc, 0).addScaledVector(d, m)) ? (lo = m) : (hi = m); }
+      pts.push(new THREE.Vector3(0, yc, 0).addScaledVector(d, lo + 0.006));
+    }
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, 0.0045, 6, true), plain(0x0c0a08, 0.7), hd);
   }
   // hats
   const HT = cloth(hatColor);
@@ -197,12 +253,13 @@ export function buildPerson(o = {}) {
     }
     g.computeVertexNormals();
     DS(mesh(g, HT, h, [0, 0.04, 0]));
-    mesh(new THREE.CylinderGeometry(0.168, 0.168, 0.012, 32), HT, h, [0, -0.012, 0]);
+    mesh(new THREE.CylinderGeometry(0.178, 0.178, 0.014, 48), HT, h, [0, -0.012, 0]); // band: 1 cm outside the brim cone (was coincident with it)
   } else if (hat === 'beanie') {
-    mesh(S(0.158, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), HT, hd, [0, 0.165, -0.01], [1, 1.05, 1.04]);
+    brows.forEach((b) => (b.visible = false)); // pulled down over the brows (they would poke through the band)
+    mesh(S(0.158, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), HT, hd, [0, 0.165, -0.01], [1, 1.05, 1.04]);
     mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 24), HT, hd, [0, 0.165, -0.01], [1, 1, 1.04], [Math.PI / 2 - 0.08, 0, 0]);
   } else if (hat === 'bandana') {
-    mesh(S(0.157, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.47), HT, hd, [0, 0.155, -0.01], [1, 1, 1.04]);
+    mesh(S(0.157, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.4), HT, hd, [0, 0.155, -0.01], [1, 1, 1.04]); // hem above the brows
     mesh(S(0.028, 8, 6), HT, hd, [0, 0.17, -0.16]);
     mesh(cap(0.017, 0.07), HT, hd, [0.02, 0.12, -0.17], null, [0.35, 0, 0.3]);
     mesh(cap(0.016, 0.06), HT, hd, [-0.025, 0.12, -0.17], null, [0.3, 0, -0.35]);
@@ -245,6 +302,10 @@ export function buildPerson(o = {}) {
     fs.thumb = th;
     const grip = new THREE.Group(); grip.position.set(0, -0.1, 0.04); wri.add(grip);
     sho.userData.grip = grip;
+    // `hold`: the centre of the closed fist (the palm faces local -z, fingers curl toward -z).
+    // Parent held props here: they then follow the hand exactly, with no drift.
+    const hold = new THREE.Group(); hold.position.set(0, -0.112, -0.03); wri.add(hold);
+    sho.userData.hold = hold;
     arms.push(sho); elbows.push(elb); wrists.push(wri); fingers.push(fs);
   }
 
@@ -283,8 +344,9 @@ export function buildPerson(o = {}) {
     if (lid !== undefined) e.lid = lid; if (smile !== undefined) e.smile = smile; if (open !== undefined) e.open = open;
     brows.forEach((b, i) => {
       const s = i ? 1 : -1;
-      b.position.y = 0.188 + e.brow * 0.016; b.rotation.z = s * (-e.browIn * 0.32);
+      b.position.y = 0.188 + e.brow * 0.014; b.rotation.z = s * (-e.browIn * 0.32);
       b.position.x = s * (0.058 - Math.abs(e.browIn) * 0.004);
+      b.position.z = skullZ(b.position.x, b.position.y) + 0.0034; // sits on the forehead at any height
     });
     // upper lid: 0 = open wide, 1 = shut. Lower lid hugs the bottom.
     const L = THREE.MathUtils.clamp(0.35 + e.lid * 0.45 + blink * (1 - (0.35 + e.lid * 0.45)), 0, 1);
@@ -303,6 +365,7 @@ export function buildPerson(o = {}) {
   function hands(curlL = 0.3, curlR = 0.3) {
     [curlL, curlR].forEach((c, i) => { fingers[i].forEach(([f, f2], k) => { f.rotation.x = c * 1.25 + k * 0.03 * c; f2.rotation.x = c * 1.4; }); fingers[i].thumb.rotation.x = 0.5 + c * 0.6; });
   }
+  const PALM = new THREE.Vector3(0, -0.062, -0.031); // palm surface (wrist space)
   const P = {
     group: root, hips, torso, spine, chest, neck, head, arms, elbows, wrists, legs, knees, ankles, eyes,
     // Angles in radians. arm: [forward(-)/back(+), out], elbow: bend, leg: forward(-)/back(+), knee: bend.
@@ -335,6 +398,37 @@ export function buildPerson(o = {}) {
       });
     },
     lookEyes(x = 0, y = 0) { eyes.forEach((b) => b.rotation.set(-y * 0.45, x * 0.55, 0)); },
+    // Two-bone IK: bend shoulder (forward/out) and elbow so a point of hand i (0 = left, 1 = right)
+    // lands exactly on `target` (world). point: 'hold' (fist centre), 'palm' (palm surface) or a
+    // Vector3 in wrist space. Call after pose(). Returns the remaining gap in metres.
+    reach(i, target, { point = 'hold', iters = 18 } = {}) {
+      const sho = arms[i], elb = elbows[i], wri = wrists[i];
+      const local = point === 'hold' ? sho.userData.hold.position : point === 'palm' ? PALM : point;
+      root.updateWorldMatrix(true, true);
+      const out = new THREE.Vector3(), tmp = new THREE.Vector3();
+      const end = (o) => { sho.updateMatrixWorld(true); return wri.localToWorld(o.copy(local)); };
+      const lim = [[-3.2, 1.3], i ? [-0.25, 1.9] : [-1.9, 0.25], [-2.7, -0.02]];
+      const get = () => [sho.rotation.x, sho.rotation.z, elb.rotation.x];
+      const set = (q) => { sho.rotation.x = THREE.MathUtils.clamp(q[0], ...lim[0]); sho.rotation.z = THREE.MathUtils.clamp(q[1], ...lim[1]); elb.rotation.x = THREE.MathUtils.clamp(q[2], ...lim[2]); };
+      let err = 1e9;
+      for (let it = 0; it < iters; it++) {
+        const q = get(), e0 = end(out).clone(), e = tmp.copy(target).sub(e0); err = e.length();
+        if (err < 2e-4) break;
+        const J = [];
+        for (let k = 0; k < 3; k++) { const qq = q.slice(); qq[k] += 1e-3; set(qq); J.push(end(out).clone().sub(e0).divideScalar(1e-3)); set(q); }
+        // damped least squares: (JᵀJ + λI) dq = Jᵀe
+        const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], g = [0, 0, 0], lam = 2e-3;
+        for (let r = 0; r < 3; r++) { g[r] = J[r].dot(e); for (let c = 0; c < 3; c++) A[r][c] = J[r].dot(J[c]) + (r === c ? lam : 0); }
+        const M = new THREE.Matrix3().set(...A[0], ...A[1], ...A[2]).invert();
+        const dq = new THREE.Vector3(...g).applyMatrix3(M);
+        const step = Math.min(1, 0.6 / Math.max(1e-6, dq.length()));
+        set([q[0] + dq.x * step, q[1] + dq.y * step, q[2] + dq.z * step]);
+      }
+      sho.updateMatrixWorld(true);
+      return end(out).distanceTo(target);
+    },
+    // world position of a hand point (for contact checks)
+    handPoint(i, point = 'hold') { root.updateWorldMatrix(true, true); const l = point === 'hold' ? arms[i].userData.hold.position : point === 'palm' ? PALM : point; return wrists[i].localToWorld(new THREE.Vector3().copy(l)); },
     face, hands,
   };
   P.pose();

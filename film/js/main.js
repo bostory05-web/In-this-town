@@ -47,6 +47,7 @@ async function init() {
 
   function renderAt(t) {
     t = Math.min(Math.max(t, 0), DURATION - 1e-3);
+    window.QAC = []; // hand-contact gaps reported by the shot ({who, gap})
     const shot = SHOTS.find((s) => t >= s.t0 && t < s.t1) || SHOTS[SHOTS.length - 1];
     const k = (t - shot.t0) / (shot.t1 - shot.t0);
     camera.near = NEAR[shot.set]; camera.updateProjectionMatrix();
