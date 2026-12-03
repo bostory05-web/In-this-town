@@ -1,0 +1,389 @@
+{
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "speed": 0.9
+ },
+ "tail": 9.0,
+ "lines": [
+  {
+   "id": "c1a",
+   "hold": 2.2,
+   "text": "Once every hundred years, the sea forgets to cover something.",
+   "at": 2.2,
+   "dur": 3.88
+  },
+  {
+   "id": "c1b",
+   "hold": 0.9,
+   "text": "For one single day, from the low tide at dawn to the high tide at sunset, an island rises out of the Caribbean.",
+   "at": 6.98,
+   "dur": 8.29
+  },
+  {
+   "id": "c1c",
+   "hold": 0.8,
+   "text": "White sand. Green palms. And the lost gold of a pirate king.",
+   "at": 16.07,
+   "dur": 4.4
+  },
+  {
+   "id": "c1d",
+   "hold": 1.2,
+   "text": "Sailors called it the Tide Island, and they had one rule.",
+   "at": 21.67,
+   "dur": 3.81
+  },
+  {
+   "id": "c1e",
+   "hold": 0.9,
+   "text": "When the sun touches the sea... be off the island.",
+   "at": 26.38,
+   "dur": 3.23
+  },
+  {
+   "id": "c1f",
+   "hold": 0.6,
+   "text": "Or you belong to it.",
+   "at": 30.21,
+   "dur": 1.43
+  },
+  {
+   "id": "c2a",
+   "hold": 9.0,
+   "text": "On the ninth of June, seventeen twenty-seven, Captain Isabel Reyes woke up to silence.",
+   "at": 40.64,
+   "dur": 6.31
+  },
+  {
+   "id": "c2b",
+   "hold": 0.8,
+   "text": "The waves had stopped. And the sea was going out.",
+   "at": 47.75,
+   "dur": 3.16
+  },
+  {
+   "id": "c2c",
+   "hold": 0.8,
+   "text": "Further than any tide she had ever seen. Past the reef. Past the old wrecks. Until, rising out of the water, dripping and shining in the sun... there it was.",
+   "at": 51.71,
+   "dur": 11.06
+  },
+  {
+   "id": "c2d",
+   "hold": 3.4,
+   "text": "But the Marigold was not the only ship watching.",
+   "at": 66.17,
+   "dur": 3.08
+  },
+  {
+   "id": "c2e",
+   "hold": 0.7,
+   "text": "Two miles south, a black-sailed brig was already lowering her boats. The Black Gull. Captain Silas Crowe.",
+   "at": 69.95,
+   "dur": 7.51
+  },
+  {
+   "id": "c2f",
+   "hold": 0.8,
+   "text": "Reyes looked at the island. Then at the sun. Then at her crew.",
+   "at": 78.26,
+   "dur": 4.25
+  },
+  {
+   "id": "c3a",
+   "hold": 6.2,
+   "text": "Up close, the island was impossible.",
+   "at": 88.71,
+   "dur": 2.37
+  },
+  {
+   "id": "c3b",
+   "hold": 0.7,
+   "text": "The sand was warm and dry. The palms stood tall and green... but seaweed hung from their leaves, and little fish flapped in the pools at their roots.",
+   "at": 91.78,
+   "dur": 10.33
+  },
+  {
+   "id": "c3c",
+   "hold": 1.0,
+   "text": "Nell, the navigator, unrolled the only map of this place, drawn a hundred years ago by the pirate king himself. Bartholomew Vane.",
+   "at": 103.11,
+   "dur": 9.63
+  },
+  {
+   "id": "c3d",
+   "hold": 0.8,
+   "text": "On the back, he had written three lines.",
+   "at": 113.54,
+   "dur": 2.26
+  },
+  {
+   "id": "c3e",
+   "hold": 0.6,
+   "text": "Follow the turtle to the bells. Ring them as the sea once rang for me. Then wait for noon... and the shadow will show you the door.",
+   "at": 116.4,
+   "dur": 8.91
+  },
+  {
+   "id": "c4a",
+   "hold": 5.6,
+   "text": "The turtle was easy. A stone turtle the size of a rowboat, its head pointing into the jungle.",
+   "at": 130.91,
+   "dur": 6.81
+  },
+  {
+   "id": "c4b",
+   "hold": 0.8,
+   "text": "It led them to a ruined tower. And in the tower hung three bronze bells, green with a hundred years of sea.",
+   "at": 138.52,
+   "dur": 7.43
+  },
+  {
+   "id": "c4c",
+   "hold": 4.0,
+   "text": "It was Pip, the cabin boy, who worked it out. At sea, bells tell the time. And eight bells means the watch is over.",
+   "at": 149.95,
+   "dur": 8.4
+  },
+  {
+   "id": "c4d",
+   "hold": 1.6,
+   "text": "Pip rang them. Two... two... two... and two.",
+   "at": 159.95,
+   "dur": 2.99
+  },
+  {
+   "id": "c4e",
+   "hold": 4.2,
+   "text": "Under their feet, something heavy moved.",
+   "at": 167.14,
+   "dur": 2.57
+  },
+  {
+   "id": "c4f",
+   "hold": 1.4,
+   "text": "At noon, the sun stood straight over a stone pillar. Its shadow pointed at one flat stone, with a crown carved into it.",
+   "at": 171.11,
+   "dur": 8.23
+  },
+  {
+   "id": "c5a",
+   "hold": 5.4,
+   "text": "Under the stone was a staircase. And at the bottom... the treasure of Bartholomew Vane.",
+   "at": 184.74,
+   "dur": 6.03
+  },
+  {
+   "id": "c5b",
+   "hold": 1.0,
+   "text": "Gold. Mountains of it. Coins and crowns, cups and chains, shining in the light from the cracks above.",
+   "at": 191.77,
+   "dur": 7.34
+  },
+  {
+   "id": "c5c",
+   "hold": 0.7,
+   "text": "Enough to buy a fleet. Enough to buy a kingdom.",
+   "at": 199.81,
+   "dur": 3.14
+  },
+  {
+   "id": "c5d",
+   "hold": 1.4,
+   "text": "For a long moment, nobody said a word. Then someone behind them did.",
+   "at": 204.35,
+   "dur": 4.75
+  },
+  {
+   "id": "c5e",
+   "hold": 5.0,
+   "text": "Silas Crowe had followed them all day.",
+   "at": 214.1,
+   "dur": 2.4
+  },
+  {
+   "id": "c6a",
+   "hold": 5.2,
+   "text": "But Crowe made one mistake. He was watching the gold. He wasn't watching the water.",
+   "at": 221.7,
+   "dur": 5.81
+  },
+  {
+   "id": "c6b",
+   "hold": 0.8,
+   "text": "It began as a trickle down the stairs. Then a stream. Up above, the sun was already low... and the sea was coming back.",
+   "at": 228.31,
+   "dur": 8.61
+  },
+  {
+   "id": "c6c",
+   "hold": 0.8,
+   "text": "Reyes didn't argue. She didn't fight. She grabbed Pip by the collar, and she ran.",
+   "at": 237.72,
+   "dur": 5.66
+  },
+  {
+   "id": "c6d",
+   "hold": 0.6,
+   "text": "Behind them, Crowe's men were still filling their sacks.",
+   "at": 243.98,
+   "dur": 3.25
+  },
+  {
+   "id": "c6e",
+   "hold": 1.0,
+   "text": "They ran as the water rose to their ankles. Then their knees. The palms were sinking. The turtle was gone.",
+   "at": 248.23,
+   "dur": 7.6
+  },
+  {
+   "id": "c6f",
+   "hold": 0.8,
+   "text": "They reached the boat as the sun touched the sea. And they rowed, and they did not look back.",
+   "at": 256.63,
+   "dur": 5.68
+  },
+  {
+   "id": "c6g",
+   "hold": 2.4,
+   "text": "When they finally did... there was nothing there. Just flat, blue, empty sea.",
+   "at": 264.71,
+   "dur": 4.9
+  },
+  {
+   "id": "c7a",
+   "hold": 5.6,
+   "text": "That night, Pip opened his fist. In the run, he had grabbed one single coin.",
+   "at": 275.21,
+   "dur": 5.19
+  },
+  {
+   "id": "c7b",
+   "hold": 0.8,
+   "text": "On one side was the face of Bartholomew Vane. On the other side... a year.",
+   "at": 281.2,
+   "dur": 5.61
+  },
+  {
+   "id": "c7c",
+   "hold": 0.9,
+   "text": "Not seventeen twenty-seven. Eighteen twenty-seven.",
+   "at": 287.71,
+   "dur": 3.58
+  },
+  {
+   "id": "c7d",
+   "hold": 0.6,
+   "text": "The next time the island would rise.",
+   "at": 291.89,
+   "dur": 2.21
+  },
+  {
+   "id": "c7e",
+   "hold": 2.2,
+   "text": "Sailors say it still comes back, every hundred years. And every time, someone is waiting on the beach.",
+   "at": 296.3,
+   "dur": 6.94
+  },
+  {
+   "id": "c7f",
+   "hold": 0.8,
+   "text": "A man in a red coat. Smiling. Waving. Holding a sack of gold... waiting for someone to help him carry it.",
+   "at": 304.04,
+   "dur": 7.74
+  },
+  {
+   "id": "c7g",
+   "hold": 1.6,
+   "text": "Eighteen twenty-seven. Nineteen twenty-seven.",
+   "at": 313.38,
+   "dur": 3.15
+  },
+  {
+   "id": "c7h",
+   "hold": 0.8,
+   "text": "If the legend is right... the island rises again next summer.",
+   "at": 317.33,
+   "dur": 4.13
+  },
+  {
+   "id": "c7i",
+   "hold": 1.4,
+   "text": "And if you see a man in a red coat, waving to you from the sand... be off that island by sunset.",
+   "at": 322.86,
+   "dur": 6.72
+  }
+ ],
+ "extras": [
+  {
+   "id": "x_tom",
+   "voice": "bm_george",
+   "speed": 0.88,
+   "text": "Tide Island... it's real.",
+   "after": "c2c",
+   "offset": 0.5,
+   "gain": 0.5,
+   "pan": 0.2,
+   "at": 63.27
+  },
+  {
+   "id": "x_row",
+   "voice": "af_sarah",
+   "speed": 1.0,
+   "text": "We have until sunset. Row!",
+   "after": "c2f",
+   "offset": 0.5,
+   "gain": 0.55,
+   "pan": -0.1,
+   "at": 83.01
+  },
+  {
+   "id": "x_nell",
+   "voice": "bf_lily",
+   "speed": 0.95,
+   "text": "Ring them as the sea rang for him... but how?",
+   "after": "c4b",
+   "offset": 0.4,
+   "gain": 0.5,
+   "pan": -0.2,
+   "at": 146.35
+  },
+  {
+   "id": "x_pip",
+   "voice": "af_sky",
+   "speed": 1.05,
+   "text": "Eight bells!",
+   "after": "c4c",
+   "offset": 0.2,
+   "gain": 0.55,
+   "pan": 0.15,
+   "child": true,
+   "at": 158.55
+  },
+  {
+   "id": "x_crowe",
+   "voice": "bm_lewis",
+   "speed": 0.88,
+   "text": "Thank you, Captain. I could never have found it without you.",
+   "after": "c5d",
+   "offset": 0.5,
+   "gain": 0.55,
+   "pan": 0.25,
+   "at": 209.6
+  },
+  {
+   "id": "x_ghost",
+   "voice": "bm_lewis",
+   "speed": 0.78,
+   "text": "Captain... help me carry it...",
+   "after": "c7i",
+   "offset": 1.6,
+   "gain": 0.45,
+   "pan": 0.0,
+   "ghost": true,
+   "at": 331.18
+  }
+ ],
+ "duration": 338.58
+}
