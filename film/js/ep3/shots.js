@@ -850,3 +850,36 @@ export function overlay(t) {
   }
   return lines;
 }
+
+// ------------------------------------------------------------------ thumbnail frames (film/thumb3.html)
+// 'behind': Finn at the rail, frightened; she stands on the water behind him, reaching.
+// 'lantern': Pike's lantern on its hook, and her in the fog beyond it.
+export function thumbShot(W, cam, v = 'behind') {
+  const t = 12.0;
+  if (v === 'behind') {
+    const S = sea(W, t, fog(A.night, 0.022), { lanterns: 1, lampGlow: 0.4, wisps: 0.35 });
+    const x = -1.0, z = -half(-1.0) + 0.7;
+    const b = S.people.boy; onShip(S, b, x, z, 0.25);
+    b.pose({ expr: 'scared', brow: 1, browIn: 0.9, lid: -0.4, open: 0.5, look: [0.55, 0.05], yaw: 0.25, tilt: -0.05, armL: [-0.2, 0.15], armR: [-0.35, 0.2], elbowR: 0.9, curl: 0.9 });
+    railLantern(S, t, 1.3, 0, x - 1.2);
+    const gw = SL(S.ship, x + 3.4, 0, -half(x) - 7.5);
+    const g = ghost(S, 0, gw.x, gw.z, 0.62, { t: 0, sway: 0, reach: 0.95, yaw: faceTo(gw.x, gw.z, ...SL(S.ship, x, 0, z).toArray().filter((_, i) => i !== 1)) });
+    S.ghostGlow.material.opacity = 0.35; S.ghostGlow.position.set(gw.x, 1.2, gw.z); S.ghostGlow.scale.setScalar(7);
+    key(S, SL(S.ship, x - 0.6, 3.1, z + 0.5), 1.6);
+    const d = shipCam(cam, S, V(x + 0.55, 3.28, z + 1.45), V(x + 1.05, 3.05, z - 1.0), 42);
+    moon(S, cam, 0.25);
+    return { ...G.night, exposure: 1.45, focus: d, aperture: 0.25, bloom: 0.9, thresh: 0.55, grain: 0.02, vignette: 0.55 };
+  }
+  const S = sea(W, t, fog(A.night, 0.03), { lanterns: 1, lampGlow: 0, wisps: 0.4 });
+  if (v === 'combo') {
+    const b = S.people.boy, bx = -3.24, bz = -3.24; onShip(S, b, bx, bz, 0.78);
+    b.pose({ expr: 'scared', brow: 1, browIn: 0.9, lid: -0.45, open: 0.55, look: [-0.6, 0.0], yaw: -0.35, armL: [-0.3, 0.1], armR: [-0.3, 0.1], elbowL: 0.6, elbowR: 0.6, curl: 0.9 });
+    key(S, SL(S.ship, -2.7, 3.4, -2.6), 2.6);
+  }
+  const lp = railLantern(S, t, 1.5, 0, PIKE_X - 0.75);
+  const gw = SL(S.ship, PIKE_X - 2.0, 0, -half(PIKE_X) - 9);
+  ghost(S, 0, gw.x, gw.z, 0.7, { t: 0, sway: 0, reach: 1, yaw: faceTo(gw.x, gw.z, lp.x, lp.z) });
+  S.ghostGlow.material.opacity = 0.4; S.ghostGlow.position.set(gw.x, 1.2, gw.z); S.ghostGlow.scale.setScalar(8);
+  const d = shipCam(cam, S, V(PIKE_X + 0.9, 3.75, -half(PIKE_X) + 1.6), V(PIKE_X - 1.6, 2.4, -half(PIKE_X) - 6), 40);
+  return { ...G.night, exposure: 1.5, focus: v === 'combo' ? 1.6 : d, aperture: v === 'combo' ? 0.04 : 0.15, bloom: 1.0, thresh: 0.5, grain: 0.02 };
+}

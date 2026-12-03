@@ -89,7 +89,7 @@ try {
     }
   } else if (mode === 'thumb') {
     const dir = path.join(BUILD0, 'thumb'); fs.mkdirSync(dir, { recursive: true });
-    await page.goto(page.url().replace(/index\.html.*/, 'thumbnail.html'));
+    await page.goto(page.url().replace(/index\.html.*/, process.env.THUMBPAGE || 'thumbnail.html'));
     await page.waitForFunction(() => window.THUMB && window.THUMB.ready, null, { timeout: 600000 });
     const names = rest.length ? rest : await page.evaluate(() => window.THUMB.variants);
     for (const n of names) {
