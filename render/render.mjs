@@ -14,8 +14,10 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const FILM = path.join(ROOT, 'film');
-const BUILD = path.join(ROOT, 'build');
+const BUILD0 = path.join(ROOT, 'build');
 const W = +(process.env.W || 1280), H = +(process.env.H || 720);
+const EP = process.env.EP || '1';
+const BUILD = path.join(ROOT, EP === '1' ? 'build' : `build/ep${EP}`);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.m4a': 'audio/mp4', '.json': 'application/json' };
 
 function serve() {
@@ -37,7 +39,7 @@ async function open() {
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   await page.addStyleTag({ content: '' }).catch(() => {});
-  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}`);
   await page.addStyleTag({ content: 'canvas{width:100vw !important;height:100vh !important}' });
   await page.waitForFunction(() => window.FILM && (window.FILM.ready || window.FILM.error), null, { timeout: 600000 });
   const err = await page.evaluate(() => window.FILM.error);
@@ -71,7 +73,7 @@ try {
       const f = path.join(dir, `${n}.png`); fs.writeFileSync(f, Buffer.from(data.split(',')[1], 'base64')); console.log(f);
     }
   } else if (mode === 'thumb') {
-    const dir = path.join(BUILD, 'thumb'); fs.mkdirSync(dir, { recursive: true });
+    const dir = path.join(BUILD0, 'thumb'); fs.mkdirSync(dir, { recursive: true });
     await page.goto(page.url().replace(/index\.html.*/, 'thumbnail.html'));
     await page.waitForFunction(() => window.THUMB && window.THUMB.ready, null, { timeout: 600000 });
     const names = rest.length ? rest : await page.evaluate(() => window.THUMB.variants);
@@ -79,6 +81,35 @@ try {
       const data = await page.evaluate((n) => window.THUMB.render(n), n);
       const f = path.join(dir, `${n}.png`); fs.writeFileSync(f, Buffer.from(data.split(',')[1], 'base64')); console.log(f);
     }
+  } else if (mode === 'zcheck') {
+    // Flicker check: render t-1/24, t, t+1/24. A pixel that jumps and then jumps back is
+    // flicker (z-fighting, crawling shadow edges); real motion doesn't return. Writes heatmaps.
+    const dir = path.join(BUILD, 'zcheck'); fs.mkdirSync(dir, { recursive: true });
+    const times = rest.length ? rest.map(Number) : (await page.evaluate(() => window.FILM.SHOTS)).flatMap((s) => [0.25, 0.75].map((f) => +(s.t0 + (s.t1 - s.t0) * f).toFixed(3)));
+    const report = [];
+    for (const t of times) {
+      const r = await page.evaluate(async (t) => {
+        const c = document.getElementById('c');
+        const read = () => { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const x = k.getContext('2d'); x.drawImage(c, 0, 0); return x.getImageData(0, 0, k.width, k.height); };
+        window.FILM.renderAt(t - 1 / 24); const a = read();
+        const name = window.FILM.renderAt(t); const b = read();
+        window.FILM.renderAt(t + 1 / 24); const c2 = read();
+        const out = new ImageData(a.width, a.height); let hot = 0;
+        const L = (d, i) => (d.data[i] + d.data[i + 1] + d.data[i + 2]) / 3;
+        for (let i = 0; i < a.data.length; i += 4) {
+          const la = L(a, i), lb = L(b, i), lc = L(c2, i);
+          const h = Math.abs(la - lb) > 26 && Math.abs(lb - lc) > 26 && Math.abs(la - lc) < 13; if (h) hot++;
+          const g = lb / 2;
+          out.data[i] = h ? 255 : g; out.data[i + 1] = h ? 0 : g; out.data[i + 2] = h ? 255 : g; out.data[i + 3] = 255;
+        }
+        const k = document.createElement('canvas'); k.width = a.width; k.height = a.height; k.getContext('2d').putImageData(out, 0, 0);
+        return { name, hot, frac: hot / (a.width * a.height), png: hot ? k.toDataURL('image/png') : null };
+      }, t);
+      report.push({ t, name: r.name, hot: r.hot, frac: +r.frac.toFixed(5) });
+      if (r.png && r.frac > 0.0002) fs.writeFileSync(path.join(dir, `z${t.toFixed(2).padStart(7, '0')}.png`), Buffer.from(r.png.split(',')[1], 'base64'));
+      console.log(`${t.toFixed(2).padStart(7)}  ${String(r.hot).padStart(6)} px  ${(r.frac * 100).toFixed(3)}%  ${r.name}`);
+    }
+    fs.writeFileSync(path.join(dir, 'report.json'), JSON.stringify(report, null, 1));
   } else if (mode === 'video') {
     const fps = +(rest[0] || 24), from = +(rest[1] || 0);
     const dur = await page.evaluate(() => window.FILM.DURATION);

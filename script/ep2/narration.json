@@ -1,0 +1,400 @@
+{
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "speed": 0.9
+ },
+ "lines": [
+  {
+   "id": "c1a",
+   "hold": 2.6,
+   "text": "In the summer of seventeen twenty-four, a merchant ship called the Anne Marie was crossing a stretch of ocean every sailor knew by heart.",
+   "at": 2.6,
+   "dur": 8.95
+  },
+  {
+   "id": "c1b",
+   "hold": 0.8,
+   "text": "Three hundred miles of open water. No reefs. No rocks. No land.",
+   "at": 12.35,
+   "dur": 5.41
+  },
+  {
+   "id": "c1c",
+   "hold": 0.9,
+   "text": "And yet, one morning, an island was waiting for them.",
+   "at": 18.66,
+   "dur": 3.56
+  },
+  {
+   "id": "c1d",
+   "hold": 1.0,
+   "text": "Thirteen men rowed ashore.",
+   "at": 23.22,
+   "dur": 1.79
+  },
+  {
+   "id": "c1e",
+   "hold": 0.9,
+   "text": "Twelve came back.",
+   "at": 25.91,
+   "dur": 1.23
+  },
+  {
+   "id": "c1f",
+   "hold": 1.2,
+   "text": "And when they returned for the last one... the island was gone.",
+   "at": 28.34,
+   "dur": 3.78
+  },
+  {
+   "id": "c2a",
+   "hold": 9.5,
+   "text": "For six days, the wind had died completely.",
+   "at": 41.62,
+   "dur": 3.02
+  },
+  {
+   "id": "c2b",
+   "hold": 0.7,
+   "text": "The sails hung empty. The sea was as still as glass.",
+   "at": 45.34,
+   "dur": 3.73
+  },
+  {
+   "id": "c2c",
+   "hold": 1.0,
+   "text": "The ship's navigator, a young man named Thomas Reed, checked his charts again and again.",
+   "at": 50.07,
+   "dur": 5.94
+  },
+  {
+   "id": "c2d",
+   "hold": 0.8,
+   "text": "Every map agreed. There was nothing here. Nothing for hundreds of miles.",
+   "at": 56.81,
+   "dur": 4.74
+  },
+  {
+   "id": "c2e",
+   "hold": 1.6,
+   "text": "Then, at dawn on the seventh day, the lookout began to shout.",
+   "at": 63.15,
+   "dur": 4.05
+  },
+  {
+   "id": "c2f",
+   "hold": 2.8,
+   "text": "Through the mist, there was green. Palm trees. White sand. Birds circling over the hills.",
+   "at": 70.0,
+   "dur": 6.07
+  },
+  {
+   "id": "c2g",
+   "hold": 0.9,
+   "text": "The crew was running out of fresh water. The captain made his decision.",
+   "at": 76.97,
+   "dur": 4.73
+  },
+  {
+   "id": "c3a",
+   "hold": 4.0,
+   "text": "They rowed ashore at midday.",
+   "at": 85.7,
+   "dur": 1.79
+  },
+  {
+   "id": "c3b",
+   "hold": 1.4,
+   "text": "The beach was perfect. Too perfect.",
+   "at": 88.89,
+   "dur": 2.46
+  },
+  {
+   "id": "c3c",
+   "hold": 0.8,
+   "text": "There were no footprints in the sand. No crabs. No shells.",
+   "at": 92.15,
+   "dur": 4.02
+  },
+  {
+   "id": "c3d",
+   "hold": 1.0,
+   "text": "The jungle was heavy with fruit, but not a single insect made a sound.",
+   "at": 97.17,
+   "dur": 4.81
+  },
+  {
+   "id": "c3e",
+   "hold": 1.6,
+   "text": "Deeper inside, they found a spring of clear, cold water...",
+   "at": 103.58,
+   "dur": 3.8
+  },
+  {
+   "id": "c3f",
+   "hold": 0.6,
+   "text": "and beside it, a circle of standing stones.",
+   "at": 107.98,
+   "dur": 2.83
+  },
+  {
+   "id": "c3g",
+   "hold": 1.0,
+   "text": "Every stone was carved with the same spiral.",
+   "at": 111.81,
+   "dur": 2.9
+  },
+  {
+   "id": "c3h",
+   "hold": 1.4,
+   "text": "Thomas Reed stood in the middle of the circle for a long time. He said he could hear something. A low hum, rising from beneath the ground.",
+   "at": 116.11,
+   "dur": 9.32
+  },
+  {
+   "id": "c4a",
+   "hold": 4.2,
+   "text": "Then something strange happened to the sun.",
+   "at": 129.63,
+   "dur": 2.47
+  },
+  {
+   "id": "c4b",
+   "hold": 0.8,
+   "text": "It was barely afternoon, but the sky began to darken, as if the whole day was being pulled away.",
+   "at": 132.9,
+   "dur": 7.02
+  },
+  {
+   "id": "c4c",
+   "hold": 1.0,
+   "text": "Fog crept out of the trees. The birds were gone.",
+   "at": 140.92,
+   "dur": 3.31
+  },
+  {
+   "id": "c4d",
+   "hold": 0.8,
+   "text": "The captain ordered everyone back to the boat.",
+   "at": 145.03,
+   "dur": 2.83
+  },
+  {
+   "id": "c4e",
+   "hold": 2.2,
+   "text": "They counted the men. Twelve.",
+   "at": 150.06,
+   "dur": 2.08
+  },
+  {
+   "id": "c4f",
+   "hold": 1.1,
+   "text": "Thomas Reed was gone.",
+   "at": 153.24,
+   "dur": 1.63
+  },
+  {
+   "id": "c4g",
+   "hold": 3.4,
+   "text": "They called his name into the trees until their voices broke. Nothing answered.",
+   "at": 158.27,
+   "dur": 5.21
+  },
+  {
+   "id": "c4h",
+   "hold": 1.2,
+   "text": "With the light failing, the captain made a choice he would regret for the rest of his life. They would come back for him at first light.",
+   "at": 164.68,
+   "dur": 8.06
+  },
+  {
+   "id": "c5a",
+   "hold": 4.2,
+   "text": "That night, no one aboard the Anne Marie slept.",
+   "at": 176.94,
+   "dur": 2.83
+  },
+  {
+   "id": "c5b",
+   "hold": 1.0,
+   "text": "Around midnight, the watch saw a single lantern on the beach.",
+   "at": 180.77,
+   "dur": 3.75
+  },
+  {
+   "id": "c5c",
+   "hold": 0.8,
+   "text": "It swung slowly from side to side, as if someone was signalling the ship.",
+   "at": 185.32,
+   "dur": 4.94
+  },
+  {
+   "id": "c5d",
+   "hold": 2.4,
+   "text": "Then, one by one, lights appeared all across the island. Blue lights. Hundreds of them.",
+   "at": 192.66,
+   "dur": 6.0
+  },
+  {
+   "id": "c5e",
+   "hold": 1.6,
+   "text": "And beneath them, the island began to move.",
+   "at": 200.26,
+   "dur": 2.98
+  },
+  {
+   "id": "c5f",
+   "hold": 1.4,
+   "text": "The men said it made no sound at all. It simply sank, slowly, into the sea.",
+   "at": 204.64,
+   "dur": 4.99
+  },
+  {
+   "id": "c6a",
+   "hold": 5.0,
+   "text": "When the sun rose, the fog was gone.",
+   "at": 214.63,
+   "dur": 2.28
+  },
+  {
+   "id": "c6b",
+   "hold": 1.2,
+   "text": "So was the island.",
+   "at": 218.11,
+   "dur": 1.36
+  },
+  {
+   "id": "c6c",
+   "hold": 0.8,
+   "text": "Where the beach had been, there was only open ocean.",
+   "at": 220.27,
+   "dur": 3.27
+  },
+  {
+   "id": "c6d",
+   "hold": 1.4,
+   "text": "They lowered a sounding line. It ran out of rope before it ever touched the bottom.",
+   "at": 224.94,
+   "dur": 5.17
+  },
+  {
+   "id": "c6e",
+   "hold": 1.8,
+   "text": "The only thing they found was floating on the water. Thomas Reed's hat.",
+   "at": 231.91,
+   "dur": 4.57
+  },
+  {
+   "id": "c6f",
+   "hold": 1.6,
+   "text": "The captain searched for nine days. Then he wrote the position in his logbook, and sailed for home.",
+   "at": 238.08,
+   "dur": 6.3
+  },
+  {
+   "id": "c7a",
+   "hold": 4.4,
+   "text": "Years later, that logbook ended up in a collection of old sea charts.",
+   "at": 248.78,
+   "dur": 4.57
+  },
+  {
+   "id": "c7b",
+   "hold": 0.8,
+   "text": "Tucked inside was a map no one had ever seen before.",
+   "at": 254.15,
+   "dur": 3.82
+  },
+  {
+   "id": "c7c",
+   "hold": 1.0,
+   "text": "It showed an island, exactly where the Anne Marie had found it.",
+   "at": 258.97,
+   "dur": 4.06
+  },
+  {
+   "id": "c7d",
+   "hold": 1.4,
+   "text": "It was drawn in Thomas Reed's handwriting.",
+   "at": 264.43,
+   "dur": 2.64
+  },
+  {
+   "id": "c7e",
+   "hold": 1.0,
+   "text": "And it was dated... ten years after he disappeared.",
+   "at": 268.07,
+   "dur": 3.29
+  },
+  {
+   "id": "c7f",
+   "hold": 3.2,
+   "text": "Sailors still say the island appears only to ships that are lost.",
+   "at": 274.56,
+   "dur": 4.0
+  },
+  {
+   "id": "c7g",
+   "hold": 0.8,
+   "text": "It gives them water. It gives them shelter.",
+   "at": 279.36,
+   "dur": 2.76
+  },
+  {
+   "id": "c7h",
+   "hold": 1.4,
+   "text": "And before it leaves... it always keeps one.",
+   "at": 283.52,
+   "dur": 2.9
+  }
+ ],
+ "tail": 9.0,
+ "extras": [
+  {
+   "id": "x_land",
+   "voice": "am_adam",
+   "speed": 1.05,
+   "text": "Land! Land off the bow!",
+   "after": "c2e",
+   "offset": 0.4,
+   "gain": 0.35,
+   "pan": 0.25,
+   "at": 67.6
+  },
+  {
+   "id": "x_back",
+   "voice": "bm_george",
+   "speed": 1.05,
+   "text": "Back to the boat! Now!",
+   "after": "c4c",
+   "offset": 0.3,
+   "gain": 0.33,
+   "pan": -0.2,
+   "at": 144.53
+  },
+  {
+   "id": "x_call1",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "text": "Thomas!",
+   "after": "c4f",
+   "offset": 0.8,
+   "gain": 0.3,
+   "pan": 0.3,
+   "at": 155.67
+  },
+  {
+   "id": "x_call2",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "text": "Thomas! Reed!",
+   "after": "c4f",
+   "offset": 2.1,
+   "gain": 0.26,
+   "pan": -0.35,
+   "at": 156.97
+  }
+ ],
+ "duration": 295.42
+}

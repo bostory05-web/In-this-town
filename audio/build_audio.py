@@ -11,9 +11,10 @@ from scipy import signal
 from scipy.linalg import solve_toeplitz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BUILD = os.path.join(ROOT, 'build')
+EP = os.environ.get('EP', '1'); SUB = [] if EP == '1' else [f'ep{EP}']
+BUILD = os.path.join(ROOT, 'build', *SUB)
 SR = 48000
-CFG = json.load(open(os.path.join(ROOT, 'script', 'narration.json')))
+CFG = json.load(open(os.path.join(ROOT, 'script', *SUB, 'narration.json')))
 DUR = CFG['duration']
 N = int(DUR * SR)
 rng = np.random.default_rng(1718)
@@ -254,7 +255,7 @@ def whisperize(x, sr):
     out = signal.lfilter([1], [1, -0.9], out)
     return norm(hp(out, 300), np.abs(x).max())
 
-def narration():
+def narration(room=0.1):
     bus = Bus(); activity = np.zeros(N)
     nd = os.path.join(BUILD, 'narration')
     for L in CFG['lines']:
@@ -269,11 +270,11 @@ def narration():
             x = norm(ffmpeg_to_48k(src, VOICE_FX), 0.8)
         bus.add(x, L['at'])
         i = int(L['at'] * SR); activity[i:i + len(x)] = 1
-    out = bus.x * 0.92 + convolve(bus.x[0], reverb_ir(1.2, 0.025, 5000)) * 0.1
-    w0 = [L for L in CFG['lines'] if L.get('whisper')][0]
-    i0, i1 = int(w0['at'] * SR), int((w0['at'] + 3.2) * SR)
-    seg = np.zeros(N); seg[i0:i1] = bus.x[0, i0:i1]
-    out += convolve(seg, reverb_ir(3.5, 0.04, 3500)) * 0.35
+    out = bus.x * 0.92 + convolve(bus.x[0], reverb_ir(1.2, 0.025, 5000)) * room
+    for w0 in [L for L in CFG['lines'] if L.get('whisper')][:1]:
+        i0, i1 = int(w0['at'] * SR), int((w0['at'] + 3.2) * SR)
+        seg = np.zeros(N); seg[i0:i1] = bus.x[0, i0:i1]
+        out += convolve(seg, reverb_ir(3.5, 0.04, 3500)) * 0.35
     return out, np.clip(signal.sosfiltfilt(sos('lowpass', 3), activity), 0, 1)
 
 def extras():
@@ -282,7 +283,7 @@ def extras():
     for X in CFG.get('extras', []):
         x = ffmpeg_to_48k(os.path.join(BUILD, 'narration', X['id'] + '.wav'), 'rubberband=pitch=0.9:formant=preserved,highpass=f=200,lowpass=f=4500,acompressor=threshold=-24dB:ratio=4')
         x = wet(norm(x, 0.8), reverb_ir(1.8, 0.05, 4000), 0.35)
-        bus.add(x, X['at'], X['gain'])
+        bus.add(x, X['at'], X['gain'], pan=X.get('pan', 0.0))
     return bus.x
 
 # ----------------------------------------------------------------- score
@@ -428,8 +429,8 @@ def fx():
     return a.x
 
 # ----------------------------------------------------------------- mix
-def main():
-    print('narration…'); vo, act = narration()
+def main(score=score, fx=fx, room=0.1):
+    print('narration…'); vo, act = narration(room)
     print('voices…'); ex = extras()
     print('score…'); mus = score()
     print('fx…'); amb = fx()

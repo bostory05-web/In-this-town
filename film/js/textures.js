@@ -4,10 +4,10 @@ import * as THREE from 'three';
 import { mulberry32, makeNoise2 } from './util.js';
 
 const cache = new Map();
-function cached(key, fn) { if (!cache.has(key)) cache.set(key, fn()); return cache.get(key); }
+export function cached(key, fn) { if (!cache.has(key)) cache.set(key, fn()); return cache.get(key); }
 
-function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-function toTex(c, { srgb = true, repeat = false } = {}) {
+export function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+export function toTex(c, { srgb = true, repeat = false } = {}) {
   const t = new THREE.CanvasTexture(c);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
@@ -56,8 +56,8 @@ export function woodTexture({ seed = 1, base = [92, 62, 38], planks = 8, w = 512
 }
 
 // ---------------------------------------------------------------- hull
-export function hullTexture() {
-  return cached('hull', () => {
+export function hullTexture({ band = [120, 30, 22], wood = [70, 46, 30], top = [28, 22, 18], gunports = true } = {}) {
+  return cached('hull' + band + wood + gunports, () => {
     const W = 1024, H = 512, c = canvas(W, H), n = makeNoise2(7);
     // v: 0 = port rail, 0.5 = keel, 1 = starboard rail (texture is mirrored)
     pixels(c, (x, y, d, i) => {
@@ -68,15 +68,15 @@ export function hullTexture() {
       const grain = n.fbm(u * 8 + plankIdx * 13.1, pv * 0.5, 3);
       let s = 0.8 + 0.3 * grain;
       if (Math.min(pv, 1 - pv) < 0.06) s *= 0.4;
-      let col = [70, 46, 30];
-      if (side > 0.86 && side < 0.93) col = [120, 30, 22]; // faded red band
-      if (side > 0.93) col = [28, 22, 18];
+      let col = wood;
+      if (side > 0.86 && side < 0.93) col = band; // painted band
+      if (side > 0.93) col = top;
       if (side < 0.55) { // below waterline: dark, green grime
         const g = n.fbm(u * 20, side * 20, 4);
         col = [38 + 20 * g, 44 + 25 * g, 30 + 10 * g];
       }
       // gun ports row
-      if (side > 0.74 && side < 0.82) {
+      if (gunports && side > 0.74 && side < 0.82) {
         const gu = (u * 14) % 1;
         if (gu > 0.42 && gu < 0.58 && u > 0.12 && u < 0.9) { col = [12, 10, 8]; if (gu < 0.45 || gu > 0.55) col = [95, 70, 40]; }
       }
@@ -132,7 +132,14 @@ export function sailTexture(seed = 1, torn = true) {
   });
 }
 
-export function flagTexture() {
+export function flagTexture(kind = 'jolly') {
+  if (kind === 'ensign') return cached('ensign', () => { // merchant red ensign
+    const W = 256, H = 160, c = canvas(W, H), ctx = c.getContext('2d');
+    ctx.fillStyle = '#9a1d1a'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#e8e0cc'; ctx.fillRect(0, 0, 110, 72);
+    ctx.fillStyle = '#9a1d1a'; ctx.fillRect(46, 0, 18, 72); ctx.fillRect(0, 27, 110, 18);
+    return toTex(c);
+  });
   return cached('flag', () => {
     const W = 256, H = 160, c = canvas(W, H), ctx = c.getContext('2d'), rnd = mulberry32(99);
     ctx.fillStyle = '#0c0b0b'; ctx.fillRect(0, 0, W, H);
@@ -153,7 +160,7 @@ export function flagTexture() {
 }
 
 // ---------------------------------------------------------------- parchment
-function parchment(c, seed, burn = 1) {
+export function parchment(c, seed, burn = 1) {
   const n = makeNoise2(seed), W = c.width, H = c.height;
   pixels(c, (x, y, d, i) => {
     const u = x / W, v = y / H;
@@ -260,20 +267,20 @@ export function compassTexture() {
   });
 }
 
-export function nameboardTexture() {
-  return cached('nameboard', () => {
+export function nameboardTexture(name = 'THE BLACK REVENANT') {
+  return cached('nameboard' + name, () => {
     const W = 1024, H = 160, c = canvas(W, H), ctx = c.getContext('2d');
     const n = makeNoise2(19);
     pixels(c, (x, y, d, i) => { const s = 0.6 + 0.4 * n.fbm(x / 60, y / 8, 4); d[i] = 34 * s; d[i + 1] = 22 * s; d[i + 2] = 14 * s; d[i + 3] = 255; });
     ctx.strokeStyle = '#a8823c'; ctx.lineWidth = 5; ctx.strokeRect(10, 10, W - 20, H - 20);
     const g = ctx.createLinearGradient(0, 30, 0, 130); g.addColorStop(0, '#f0cf7a'); g.addColorStop(0.5, '#b8873a'); g.addColorStop(1, '#7a5422');
     ctx.fillStyle = g; ctx.font = '74px "FellSC", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.letterSpacing = '6px'; ctx.fillText('THE BLACK REVENANT', W / 2, H / 2 + 6); ctx.letterSpacing = '0px';
+    ctx.letterSpacing = '6px'; ctx.fillText(name, W / 2, H / 2 + 6); ctx.letterSpacing = '0px';
     return toTex(c);
   });
 }
 
-function handLines(ctx, lines, { x = 60, y = 90, lh = 44, size = 30, color = 'rgba(30,18,10,0.9)', jitter = 0, rnd = Math.random } = {}) {
+export function handLines(ctx, lines, { x = 60, y = 90, lh = 44, size = 30, color = 'rgba(30,18,10,0.9)', jitter = 0, rnd = Math.random } = {}) {
   ctx.fillStyle = color; ctx.font = `${size}px "Hand", cursive`; ctx.textAlign = 'left';
   lines.forEach((l, k) => { ctx.save(); ctx.translate(x + (rnd() - 0.5) * jitter, y + k * lh); ctx.rotate((rnd() - 0.5) * 0.02 * (1 + jitter)); ctx.fillText(l, 0, 0); ctx.restore(); });
 }

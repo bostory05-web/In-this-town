@@ -109,6 +109,9 @@ export function makeEnvUniforms() {
     uLamp: { value: [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)] }, // xyz, intensity
     uLampColor: { value: new THREE.Color(1.0, 0.55, 0.2) },
     uUnderFog: { value: new THREE.Color(0.0, 0.02, 0.04) },
+    // optional island: heightfield texture → shallow water + surf at the true waterline
+    uHull: { value: [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)] }, uHullLB: { value: [new THREE.Vector2(15, 4), new THREE.Vector2(4.3, 1.25)] },
+    uIsleTex: { value: null }, uIsleBox: { value: new THREE.Vector4(0, 0, 1, 1) }, uIsleY: { value: 0 }, uIsleK: { value: 0 },
   };
 }
 
@@ -140,16 +143,22 @@ export function createOcean(U, size = 700, seg = 320) {
     uniforms: U,
     side: THREE.DoubleSide,
     vertexShader: phaseFn + `uniform float uTime, uAmp;\n` + WAVE_GLSL + /* glsl */`
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
       varying vec3 vW; varying float vH;
       void main(){
         vec4 w = modelMatrix*vec4(position,1.0);
         float h = waveH(w.xz, uTime);
         w.y += h; vW = w.xyz; vH = h;
         gl_Position = projectionMatrix*viewMatrix*w;
+        #include <logdepthbuf_vertex>
       }`,
     fragmentShader: phaseFn + `uniform float uAmp, uFogDensity, uFoam;\n` + NOISE_GLSL + SKY_GLSL + WAVE_GLSL + /* glsl */`
       uniform vec3 uDeep, uSSS, uGlowColor, uLampColor, uUnderFog;
       uniform vec4 uGlow[6]; uniform vec4 uBeast; uniform vec2 uBeastSize; uniform vec4 uLamp[2];
+      uniform vec4 uHull[2]; uniform vec2 uHullLB[2];
+      uniform sampler2D uIsleTex; uniform vec4 uIsleBox; uniform float uIsleY, uIsleK;
+      #include <logdepthbuf_pars_fragment>
       varying vec3 vW; varying float vH;
       vec2 detailGrad(vec2 p){
         float e = 0.08;
@@ -159,6 +168,7 @@ export function createOcean(U, size = 700, seg = 320) {
         return vec2(bx-a, bz-a)/e;
       }
       void main(){
+        #include <logdepthbuf_fragment>
         float dist = length(cameraPosition - vW);
         float e = 0.25 + dist*0.004;
         float h0 = waveH(vW.xz, uTime);
@@ -205,6 +215,27 @@ export function createOcean(U, size = 700, seg = 320) {
             col += uLampColor * uLamp[i].w * sp * 18.0 / (1.0 + ld*0.08);
           }
           float foam = smoothstep(0.55, 0.95, crest) * smoothstep(0.45, 0.75, fbm(vW.xz*0.25 + uTime*0.3)) * uFoam;
+          // hulls sitting in the water: contact shadow + a thin foam line along the waterline
+          for (int i = 0; i < 2; i++) {
+            if (uHull[i].w <= 0.0) continue;
+            vec2 d = vW.xz - uHull[i].xy; float c = cos(uHull[i].z), s = sin(uHull[i].z);
+            vec2 l = vec2(d.x * c - d.y * s, d.x * s + d.y * c) / uHullLB[i];
+            float e = length(vec2(l.x, l.y * (1.0 + 0.35 * max(l.x, 0.0))));
+            col *= 1.0 - 0.45 * uHull[i].w * (1.0 - smoothstep(0.95, 1.5, e));
+            foam = max(foam, 0.6 * uHull[i].w * (1.0 - smoothstep(0.0, 0.04, abs(e - 1.0))) * (0.45 + 0.55 * fbm(vW.xz * 2.0 + uTime)));
+          }
+          if (uIsleK > 0.0) {
+            vec2 iu = (vW.xz - uIsleBox.xy) / uIsleBox.zw;
+            if (iu.x > 0.0 && iu.x < 1.0 && iu.y > 0.0 && iu.y < 1.0) {
+              float depth = vW.y - (texture2D(uIsleTex, iu).r + uIsleY);
+              float sh = (1.0 - smoothstep(0.0, 9.0, depth)) * uIsleK;
+              float lit = 0.12 + 0.9 * max(uSunDir.y, 0.0) * length(uSunColor);
+              vec3 shallow = mix(vec3(0.05, 0.34, 0.36), vec3(0.42, 0.82, 0.74), 1.0 - smoothstep(0.0, 3.0, depth)) * lit;
+              col = mix(col, shallow + sky * fres * 0.6, sh * 0.8);
+              float surf = (1.0 - smoothstep(0.0, 0.55, depth)) * smoothstep(0.35, 0.65, fbm(vW.xz * 0.6 + vec2(uTime * 0.4, 0.0)) + 0.35 * sin(depth * 9.0 - uTime * 2.2));
+              foam = max(foam, surf * uIsleK);
+            }
+          }
           col = mix(col, vec3(0.75,0.8,0.82) * (0.3 + length(uSunColor)*0.4 + uFlash), foam);
           col += glow * (1.0 - fres*0.5);
           float f = 1.0 - exp(-pow(uFogDensity*dist, 2.0));

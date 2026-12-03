@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Synthesize every narration line with Kokoro (Apache-2.0) into build/narration/<id>.wav.
 Model files: kokoro-v1.0.onnx + voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases.
-Usage: python3 audio/tts.py [model_dir]"""
+Usage: [EP=2] python3 audio/tts.py [model_dir]"""
 import json, os, sys
 import soundfile as sf
 from kokoro_onnx import Kokoro
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 md = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('KOKORO_DIR', '/tmp/claude-0/kokoro')
-cfg = json.load(open(os.path.join(ROOT, 'script', 'narration.json')))
+EP = int(os.environ.get('EP', '1'))
+SCRIPT = os.path.join(ROOT, 'script', *([] if EP == 1 else [f'ep{EP}']), 'narration.json')
+cfg = json.load(open(SCRIPT))
 k = Kokoro(os.path.join(md, 'kokoro-v1.0.onnx'), os.path.join(md, 'voices-v1.0.bin'))
-out = os.path.join(ROOT, 'build', 'narration'); os.makedirs(out, exist_ok=True)
+out = os.path.join(ROOT, 'build', *([] if EP == 1 else [f'ep{EP}']), 'narration'); os.makedirs(out, exist_ok=True)
 v = cfg['voice']; total = 0
 for L in cfg['lines']:
     s, sr = k.create(L['text'], voice=v['name'], speed=v['speed'] * (0.85 if L.get('whisper') else 1), lang='en-us')

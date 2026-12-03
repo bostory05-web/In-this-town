@@ -1,10 +1,13 @@
 import * as THREE from 'three';
 import { Post } from './post.js';
 import { buildHarbor, buildStorm, buildUnderwater, buildFogNight, buildInterior } from './sets.js';
-import { SHOTS, DURATION, overlay } from './shots.js';
 
 const params = new URLSearchParams(location.search);
 const RENDER = params.has('render');
+const QA = params.has('qa'); // flicker check: no film grain, so frame-to-frame noise is real
+const EP = params.get('ep') || '1';
+const EPMOD = await import(EP === '1' ? './shots.js' : `./ep${EP}/shots.js`);
+const { SHOTS, DURATION, overlay } = EPMOD;
 const W = +(params.get('w') || 1280), H = +(params.get('h') || 720);
 
 async function loadFonts() {
@@ -15,7 +18,7 @@ async function loadFonts() {
 async function init() {
   await loadFonts();
   const canvas = document.getElementById('c');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, logarithmicDepthBuffer: !params.has('nolog'), powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
   renderer.setPixelRatio(1);
   renderer.setSize(W, H, false);
   renderer.shadowMap.enabled = true;
@@ -24,10 +27,10 @@ async function init() {
   const post = new Post(renderer, W, H);
   const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 1600);
 
-  const world = {
+  const world = EPMOD.buildWorld ? await EPMOD.buildWorld() : {
     harbor: buildHarbor(), storm: buildStorm(), under: buildUnderwater(), fog: buildFogNight(), interior: buildInterior(),
   };
-  const NEAR = { interior: 0.03, harbor: 0.15, storm: 0.15, under: 0.2, fog: 0.15 };
+  const NEAR = EPMOD.NEAR || { interior: 0.03, harbor: 0.15, storm: 0.15, under: 0.2, fog: 0.15 };
   const P = post.U;
   let lastText = '';
 
@@ -41,7 +44,7 @@ async function init() {
     P.uFocus.value = o.focus; P.uAperture.value = o.aperture; P.uTilt.value = o.tilt;
     P.uBloom.value = o.bloom; P.uBloomThresh.value = o.thresh; P.uExposure.value = o.exposure;
     P.uTint.value.setRGB(...o.tint); P.uLift.value.setRGB(...o.lift); P.uSat.value = o.sat; P.uContrast.value = o.contrast;
-    P.uVignette.value = o.vignette; P.uGrain.value = o.grain; P.uSepia.value = o.sepia; P.uFade.value = o.fade; P.uFlash.value = o.flash;
+    P.uVignette.value = o.vignette; P.uGrain.value = QA ? 0 : o.grain; P.uSepia.value = o.sepia; P.uFade.value = o.fade; P.uFlash.value = o.flash;
     P.uAberration.value = o.aberr; P.uTime.value = t;
     const lines = overlay(t);
     const key = JSON.stringify(lines);
@@ -55,7 +58,7 @@ async function init() {
   for (const s of SHOTS) renderAt(s.t0 + 0.01);
   renderAt(0);
 
-  window.FILM = { renderAt, DURATION, SHOTS: SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name, set: s.set })), ready: true };
+  window.FILM = { EP, renderAt, DURATION, SHOTS: SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name, set: s.set })), ready: true };
   if (!RENDER) setupPlayer(renderAt);
 }
 

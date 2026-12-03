@@ -8,7 +8,7 @@ import { mulberry32 } from './util.js';
 import { cast } from './cast.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
-function exterior({ shadow = true } = {}) {
+export function exterior({ shadow = true } = {}) {
   const scene = new THREE.Scene();
   const U = makeEnvUniforms();
   scene.fog = new THREE.FogExp2(0x000000, 0.01);

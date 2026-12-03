@@ -97,10 +97,10 @@ export function buildLantern({ intensity = 6, distance = 16, color = 0xffa040, l
 }
 
 // ===================================================================== ship
-export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLights = 2 } = {}) {
+export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLights = 2, name = 'THE BLACK REVENANT', hull = {}, flagKind = 'jolly', cannons = true } = {}) {
   const ship = new THREE.Group();
   const rnd = mulberry32(seed);
-  const hullMat = std({ map: hullTexture(), side: THREE.DoubleSide, roughness: 0.85 });
+  const hullMat = std({ map: hullTexture(hull), side: THREE.DoubleSide, roughness: 0.85 });
   const H = buildHull({ mat: hullMat });
   ship.add(H.hull, H.cap);
   const { L, half, topY } = H;
@@ -204,25 +204,39 @@ export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLight
   // flag
   const flagGeo = new THREE.PlaneGeometry(3.2, 2, 10, 5); flagGeo.translate(1.6, 0, 0);
   const flagBase = flagGeo.attributes.position.array.slice();
-  const flag = new THREE.Mesh(flagGeo, std({ map: flagTexture(), alphaTest: 0.4, side: THREE.DoubleSide }));
+  const flag = new THREE.Mesh(flagGeo, std({ map: flagTexture(flagKind), alphaTest: 0.4, side: THREE.DoubleSide }));
   flag.position.copy(mastTops[1]).add(new THREE.Vector3(0, -0.6, 0)); flag.rotation.y = Math.PI; ship.add(flag);
 
   // deck props
   const propWood = std({ map: woodTexture({ seed: 21, base: [110, 74, 44], planks: 5, vertical: true }), roughness: 0.85 });
   const iron = std({ color: 0x1d1d1f, metalness: 0.7, roughness: 0.45 });
+  // Props never overlap: each claims a circle on the deck (cannons, hatch, masts, belfry reserved).
+  const taken = [];
+  const free = (x, z, r) => taken.every(([tx, tz, tr]) => Math.hypot(x - tx, z - tz) > r + tr + 0.08);
+  const claim = (x, z, r) => taken.push([x, z, r]);
+  if (cannons) for (const side of [-1, 1]) for (let k = 0; k < 4; k++) { const u = 0.32 + k * 0.11; claim(xAt(u), side * (half(u) - 1.3), 1.15); }
+  claim(xAt(0.66), 0, 1.6); claim(xAt(0.72), 0, 0.8); [0.32, 0.56, 0.79].forEach((u) => claim(xAt(u), 0, 0.5));
+  claim(xAt(0.43), half(0.43) - 2.2, 0.45);
+  for (let k = 0; k < 4; k++) claim(xAt(0.35 + k * 0.12), (k % 2 ? -1 : 1) * (half(0.4) - 0.9), 0.45); // rope coils
   const barrelGeo = new THREE.CylinderGeometry(0.42, 0.42, 1.0, 12);
-  for (let k = 0; k < 7; k++) {
-    const b = shadowed(new THREE.Mesh(barrelGeo, propWood));
-    const u = 0.3 + rnd() * 0.45, side = rnd() < 0.5 ? -1 : 1;
-    b.position.set(xAt(u), mainDeckY + 0.5, side * (half(u) - 0.9 - rnd() * 0.6));
+  for (let k = 0, tries = 0; k < 7 && tries < 400; tries++) {
+    const u = 0.3 + rnd() * 0.45, side = rnd() < 0.5 ? -1 : 1, z = side * (half(u) - 0.9 - rnd() * 0.6), x = xAt(u);
+    const r = k === 6 ? 0.62 : 0.43;
+    if (!free(x, z, r)) continue;
+    claim(x, z, r); const b = shadowed(new THREE.Mesh(barrelGeo, propWood));
+    b.position.set(x, mainDeckY + 0.5, z);
     if (k === 6) { b.rotation.z = Math.PI / 2; b.position.y = mainDeckY + 0.42; }
-    ship.add(b);
+    ship.add(b); k++;
   }
   for (let k = 0; k < 4; k++) {
+    let x = xAt(0.42 + k * 0.05), z = (k % 2 ? 1 : -1) * 1.6;
+    for (let n = 0; n < 30 && !free(x, z, 0.72); n++) { x += 0.35; }
+    if (!free(x, z, 0.72)) continue;
+    claim(x, z, 0.72);
     const c = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1, 0.8, 1), propWood));
-    c.position.set(xAt(0.42 + k * 0.05), mainDeckY + 0.4, (k % 2 ? 1 : -1) * 1.6); c.rotation.y = rnd(); ship.add(c);
+    c.position.set(x, mainDeckY + 0.4, z); c.rotation.y = rnd(); ship.add(c);
   }
-  for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
+  if (cannons) for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
     const u = 0.32 + k * 0.11;
     const cannon = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.2, 10), iron));
     cannon.rotation.x = Math.PI / 2; cannon.position.set(xAt(u), mainDeckY + 0.55, side * (half(u) - 1.3)); ship.add(cannon);
@@ -238,7 +252,7 @@ export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLight
   }
   wheel.rotation.y = Math.PI / 2; wheel.position.set(xAt(0.12), mainDeckY + 3.7, 0); ship.add(wheel);
   // nameboard on the transom: THE BLACK REVENANT
-  const nb = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.8), std({ map: nameboardTexture(), roughness: 0.5, metalness: 0.3 }));
+  const nb = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.8), std({ map: nameboardTexture(name), roughness: 0.5, metalness: 0.3 }));
   nb.rotation.y = -Math.PI / 2; nb.position.set(xAt(0) - 0.06, topY(0) - 0.45, 0); ship.add(nb);
   // ship's bell in a small belfry on the forecastle
   const bronze = std({ color: 0xa8823c, metalness: 0.9, roughness: 0.3 });
@@ -259,7 +273,7 @@ export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLight
   for (const dx of [-0.3, 0.3]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, ly0 - ly1, 5), ropeMat); r.position.set(lx + dx, (ly0 + ly1) / 2, lz + 0.05); ladder.add(r); }
   for (let y = ly1 + 0.2; y < ly0; y += 0.38) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.62, 5), propWood); r.rotation.z = Math.PI / 2; r.position.set(lx, y, lz + 0.08); ladder.add(r); }
   // cannon balls
-  for (let k = 0; k < 6; k++) { const b = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), iron)); b.position.set(xAt(0.43) + (k % 3) * 0.25 - 0.25, mainDeckY + 0.12 + (k > 2 ? 0.2 : 0), half(0.43) - 2.2 + (k > 2 ? 0.12 : 0)); ship.add(b); }
+  if (cannons) for (let k = 0; k < 6; k++) { const b = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), iron)); b.position.set(xAt(0.43) + (k % 3) * 0.25 - 0.25, mainDeckY + 0.12 + (k > 2 ? 0.2 : 0), half(0.43) - 2.2 + (k > 2 ? 0.12 : 0)); ship.add(b); }
   // coiled ropes
   for (let k = 0; k < 4; k++) {
     const r = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.09, 6, 14), std({ color: 0x6b5a3e })));
@@ -279,6 +293,7 @@ export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLight
   const api = {
     group: ship, sails, lanterns: lanternRefs, deckY: mainDeckY, L, half, xAt, topY, castleDoorX: cx1, wheel, bellPivot, clapperPivot, ladder, hatch,
     ladderAt: { x: lx, z: lz, top: ly0 },
+    deckFree: free, // (x, z, r) → true when no deck prop is within r
     update(t, wind = 1, sway = 1) {
       sails.forEach((s) => s.update(t, wind));
       const p = flagGeo.attributes.position.array;
@@ -414,10 +429,13 @@ export function buildPuppet({ coat = 0x7a1d18, trousers = 0x2a2520, skin = 0xc89
 function stripeTex(color) {
   const c = document.createElement('canvas'); c.width = 64; c.height = 64;
   const ctx = c.getContext('2d'); const col = new THREE.Color(color);
-  ctx.fillStyle = '#d8cfbb'; ctx.fillRect(0, 0, 64, 64);
-  ctx.fillStyle = '#' + col.getHexString();
-  for (let y = 0; y < 64; y += 16) ctx.fillRect(0, y, 64, 8);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 3);
+  // soft-edged stripes (a smoothed square wave) so they don't strobe when the camera moves
+  const base = new THREE.Color('#d8cfbb');
+  for (let y = 0; y < 64; y++) {
+    const w = 0.5 + 0.5 * Math.tanh(2.2 * Math.sin(((y + 0.5) / 16) * Math.PI * 2));
+    ctx.fillStyle = '#' + base.clone().lerp(col, w).getHexString(); ctx.fillRect(0, y, 64, 1);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 3); t.anisotropy = 8;
   return t;
 }
 

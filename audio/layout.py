@@ -11,17 +11,23 @@ HOLD = {'c1a': 2.4, 'c1b': .8, 'c1c': .5, 'c1d': .5, 'c1e': .7, 'c1f': 1.6,
         'c5a': 4.2, 'c5b': 1.6, 'c5c': .6, 'c5d': 3.6, 'c5e': .8, 'c5f': .6,
         'c6a': 7.0, 'c6b': .8, 'c6c': .6, 'c6d': 2.6, 'c6e': .6, 'c6f': .6,
         'c7a': 4.2, 'c7b': .8, 'c7c': .6, 'c7d': 2.6, 'c7e': .8, 'c7f': 2.0}
-p = os.path.join(ROOT, 'script', 'narration.json'); cfg = json.load(open(p))
+EP = int(os.environ.get('EP', '1'))
+sub = [] if EP == 1 else [f'ep{EP}']
+p = os.path.join(ROOT, 'script', *sub, 'narration.json'); cfg = json.load(open(p))
+ends = {}
 t = 0.0
 for L in cfg['lines']:
-    f = os.path.join(ROOT, 'build', 'narration', L['id'] + '.wav')
+    f = os.path.join(ROOT, 'build', *sub, 'narration', L['id'] + '.wav')
     x, sr = sf.read(f)
     e = np.abs(x) > 0.01; i0 = np.argmax(e); i1 = len(x) - np.argmax(e[::-1])
     i0 = max(0, i0 - int(0.03 * sr)); i1 = min(len(x), i1 + int(0.12 * sr))
     sf.write(f.replace('.wav', '.trim.wav'), x[i0:i1], sr)
-    t += HOLD[L['id']]
+    t += L['hold'] if 'hold' in L else HOLD[L['id']]
     L['at'] = round(t, 2); L['dur'] = round((i1 - i0) / sr, 2); t += L['dur']
     print(f"{L['id']:4} {L['at']:7.2f} → {t:7.2f}")
-cfg['duration'] = round(t + 9.0, 2)
+    ends[L['id']] = t
+for X in cfg.get('extras', []):  # in-world voices placed relative to a narration line
+    if 'after' in X: X['at'] = round(ends[X['after']] + X.get('offset', 0), 2)
+cfg['duration'] = round(t + cfg.get('tail', 9.0), 2)
 print('duration', cfg['duration'])
 json.dump(cfg, open(p, 'w'), indent=1)

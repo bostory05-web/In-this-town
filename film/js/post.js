@@ -41,7 +41,7 @@ export class Post {
       uTint: { value: new THREE.Color(1, 1, 1) }, uLift: { value: new THREE.Color(0, 0, 0) }, uSat: { value: 1.0 }, uContrast: { value: 1.0 },
       uVignette: { value: 0.35 }, uGrain: { value: 0.05 }, uTime: { value: 0 }, uFade: { value: 0 }, uFlash: { value: 0 },
       uShadowTint: { value: new THREE.Color(0.0, 0.018, 0.045) }, uHighTint: { value: new THREE.Color(0.045, 0.025, -0.012) }, uSplit: { value: 1.0 },
-      uBars: { value: 0.1 }, uTextAlpha: { value: 0 }, uAberration: { value: 0.0015 }, uRes: { value: new THREE.Vector2(w, h) }, uSepia: { value: 0 },
+      uBars: { value: 0.1 }, uLogDepth: { value: renderer.capabilities.logarithmicDepthBuffer ? 1 : 0 }, uTextAlpha: { value: 0 }, uAberration: { value: 0.0015 }, uRes: { value: new THREE.Vector2(w, h) }, uSepia: { value: 0 },
     };
     this.finalMat = new THREE.ShaderMaterial({
       uniforms: this.U, vertexShader: quadVS,
@@ -50,7 +50,10 @@ export class Post {
         uniform float uNear, uFar, uFocus, uAperture, uTilt, uBloom, uBloomThresh, uExposure, uSat, uContrast, uVignette, uGrain, uTime, uFade, uFlash, uBars, uTextAlpha, uAberration, uSepia;
         uniform vec3 uTint, uLift, uShadowTint, uHighTint; uniform float uSplit; uniform vec2 uRes;
         varying vec2 vUv;
-        float linDepth(float d){ float z = d*2.0-1.0; return (2.0*uNear*uFar)/(uFar+uNear - z*(uFar-uNear)); }
+        uniform float uLogDepth;
+        float linDepth(float d){
+          if (uLogDepth > 0.5) return exp2(d * log2(uFar + 1.0)) - 1.0; // three.js logarithmic depth
+          float z = d*2.0-1.0; return (2.0*uNear*uFar)/(uFar+uNear - z*(uFar-uNear)); }
         vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
         float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
         void main(){
