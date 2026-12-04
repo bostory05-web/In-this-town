@@ -1,9 +1,16 @@
 # Lost Legends — Episode 004: The Island That Only Appears at Low Tide
 
-## Title (pick one)
-1. **The Island That Only Appears at Low Tide** — Lost Legends #4  ← recommended
-2. This Island Rises Once Every 100 Years. Be Off It by Sunset.
-3. They Found a Pirate's Gold on an Island That Sinks at Sunset
+## Title (v2: use this one)
+**What If You Found an Island That Only Appears Once Every 100 Years?**
+
+Why it works: it puts the viewer in the story ("what if YOU…"), it has a number and a clear impossible idea, and it doesn't give away the twist (the sinking, Crowe). This is the same formula as the "What If You Woke Up 20,000 Years Ago?" videos. Keep "Lost Legends" out of the title; the channel name already shows under it.
+
+Backups (for a title A/B test or for re-titling after 48 h):
+2. This Island Appears Once Every 100 Years… Don't Be on It at Sunset
+3. Pirates Found Gold on an Island That Sinks Every Night
+4. The Island That Shouldn't Exist (It Sinks at Sunset)
+
+Old titles (v1, underperformed): "The Island That Only Appears at Low Tide — Lost Legends #4" etc.
 
 ## Description
 Once every hundred years, the sea forgets to cover something.
@@ -41,6 +48,9 @@ lost legends, sea legends, pirate treasure, pirate legend, tide island, island t
 The coin said 1827. Then 1927. The legend says the island rises again next summer...
 Would you go? 👇
 
-## Thumbnail
-`Lost_Legends_Episode_004_thumbnail_1280.jpg` (Crowe waving on the beach, "BE OFF BY SUNSET").
-Alternate for YouTube's "Test & Compare": `Lost_Legends_Episode_004_thumbnail_alt_gold.jpg` (Pip in the gold vault, "THE ISLAND THAT SINKS").
+## Thumbnail (v2)
+Main: `Lost_Legends_Episode_004_thumbnail_v2_sinking.jpg`: Reyes' terrified face (white sticker outline), the island going under at sunset, Crowe waist-deep and grinning, "IT'S SINKING?!".
+Test & Compare: `Lost_Legends_Episode_004_thumbnail_v2_who.jpg`: Pip shocked, Crowe circled in red on an empty beach, "WHO IS HE?!".
+Run both (and the old one as a third) in YouTube Studio → Test & Compare; it picks the winner by watch time.
+
+Rules these follow: one huge face showing emotion, at most 3 words ending in "?!", one mystery circled, bright saturated colours, readable at phone size. The text must NOT repeat the title; it adds a second question.

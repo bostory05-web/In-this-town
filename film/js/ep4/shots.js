@@ -1232,6 +1232,29 @@ export function overlay(t) {
 // ------------------------------------------------------------------ thumbnail frames (film/thumb4.html)
 export function thumbShot(W, cam, v = 'beach') {
   const t = 120;
+  const CREEPY = { brow: -0.45, browIn: -0.75, smile: 1, lid: 0.4, look: [0, 0.02], tilt: 0.12 };
+  // ---- v2 thumbnails: background plates + big faces that thumb.js cuts out and outlines
+  if (v === 'plateSink') { // sunset, the island going under, Crowe waving knee-deep on the beach
+    const S = sea(W, 256, A.sunset, { isleY: -1.25, birds: 0, palmWind: 0.6 });
+    const c = ghostCrowe(S, 1.0, 1, CREEPY); c.group.position.y = Math.min(c.group.position.y, -0.62); c.group.updateMatrixWorld(true); sackIn(S, c, 0, S.sacks[0]);
+    const p = V(3.0, 0.95, 51.0), q = V(-0.6, 1.05, 42.0);
+    camLook(cam, p, q, 29); sunGlow(S, cam, 0.6); fitShadow(S, V(1, 0, 42), 8);
+    return { ...G.sunset, focus: p.distanceTo(q), aperture: 0.05, grain: 0, sat: 1.35, contrast: 1.12, set: 'sea' };
+  }
+  if (v === 'plateWho') { // bright noon, an empty beach, one man waving with a sack of gold
+    const S = sea(W, t, A.day, { gOn: false, birds: 0.3 });
+    ghostCrowe(S, 1.0, 1, CREEPY);
+    const p = V(2.6, 1.3, 47.8), q = V(0.2, 1.3, 42.0);
+    camLook(cam, p, q, 38); fitShadow(S, V(1, 0, 42), 6);
+    return { ...G.day, focus: p.distanceTo(q), aperture: 0.05, grain: 0, sat: 1.4, exposure: 0.9, set: 'sea' };
+  }
+  if (v === 'faceReyes' || v === 'facePip') { // a big frightened face, rendered on its own for the cutout
+    const S = sea(W, t, A.golden, { gOn: false, birds: 0 });
+    const r = S.people[v === 'faceReyes' ? 'reyes' : 'pip']; stand(S, r, 0, 52, 0);
+    r.pose({ expr: 'scared', brow: 1, browIn: 0.95, lid: -0.6, open: 0.8, smile: -0.7, look: [0.75, 0.05], yaw: 0.35, tilt: -0.08, armL: [-0.1, 0.1], armR: [-0.1, 0.1] });
+    const d = faceCam(cam, r, { dist: v === 'faceReyes' ? 1.6 : 1.25, side: -0.35, up: -0.05, fov: 34, aim: [0, v === 'faceReyes' ? -0.06 : -0.12, 0] });
+    return { ...G.golden, focus: d, aperture: 0, grain: 0, vignette: 0, sat: 1.3, exposure: 1.1, set: 'sea', cut: r.group };
+  }
   if (v === 'gold') {
     const Vt = vault(W, t, {});
     const r = Vt.people.pip; place(r, 0.2, 0, 0.4, faceTo(0.2, 0.4, -1.6, -0.9) - 0.25);
