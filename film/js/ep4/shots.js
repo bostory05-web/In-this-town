@@ -1234,15 +1234,15 @@ export function thumbShot(W, cam, v = 'beach') {
   const t = 120;
   if (v === 'gold') {
     const Vt = vault(W, t, {});
-    const r = Vt.people.pip; place(r, 0.2, 0, 0.4, faceTo(0.2, 0.4, -2.6, -1.8) + 0.5);
-    r.pose({ expr: 'awe', smile: 0.6, brow: 1, open: 0.6, look: [-0.3, 0] });
-    const p = V(-1.6, 1.25, -0.9); camLook(cam, p, V(0.0, 1.0, 0.6), 44);
+    const r = Vt.people.pip; place(r, 0.2, 0, 0.4, faceTo(0.2, 0.4, -1.6, -0.9) - 0.25);
+    r.pose({ expr: 'awe', smile: 0.7, brow: 1, open: 0.6, look: [0.35, 0.05], yaw: 0.2, pitch: 0.05, armL: [-0.3, 0.5], armR: [-0.3, 0.5], elbowL: 0.9, elbowR: 0.9 });
+    const p = V(-1.15, 1.05, -0.75); camLook(cam, p, V(0.55, 0.92, 0.75), 44);
     return { ...G.vault, focus: p.distanceTo(headOf(r)), aperture: 0.25, bloom: 0.9, grain: 0.01 };
   }
   const S = sea(W, t, A.day, { gOn: false });
   const c = ghostCrowe(S, 1.0, 1);
-  const r = S.people.reyes; stand(S, r, -1.6, 44.6, PI - 0.35);
-  r.pose({ expr: 'scared', brow: 1, browIn: 0.9, lid: -0.4, open: 0.4, look: [0.5, 0], yaw: 0.5, armL: [-0.2, 0.15], armR: [-0.3, 0.2], elbowR: 0.6 });
+  const r = S.people.reyes; stand(S, r, -1.6, 44.6, faceTo(-1.6, 44.6, -2.4, 47.6) - 0.45);
+  r.pose({ expr: 'scared', brow: 1, browIn: 0.9, lid: -0.4, open: 0.4, look: [-0.7, 0], yaw: -0.45, armL: [-0.2, 0.15], armR: [-0.3, 0.2], elbowR: 0.6 });
   const p = V(-2.4, 1.55, 47.6), q = V(0.2, 1.25, 42.0);
   camLook(cam, p, q, 36); fitShadow(S, q, 6);
   return { ...G.day, focus: p.distanceTo(headOf(r)), aperture: 0.2, bloom: 0.35, grain: 0.01, sat: 1.3 };

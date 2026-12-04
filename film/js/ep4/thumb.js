@@ -60,10 +60,10 @@ const VARIANTS = {
   },
   gold() {
     frame('gold');
-    text('THE ISLAND', 70, 200, { font: 'Pirata', size: 200, spacing: 4, stroke: 26, shadow: 30, grad: GOLD });
-    text('THAT SINKS', 70, 380, { font: 'Pirata', size: 200, spacing: 4, stroke: 26, shadow: 30, grad: GOLD });
-    text('...with you on it', 90, 1000, { font: 'Caveat', size: 110, color: '#fff', rot: -0.03, stroke: 16, strokeColor: '#2a1406' });
-    badge(1680, 790, 135, 'SUNSET 7:01');
+    text('THE ISLAND', 1860, 200, { font: 'Pirata', size: 200, align: 'right', spacing: 4, stroke: 26, shadow: 30, grad: GOLD });
+    text('THAT SINKS', 1860, 380, { font: 'Pirata', size: 200, align: 'right', spacing: 4, stroke: 26, shadow: 30, grad: GOLD });
+    text('...with you on it', 1840, 1010, { font: 'Caveat', size: 110, color: '#fff', align: 'right', rot: -0.03, stroke: 16, strokeColor: '#2a1406' });
+    badge(240, 800, 135, 'SUNSET 7:01');
   },
 };
 window.THUMB = { variants: Object.keys(VARIANTS), render(n) { VARIANTS[n](); return out.toDataURL('image/png'); }, ready: true };
