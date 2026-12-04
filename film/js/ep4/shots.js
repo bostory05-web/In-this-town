@@ -1108,7 +1108,7 @@ const SHOTS_RAW = [
     run(W, t, k, cam) {
       const S = sea(W, t, A.dusk, { isleY: -15.5, mOn: false, gOn: false, birds: 0 });
       camLook(cam, V(0, 2, 120), V(-60, 2, 0), 40);
-      return { ...G.dusk, fade: 1 };
+      return { ...G.dusk, fade: 0, exposure: 0, bloom: 0, grain: 0, vignette: 0, lift: [0, 0, 0] }; // black, but the end-card text still draws
     } },
 ];
 
