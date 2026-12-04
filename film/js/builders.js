@@ -197,9 +197,8 @@ export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLight
   // jib
   const jibGeo = new THREE.BufferGeometry().setFromPoints([bowTip, mastTops[2].clone().setY(mastTops[2].y - 8), new THREE.Vector3(L / 2 - 0.5, topY(1) + 0.3, 0)]);
   jibGeo.setAttribute('uv', new THREE.Float32BufferAttribute([1, 1, 0, 1, 0.5, 0], 2)); jibGeo.computeVertexNormals();
-  ship.add(shadowed(new THREE.Mesh(jibGeo, std({ map: sailTexture(seed + 50, torn), alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.95 }))));
-  const rigGeo = new THREE.BufferGeometry().setFromPoints(rig);
-  ship.add(new THREE.LineSegments(rigGeo, new THREE.LineBasicMaterial({ color: 0x140f0a, transparent: true, opacity: 0.55, depthWrite: false })));
+  const jib = shadowed(new THREE.Mesh(jibGeo, std({ map: sailTexture(seed + 50, torn), alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.95 }))); jib.name = 'jib'; ship.add(jib);
+  ship.add(ropeLines(rig, { color: 0x140f0a, width: 0.03, opacity: 0.8 }));
 
   // flag
   const flagGeo = new THREE.PlaneGeometry(3.2, 2, 10, 5); flagGeo.translate(1.6, 0, 0);
@@ -480,6 +479,59 @@ export function buildCreature() {
       eyeMat.color.setRGB(0.4, 0.9, 2.5).multiplyScalar(6 * glow);
     },
   };
+}
+
+// ===================================================================== ropes
+// Rigging as anti-aliased screen-space ribbons (not 1-px GL lines, which crawl when the camera moves):
+// each segment is a quad widened in the vertex shader to its real thickness, but never thinner than
+// ~1.5 px; when the real rope is thinner than that its opacity drops with its pixel coverage, so a
+// distant rope fades smoothly instead of flickering on and off. Log-depth and fog aware.
+const ROPE_RES = new THREE.Vector2(1280, 720);
+export function ropeLines(pts, { color = 0x140f0a, width = 0.03, opacity = 0.8 } = {}) {
+  const n = pts.length / 2, P = new Float32Array(n * 4 * 3), O = new Float32Array(n * 4 * 3), S = new Float32Array(n * 4), E = new Float32Array(n * 4), idx = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[2 * i], b = pts[2 * i + 1];
+    [[a, b, -1], [a, b, 1], [b, a, 1], [b, a, -1]].forEach(([p, o, sd], k) => { const j = i * 4 + k; P.set([p.x, p.y, p.z], j * 3); O.set([o.x, o.y, o.z], j * 3); S[j] = sd; E[j] = k < 2 ? 0 : 1; });
+    idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('other', new THREE.BufferAttribute(O, 3)); g.setAttribute('side', new THREE.BufferAttribute(S, 1)); g.setAttribute('end', new THREE.BufferAttribute(E, 1)); g.setIndex(idx);
+  const m = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: true,
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity }, uWidth: { value: width }, uRes: { value: ROPE_RES } }]),
+    vertexShader: /* glsl */`
+      #include <common>
+      #include <fog_pars_vertex>
+      #include <logdepthbuf_pars_vertex>
+      attribute vec3 other; attribute float side, end; uniform float uWidth; uniform vec2 uRes; varying float vS, vCov, vHalf;
+      void main(){
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0), mo = modelViewMatrix * vec4(other, 1.0);
+        if (mo.z > -0.01) mo = mix(mvPosition, mo, (mvPosition.z + 0.01) / (mvPosition.z - mo.z)); // keep the far end in front of the camera
+        vec4 c0 = projectionMatrix * mvPosition, c1 = projectionMatrix * mo;
+        vec2 s0 = c0.xy / c0.w * uRes * 0.5, s1 = c1.xy / c1.w * uRes * 0.5;
+        vec2 d = normalize((end < 0.5 ? s1 - s0 : s0 - s1) + vec2(1e-6)), nrm = vec2(-d.y, d.x); // always along a→b, so both ends widen to the same side
+        float px = uWidth * projectionMatrix[1][1] * uRes.y * 0.5 / max(-mvPosition.z, 1e-3); // the rope's real width in pixels
+        float w = max(px, 1.5); vCov = min(1.0, px / 1.5); vHalf = w * 0.5; vS = side * (w * 0.5 + 0.75);
+        c0.xy += nrm * side * (w * 0.5 + 0.75) / (uRes * 0.5) * c0.w;
+        gl_Position = c0;
+        #include <logdepthbuf_vertex>
+        #include <fog_vertex>
+      }`,
+    fragmentShader: /* glsl */`
+      #include <common>
+      #include <fog_pars_fragment>
+      #include <logdepthbuf_pars_fragment>
+      uniform vec3 uColor; uniform float uOpacity; varying float vS, vCov, vHalf;
+      void main(){
+        #include <logdepthbuf_fragment>
+        float aa = clamp((vHalf + 0.75 - abs(vS)) / 1.5, 0.0, 1.0); // soft 1.5 px edge
+        gl_FragColor = vec4(uColor, uOpacity * vCov * aa);
+        #include <fog_fragment>
+      }`,
+  });
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false;
+  mesh.onBeforeRender = (r) => { r.getDrawingBufferSize(ROPE_RES); };
+  return mesh;
 }
 
 // ===================================================================== props

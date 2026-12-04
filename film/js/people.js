@@ -54,11 +54,11 @@ export function buildPerson(o = {}) {
     skin = 0xd29a74, hair = 0x3a2416, hairStyle = 'short', beard = null, iris = 0x4a3420, nose = 'bulb',
     build = 1, height = 1, belly = 0, shirt = 0xd9cdb3, stripes = null, vest = null, coat = null, coatLen = 0.5,
     trousers = 0x4a4234, boots = 0x2a1d14, hat = null, hatColor = 0x2a2420, scarf = null, sash = null, trim = null, sleeves = 'rolled',
-    earring = false, patch = false,
+    earring = false, patch = false, gloves = null,
   } = o;
   const root = new THREE.Group();
   const HIP = 0.74;
-  const SK = skinMat(skin), HR = plain(hair, 0.95), TR = cloth(trousers), BT = plain(boots, 0.6, { roughness: 0.55 });
+  const SK = skinMat(skin), HK = gloves !== null ? cloth(gloves, { roughness: 0.95 }) : SK, HR = plain(hair, 0.95), TR = cloth(trousers), BT = plain(boots, 0.6, { roughness: 0.55 });
   const SH = stripes !== null ? new THREE.MeshPhysicalMaterial({ map: stripeTex(stripes), roughness: 0.9, sheen: 0.5, sheenColor: new THREE.Color(0xffffff) }) : cloth(shirt);
   const CT = coat !== null ? cloth(coat) : null, VS = vest !== null ? cloth(vest) : null;
   const sleeveM = CT || SH;
@@ -258,6 +258,12 @@ export function buildPerson(o = {}) {
     brows.forEach((b) => (b.visible = false)); // pulled down over the brows (they would poke through the band)
     mesh(S(0.158, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), HT, hd, [0, 0.165, -0.01], [1, 1.05, 1.04]);
     mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 24), HT, hd, [0, 0.165, -0.01], [1, 1, 1.04], [Math.PI / 2 - 0.08, 0, 0]);
+  } else if (hat === 'fur') {
+    brows.forEach((b) => (b.visible = false)); // the fur roll comes down over the brows
+    const FUR = new THREE.MeshPhysicalMaterial({ color: hatColor, map: fabricTex(), roughness: 1, sheen: 1, sheenRoughness: 0.9, sheenColor: new THREE.Color(hatColor).lerp(new THREE.Color(0xffffff), 0.5) });
+    mesh(S(0.162, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), HT, hd, [0, 0.17, -0.01], [1, 1.08, 1.05]);
+    mesh(new THREE.TorusGeometry(0.152, 0.045, 10, 28), FUR, hd, [0, 0.17, -0.01], [1.03, 1, 1.07], [Math.PI / 2 - 0.1, 0, 0]);
+    for (const s of [-1, 1]) mesh(S(0.06, 12, 10), FUR, hd, [s * 0.162, 0.07, -0.025], [0.55, 1.25, 0.95]); // ear flaps
   } else if (hat === 'bandana') {
     mesh(S(0.157, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.4), HT, hd, [0, 0.155, -0.01], [1, 1, 1.04]); // hem above the brows
     mesh(S(0.028, 8, 6), HT, hd, [0, 0.17, -0.16]);
@@ -284,20 +290,20 @@ export function buildPerson(o = {}) {
     } else {
       mesh(cap(0.067, 0.1, 12), sleeveM, elb, [0, -0.09, 0]);
       mesh(new THREE.CylinderGeometry(0.078, 0.074, 0.06, 16), CT || sleeveM, elb, [0, -0.17, 0]); // cuff
-      mesh(cap(0.05, 0.03, 10), SK, elb, [0, -0.19, 0]); // wrist
+      mesh(cap(0.05, 0.03, 10), HK, elb, [0, -0.19, 0]); // wrist
     }
     const wri = new THREE.Group(); wri.position.y = -0.205; elb.add(wri);
-    mesh(S(0.06, 14, 10), SK, wri, [0, -0.055, 0.004], [0.85, 1.0, 0.56]); // palm
+    mesh(S(0.06, 14, 10), HK, wri, [0, -0.055, 0.004], [0.85, 1.0, 0.56]); // palm
     const fs = [];
     for (let k = 0; k < 4; k++) {
       const f = new THREE.Group(); f.position.set((k - 1.5) * 0.024, -0.105, 0.006); wri.add(f);
-      mesh(cap(0.0135, 0.036, 6), SK, f, [0, -0.024, 0]);
+      mesh(cap(0.0135, 0.036, 6), HK, f, [0, -0.024, 0]);
       const f2 = new THREE.Group(); f2.position.y = -0.046; f.add(f2);
-      mesh(cap(0.0125, 0.022, 6), SK, f2, [0, -0.015, 0]);
+      mesh(cap(0.0125, 0.022, 6), HK, f2, [0, -0.015, 0]);
       fs.push([f, f2]);
     }
     const th = new THREE.Group(); th.position.set(s * -0.042, -0.05, 0.022); wri.add(th);
-    mesh(cap(0.016, 0.04, 6), SK, th, [0, -0.024, 0]);
+    mesh(cap(0.016, 0.04, 6), HK, th, [0, -0.024, 0]);
     th.rotation.set(0.5, 0, s * 0.6);
     fs.thumb = th;
     const grip = new THREE.Group(); grip.position.set(0, -0.1, 0.04); wri.add(grip);

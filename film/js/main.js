@@ -55,6 +55,7 @@ async function init() {
     camera.near = NEAR[shot.set]; camera.updateProjectionMatrix();
     const o = Object.assign({ focus: 30, aperture: 0, tilt: 0, bloom: 0.35, thresh: 1.0, exposure: 1, tint: [1, 1, 1], lift: [0, 0, 0], sat: 1, contrast: 1.05, vignette: 0.4, grain: 0.045, sepia: 0, fade: 0, flash: 0, aberr: 0.0015 }, shot.run(world, t, k, camera) || {});
     camera.updateMatrixWorld();
+    if (window.CAMNUDGE) { window.CAMNUDGE(camera); camera.updateMatrixWorld(); } // QA: sub-pixel camera nudge (z-fight test)
     P.uFocus.value = o.focus; P.uAperture.value = o.aperture; P.uTilt.value = o.tilt;
     P.uBloom.value = o.bloom; P.uBloomThresh.value = o.thresh; P.uExposure.value = o.exposure;
     P.uTint.value.setRGB(...o.tint); P.uLift.value.setRGB(...o.lift); P.uSat.value = o.sat; P.uContrast.value = o.contrast;
