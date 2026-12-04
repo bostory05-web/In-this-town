@@ -988,11 +988,11 @@ export function thumbShot(W, cam, v = 'plateIce') {
     return { ...G.night, focus: 22, aperture: 0, grain: 0, sat: 1.35, contrast: 1.12, exposure: 1.75, bloom: 0.8, set: 'ice' };
   }
   if (v === 'plateCabin') { // the captain at his desk by candlelight, looking straight at you
-    const C = cabin(W, 300, { moon: 0.6, candle: 1 }); const a = captain(C, 300, { pen: true, look: [0.3, 0.42], turn: 0 });
-    C.lanterns[0].group.position.set(0.9, 1.3, 0.6); C.lanterns[0].set(1.4);
+    const C = cabin(W, 300, { moon: 1.0, candle: 0.35 }); const a = captain(C, 300, { pen: true, look: [0.3, 0.42], turn: 0 });
+    C.lanterns[0].group.position.set(0.9, 1.3, 0.6); C.lanterns[0].set(0.8);
     const h = headOf(a), p = h.clone().add(V(-0.32, -0.12, 1.7));
     camLook(cam, p, h.clone().add(V(-0.42, 0.22, 0)), 40);
-    return { ...G.cabin, focus: p.distanceTo(h), aperture: 0, grain: 0, sat: 1.3, exposure: 2.0, vignette: 0.3, set: 'cabin' };
+    return { ...G.cabin, focus: p.distanceTo(h), aperture: 0, grain: 0, sat: 1.2, exposure: 1.5, vignette: 0.3, bloom: 0.25, thresh: 1.0, tint: [0.92, 0.97, 1.06], set: 'cabin' };
   }
   // faces: you, terrified, rendered on your own for the cutout
   const S = ice(W, 300, A.night, { aur: 1.2 }); const y = S.people.you;
