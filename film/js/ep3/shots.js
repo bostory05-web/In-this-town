@@ -854,8 +854,30 @@ export function overlay(t) {
 // ------------------------------------------------------------------ thumbnail frames (film/thumb3.html)
 // 'behind': Finn at the rail, frightened; she stands on the water behind him, reaching.
 // 'lantern': Pike's lantern on its hook, and her in the fog beyond it.
+const THX = -3.6;
 export function thumbShot(W, cam, v = 'behind') {
   const t = 12.0;
+  // v2 (bright, cartoon-poster look): a blue dusk fog plate with her on the water, and Finn's face for the cutout
+  if (v === 'plateGhost' || v === 'faceFinn') {
+    const dusk = { ...A.night, zenith: [0.1, 0.17, 0.32], horizon: [0.3, 0.42, 0.56], fog: [0.2, 0.3, 0.44], fogDensity: 0.016, sunColor: [0.5, 0.6, 0.75], cloud: [0.25, 0.32, 0.42], light: [0.6, 0.7, 0.9], lightIntensity: 0.9, sky: [0.5, 0.6, 0.75], ground: [0.1, 0.1, 0.12], hemi: 1.1, deep: [0.01, 0.03, 0.06], sss: [0.01, 0.05, 0.08] };
+    const S = sea(W, t, dusk, { lanterns: 1, lampGlow: 0.3, wisps: 0.25 });
+    if (v === 'plateGhost') {
+      const gw = SL(S.ship, PIKE_X - 2.4, 0, -half(PIKE_X) - 6.5);
+      const cp = SL(S.ship, PIKE_X + 1.2, 4.3, -half(PIKE_X) + 1.4);
+      ghost(S, 0, gw.x, gw.z, 0.85, { t: 0, sway: 0, reach: 1, yaw: faceTo(gw.x, gw.z, cp.x, cp.z) });
+      S.ghostGlow.material.opacity = 0.5; S.ghostGlow.material.depthTest = false; S.ghostGlow.renderOrder = 5; S.ghostGlow.position.set(gw.x, 1.2, gw.z); S.ghostGlow.scale.setScalar(5);
+      const d = shipCam(cam, S, V(PIKE_X + 1.2, 4.3, -half(PIKE_X) + 1.4), V(PIKE_X + THX, 2.2, -half(PIKE_X) - 6), 40);
+      moon(S, cam, 0.3);
+      return { ...G.night, tint: [0.95, 1.0, 1.08], sat: 1.25, contrast: 1.1, exposure: 1.1, focus: d, aperture: 0, bloom: 0.8, thresh: 0.7, grain: 0, vignette: 0.15 };
+    }
+    const b = S.people.boy; onShip(S, b, -1.0, -half(-1.0) + 1.6, 0);
+    b.pose({ expr: 'scared', brow: 1, browIn: 0.95, lid: -0.6, open: 0.85, smile: -0.7, look: [0.75, 0.05], yaw: 0.35, tilt: -0.08, armL: [-0.1, 0.1], armR: [-0.1, 0.1] });
+    b.group.updateMatrixWorld(true);
+    const hp = b.head.getWorldPosition(V(0, 0, 0));
+    key(S, hp.clone().add(V(-1.5, 1.2, 1.5)), 1.4); S.hemi && (S.hemi.intensity = 1.2);
+    const d = faceCam(cam, b, { dist: 1.6, side: -0.35, up: -0.05, fov: 34, aim: [0, -0.06, 0] });
+    return { ...G.night, tint: [1, 1, 1], sat: 1.3, contrast: 1.05, exposure: 1.9, focus: d, aperture: 0, grain: 0, vignette: 0, bloom: 0.3, thresh: 1.0, cut: b.group };
+  }
   if (v === 'behind') {
     const S = sea(W, t, fog(A.night, 0.022), { lanterns: 1, lampGlow: 0.4, wisps: 0.35 });
     const x = -1.0, z = -half(-1.0) + 0.7;
