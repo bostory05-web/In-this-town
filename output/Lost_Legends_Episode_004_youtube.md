@@ -15,22 +15,25 @@ Peak titles (ranked, all under ~65 characters so they don't get cut off on phone
 
 Old titles (v1, underperformed): "The Island That Only Appears at Low Tide — Lost Legends #4" etc.
 
-## Description
-Once every hundred years, the sea forgets to cover something.
+## Description (v2: copy everything in the box)
+```
+What would you do if an island rose out of the sea, full of pirate gold… and you had until sunset to get off it? 🏝️💰
 
-On the ninth of June, 1727, Captain Isabel Reyes woke to a sea that had stopped moving, and a tide going out further than any tide she had ever seen. By noon, an island stood where there had only ever been water: white sand, green palms, and the lost gold of the pirate Bartholomew Vane.
+Once every 100 years, the tide goes out further than it should. And an island that isn't on any map comes back.
 
-Sailors called it the Tide Island, and they had one rule:
-when the sun touches the sea, be off the island. Or you belong to it.
+June 9th, 1727. Captain Isabel Reyes and her crew find it: white sand, palm trees, and the lost gold of the pirate Bartholomew Vane. Sailors had only one rule about this island:
 
-A map with three lines on the back. A stone turtle. Three bronze bells. A shadow at noon.
-And a black-sailed ship that followed them all day.
+⚠️ When the sun touches the sea, be off the island. Or you belong to it.
 
-🎧 Best with headphones.
-🔔 Subscribe for a new Lost Legend every week.
-💬 Would YOU have stayed for the gold? Tell me in the comments.
+A map with three lines on the back. A stone turtle. Three bronze bells. A smiling stranger on a beach where nobody should be.
+And the clock is ticking.
 
-Chapters
+Would YOU have stayed for the gold? Tell me in the comments 👇
+
+🎧 Best with headphones
+🔔 Subscribe for a new legend every week
+
+⏱️ Chapters
 0:00 The rule
 0:40 The sea goes out
 1:28 The island
@@ -40,12 +43,15 @@ Chapters
 4:35 The coin
 4:56 Next summer
 
-#LostLegends #SeaLegends #PirateTreasure #Pirates #Treasure #Island #Folklore #Mystery #Animation #Legend
+This story is fiction, inspired by real sea folklore about phantom islands.
 
-*This story is fiction, inspired by sea folklore about phantom islands.*
+#PirateLegend #Mystery #Animation #WhatIf #Pirates #Treasure #SeaLegends #Folklore #Storytime #LostLegends
+```
 
-## Tags
-lost legends, sea legends, pirate treasure, pirate legend, tide island, island that appears at low tide, phantom island, lost gold, treasure hunt, caribbean legend, pirate story, animated story, mystery stories, folklore, 1727, cursed treasure, sunken island, bartholomew vane
+## Tags (paste into the Tags box; under 500 characters)
+```
+what if, what if you found, island that appears every 100 years, island that sinks at sunset, phantom island, mysterious island, pirate gold, pirate treasure, pirate legend, pirate story, treasure hunt, sea legends, scary island, cursed island, lost treasure, animated story, animated mystery, mystery story, folklore, story time, lost legends
+```
 
 ## Pinned comment
 The coin said 1827. Then 1927. The legend says the island rises again next summer...
