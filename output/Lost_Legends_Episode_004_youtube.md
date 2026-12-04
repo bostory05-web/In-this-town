@@ -5,10 +5,13 @@
 
 Why it works: it puts the viewer in the story ("what if YOU…"), it has a number and a clear impossible idea, and it doesn't give away the twist (the sinking, Crowe). This is the same formula as the "What If You Woke Up 20,000 Years Ago?" videos. Keep "Lost Legends" out of the title; the channel name already shows under it.
 
-Backups (for a title A/B test or for re-titling after 48 h):
-2. This Island Appears Once Every 100 Years… Don't Be on It at Sunset
-3. Pirates Found Gold on an Island That Sinks Every Night
-4. The Island That Shouldn't Exist (It Sinks at Sunset)
+Peak titles (ranked, all under ~65 characters so they don't get cut off on phones):
+1. What If You Found an Island That Appears Once Every 100 Years?   ← main (pair with "IT'S SINKING?!")
+2. Never Stay on This Island After Sunset   ← short and scary; pair with "WHO IS HE?!"
+3. The Island That Only Exists for One Day
+4. They Found Pirate Gold on an Island That Sinks at Sunset
+5. This Island Appears Once Every 100 Years. Leave Before Sunset.
+6. What If You Got Trapped on an Island That Sinks at Sunset?
 
 Old titles (v1, underperformed): "The Island That Only Appears at Low Tide — Lost Legends #4" etc.
 

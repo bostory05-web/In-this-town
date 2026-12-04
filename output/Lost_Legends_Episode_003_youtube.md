@@ -1,6 +1,13 @@
 # Lost Legends — Episode 003: Don't Answer the Voice in the Fog
 
-## Title (pick one)
+## Title (v2 peak titles: ranked)
+1. **What If Someone You Lost Called Your Name From the Sea?**   ← main
+2. Never Answer If the Fog Calls Your Name
+3. 8 Sailors Heard Their Names in the Fog. Only 1 Came Back.
+4. The Fog Knew All Their Names
+Thumbnail text to pair with it: "DON'T ANSWER?!" or "IT KNOWS HER NAME?!" (big scared face, a figure in the fog circled in red)
+
+## Old titles (v1)
 1. **Don't Answer the Voice in the Fog** — Lost Legends #3  ← recommended
 2. 8 Sailors Heard Their Names in the Fog. Only 1 Came Back.
 3. The Ship Where Everyone Answered (1751 Sea Legend)
