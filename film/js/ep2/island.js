@@ -70,7 +70,7 @@ function sandTexture() {
     const t = toTex(c, { srgb: false, repeat: true }); t.repeat.set(60, 60); return t;
   });
 }
-function frondTexture() {
+export function frondTexture() {
   return cached('frond', () => {
     const W = 128, H = 512, c = canvas(W, H), ctx = c.getContext('2d'), r = mulberry32(3);
     ctx.clearRect(0, 0, W, H);
@@ -85,7 +85,7 @@ function frondTexture() {
     return toTex(c);
   });
 }
-function barkTexture() {
+export function barkTexture() {
   return cached('palmbark', () => {
     const W = 64, H = 256, c = canvas(W, H), ctx = c.getContext('2d'), r = mulberry32(4);
     ctx.fillStyle = '#7a6448'; ctx.fillRect(0, 0, W, H);
@@ -106,7 +106,7 @@ export function spiralTexture() {
 }
 
 // Merge simple non-indexed/indexed geometries (position, normal, uv) into one.
-function merge(geos) {
+export function merge(geos) {
   const pos = [], nor = [], uv = [], idx = []; let off = 0;
   for (const g0 of geos) {
     const g = g0.index ? g0 : g0; const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
@@ -119,7 +119,7 @@ function merge(geos) {
   m.setIndex(idx); return m;
 }
 
-function palmGeometry(H, lean, seed) {
+export function palmGeometry(H, lean, seed) {
   const r = mulberry32(seed);
   const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, -0.3, 0), new THREE.Vector3(lean * 0.2, H * 0.55, 0), new THREE.Vector3(lean, H, 0));
   // tapered trunk
@@ -162,7 +162,7 @@ function palmGeometry(H, lean, seed) {
 }
 
 // Gentle wind: bend proportional to height², same for trunk and fronds so they stay joined.
-function swayMaterial(mat, U, flutter = 0) {
+export function swayMaterial(mat, U, flutter = 0) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = U.uTime; sh.uniforms.uWind = U.uWind;
     sh.vertexShader = 'uniform float uTime; uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>

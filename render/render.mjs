@@ -39,7 +39,7 @@ async function open() {
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   await page.addStyleTag({ content: '' }).catch(() => {});
-  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}${process.env.VERT ? '&vert=1' : ''}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}${process.env.VERT ? "&vert=1" : ""}`, { timeout: 600000 });
   await page.addStyleTag({ content: 'canvas{width:100vw !important;height:100vh !important}' });
   await page.waitForFunction(() => window.FILM && (window.FILM.ready || window.FILM.error), null, { timeout: 600000 });
   const err = await page.evaluate(() => window.FILM.error);
@@ -89,7 +89,7 @@ try {
     }
   } else if (mode === 'thumb') {
     const dir = path.join(BUILD0, 'thumb'); fs.mkdirSync(dir, { recursive: true });
-    await page.goto(page.url().replace(/index\.html.*/, process.env.THUMBPAGE || 'thumbnail.html'));
+    await page.goto(page.url().replace(/index\.html.*/, process.env.THUMBPAGE || 'thumbnail.html'), { timeout: 600000 });
     await page.waitForFunction(() => window.THUMB && window.THUMB.ready, null, { timeout: 600000 });
     const names = rest.length ? rest : await page.evaluate(() => window.THUMB.variants);
     for (const n of names) {
@@ -178,6 +178,19 @@ try {
     }
     fs.writeFileSync(path.join(dir, `${tag}.json`), JSON.stringify(rep));
     console.log('wrote', path.join(dir, `${tag}.json`));
+  } else if (mode === 'gaps') {
+    // hand-contact report: every shot sampled at 5 points; worst gap per hand/grip
+    const shots = await page.evaluate(() => window.FILM.SHOTS);
+    for (const s of shots) {
+      const worst = {};
+      for (const f of [0.02, 0.25, 0.5, 0.75, 0.98]) {
+        const t = s.t0 + (s.t1 - s.t0) * f;
+        const q = await page.evaluate((t) => { window.FILM.renderAt(t); return window.QAC || []; }, t);
+        for (const { who, gap } of q) worst[who] = Math.max(worst[who] || 0, gap);
+      }
+      const ks = Object.keys(worst); if (!ks.length) continue;
+      console.log(`${s.t0.toFixed(1).padStart(6)}  ${s.name}\n        ` + ks.map((k) => `${k} ${(worst[k] * 1000).toFixed(1)}mm${worst[k] > 0.006 ? ' <<<' : ''}`).join('  '));
+    }
   } else if (mode === 'cut') {
     // VERT=1 W=1080 H=1920 node render.mjs cut <segments.json> <out.mp4> [stills]
     // segments: [{from, to, shift, zoom}], film times. Frames are from + i/24; one file for all segments.

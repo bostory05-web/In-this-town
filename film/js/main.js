@@ -12,7 +12,8 @@ const W = +(params.get('w') || 1280), H = +(params.get('h') || 720);
 
 async function loadFonts() {
   const fonts = [['Hand', 'fonts/hand.woff2', {}], ['Fell', 'fonts/fell-italic.woff2', { style: 'italic' }], ['Fell', 'fonts/fell-italic.woff2', {}], ['FellSC', 'fonts/fell-sc.woff2', {}],
-    ['Elite', 'fonts/elite.woff2', {}], ['Anton', 'fonts/anton.woff2', {}], ['Aurore', 'fonts/aurore.woff2', {}], ['Apple', 'fonts/apple.woff2', {}]];
+    ['Elite', 'fonts/elite.woff2', {}], ['Anton', 'fonts/anton.woff2', {}], ['Aurore', 'fonts/aurore.woff2', {}], ['Apple', 'fonts/apple.woff2', {}],
+    ['Pirata', 'fonts/pirata.woff2', {}], ['Caveat', 'fonts/caveat700.woff2', {}]];
   await Promise.all(fonts.map(async ([name, url, desc]) => { const f = new FontFace(name, `url(${url})`, desc); await f.load(); document.fonts.add(f); }));
 }
 
@@ -31,6 +32,7 @@ async function init() {
   const world = EPMOD.buildWorld ? await EPMOD.buildWorld() : {
     harbor: buildHarbor(), storm: buildStorm(), under: buildUnderwater(), fog: buildFogNight(), interior: buildInterior(),
   };
+  window.__WORLD = world; // for debugging tools
   const NEAR = EPMOD.NEAR || { interior: 0.03, harbor: 0.15, storm: 0.15, under: 0.2, fog: 0.15 };
   // Vertical mode (Shorts): the canvas is a window into a virtual 16:9 frame. `zoom` is the share of the
   // 16:9 width the window shows, `shift` moves it sideways (fraction of that width). No bars, no titles.

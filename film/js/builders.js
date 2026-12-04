@@ -199,7 +199,7 @@ export function buildShip({ torn = true, seed = 3, lanterns = true, lanternLight
   jibGeo.setAttribute('uv', new THREE.Float32BufferAttribute([1, 1, 0, 1, 0.5, 0], 2)); jibGeo.computeVertexNormals();
   ship.add(shadowed(new THREE.Mesh(jibGeo, std({ map: sailTexture(seed + 50, torn), alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.95 }))));
   const rigGeo = new THREE.BufferGeometry().setFromPoints(rig);
-  ship.add(new THREE.LineSegments(rigGeo, new THREE.LineBasicMaterial({ color: 0x140f0a })));
+  ship.add(new THREE.LineSegments(rigGeo, new THREE.LineBasicMaterial({ color: 0x140f0a, transparent: true, opacity: 0.55, depthWrite: false })));
 
   // flag
   const flagGeo = new THREE.PlaneGeometry(3.2, 2, 10, 5); flagGeo.translate(1.6, 0, 0);

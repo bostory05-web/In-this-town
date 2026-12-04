@@ -398,34 +398,41 @@ export function buildPerson(o = {}) {
       });
     },
     lookEyes(x = 0, y = 0) { eyes.forEach((b) => b.rotation.set(-y * 0.45, x * 0.55, 0)); },
-    // Two-bone IK: bend shoulder (forward/out) and elbow so a point of hand i (0 = left, 1 = right)
-    // lands exactly on `target` (world). point: 'hold' (fist centre), 'palm' (palm surface) or a
-    // Vector3 in wrist space. Call after pose(). Returns the remaining gap in metres.
-    reach(i, target, { point = 'hold', iters = 18 } = {}) {
-      const sho = arms[i], elb = elbows[i], wri = wrists[i];
+    // Two-bone IK, analytic: the elbow angle is found so the hand point sits exactly as far from the
+    // shoulder as the target (bisection — distance falls monotonically as the elbow bends), then the
+    // whole arm is turned onto the target with a quaternion, twisted about the shoulder→target line so
+    // the elbow points down and out (pole). point: 'hold' (fist centre), 'palm' or a Vector3 in wrist
+    // space. Call after pose(). Returns the remaining gap in metres (0 unless out of reach).
+    reach(i, target, { point = 'hold', pole } = {}) {
+      const sho = arms[i], elb = elbows[i], wri = wrists[i], par = sho.parent;
       const local = point === 'hold' ? sho.userData.hold.position : point === 'palm' ? PALM : point;
       root.updateWorldMatrix(true, true);
-      const out = new THREE.Vector3(), tmp = new THREE.Vector3();
-      const end = (o) => { sho.updateMatrixWorld(true); return wri.localToWorld(o.copy(local)); };
-      const lim = [[-3.2, 1.3], i ? [-0.25, 1.9] : [-1.9, 0.25], [-2.7, -0.02]];
-      const get = () => [sho.rotation.x, sho.rotation.z, elb.rotation.x];
-      const set = (q) => { sho.rotation.x = THREE.MathUtils.clamp(q[0], ...lim[0]); sho.rotation.z = THREE.MathUtils.clamp(q[1], ...lim[1]); elb.rotation.x = THREE.MathUtils.clamp(q[2], ...lim[2]); };
-      let err = 1e9;
-      for (let it = 0; it < iters; it++) {
-        const q = get(), e0 = end(out).clone(), e = tmp.copy(target).sub(e0); err = e.length();
-        if (err < 2e-4) break;
-        const J = [];
-        for (let k = 0; k < 3; k++) { const qq = q.slice(); qq[k] += 1e-3; set(qq); J.push(end(out).clone().sub(e0).divideScalar(1e-3)); set(q); }
-        // damped least squares: (JᵀJ + λI) dq = Jᵀe
-        const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], g = [0, 0, 0], lam = 2e-3;
-        for (let r = 0; r < 3; r++) { g[r] = J[r].dot(e); for (let c = 0; c < 3; c++) A[r][c] = J[r].dot(J[c]) + (r === c ? lam : 0); }
-        const M = new THREE.Matrix3().set(...A[0], ...A[1], ...A[2]).invert();
-        const dq = new THREE.Vector3(...g).applyMatrix3(M);
-        const step = Math.min(1, 0.6 / Math.max(1e-6, dq.length()));
-        set([q[0] + dq.x * step, q[1] + dq.y * step, q[2] + dq.z * step]);
-      }
+      const inv = new THREE.Matrix4().copy(par.matrixWorld).invert();
+      const T = target.clone().applyMatrix4(inv).sub(sho.position); // target from the shoulder, parent space
+      const handAt = (e) => { // hand point from the shoulder, parent space, with the shoulder unrotated
+        sho.quaternion.identity(); elb.rotation.x = e; sho.updateMatrixWorld(true);
+        return wri.localToWorld(new THREE.Vector3().copy(local)).applyMatrix4(inv).sub(sho.position);
+      };
+      const d = T.length();
+      let lo = -2.7, hi = -0.02; // lo: most bent (short), hi: straight (long)
+      if (handAt(hi).length() <= d) lo = hi;
+      else if (handAt(lo).length() >= d) hi = lo;
+      else for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (handAt(m).length() > d) hi = m; else lo = m; }
+      const e = (lo + hi) / 2;
+      const h = handAt(e), elbowP = elb.position.clone().applyQuaternion(sho.quaternion); // (shoulder unrotated)
+      // forearm-plane pole: elbow down, a little out to this arm's side and back
+      const side = Math.sign(sho.position.x) || (i ? 1 : -1);
+      const P0 = pole ? pole.clone() : new THREE.Vector3(side * 0.55, -1, -0.45);
+      const q1 = new THREE.Quaternion().setFromUnitVectors(h.clone().normalize(), T.clone().normalize());
+      const tn = T.clone().normalize();
+      const proj = (v) => v.clone().sub(tn.clone().multiplyScalar(v.dot(tn)));
+      const eNow = proj(elbowP.clone().applyQuaternion(q1)), want = proj(P0);
+      let tw = 0;
+      if (eNow.lengthSq() > 1e-10 && want.lengthSq() > 1e-10) { eNow.normalize(); want.normalize(); tw = Math.atan2(tn.dot(eNow.clone().cross(want)), eNow.dot(want)); }
+      sho.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(tn, tw).multiply(q1));
+      elb.rotation.x = e;
       sho.updateMatrixWorld(true);
-      return end(out).distanceTo(target);
+      return wri.localToWorld(new THREE.Vector3().copy(local)).distanceTo(target);
     },
     // world position of a hand point (for contact checks)
     handPoint(i, point = 'hold') { root.updateWorldMatrix(true, true); const l = point === 'hold' ? arms[i].userData.hold.position : point === 'palm' ? PALM : point; return wrists[i].localToWorld(new THREE.Vector3().copy(l)); },
