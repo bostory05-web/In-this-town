@@ -27,7 +27,7 @@ for L in lines:
     else: print('(dry run: no take yet for', L['id'], ')'); L['dur'] = round(L['dur'] * 0.8, 2)
 
 # ---- line start adjustments (film time) where a new take is longer than its slot
-SHIFT = {'c1d': -0.65, 'c1e': -1.6}  # "This is your story." moves onto the captain shot (the title card is gone)
+SHIFT = {'c1d': -0.65, 'c1e': -1.6, 'c5d': 0.75}  # "This is your story." moves onto the captain shot (the title card is gone)
 for L in lines: L['at'] = round(L['at'] + SHIFT.get(L['id'], 0.0), 3)
 for a, b in zip(lines, lines[1:]):
     if a['at'] + a['dur'] + 0.12 > b['at']:
@@ -37,11 +37,12 @@ for a, b in zip(lines, lines[1:]):
 START, END = 1.55, 322.6           # trim the silent head of the aurora shot; end card held ~7 s
 REMOVE = [(26.55, 32.99)]          # the FROZEN title card
 # moments that are pure action/music: never trimmed
-PROTECT = [(140.3, 147.55), (163.5, 167.62), (218.15, 225.7), (225.7, 231.5), (235.5, 262.86), (265.13, 272.0), (291.22, 296.53)]
+PROTECT = [(140.3, 147.5), (163.5, 167.62), (218.15, 225.7), (225.7, 231.5), (235.5, 262.86), (265.13, 272.0), (291.22, 296.53)]
 # the pause wanted after a line (default 0.45 s); longer where the beat needs to land
 HOLD = {'c1d': 0.45, 'c1e': 0.6, 'x_morrow1': 0.7, 'c2g': 1.0, 'c3d': 0.9, 'x_ezra2': 0.6, 'c4d': 0.5, 'c5c': 0.7,
-        'x_log': 0.6, 'c5d': 0.9, 'c5f': 0.5, 'c5g': 0.25, 'x_ghost': 0.5, 'c6g': 1.2, 'c7a': 0.7, 'c7b': 0.8, 'c7e': 1.0, 'c7f': 1.0}
+        'x_log': 0.6, 'c5d': 0.9, 'c5f': 0.5, 'c5g': 0.25, 'x_ghost': 0.5, 'c6g': 2.4, 'c7a': 0.7, 'c7b': 0.8, 'c7e': 1.0, 'c7f': 1.0}
 MIN_SHOT = 1.2
+MINS = {167.62: 2.4, 83.43: 2.0}  # shots that need longer (lantern in the doorway; "But somebody did")
 
 def inside(t, iv): return any(a <= t <= b for a, b in iv)
 cuts = list(REMOVE)
@@ -50,15 +51,15 @@ for a, b in zip(lines, lines[1:]):
     e, s = a['at'] + a['dur'], b['at']
     gap, want = s - e, HOLD.get(a['id'], 0.45)
     if gap <= want + 0.15: continue
-    bs = [x for x in bounds if e + 0.2 < x < s - 0.15 and not inside(x, PROTECT) and not any(c0 <= x <= c1 for c0, c1 in REMOVE)]
+    bs = [x for x in bounds if e + 0.2 < x <= s + 0.011 and not inside(x, PROTECT) and not any(c0 <= x <= c1 for c0, c1 in REMOVE)]
     if not bs: continue
     x = bs[-1]                                   # cut at the last shot change before the next line
     i = bounds.index(x); prev0 = bounds[i - 1] if i else 0.0; nxt1 = SHOTS[i][1]
     excess = gap - want
-    tail = min(excess, x - max(e + min(want, 0.35), prev0 + MIN_SHOT))      # keep a little after the line, and a min shot
-    head = min(excess - max(tail, 0), s - 0.25 - x, nxt1 - x - MIN_SHOT)  # keep a beat of the new shot before the line
+    tail = min(excess, x - max(e + min(want, 0.35), prev0 + MINS.get(prev0, MIN_SHOT)))      # keep a little after the line, and a min shot
+    head = min(excess - max(tail, 0), s - 0.25 - x, nxt1 - x - MINS.get(x, MIN_SHOT))  # keep a beat of the new shot before the line
     tail, head = max(tail, 0), max(head, 0)
-    if tail + head > 0.08: cuts.append((q(x - tail), q(x + head)))
+    if tail + head > 0.08: cuts.append((qc(x - tail), qf(x + head)))  # round so the kept side never loses a frame
 cuts = sorted(cuts)
 keep, t = [], START
 for c0, c1 in cuts:
@@ -69,7 +70,7 @@ keep.append([qf(t), qc(END)])
 keep = [k for k in keep if k[1] - k[0] > 0.02]
 
 # ---- cold open: the helmsman turns his head; the captain says "Welcome aboard." Then the story.
-TEASER = [[qf(267.0), qc(269.9)], [qf(219.94), qc(222.15)]]
+TEASER = [[qf(267.0), qc(269.9)], [qf(219.94), qc(221.6)]]
 segs = [{'from': a, 'to': b, 'teaser': True} for a, b in TEASER] + [{'from': a, 'to': b} for a, b in keep]
 o = 0.0
 for s in segs:
@@ -102,7 +103,7 @@ for L in lines:
     x, sr = sf.read(os.path.join(VD, L['id'] + '.wav'))
     if x.ndim > 1: x = x.mean(1)
     hop = sr // 24; n = len(x) // hop + 2
-    r = np.array([np.sqrt(np.mean(x[max(0, i * hop - hop // 2):i * hop + hop] ** 2) + 1e-12) for i in range(n)])
+    r = np.array([np.sqrt(np.mean(x[max(0, i * hop - hop // 2):i * hop + hop] ** 2) + 1e-12) if i * hop - hop // 2 < len(x) else 1e-6 for i in range(n)])
     db = 20 * np.log10(r + 1e-9); top = np.percentile(db, 95)
     v = np.clip((db - (top - 30)) / 26, 0, 1) ** 0.8
     v = np.convolve(v, [0.25, 0.5, 0.25], 'same')
