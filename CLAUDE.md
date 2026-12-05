@@ -22,14 +22,27 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     get a short, soft tail only.
   - Reference clips are in `audio/voices/ref/` (re-make with `voicebank.py refs`); voice prints in `audio/voices/anchor/`.
 - If the viewer asks for a voice change, change it in `cast.json` (one place), never per line.
+- **Character voices must sound human, not robotic.** The viewer found old Donald (Ep6, `elder` actor) robotic.
+  Cause: every dialogue actor is a Chatterbox clone of a *Kokoro-made* reference clip, so it inherits TTS flatness
+  (worst on the older, slower `elder` voice), and Donald's ghost line also had an echo tail on top.
+  Before the next episode with an old man (or any new speaking role): rebuild that actor from a natural, human-sounding
+  reference (an openly licensed recording or a more natural TTS engine, not Kokoro), make 2-3 short auditions of the
+  same line, let the viewer pick, then lock the winner in `cast.json` and re-anchor it. Keep ghost lines dry or with a
+  barely-there tail.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 
 ## What the viewer likes
+- **Ep6 "Still Lit" is the viewer's favourite episode** (and the best viral bet): one simple, self-explaining mystery
+  image (the light is on, nobody is there), a real-legend basis, clues that build (table, clock, log), a twist ending.
+  Use it as the template for new episodes.
 - Fast pacing: cold open (a 4-5 s hook), no title card, trim dead air between lines.
-- Thumbnails: clean two-word style, heavy block letters (Anton), white + one red line, one big subject with a strong
-  emotion, simple background (`render/thumb_compose.py`). Shorts get vertical covers (`render/short_covers.py`).
+- Thumbnails: clean two-word style, heavy block letters (Anton), one big subject with a strong emotion, simple
+  background (`render/thumb_compose.py`). Ep6 (approved): a real in-scene frame, not a cut-out ("too AI"); the face
+  softly lit so it reads; bright yellow (#FFE600) big words top left in clear sky, plus one short white hook line
+  under them that explains the picture (STILL LIT / BUT NO ONE IS THERE). Check the hero's model for z-fighting
+  (hair vs hat) with a turnaround + nudge diff before rendering the thumbnail. Shorts get vertical covers (`render/short_covers.py`).
 - Deliver a `_send.mp4` under 400 MB alongside the master; give title, description (with chapters), hashtags and tags.
 
 ## Git
