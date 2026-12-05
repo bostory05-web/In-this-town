@@ -1,0 +1,33 @@
+# Lost Legends — animated story channel
+
+Episodes are rendered with three.js in headless Chromium (`render/render.mjs`), scored and mixed in Python (`audio/`).
+Per-episode code lives in `film/js/epN/`, `audio/epN_*.py`, `script/epN/`; builds go to `build/epN/` (git-ignored),
+deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are committed).
+
+## Voices — LOCKED (the viewer's #1 complaint was voices changing)
+- **Narrator:** always Kokoro `am_michael`, speed 0.9, with the narrator chain in `audio/voices/cast.json`. The viewer
+  rejected a "more natural" replacement narrator as boring; do not swap it.
+- **Dialogue:** only the fixed voice actors in `audio/voices/cast.json` (`captain`, `elder`, `sailor`, `young`, `mate`,
+  `lass`). They were picked to sound clearly different from each other and from the narrator.
+  - Cast every speaking character of a new episode to one actor in `characters` before generating anything.
+    A returning character keeps their actor. Two characters in one scene should not share an actor.
+  - Generate with `audio/voicebank.py say <narration.json> <dir>` (cbenv Python). Never give a line its own
+    exaggeration/cfg/temperature: in Chatterbox that changes the voice itself (Ep5's captain moved 5.7 semitones
+    between two lines). Emotion comes from the words and punctuation.
+  - `audio/voicebank.py report <narration.json> <dir>` must say ALL CONSISTENT before any mix or render.
+  - Voices are dry and close: no room reverb, no panning (the viewer disliked the "place" sound). A ghost line may
+    get a short, soft tail only.
+  - Reference clips are in `audio/voices/ref/` (re-make with `voicebank.py refs`); voice prints in `audio/voices/anchor/`.
+- If the viewer asks for a voice change, change it in `cast.json` (one place), never per line.
+
+## Characters — consistent
+- A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
+
+## What the viewer likes
+- Fast pacing: cold open (a 4-5 s hook), no title card, trim dead air between lines.
+- Thumbnails: clean two-word style, heavy block letters (Anton), white + one red line, one big subject with a strong
+  emotion, simple background (`render/thumb_compose.py`). Shorts get vertical covers (`render/short_covers.py`).
+- Deliver a `_send.mp4` under 400 MB alongside the master; give title, description (with chapters), hashtags and tags.
+
+## Git
+Develop on the session branch given in the task; commit with the attribution lines the session specifies.

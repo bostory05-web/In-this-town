@@ -1,0 +1,100 @@
+{
+ "about": "audition lines for the locked voice actors (audio/voicebank.py)",
+ "lines": [
+  {
+   "id": "captain_1",
+   "who": "captain",
+   "text": "Steady. Nobody moves until I give the word."
+  },
+  {
+   "id": "captain_2",
+   "who": "captain",
+   "text": "Get below deck, all of you. Now!"
+  },
+  {
+   "id": "captain_3",
+   "who": "captain",
+   "text": "I have seen this sea take better men than us."
+  },
+  {
+   "id": "captain_4",
+   "who": "captain",
+   "text": "Welcome aboard."
+  },
+  {
+   "id": "elder_1",
+   "who": "elder",
+   "text": "My grandfather told me about her. She sailed from London and never came home."
+  },
+  {
+   "id": "elder_2",
+   "who": "elder",
+   "text": "Don't touch them, kid. Just... don't."
+  },
+  {
+   "id": "elder_3",
+   "who": "elder",
+   "text": "Some stories are true. That's what scares me."
+  },
+  {
+   "id": "sailor_1",
+   "who": "sailor",
+   "text": "Captain, the ice is moving on the port side!"
+  },
+  {
+   "id": "sailor_2",
+   "who": "sailor",
+   "text": "Hold that rope! Don't you dare let go!"
+  },
+  {
+   "id": "sailor_3",
+   "who": "sailor",
+   "text": "Twenty years on this sea. Never seen lights like that."
+  },
+  {
+   "id": "young_1",
+   "who": "young",
+   "text": "Captain... there's a ship out there."
+  },
+  {
+   "id": "young_2",
+   "who": "young",
+   "text": "Run! The ice is breaking!"
+  },
+  {
+   "id": "young_3",
+   "who": "young",
+   "text": "Did you see that? It moved. I swear it moved."
+  },
+  {
+   "id": "mate_1",
+   "who": "mate",
+   "text": "Okay. We're leaving. Right now."
+  },
+  {
+   "id": "mate_2",
+   "who": "mate",
+   "text": "Octavius... London."
+  },
+  {
+   "id": "mate_3",
+   "who": "mate",
+   "text": "Lanterns low. Stay close to me, and nobody touches anything."
+  },
+  {
+   "id": "lass_1",
+   "who": "lass",
+   "text": "Wait, did you hear that? Something's down by the water."
+  },
+  {
+   "id": "lass_2",
+   "who": "lass",
+   "text": "Don't answer it. Whatever you do, don't answer."
+  },
+  {
+   "id": "lass_3",
+   "who": "lass",
+   "text": "Come on, we have to go back for them!"
+  }
+ ]
+}
