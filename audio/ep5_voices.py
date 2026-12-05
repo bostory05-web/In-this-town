@@ -24,9 +24,11 @@ conds = {}
 def cond(who):
     if who not in conds:
         ref = VOICE[who][0]
-        if ref is None: conds[who] = copy.deepcopy(m.conds)
-        else: m.prepare_conditionals(os.path.join(REF, ref + '.wav'), exaggeration=VOICE[who][1]); conds[who] = copy.deepcopy(m.conds)
-    m.conds = copy.deepcopy(conds[who])
+        if ref is None: conds[who] = m.conds
+        else:
+            with torch.inference_mode(): m.prepare_conditionals(os.path.join(REF, ref + '.wav'), exaggeration=VOICE[who][1])
+            conds[who] = m.conds
+    m.conds = copy.copy(conds[who])  # shallow: generate() swaps in a new t3 cond for another exaggeration, never edits in place
 norm = lambda s: re.sub(r'[^a-z0-9 ]', ' ', s.lower().replace('-', ' ')).split()
 NUM = {'1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
 def words(s): return ' '.join(NUM.get(w, w) for w in norm(s))
@@ -36,11 +38,12 @@ def score(path, text):
 only = set(sys.argv[1:]); log = {}
 for L in CFG['lines']:
     if only and L['id'] not in only: continue
+    if not only and os.path.exists(os.path.join(OUT, L['id'] + '.wav')): continue  # resume
     who = L.get('who'); ref, ex, cw = VOICE[who] if who in VOICE else VOICE[None]
     ex = LINE.get(L['id'], ex); best = None; t0 = time.time()
     for take in range(4):
         cond(who); torch.manual_seed(1000 + take * 17 + len(L['text']))
-        w = m.generate(L['text'], exaggeration=ex, cfg_weight=cw, temperature=0.75).squeeze(0).numpy()
+        with torch.inference_mode(): w = m.generate(L['text'], exaggeration=ex, cfg_weight=cw, temperature=0.75).squeeze(0).cpu().numpy()
         y, _ = librosa.effects.trim(w, top_db=42); y = np.concatenate([np.zeros(int(0.03 * SR)), y, np.zeros(int(0.08 * SR))])
         p = os.path.join(OUT, f"{L['id']}.take{take}.wav"); sf.write(p, y, SR)
         e, hyp = score(p, L['text'])
