@@ -725,12 +725,32 @@ export function overlay(t) {
 void PI; void STAIR_TOP; void YARD; void LROOM; void setDrown;
 
 // ------------------------------------------------------------------ thumbnail layers (film/thumb6.html)
+export const TH = { bx: 10, bz: 20, ang: 2.2, moon: [0.7, 0.4, 0.75], turn: -0.85, head: -0.55, pitch: -0.3, ex: 0.95, ey: 0.5, cs: -1.1, cf: -0.5, cu: -0.12, wH: 1.15, fov: 52 };
 export function thumbShot(W, cam, v = 'plate') {
   const t = 200;
   if (v === 'plate') { // the tower at night from the sea, lamp blazing, one beam across the sky
     const S = rock(W, t, A.night, { lamp: 1, ang: 2.75, halo: 9 }); S.__cam = cam;
     camLook(cam, V(-52, 6, 62), V(TOWER.x + 18, 24, TOWER.z), 40); follow(S, cam);
     return { ...G.night, grain: 0, sat: 1.25, contrast: 1.15, exposure: 1.9, bloom: 0.9, thresh: 0.6, vignette: 0.2, set: 'rock' };
+  }
+  if (v === 'see') { // one real frame: you on the Kittiwake at night, shocked, staring up at the lit tower (the keepers at the lamp)
+    const P = TH, bt = { x: OFF.x + P.bx, z: OFF.z + P.bz, h: PI * 0.95, amp: 0.3, sail: false };
+    const S = rock(W, t, { ...A.night, sunDir: P.moon }, { lamp: 1, ang: P.ang, halo: 3.5, boat: bt }); S.__cam = cam;
+    keepersAtLamp(S, t);
+    const y = S.people.you, at = DL(S, 1.5, 1.2), tw = V(TOWER.x, GF + 1.4, TOWER.z);
+    const yawT = Math.atan2(tw.x - at.x, tw.z - at.z);
+    place(y, at.x, at.y, at.z, yawT + P.turn);
+    y.pose({ expr: 'scared', brow: 1, browIn: 0.9, lid: -0.55, open: 0.7, smile: -0.6, pitch: P.pitch, yaw: P.head, tilt: 0.0,
+      armL: [-0.1, 0.1], armR: [-0.1, 0.1], elbowL: 0.3, elbowR: 0.3, curl: 0.6 });
+    y.lookEyes(P.ex, P.ey); y.group.updateMatrixWorld(true);
+    const hd = headOf(y), f = V(Math.sin(yawT), 0, Math.cos(yawT)), side = V(f.z, 0, -f.x);
+    const cp = hd.clone().addScaledVector(side, P.cs).addScaledVector(f, P.cf).add(V(0, P.cu, 0));
+    const dH = hd.clone().sub(cp).normalize(), dL = tw.clone().sub(cp).normalize();
+    camLook(cam, cp, cp.clone().add(dH.multiplyScalar(P.wH).add(dL).normalize()), P.fov);
+    S.key.intensity = 0.6; S.key.color.setRGB(0.55, 0.7, 1.0); S.key.position.copy(hd.clone().add(V(0, 4, 0)).addScaledVector(side, P.cs * 4).addScaledVector(f, -3)); S.key.target.position.copy(hd);
+    S.warm.position.copy(hd.clone().addScaledVector(f, 1.0).add(V(0, 0.6, 0))); S.warm.intensity = 0.7;
+    follow(S, cam);
+    return { ...G.night, focus: cp.distanceTo(hd), grain: 0.02, vignette: 0.45, sat: 1.05, contrast: 1.12, exposure: 1.35, bloom: 0.55, thresh: 0.7, set: 'rock' };
   }
   const S = rock(W, t, A.night, { lamp: 1, near: true }); S.__cam = cam;
   if (v === 'faceDonald') { // the drowned keeper, staring right at you, eyes pale and lit

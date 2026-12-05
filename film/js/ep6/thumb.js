@@ -48,6 +48,7 @@ function shot(v) {
 let cache = {};
 const get = (v) => cache[v] || (cache[v] = shot(v));
 const VARIANTS = {
+  rawSee() { ctx.drawImage(get('see').img, 0, 0); },
   rawPlate() { ctx.drawImage(get('plate').img, 0, 0); },
   rawDonald() { ctx.drawImage(get('faceDonald').img, 0, 0); },
   rawYou() { ctx.drawImage(get('faceYou').img, 0, 0); },
@@ -77,6 +78,12 @@ function shade(x0, x1, a = 0.6, col = '0,4,12') { // darken one side so the word
   ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H);
 }
 Object.assign(VARIANTS, {
+  see() { // main (v2): one real frame, no cut-out: you, shocked, staring up at the tower; two clean words
+    ctx.drawImage(get('see').img, 0, 0);
+    shade(0, 900, 0.45);
+    block('STILL', 70, 250, { size: 230, align: 'left', fill: '#ffffff' });
+    block('LIT', 70, 470, { size: 230, align: 'left', fill: '#ff2a2a' });
+  },
   lit() { // main: "STILL / LIT": the drowned keeper staring at you; the tower blazing behind
     ctx.drawImage(get('plate').img, 0, 0);
     shade(1920, 700, 0.75);

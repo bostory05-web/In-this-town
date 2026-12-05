@@ -6,10 +6,10 @@
 Why it works: it's the same "what if YOU…" formula as Ep4 and Ep5. It sets up one impossible image (the light keeps coming on, but nobody is there) without giving away the twist (the three keepers at the lamp, and "Light kept." written in your handwriting). It is 62 characters, so it isn't cut off on phones.
 
 Other titles (ranked):
-1. What If You Found a Lighthouse Still Lit… With No One Inside?   ← main (pair with "STILL / LIT")
+1. What If You Found a Lighthouse Still Lit… With No One Inside?   ← main
 2. The Keepers Vanished. The Light Kept Coming On.
 3. Three Keepers Vanished… But Someone Still Lights the Lamp
-4. Never Climb the Stairs of a Lighthouse With No Keepers   ← short and scary; pair with "NOBODY / INSIDE"
+4. Never Climb the Stairs of a Lighthouse With No Keepers   ← short and scary
 5. Who Has Been Lighting the Lighthouse for 11 Days?
 
 ## Description (copy everything in the box)
@@ -56,9 +56,7 @@ Joseph never went back to Skerra Rock. But somebody still writes in the log ever
 Would you have climbed the stairs? 👇
 
 ## Thumbnail
-**Main: `Lost_Legends_Episode_006_thumbnail_still_lit.jpg`**: the same clean two-word style as Ep5 (FROZEN / 200 YEARS). One subject: old Donald, the drowned keeper, staring straight at you with pale glowing eyes. His lighthouse is behind him with its beam across the sky. Two words: **STILL** (white) and **LIT** (red).
-Test & Compare: `Lost_Legends_Episode_006_thumbnail_nobody_inside.jpg` shows your terrified face lit by a lantern, with **NOBODY** (white) and **INSIDE** (red).
-Run both in YouTube Studio → Test & Compare.
+**`Lost_Legends_Episode_006_thumbnail.jpg`**: one real frame from the film's world (no cut-out, no glow outline). You're on the Kittiwake at night, mouth open, staring up at the lighthouse as its beam crosses the sky. The light is dim and natural. Two clean words: **STILL** (white) and **LIT** (red).
 
 ## Voices (locked)
 Narrator: the channel narrator, the same as in every episode. Dialogue: Captain Reid (the captain voice), Joseph (the sailor voice) and old Donald (the elder voice), from the locked cast. The voice check passed: ALL CONSISTENT.
