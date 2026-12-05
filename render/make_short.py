@@ -13,7 +13,7 @@ SR = 48000
 segs_path, video_in, out = sys.argv[1:4]
 hook = sys.argv[4] if len(sys.argv) > 4 else ''
 segs = json.load(open(segs_path))
-cfg = json.load(open(os.path.join(ROOT, 'script', *SUB, 'narration.json')))
+cfg = json.load(open(os.environ.get('NARR_JSON') or os.path.join(ROOT, 'script', *SUB, 'narration.json')))
 work = os.path.join(BUILD, 'short'); os.makedirs(work, exist_ok=True)
 
 # ---- timeline: film time -> short time (segment lengths are whole frames, as rendered)
@@ -28,7 +28,7 @@ def to_short(ft):
     return None
 
 # ---- audio: contiguous runs of segments, joined with short equal-power crossfades at the cuts
-song, sr = sf.read(os.path.join(BUILD, 'soundtrack.wav')); assert sr == SR
+song, sr = sf.read(os.environ.get('SOUNDTRACK') or os.path.join(BUILD, 'soundtrack.wav')); assert sr == SR
 runs = []
 for a, b, o in tl:
     if runs and abs(runs[-1][1] - a) < 1e-6: runs[-1][1] = b
@@ -55,7 +55,7 @@ def syl(w):
     return max(1, n) + 0.35
 words = []
 for L in cfg['lines']:
-    f = os.path.join(BUILD, 'narration', L['id'] + '.trim.wav')
+    f = os.path.join(os.environ['NARR_DIR'], L['id'] + '.wav') if os.environ.get('NARR_DIR') else os.path.join(BUILD, 'narration', L['id'] + '.trim.wav')
     x, r = sf.read(f)
     if x.ndim > 1: x = x.mean(1)
     hop = int(0.01 * r); env = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2)) for i in range(0, len(x) - hop, hop)])
