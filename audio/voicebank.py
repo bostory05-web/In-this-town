@@ -182,8 +182,12 @@ def say(cfg_path, out_dir, ids=None):
         os.replace(os.path.join(out_dir, f"{L['id']}.cand{best[0]}.wav"), dst)
         for f in os.listdir(out_dir):
             if f.startswith(L['id'] + '.cand'): os.remove(os.path.join(out_dir, f))
-        logp = os.path.join(out_dir, 'voicebank_log.json'); lg = json.load(open(logp)) if os.path.exists(logp) else {}
-        lg[L['id']] = {'who': who, 'kept': best[0], 'candidates': tried}; json.dump(lg, open(logp, 'w'), indent=1)
+        logp = os.path.join(out_dir, 'voicebank_log.json')
+        try: lg = json.load(open(logp))
+        except (OSError, ValueError): lg = {}
+        lg[L['id']] = {'who': who, 'kept': best[0], 'candidates': tried}
+        with open(logp + '.tmp', 'w') as fh: json.dump(lg, fh, indent=1)
+        os.replace(logp + '.tmp', logp)  # never leave a half-written log behind
         t = tried[best[0]]
         print(f"{L['id']:10s} {who:7s} kept #{best[0]} of {k}: sim {t['sim']:.3f} pitch {t['f0']:.0f} Hz wer {t['wer']:.2f} dur {t['dur']}s ({time.time() - t0:.0f}s)", flush=True)
 
