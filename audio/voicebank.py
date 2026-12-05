@@ -49,12 +49,24 @@ def embed(path):
     e = np.asarray(e).reshape(-1); return e / (np.linalg.norm(e) + 1e-9)
 
 
-def f0(path):
+def f0(path, home=None):
+    """median speaking pitch (Hz). pyin is fooled by short or shouted lines (few voiced frames, octave jumps: one
+    captain take read 140 Hz, another 75), so this takes yin over the loud frames only, searching around the
+    actor's own pitch when it is known"""
     import librosa
-    x = load16(path)
-    f, v, _ = librosa.pyin(x, fmin=60, fmax=450, sr=16000, frame_length=1024)
-    f = f[v & np.isfinite(f)]
-    return float(np.median(f)) if len(f) > 10 else float('nan')
+    x = load16(path); lo, hi = (home * 0.55, home * 1.9) if home else (60, 400)
+    y = librosa.yin(x, fmin=lo, fmax=hi, sr=16000, frame_length=2048, hop_length=256)
+    rms = librosa.feature.rms(y=x, frame_length=2048, hop_length=256)[0]
+    n = min(len(y), len(rms)); y = y[:n][rms[:n] > rms.max() * 0.25]
+    return float(np.median(y)) if len(y) >= 10 else float('nan')
+
+
+_HOME = {}
+def home_pitch(who):
+    """the actor's own speaking pitch: the locked f0_hz, else that of the reference clip"""
+    if CAST['actors'][who].get('f0_hz'): return CAST['actors'][who]['f0_hz']
+    if who not in _HOME: _HOME[who] = f0(os.path.join(VD, 'ref', who + '.wav'))
+    return _HOME[who]
 
 
 def st(a, b): return 12 * np.log2(a / b)
@@ -98,17 +110,20 @@ def report(cfg_path, d, verbose=True):
         if os.path.exists(p): rows.setdefault(actor(L['who']), []).append((L['id'], p))
     out = {}
     for who, takes in rows.items():
-        E = np.array([embed(p) for _, p in takes]); F = [f0(p) for _, p in takes]
+        E = np.array([embed(p) for _, p in takes]); F = [f0(p, home_pitch(who)) for _, p in takes]
         A = anchor(who); sim_a = E @ A
-        pair = (E @ E.T)[np.triu_indices(len(E), 1)] if len(E) > 1 else np.array([1.0])
+        # take against take: only lines long enough for a steady voice print (a 1 s "Welcome aboard." is too short to
+        # compare with another single take; it is held to the actor's print instead)
+        short = np.array([sf.info(p).duration < D['short_line_s'] for _, p in takes])
+        El = E[~short]; pair = (El @ El.T)[np.triu_indices(len(El), 1)] if len(El) > 1 else np.array([1.0])
         fs = [x for x in F if np.isfinite(x)]
         spread = st(max(fs), min(fs)) if len(fs) > 1 else 0.0
         lock_f0 = CAST['actors'][who].get('f0_hz')
         dev = max(abs(st(x, lock_f0)) for x in fs) if lock_f0 and fs else None
         has_anchor = os.path.exists(os.path.join(VD, 'anchor', who + '.npy'))
-        thr = np.array([D['short_min_similarity'] if sf.info(p).duration < D['short_line_s'] else D['min_similarity'] for _, p in takes])
-        fail = (len(E) > 1 and (E @ E.T)[np.triu_indices(len(E), 1)].min() < min(thr)) or spread > 2 * D['max_f0_dev_semitones'] or \
-            (has_anchor and (sim_a < thr).any()) or (dev is not None and dev > D['max_f0_dev_semitones'])
+        thr = np.where(short, D['short_min_similarity'], D['min_similarity'])
+        fail = pair.min() < D['pair_min_similarity'] or spread > 2 * D['max_f0_dev_semitones'] or (sim_a < thr).any() or \
+            (dev is not None and dev > D['max_f0_dev_semitones'])
         ok &= not fail
         out[who] = {'lines': [t for t, _ in takes], 'pair_min': round(float(pair.min()), 3), 'pair_mean': round(float(pair.mean()), 3),
                     'to_print_min': round(float(sim_a.min()), 3), 'f0': [round(x, 1) for x in F], 'f0_spread_st': round(float(spread), 2),
@@ -147,7 +162,7 @@ def say(cfg_path, out_dir, ids=None):
             y, _ = librosa.effects.trim(w, top_db=42); y = np.concatenate([np.zeros(int(0.03 * SR)), y, np.zeros(int(0.08 * SR))])
             p = os.path.join(out_dir, f"{L['id']}.cand{k}.wav"); sf.write(p, y, SR)
             seg, _ = asr.transcribe(p, beam_size=5, language='en'); hyp = ' '.join(s.text for s in seg)
-            wer = jiwer.wer(norm(L['text']), norm(hyp) or 'x'); sim = float(embed(p) @ A); fz = f0(p)
+            wer = jiwer.wer(norm(L['text']), norm(hyp) or 'x'); sim = float(embed(p) @ A); fz = f0(p, home_pitch(who))
             dev = abs(st(fz, lock_f0)) if lock_f0 and np.isfinite(fz) else 0.0
             thr = D['short_min_similarity'] if len(y) / SR < D['short_line_s'] else D['min_similarity']
             good = wer <= D['max_wer'] and sim >= thr and dev <= D['max_f0_dev_semitones']
@@ -175,7 +190,7 @@ def lock(cfg_path, d, whos=None):
     for who, ps in by.items():
         E = np.array([embed(p) for p in ps]); a = E.mean(0); a /= np.linalg.norm(a)
         np.save(os.path.join(VD, 'anchor', who + '.npy'), a)
-        fs = [x for x in (f0(p) for p in ps) if np.isfinite(x)]
+        fs = [x for x in (f0(p, home_pitch(who)) for p in ps) if np.isfinite(x)]
         CAST['actors'][who]['f0_hz'] = round(float(np.median(fs)), 1)
         print(f'locked {who}: {len(ps)} takes, pitch {CAST["actors"][who]["f0_hz"]} Hz')
     json.dump(CAST, open(os.path.join(VD, 'cast.json'), 'w'), indent=1, ensure_ascii=False)

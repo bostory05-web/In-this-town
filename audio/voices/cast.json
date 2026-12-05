@@ -7,7 +7,7 @@
  },
  "dialogue": {
   "engine": "chatterbox", "temperature": 0.65, "candidates": 6, "max_candidates": 12,
-  "min_similarity": 0.86, "max_f0_dev_semitones": 1.0, "max_wer": 0.1, "short_line_s": 1.6, "short_min_similarity": 0.8,
+  "min_similarity": 0.86, "max_f0_dev_semitones": 2.0, "max_wer": 0.1, "short_line_s": 1.6, "short_min_similarity": 0.8, "pair_min_similarity": 0.84,
   "fx": "highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-1.0,equalizer=f=3200:t=q:w=1.5:g=1.0,deesser=i=0.3,acompressor=threshold=-21dB:ratio=2.2:attack=12:release=200:makeup=1.3",
   "level_dbfs_rms": -20.0,
   "room": "none: dialogue is dry and close; only a ghost line may get a short, soft tail"

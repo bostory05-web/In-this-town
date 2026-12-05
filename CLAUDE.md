@@ -15,6 +15,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     exaggeration/cfg/temperature: in Chatterbox that changes the voice itself (Ep5's captain moved 5.7 semitones
     between two lines). Emotion comes from the words and punctuation.
   - `audio/voicebank.py report <narration.json> <dir>` must say ALL CONSISTENT before any mix or render.
+  - Keep the speaking cast small (Ep5 had 5 speakers with 1-2 lines each, which read as "the voice keeps changing"):
+    at most 3 speaking characters per episode, each with 2+ lines, and the speaker on screen with lip movement
+    (or named by the narrator) when they talk.
   - Voices are dry and close: no room reverb, no panning (the viewer disliked the "place" sound). A ghost line may
     get a short, soft tail only.
   - Reference clips are in `audio/voices/ref/` (re-make with `voicebank.py refs`); voice prints in `audio/voices/anchor/`.
