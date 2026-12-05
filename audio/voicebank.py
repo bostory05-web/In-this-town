@@ -144,7 +144,7 @@ def say(cfg_path, out_dir, ids=None):
     m = ChatterboxTTS.from_pretrained(device='cpu'); SR = m.sr
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
     NUM = {'1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
-    norm = lambda s: ' '.join(NUM.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', s.lower().replace('-', ' ')).split())
+    norm = lambda s: ' '.join(NUM.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', re.sub(r"['’]", '', s.lower()).replace('-', ' ')).split())  # "Lantern's" = "Lanterns"
     conds = {}
     for L in lines_of(cfg_path, ids):
         dst = os.path.join(out_dir, L['id'] + '.wav')
