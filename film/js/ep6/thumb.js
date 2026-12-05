@@ -104,12 +104,12 @@ function shade(x0, x1, a = 0.6, col = '0,4,12') { // darken one side so the word
 Object.assign(VARIANTS, {
   see() { // main (v2): one real frame, no cut-out: you, shocked, staring up at the tower; two clean words
     ctx.drawImage(get('see').img, 0, 0);
-    // v3: the words sit in the open sky between the boy's face and the tower, right where his eyes lead,
-    // in bright yellow (the strongest contrast on a dark-blue night) with a heavy black edge
-    const g = ctx.createRadialGradient(960, 800, 40, 960, 800, 520); g.addColorStop(0, 'rgba(0,4,12,0.45)'); g.addColorStop(1, 'rgba(0,4,12,0)');
+    // v3: bright yellow words (the strongest contrast on a dark-blue night) with a heavy black edge, top left
+    // in the clear sky above the beam; the boy's face is lit warm below them
+    const g = ctx.createRadialGradient(330, 300, 40, 330, 300, 560); g.addColorStop(0, 'rgba(0,4,12,0.4)'); g.addColorStop(1, 'rgba(0,4,12,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    block('STILL', 960, 765, { size: 260, align: 'center', fill: '#ffe600' });
-    block('LIT', 960, 1015, { size: 260, align: 'center', fill: '#ffe600' });
+    block('STILL', 70, 260, { size: 250, align: 'left', fill: '#ffe600' });
+    block('LIT', 70, 500, { size: 250, align: 'left', fill: '#ffe600' });
   },
   lit() { // main: "STILL / LIT": the drowned keeper staring at you; the tower blazing behind
     ctx.drawImage(get('plate').img, 0, 0);

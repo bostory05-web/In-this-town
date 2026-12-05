@@ -725,7 +725,7 @@ export function overlay(t) {
 void PI; void STAIR_TOP; void YARD; void LROOM; void setDrown;
 
 // ------------------------------------------------------------------ thumbnail layers (film/thumb6.html)
-export const TH = { bx: 10, bz: 20, ang: 2.2, moon: [0.7, 0.4, 0.75], turn: -0.85, head: -0.55, pitch: -0.3, ex: 0.95, ey: 0.5, cs: -1.1, cf: -0.5, cu: -0.12, wH: 1.15, fov: 52, face: 0.32 };
+export const TH = { bx: 10, bz: 20, ang: 2.2, moon: [0.7, 0.4, 0.75], turn: -0.85, head: -0.55, pitch: -0.3, ex: 0.95, ey: 0.5, cs: -1.1, cf: -0.5, cu: -0.12, wH: 1.15, fov: 52, face: 1.6 };
 export function thumbShot(W, cam, v = 'plate') {
   const t = 200;
   if (v === 'plate') { // the tower at night from the sea, lamp blazing, one beam across the sky
@@ -757,7 +757,7 @@ export function thumbShot(W, cam, v = 'plate') {
     camLook(cam, cp, cp.clone().add(dH.multiplyScalar(P.wH).add(dL).normalize()), P.fov);
     S.key.intensity = 0.6; S.key.color.setRGB(0.55, 0.7, 1.0); S.key.position.copy(hd.clone().add(V(0, 4, 0)).addScaledVector(side, P.cs * 4).addScaledVector(f, -3)); S.key.target.position.copy(hd);
     // a soft warm light on the face (the boat's lantern, just off frame): enough to read the eyes, not bright
-    S.warm.position.copy(hd.clone().lerp(cp, 0.75).add(V(0, -0.25, 0)).addScaledVector(f, 0.5)); S.warm.intensity = P.face; S.warm.distance = 3;
+    S.warm.position.copy(hd.clone().lerp(cp, 0.6).add(V(0, -0.15, 0)).addScaledVector(f, 0.35)); S.warm.intensity = P.face; S.warm.distance = 3;
     // clean sky for the words: hide the Kittiwake's masts, yards and rigging in this one frame
     const deck = at.y + 2.0, bb = new THREE.Box3();
     S.boat.group.updateMatrixWorld(true);

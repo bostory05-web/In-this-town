@@ -56,7 +56,7 @@ Joseph never went back to Skerra Rock. But somebody still writes in the log ever
 Would you have climbed the stairs? 👇
 
 ## Thumbnail
-**`Lost_Legends_Episode_006_thumbnail.jpg`**: one real frame from the film's world (no cut-out, no glow outline). You're on the Kittiwake at night, mouth open, staring up at the lighthouse as its beam crosses the sky. A soft lantern glow lights your face. Two clean words in bright yellow with a black edge, **STILL LIT**, sit in the open sky between your face and the tower, right where your eyes lead. Yellow is the strongest contrast on the dark-blue night, so it reads even at phone size.
+**`Lost_Legends_Episode_006_thumbnail.jpg`**: one real frame from the film's world (no cut-out, no glow outline). You're on the Kittiwake at night, mouth open, staring up at the lighthouse as its beam crosses the sky. The boat's lantern lights your face warm. Two clean words in bright yellow with a black edge, **STILL LIT**, sit top left in the clear sky above the beam. Yellow is the strongest contrast on the dark-blue night, so it reads even at phone size.
 
 ## Voices (locked)
 Narrator: the channel narrator, the same as in every episode. Dialogue: Captain Reid (the captain voice), Joseph (the sailor voice) and old Donald (the elder voice), from the locked cast. The voice check passed: ALL CONSISTENT.
