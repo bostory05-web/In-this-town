@@ -83,6 +83,11 @@ const VARIANTS = {
   rawIce() { ctx.drawImage(get('plateIce').img, 0, 0); },
   rawFace() { ctx.drawImage(get('faceYou').img, 0, 0); },
   rawCabin() { ctx.drawImage(get('plateCabin').img, 0, 0); },
+  rawHelm() { ctx.drawImage(get('faceHelm').img, 0, 0); },
+  // layers for compositing outside the browser (transparent PNGs)
+  L_plate() { ctx.drawImage(get('plateIce').img, 0, 0); },
+  L_helm() { ctx.drawImage(get('faceHelm').cut, 0, 0); },
+  L_you() { ctx.drawImage(get('faceYou').cut, 0, 0); },
   frozen() { // main: "200 YEARS IN ICE?!" — you, terrified; the Octavius in the ice under the aurora, her helmsman circled
     ctx.drawImage(get('plateIce').img, 0, 0);
     ring(RING.x, RING.y, RING.rx, RING.ry);
@@ -99,5 +104,46 @@ const VARIANTS = {
     word('ALIVE?!', 1890, 400, { size: 230, align: 'right', fill: '#fff35a', fill2: '#ff9d1c', rot: -0.05 });
   },
 };
+// clean two-word style (the big explainer channels): plain heavy sans, white + one accent colour, no comic extras
+function block(s, x, y, { size = 240, fill = '#fff', align = 'left', glow = null, font = 'Anton', track = 4 } = {}) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.font = `${size}px "${font}"`; ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${track}px`;
+  ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  ctx.lineWidth = size * 0.07; ctx.strokeStyle = '#000'; ctx.strokeText(s, 0, 0);
+  ctx.shadowColor = 'transparent';
+  if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 60; ctx.fillStyle = fill; ctx.fillText(s, 0, 0); ctx.shadowBlur = 25; }
+  ctx.fillStyle = fill; ctx.fillText(s, 0, 0);
+  const w = ctx.measureText(s).width; ctx.restore(); return w;
+}
+// a cut-out with a soft coloured glow instead of a sticker outline
+function glowCut({ cut, mask }, { crop = [0, 0, W, H], x = 0, y = 0, s = 1, glow = 'rgba(120,220,255,0.9)', blur = 70 }) {
+  const [x0, y0, w0, h0] = crop, w = w0 * s, h = h0 * s;
+  ctx.save(); ctx.filter = `blur(${blur}px)`; ctx.globalAlpha = 0.95;
+  const tint = mk(), tx = tint.getContext('2d'); tx.drawImage(mask, x0, y0, w0, h0, x, y, w, h); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = glow; tx.fillRect(0, 0, W, H);
+  ctx.drawImage(tint, 0, 0); ctx.drawImage(tint, 0, 0); ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.drawImage(cut, x0, y0, w0, h0, x, y, w, h); ctx.restore();
+}
+function shade(x0, x1, a = 0.6, col = '0,4,12') { // darken one side so the words and the face pop
+  const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+  ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H);
+}
+Object.assign(VARIANTS, {
+  stare() { // "FROZEN / 200 YEARS": the frozen helmsman staring at you; his ship locked in the ice behind
+    ctx.drawImage(get('plateIce').img, 0, 0);
+    shade(0, 1100, 0.75);
+    const f = get('faceHelm'); glowCut(f, HELM);
+    block('FROZEN', 1880, 260, { size: 250, align: 'right', fill: '#ffffff', glow: 'rgba(140,220,255,0.7)' });
+    block('200 YEARS', 1880, 500, { size: 230, align: 'right', fill: '#ff2a2a', glow: 'rgba(255,0,0,0.55)' });
+  },
+  scream() { // alt (Test & Compare): you, terrified, red glow; the Octavius in the ice behind; "200 YEARS / FROZEN"
+    ctx.drawImage(get('plateIce').img, 0, 0);
+    shade(0, 1000, 0.7);
+    glowCut(get('faceYou'), { crop: [380, 0, 1160, 1080], x: -190, y: 90, s: 1.0, glow: 'rgba(255,30,30,0.95)', blur: 80 });
+    block('200 YEARS', 1880, 250, { size: 235, align: 'right', fill: '#ff2a2a', glow: 'rgba(255,0,0,0.5)' });
+    block('FROZEN', 1880, 480, { size: 235, align: 'right', fill: '#ffffff', glow: 'rgba(140,220,255,0.6)' });
+  },
+});
+const HELM ={ crop: [460, 0, 1000, 1080], x: -60, y: 40, s: 1.05 };
 const RING = { x: 1198, y: 535, rx: 95, ry: 120 };
 window.THUMB = { variants: Object.keys(VARIANTS), render(n) { ctx.clearRect(0, 0, W, H); VARIANTS[n](); return out.toDataURL('image/png'); }, ready: true };

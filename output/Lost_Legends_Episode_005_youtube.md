@@ -32,17 +32,17 @@ Would YOU have climbed aboard? Tell me in the comments 👇
 
 ⏱️ Chapters
 0:00 What if…
-0:33 The Northern Star
-0:57 The sky catches fire
-1:28 The walk across the ice
-1:46 Octavius, London
-2:13 The frozen crew
-2:39 The captain's cabin
-3:11 The last entry
-3:45 The lanterns
-3:51 The ice cracks
-4:34 Morning
-4:51 The pen
+0:25 The Northern Star
+0:42 The sky catches fire
+1:06 The walk across the ice
+1:21 Octavius, London
+1:41 The frozen crew
+2:02 The captain's cabin
+2:32 The last entry
+3:06 The lanterns
+3:16 The ice cracks
+3:53 Morning
+4:08 The pen
 
 This story is fiction, inspired by real legends of ghost ships found in the polar ice.
 
@@ -59,8 +59,8 @@ The pen was still cold the next morning. Sailors say the captain is still waitin
 Would you go? 👇
 
 ## Thumbnail
-Main: `Lost_Legends_Episode_005_thumbnail_frozen.jpg`: your terrified face (white sticker outline), the Octavius locked in the ice under the aurora, the frozen helmsman circled in red, "200 YEARS IN ICE?!".
-Test & Compare: `Lost_Legends_Episode_005_thumbnail_alive.jpg`: the frozen captain at his desk by lantern light, "HE'S STILL ALIVE?!".
+**Main (new): `Lost_Legends_Episode_005_thumbnail_v3_frozen_200_years.jpg`**: the clean two-word style of the big explainer channels. One subject: the frozen helmsman, frost-white, glaring straight at you with glowing ice-blue eyes; his ship locked in the ice behind him; just two words, **FROZEN** (white) and **200 YEARS** (red). It reads at phone size.
+Test & Compare: `Lost_Legends_Episode_005_thumbnail_frozen.jpg` (your terrified face, comic style, "200 YEARS IN ICE?!").
 Run both in YouTube Studio → Test & Compare; it picks the winner by watch time.
 
 ## Shorts

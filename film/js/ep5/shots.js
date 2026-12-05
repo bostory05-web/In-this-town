@@ -987,6 +987,23 @@ export function thumbShot(W, cam, v = 'plateIce') {
     S.key.intensity = 0.8; S.key.position.copy(SL(O, -26, 10, 10)); S.key.target.position.copy(headOf(h));
     return { ...G.night, focus: 22, aperture: 0, grain: 0, sat: 1.35, contrast: 1.12, exposure: 1.75, bloom: 0.8, set: 'ice' };
   }
+  if (v === 'faceHelm') { // the frozen helmsman, eyes wide open and glowing ice-blue, staring right at you (wheel hidden; cut out)
+    const S = ice(W, 300, A.night, { aur: 1.6, octLights: 1 }); frozenCrew(S);
+    const O = S.oct, h = S.people.helm;
+    if (O.wheel) O.wheel.visible = false;
+    h.pose({ expr: 'neutral', lid: -0.35, brow: -0.5, browIn: -0.85, open: 0.0, smile: -0.35, look: [0, 0.4], pitch: 0.2, armL: [-0.1, 0.1], armR: [-0.1, 0.1], curl: 1 });
+    h.lookEyes(0, 0.4); h.group.updateMatrixWorld(true);
+    for (const b of h.eyes) { // dead, frozen eyes: pale glowing irises, pin-prick pupils
+      const [, ir, pu] = b.children;
+      ir.material.color.set(0xbdf2ff); if (ir.material.emissive) { ir.material.emissive.set(0x4fc8ff); ir.material.emissiveIntensity = 2.6; }
+      pu.geometry = new THREE.SphereGeometry(0.0326, 40, 10, 0, PI * 2, 0, 0.12).rotateX(PI / 2);
+    }
+    const hd = headOf(h), f = fwdOf(h), l = V(f.z, 0, -f.x);
+    S.key.intensity = 2.6; S.key.position.copy(hd.clone().add(V(0, 2.5, 0)).addScaledVector(f, 2.2).addScaledVector(l, -5)); S.key.target.position.copy(hd);
+    S.hemi.intensity = 0.35;
+    const d = faceCam(cam, h, { dist: 1.3, side: 0.22, up: 0.06, fov: 30, aim: [0, -0.1, 0] }); follow(S, cam);
+    return { ...G.night, focus: d, aperture: 0, grain: 0, vignette: 0, sat: 1.15, contrast: 1.3, exposure: 1.1, bloom: 0.6, thresh: 0.85, set: 'ice', cut: h.group };
+  }
   if (v === 'plateCabin') { // the captain at his desk by candlelight, looking straight at you
     const C = cabin(W, 300, { moon: 1.0, candle: 0.35 }); const a = captain(C, 300, { pen: true, look: [0.3, 0.42], turn: 0 });
     C.lanterns[0].group.position.set(0.9, 1.3, 0.6); C.lanterns[0].set(0.8);
