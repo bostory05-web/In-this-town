@@ -273,6 +273,16 @@ export function buildPerson(o = {}) {
     mesh(new THREE.CylinderGeometry(0.29, 0.3, 0.014, 28), HT, hd, [0, 0.245, 0]);
     mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.11, 18), HT, hd, [0, 0.3, 0]);
     mesh(new THREE.CylinderGeometry(0.151, 0.151, 0.022, 18), plain(0x2a1810, 0.6), hd, [0, 0.262, 0]);
+  } else if (hat === 'peaked') { // a skipper's / keeper's peaked cap: flat crown, band, black visor at the front
+    const h = new THREE.Group(); h.position.set(0, 0.2, -0.005); h.rotation.x = -0.08; hd.add(h);
+    mesh(new THREE.CylinderGeometry(0.175, 0.156, 0.09, 40), HT, h, [0, 0.035, -0.01], [1, 1, 1.06]);
+    mesh(new THREE.CylinderGeometry(0.159, 0.159, 0.035, 40), plain(0x0e0e10, 0.5), h, [0, -0.012, 0], [1, 1, 1.06]);
+    mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.012, 32, 1, false, -Math.PI / 2, Math.PI), plain(0x0a0a0a, 0.3, { side: THREE.DoubleSide }), h, [0, -0.03, 0.09], [1, 1, 0.55], [0.22, 0, 0]);
+    if (o.badge) mesh(S(0.018, 10, 8), plain(0xc8a040, 0.3, { metalness: 0.8 }), h, [0, 0.01, 0.168], [1.3, 1, 0.5]);
+  } else if (hat === 'flat') { // a flat cloth cap with a short peak
+    const h = new THREE.Group(); h.position.set(0, 0.205, 0.0); h.rotation.x = 0.14; hd.add(h);
+    mesh(S(0.165, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), HT, h, [0, -0.01, -0.005], [1.02, 0.42, 1.12]);
+    mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.012, 28, 1, false, -Math.PI / 2, Math.PI), HT, h, [0, -0.012, 0.12], [1, 1, 0.48], [0.16, 0, 0]);
   }
 
   // ---- arms: shoulder -> elbow -> wrist -> fingers (thick, tapered, big hands)

@@ -32,7 +32,7 @@ async function init() {
   const world = EPMOD.buildWorld ? await EPMOD.buildWorld() : {
     harbor: buildHarbor(), storm: buildStorm(), under: buildUnderwater(), fog: buildFogNight(), interior: buildInterior(),
   };
-  window.__WORLD = world; // for debugging tools
+  window.__WORLD = world; window.__CAM = camera; // for debugging tools
   const NEAR = EPMOD.NEAR || { interior: 0.03, harbor: 0.15, storm: 0.15, under: 0.2, fog: 0.15 };
   // Vertical mode (Shorts): the canvas is a window into a virtual 16:9 frame. `zoom` is the share of the
   // 16:9 width the window shows, `shift` moves it sideways (fraction of that width). No bars, no titles.
