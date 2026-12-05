@@ -1,0 +1,56 @@
+{
+ "title": "Episode 006: Still Lit",
+ "voice": {"engine": "kokoro", "name": "am_michael", "speed": 0.9},
+ "dialogue_voice": {"engine": "voicebank", "cast": "audio/voices/cast.json"},
+ "tail": 8.0,
+ "speakers": "3, each with 2+ lines, on screen when they talk: Captain Reid (captain), Joseph the relief keeper (sailor), old Donald the keeper (elder)",
+ "lines": [
+  {"id": "c1a", "text": "What if you found a lighthouse... where the keepers had vanished?", "hold": 0.6},
+  {"id": "c1b", "text": "The door was shut. The table was set. Their dinner was still on the plates.", "hold": 0.6},
+  {"id": "c1c", "text": "And every single night since they disappeared... the light had still come on.", "hold": 0.8},
+  {"id": "c1d", "text": "This is your story.", "hold": 1.2},
+
+  {"id": "c2a", "text": "December, nineteen hundred. You're seventeen, the youngest hand on the Kittiwake, the little supply boat that serves the lighthouse on Skerra Rock.", "hold": 0.5},
+  {"id": "c2b", "text": "Three keepers live out there. Thomas. James. And old Donald, who has kept that light for thirty years.", "hold": 0.5},
+  {"id": "c2c", "text": "A storm has kept you away for eleven days. Every night, from the harbour, you've watched the light flash across the water. So they're fine. Of course they're fine.", "hold": 0.6},
+  {"id": "c2d", "text": "But when the Kittiwake comes round the rock... there's no flag on the pole. Nobody on the landing. The captain sounds the horn. Once. Twice.", "hold": 0.4},
+  {"id": "c2e", "text": "Nothing.", "hold": 0.6},
+  {"id": "x_reid1", "who": "reid", "text": "Three men on that rock, and not one of them comes down to meet us? Something's wrong.", "hold": 0.5},
+  {"id": "x_joseph1", "who": "joseph", "text": "I'll go up, Captain. Lad, you're with me.", "hold": 0.6},
+
+  {"id": "c3a", "text": "Joseph is the relief keeper, come to take his turn on the rock. You climb behind him. A hundred and sixty steps, cut into the cliff.", "hold": 0.5},
+  {"id": "c3b", "text": "The gate at the top is shut. The door is shut. Inside, the clock on the wall has stopped.", "hold": 0.5},
+  {"id": "c3c", "text": "The table is set for three. Meat. Potatoes. Bread. Nobody ate it. One chair lies on its side, like somebody got up very fast.", "hold": 0.6},
+  {"id": "c3d", "text": "By the door, three hooks for three oilskin coats. Two are empty. One coat is still hanging there.", "hold": 0.4},
+  {"id": "x_joseph2", "who": "joseph", "text": "Nobody goes out in a storm without his coat. Nobody.", "hold": 0.7},
+
+  {"id": "c4a", "text": "You search the whole rock. The crane. The landing. The cliffs. There's no one. Three men, gone.", "hold": 0.5},
+  {"id": "c4b", "text": "On the desk, the keepers' log. Old Donald's handwriting, neat and careful, day after day.", "hold": 0.4},
+  {"id": "x_donald1", "who": "donald", "text": "Fifteenth of December. Storm. Never seen such seas. Something in the water, below the landing. Thomas says it is only the waves. I do not think it is the waves.", "hold": 0.7},
+  {"id": "c4c", "text": "That's the last entry. The fifteenth. Eleven days ago.", "hold": 0.4},
+  {"id": "c4d", "text": "But the light came on last night. You saw it. The whole harbour saw it.", "hold": 0.4},
+  {"id": "c4e", "text": "So who has been lighting it?", "hold": 1.0},
+
+  {"id": "c5a", "text": "The captain can't stay. The sea is rising again. So Joseph keeps the rock tonight... and you stay with him.", "hold": 0.5},
+  {"id": "c5b", "text": "The sun goes down. You're in the kitchen, with the stopped clock, and the cold dinner nobody will touch.", "hold": 0.5},
+  {"id": "c5c", "text": "And right on time... the tower lights up above you. All by itself.", "hold": 0.6},
+  {"id": "x_joseph3", "who": "joseph", "text": "Stay here. I mean it. Whatever you hear, you stay here.", "hold": 0.5},
+  {"id": "c5d", "text": "He takes the stairs. Seventy-six steps, round and round. You count them. And then... you follow him.", "hold": 0.6},
+
+  {"id": "c6a", "text": "At the top, the great lamp is turning. And standing around it, with their backs to you... three men in oilskin coats.", "hold": 0.5},
+  {"id": "c6b", "text": "Two in coats. One in his shirtsleeves. All three staring out at the black water.", "hold": 0.6},
+  {"id": "c6c", "text": "Joseph is pressed against the wall, white as a sheet. Then the oldest one turns around.", "hold": 0.5},
+  {"id": "x_donald2", "who": "donald", "text": "Don't let the light go out, lad. When it goes dark... they come up out of the water. Somebody has to keep the light.", "hold": 0.6},
+  {"id": "c6d", "text": "Down below, past the landing, something moves in the waves. Something big. Waiting at the edge of the beam.", "hold": 0.5},
+  {"id": "c6e", "text": "And the light... starts to flicker.", "hold": 1.0},
+
+  {"id": "c7a", "text": "The Kittiwake comes back at first light. The captain finds the two of you on the landing, wrapped in blankets, staring at the sea.", "hold": 0.5},
+  {"id": "x_reid2", "who": "reid", "text": "Joseph. Lad. What happened up there?", "hold": 0.5},
+  {"id": "c7b", "text": "Joseph never answers. He never goes back to the rock again.", "hold": 0.5},
+  {"id": "c7c", "text": "And in the keepers' log, under Donald's last entry, there's a new line. In your handwriting.", "hold": 0.4},
+  {"id": "c7d", "text": "Light kept.", "hold": 0.5},
+  {"id": "c7e", "text": "You don't remember writing it.", "hold": 0.8},
+  {"id": "c7f", "text": "They say the light on Skerra Rock still comes on every night. Nobody has kept it for over a hundred years.", "hold": 0.5},
+  {"id": "c7g", "text": "So... would you have climbed those stairs?", "hold": 1.6}
+ ]
+}

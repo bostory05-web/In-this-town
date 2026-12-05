@@ -100,6 +100,10 @@
  },
  "characters": {
   "_how": "episode character id -> actor. Add every new character here before generating; a returning character keeps their actor.",
-  "_ep5_note": "Ep5 (posted) used the old per-character voices (Jonas am_puck, Morrow am_fenrir, Mara bf_emma, Ezra bm_george, Ashby bm_lewis) with per-line settings; that is what this file replaces."
+  "_ep5_note": "Ep5 (posted) used the old per-character voices (Jonas am_puck, Morrow am_fenrir, Mara bf_emma, Ezra bm_george, Ashby bm_lewis) with per-line settings; that is what this file replaces.",
+  "reid": "captain",
+  "joseph": "sailor",
+  "donald": "elder",
+  "_ep6": "Ep6 Still Lit: Captain Reid of the Kittiwake = captain; Joseph, relief keeper = sailor; old Donald, the vanished keeper = elder"
  }
 }
