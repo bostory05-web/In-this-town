@@ -725,13 +725,21 @@ export function overlay(t) {
 void PI; void STAIR_TOP; void YARD; void LROOM; void setDrown;
 
 // ------------------------------------------------------------------ thumbnail layers (film/thumb6.html)
-export const TH = { bx: 10, bz: 20, ang: 2.2, moon: [0.7, 0.4, 0.75], turn: -0.85, head: -0.55, pitch: -0.3, ex: 0.95, ey: 0.5, cs: -1.1, cf: -0.5, cu: -0.12, wH: 1.15, fov: 52 };
+export const TH = { bx: 10, bz: 20, ang: 2.2, moon: [0.7, 0.4, 0.75], turn: -0.85, head: -0.55, pitch: -0.3, ex: 0.95, ey: 0.5, cs: -1.1, cf: -0.5, cu: -0.12, wH: 1.15, fov: 52, face: 0.32 };
 export function thumbShot(W, cam, v = 'plate') {
   const t = 200;
   if (v === 'plate') { // the tower at night from the sea, lamp blazing, one beam across the sky
     const S = rock(W, t, A.night, { lamp: 1, ang: 2.75, halo: 9 }); S.__cam = cam;
     camLook(cam, V(-52, 6, 62), V(TOWER.x + 18, 24, TOWER.z), 40); follow(S, cam);
     return { ...G.night, grain: 0, sat: 1.25, contrast: 1.15, exposure: 1.9, bloom: 0.9, thresh: 0.6, vignette: 0.2, set: 'rock' };
+  }
+  if (v.startsWith('kid') || v.startsWith('joe')) { // QA turnaround: kidN / kidNn (nudged 0.4 mm), joeN for the peaked cap
+    const S = rock(W, t, A.grey, {}); S.__cam = cam;
+    const p = v.startsWith('kid') ? S.people.you : S.people.joseph, n = +v[3], nudge = v.endsWith('n') ? 0.0004 : 0;
+    onRock(p, 9, 2, 0); p.pose({ expr: 'neutral' }); p.group.updateMatrixWorld(true);
+    const hd = headOf(p).add(V(0, -0.08, 0)), a = n * PI / 3, el = [0.1, 0.5, -0.2, 0.9, 0.2, 0.05][n];
+    camLook(cam, hd.clone().add(V(Math.sin(a) * 1.3 + nudge, el * 0.9 + nudge, Math.cos(a) * 1.3)), hd, 34); follow(S, cam);
+    return { ...G.grey, grain: 0, vignette: 0, bloom: 0, aberr: 0, set: 'rock' };
   }
   if (v === 'see') { // one real frame: you on the Kittiwake at night, shocked, staring up at the lit tower (the keepers at the lamp)
     const P = TH, bt = { x: OFF.x + P.bx, z: OFF.z + P.bz, h: PI * 0.95, amp: 0.3, sail: false };
@@ -748,7 +756,12 @@ export function thumbShot(W, cam, v = 'plate') {
     const dH = hd.clone().sub(cp).normalize(), dL = tw.clone().sub(cp).normalize();
     camLook(cam, cp, cp.clone().add(dH.multiplyScalar(P.wH).add(dL).normalize()), P.fov);
     S.key.intensity = 0.6; S.key.color.setRGB(0.55, 0.7, 1.0); S.key.position.copy(hd.clone().add(V(0, 4, 0)).addScaledVector(side, P.cs * 4).addScaledVector(f, -3)); S.key.target.position.copy(hd);
-    S.warm.position.copy(hd.clone().addScaledVector(f, 1.0).add(V(0, 0.6, 0))); S.warm.intensity = 0.7;
+    // a soft warm light on the face (the boat's lantern, just off frame): enough to read the eyes, not bright
+    S.warm.position.copy(hd.clone().lerp(cp, 0.75).add(V(0, -0.25, 0)).addScaledVector(f, 0.5)); S.warm.intensity = P.face; S.warm.distance = 3;
+    // clean sky for the words: hide the Kittiwake's masts, yards and rigging in this one frame
+    const deck = at.y + 2.0, bb = new THREE.Box3();
+    S.boat.group.updateMatrixWorld(true);
+    S.boat.group.traverse((o) => { if ((o.isMesh || o.isLine) && o !== S.boat.group) { bb.setFromObject(o); if (bb.max.y > deck) o.visible = false; } });
     follow(S, cam);
     return { ...G.night, focus: cp.distanceTo(hd), grain: 0.02, vignette: 0.45, sat: 1.05, contrast: 1.12, exposure: 1.35, bloom: 0.55, thresh: 0.7, set: 'rock' };
   }

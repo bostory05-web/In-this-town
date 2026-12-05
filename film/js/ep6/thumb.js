@@ -48,6 +48,30 @@ function shot(v) {
 let cache = {};
 const get = (v) => cache[v] || (cache[v] = shot(v));
 const VARIANTS = {
+  kid0() { ctx.drawImage(get('kid0').img, 0, 0); },
+  kid0n() { ctx.drawImage(get('kid0n').img, 0, 0); },
+  kid1() { ctx.drawImage(get('kid1').img, 0, 0); },
+  kid1n() { ctx.drawImage(get('kid1n').img, 0, 0); },
+  kid2() { ctx.drawImage(get('kid2').img, 0, 0); },
+  kid2n() { ctx.drawImage(get('kid2n').img, 0, 0); },
+  kid3() { ctx.drawImage(get('kid3').img, 0, 0); },
+  kid3n() { ctx.drawImage(get('kid3n').img, 0, 0); },
+  kid4() { ctx.drawImage(get('kid4').img, 0, 0); },
+  kid4n() { ctx.drawImage(get('kid4n').img, 0, 0); },
+  kid5() { ctx.drawImage(get('kid5').img, 0, 0); },
+  kid5n() { ctx.drawImage(get('kid5n').img, 0, 0); },
+  joe0() { ctx.drawImage(get('joe0').img, 0, 0); },
+  joe0n() { ctx.drawImage(get('joe0n').img, 0, 0); },
+  joe1() { ctx.drawImage(get('joe1').img, 0, 0); },
+  joe1n() { ctx.drawImage(get('joe1n').img, 0, 0); },
+  joe2() { ctx.drawImage(get('joe2').img, 0, 0); },
+  joe2n() { ctx.drawImage(get('joe2n').img, 0, 0); },
+  joe3() { ctx.drawImage(get('joe3').img, 0, 0); },
+  joe3n() { ctx.drawImage(get('joe3n').img, 0, 0); },
+  joe4() { ctx.drawImage(get('joe4').img, 0, 0); },
+  joe4n() { ctx.drawImage(get('joe4n').img, 0, 0); },
+  joe5() { ctx.drawImage(get('joe5').img, 0, 0); },
+  joe5n() { ctx.drawImage(get('joe5n').img, 0, 0); },
   rawSee() { ctx.drawImage(get('see').img, 0, 0); },
   rawPlate() { ctx.drawImage(get('plate').img, 0, 0); },
   rawDonald() { ctx.drawImage(get('faceDonald').img, 0, 0); },
@@ -80,9 +104,12 @@ function shade(x0, x1, a = 0.6, col = '0,4,12') { // darken one side so the word
 Object.assign(VARIANTS, {
   see() { // main (v2): one real frame, no cut-out: you, shocked, staring up at the tower; two clean words
     ctx.drawImage(get('see').img, 0, 0);
-    shade(0, 900, 0.45);
-    block('STILL', 70, 250, { size: 230, align: 'left', fill: '#ffffff' });
-    block('LIT', 70, 470, { size: 230, align: 'left', fill: '#ff2a2a' });
+    // v3: the words sit in the open sky between the boy's face and the tower, right where his eyes lead,
+    // in bright yellow (the strongest contrast on a dark-blue night) with a heavy black edge
+    const g = ctx.createRadialGradient(960, 800, 40, 960, 800, 520); g.addColorStop(0, 'rgba(0,4,12,0.45)'); g.addColorStop(1, 'rgba(0,4,12,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    block('STILL', 960, 765, { size: 260, align: 'center', fill: '#ffe600' });
+    block('LIT', 960, 1015, { size: 260, align: 'center', fill: '#ffe600' });
   },
   lit() { // main: "STILL / LIT": the drowned keeper staring at you; the tower blazing behind
     ctx.drawImage(get('plate').img, 0, 0);

@@ -132,11 +132,15 @@ export function buildPerson(o = {}) {
   // hair never runs parallel to the skin (the old separate dome crossed the forehead at a grazing
   // angle and shimmered). The hairline stays above the brows; shallow grooves give clay strands.
   const hairShell = () => {
-    const g = deformHead(new THREE.SphereGeometry(0.15, 112, 72)), p = g.attributes.position, n = g.attributes.normal;
+    // a fine mesh and a 2.4 cm soft edge: the old 8 mm edge spanned under two rows of the mesh, so the
+    // slanted hairline at the temples came out as a stair-step of square notches
+    const g = deformHead(new THREE.SphereGeometry(0.15, 192, 128)), p = g.attributes.position, n = g.attributes.normal;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i), az = Math.atan2(x, z), yy = y + 0.12;
-      const line = 0.235 - 0.205 * sstep(0.55, Math.PI, Math.abs(az));
-      const m = sstep(line - 0.004, line + 0.004, yy);
+      // forehead, temples, down in front of the ear, then down behind the ear to the nape (the old single
+      // slope left a bare diagonal patch between the ear and the nape)
+      const A = Math.abs(az), line = 0.235 - 0.08 * sstep(0.6, 1.4, A) - 0.125 * sstep(1.4, 1.85, A);
+      const m = sstep(line - 0.012, line + 0.012, yy);
       const off = -0.004 + m * (0.011 + 0.0016 * Math.sin(az * 34 + yy * 18));
       p.setXYZ(i, x + n.getX(i) * off, y + n.getY(i) * off, z + n.getZ(i) * off);
     }
@@ -194,7 +198,7 @@ export function buildPerson(o = {}) {
   // hair
   if (hairStyle === 'short' || hairStyle === 'long' || hairStyle === 'tied') {
     mesh(hairShell(), HR, hd, [0, 0.12, 0]);
-    for (const s of [-1, 1]) mesh(S(0.04, 8, 6), HR, hd, [s * 0.128, 0.155, 0.02], [0.5, 1.1, 0.9]); // sideburn tufts
+    for (const s of [-1, 1]) mesh(S(0.034, 24, 16), HR, hd, [s * 0.13, 0.15, 0.015], [0.42, 1.05, 0.75]); // sideburns (smooth, tucked into the hair edge)
     if (hairStyle === 'tied') mesh(cap(0.03, 0.1), HR, hd, [0, 0.07, -0.15], null, [0.35, 0, 0]);
     if (hairStyle === 'long') mesh(S(0.14, 16, 10, 0, Math.PI * 2, Math.PI * 0.3, Math.PI * 0.45), HR, hd, [0, 0.12, -0.03], [1.02, 1.25, 1.0]);
   } else if (hairStyle === 'curly') {
@@ -275,14 +279,22 @@ export function buildPerson(o = {}) {
     mesh(new THREE.CylinderGeometry(0.151, 0.151, 0.022, 18), plain(0x2a1810, 0.6), hd, [0, 0.262, 0]);
   } else if (hat === 'peaked') { // a skipper's / keeper's peaked cap: flat crown, band, black visor at the front
     const h = new THREE.Group(); h.position.set(0, 0.2, -0.005); h.rotation.x = -0.08; hd.add(h);
-    mesh(new THREE.CylinderGeometry(0.175, 0.156, 0.09, 40), HT, h, [0, 0.035, -0.01], [1, 1, 1.06]);
+    mesh(new THREE.CylinderGeometry(0.175, 0.156, 0.12, 40), HT, h, [0, 0.05, -0.01], [1, 1, 1.06]); // deep enough to cover the hair shell
     mesh(new THREE.CylinderGeometry(0.159, 0.159, 0.035, 40), plain(0x0e0e10, 0.5), h, [0, -0.012, 0], [1, 1, 1.06]);
     mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.012, 32, 1, false, -Math.PI / 2, Math.PI), plain(0x0a0a0a, 0.3, { side: THREE.DoubleSide }), h, [0, -0.03, 0.09], [1, 1, 0.55], [0.22, 0, 0]);
     if (o.badge) mesh(S(0.018, 10, 8), plain(0xc8a040, 0.3, { metalness: 0.8 }), h, [0, 0.01, 0.168], [1.3, 1, 0.5]);
   } else if (hat === 'flat') { // a flat cloth cap with a short peak
-    const h = new THREE.Group(); h.position.set(0, 0.205, 0.0); h.rotation.x = 0.14; hd.add(h);
-    mesh(S(0.165, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), HT, h, [0, -0.01, -0.005], [1.02, 0.42, 1.12]);
-    mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.012, 28, 1, false, -Math.PI / 2, Math.PI), HT, h, [0, -0.012, 0.12], [1, 1, 0.48], [0.16, 0, 0]);
+    // the crown is deep enough to cover the whole hair shell (its top is at 0.292 in head space): the old
+    // shallow crown topped out at 0.264, so hair poked through it in blotches that shimmered
+    const h = new THREE.Group(); h.position.set(0, 0.2, 0.0); h.rotation.x = 0.12; hd.add(h);
+    // crown: a deep dome whose top is pulled forward over the peak (the newsboy shape), lined inside so
+    // nothing shows through from below; no separate hem ring (it read as a loose black hoop)
+    const cg = S(0.168, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), cp = cg.attributes.position;
+    for (let i = 0; i < cp.count; i++) { const y = cp.getY(i) / 0.168; cp.setZ(i, cp.getZ(i) + 0.035 * y * y); }
+    cg.computeVertexNormals();
+    mesh(cg, HT, h, [0, -0.012, -0.004], [1.03, 0.8, 1.12]);
+    mesh(S(0.165, 48, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), plain(new THREE.Color(hatColor).multiplyScalar(0.35).getHex(), 1, { side: THREE.BackSide }), h, [0, -0.012, -0.004], [1.03, 0.8, 1.12]); // lining
+    mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.014, 32, 1, false, -Math.PI / 2, Math.PI), HT, h, [0, -0.016, 0.13], [1, 1, 0.5], [0.18, 0, 0]);
   }
 
   // ---- arms: shoulder -> elbow -> wrist -> fingers (thick, tapered, big hands)
