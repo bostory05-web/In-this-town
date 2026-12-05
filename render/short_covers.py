@@ -13,9 +13,10 @@ OUT = os.path.join(ROOT, 'output')
 WHITE, RED, ICE = (255, 255, 255), (255, 36, 36), (150, 225, 255)
 # (output name, video, time in the Short, line 1 (white), line 2 (red), y of line 2 baseline)
 COVERS = [
-    ('Lost_Legends_Episode_005_short1_cover.jpg', 'output/Lost_Legends_Episode_005_short1_the_last_entry.mp4', None, 'THE INK WAS', 'STILL WET', 760),
-    ('Lost_Legends_Episode_005_short2_cover.jpg', 'output/Lost_Legends_Episode_005_short2_the_crack.mp4', None, "DON'T", 'LOOK BACK', 760),
-    ('Lost_Legends_Episode_005_short3_cover.jpg', 'output/Lost_Legends_Episode_005_short3_the_ship.mp4', None, 'FROZEN', '200 YEARS', 760),
+    # frames come from the clean vertical renders (no captions)
+    ('Lost_Legends_Episode_005_short1_cover.jpg', 'build/ep5/short/v3_g2.mp4', 36.3, 'THE INK WAS', 'STILL WET', 700),   # the page: "Welcome aboard."
+    ('Lost_Legends_Episode_005_short2_cover.jpg', 'build/ep5/short/v3_g3.mp4', 19.1, "DON'T", 'LOOK BACK', 470),        # the jump, aurora behind
+    ('Lost_Legends_Episode_005_short3_cover.jpg', 'build/ep5/short/v3_g1.mp4', 3.9, 'FROZEN', '200 YEARS', 1390),       # the ship under the aurora
 ]
 TIMES = {k: float(v) for k, v in (a.split('=') for a in sys.argv[1:])}  # e.g. short1=12.3 to pick the frame
 
