@@ -1,13 +1,25 @@
 {
  "about": "LOCKED voices for Lost Legends. The narrator is fixed. Dialogue is spoken by a fixed company of voice ACTORS, chosen so no two sound alike (speaker similarity of their references <= 0.72, narrator included; Ep5's Jonas/Morrow were 0.87). Each episode's characters are cast from these actors in 'characters' and keep that actor for every line, and in every later episode they return in. Never change an actor's settings per line (in Chatterbox a higher 'exaggeration' changes the voice itself: Ep5's Morrow moved 5.7 semitones between two lines). Emotion comes from the words and punctuation only. After approval, anchor/<actor>.npy + f0_hz are the actor's voice print; every take must match it (audio/voicebank.py).",
  "narrator": {
-  "engine": "kokoro", "voice": "am_michael", "speed": 0.9, "lang": "en-us", "f0_hz": 114,
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.9,
+  "lang": "en-us",
+  "f0_hz": 114,
   "fx": "highpass=f=60,equalizer=f=170:t=q:w=1.0:g=2.0,equalizer=f=420:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.6:g=0.5,treble=g=-3:f=7000,deesser=i=0.4,acompressor=threshold=-22dB:ratio=2:attack=20:release=250:makeup=1.5",
   "note": "The channel narrator (Ep1-Ep5). The viewer asked to keep this voice."
  },
  "dialogue": {
-  "engine": "chatterbox", "temperature": 0.65, "candidates": 6, "max_candidates": 12,
-  "min_similarity": 0.86, "max_f0_dev_semitones": 2.0, "max_wer": 0.1, "short_line_s": 1.6, "short_min_similarity": 0.8, "pair_min_similarity": 0.84,
+  "engine": "chatterbox",
+  "temperature": 0.65,
+  "candidates": 6,
+  "max_candidates": 12,
+  "min_similarity": 0.86,
+  "max_f0_dev_semitones": 2.0,
+  "max_wer": 0.1,
+  "short_line_s": 1.6,
+  "short_min_similarity": 0.8,
+  "pair_min_similarity": 0.84,
   "fx": "highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-1.0,equalizer=f=3200:t=q:w=1.5:g=1.0,deesser=i=0.3,acompressor=threshold=-21dB:ratio=2.2:attack=12:release=200:makeup=1.3",
   "level_dbfs_rms": -20.0,
   "room": "none: dialogue is dry and close; only a ghost line may get a short, soft tail"
@@ -15,33 +27,75 @@
  "actors": {
   "captain": {
    "type": "deep, older man, British; captains, authority, ghosts of old captains",
-   "ref": {"kokoro": "bm_lewis", "speed": 0.88, "lang": "en-gb", "text": "Listen to me. The wind will turn, and when it does, the ice will break. Until then, nobody leaves this ship without my say. Is that understood?"},
-   "exaggeration": 0.45, "cfg_weight": 0.45, "f0_hz": null
+   "ref": {
+    "kokoro": "bm_lewis",
+    "speed": 0.88,
+    "lang": "en-gb",
+    "text": "Listen to me. The wind will turn, and when it does, the ice will break. Until then, nobody leaves this ship without my say. Is that understood?"
+   },
+   "exaggeration": 0.45,
+   "cfg_weight": 0.45,
+   "f0_hz": 98.1
   },
   "elder": {
    "type": "older man, British, warm and worn; old sailors, storytellers",
-   "ref": {"kokoro": "bm_fable", "speed": 0.9, "lang": "en-gb", "text": "When I was a boy, my grandfather used to tell us stories about the old ships. Ships that sailed north and never came home. I thought they were just stories."},
-   "exaggeration": 0.5, "cfg_weight": 0.45, "f0_hz": null
+   "ref": {
+    "kokoro": "bm_fable",
+    "speed": 0.9,
+    "lang": "en-gb",
+    "text": "When I was a boy, my grandfather used to tell us stories about the old ships. Ships that sailed north and never came home. I thought they were just stories."
+   },
+   "exaggeration": 0.5,
+   "cfg_weight": 0.45,
+   "f0_hz": 136.0
   },
   "sailor": {
    "type": "grown man, American, plain-spoken; crewmen, fishermen, guards",
-   "ref": {"kokoro": "am_liam", "speed": 0.95, "lang": "en-us", "text": "Alright, everybody grab a rope and hold on. If that storm hits us broadside, we're going over. So nobody lets go, no matter what you hear out there."},
-   "exaggeration": 0.5, "cfg_weight": 0.5, "f0_hz": null
+   "ref": {
+    "kokoro": "am_liam",
+    "speed": 0.95,
+    "lang": "en-us",
+    "text": "Alright, everybody grab a rope and hold on. If that storm hits us broadside, we're going over. So nobody lets go, no matter what you hear out there."
+   },
+   "exaggeration": 0.5,
+   "cfg_weight": 0.5,
+   "f0_hz": 127.7
   },
   "young": {
    "type": "young man or teenage boy, American, quick; deckhands, cabin boys, friends",
-   "ref": {"kokoro": "am_eric", "speed": 1.0, "lang": "en-us", "text": "Hey, look at that! I've never seen anything like it in my whole life. Seriously, come over here and see this. It's out there, past the ice, can you see it?"},
-   "exaggeration": 0.5, "cfg_weight": 0.5, "f0_hz": null
+   "ref": {
+    "kokoro": "am_eric",
+    "speed": 1.0,
+    "lang": "en-us",
+    "text": "Hey, look at that! I've never seen anything like it in my whole life. Seriously, come over here and see this. It's out there, past the ice, can you see it?"
+   },
+   "exaggeration": 0.5,
+   "cfg_weight": 0.5,
+   "f0_hz": 148.0
   },
   "mate": {
    "type": "woman, British, steady; first mates, navigators, leaders",
-   "ref": {"kokoro": "bf_isabella", "speed": 0.95, "lang": "en-gb", "text": "Right, keep your lanterns low and stay close to me. If the ice starts talking, you stop walking. We're not losing anyone tonight, do you hear me?"},
-   "exaggeration": 0.5, "cfg_weight": 0.5, "f0_hz": null
+   "ref": {
+    "kokoro": "bf_isabella",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Right, keep your lanterns low and stay close to me. If the ice starts talking, you stop walking. We're not losing anyone tonight, do you hear me?"
+   },
+   "exaggeration": 0.5,
+   "cfg_weight": 0.5,
+   "f0_hz": 213.2
   },
   "lass": {
    "type": "young woman, American, bright; islanders, travellers, friends",
-   "ref": {"kokoro": "af_aoede", "speed": 0.95, "lang": "en-us", "text": "Wait, did you hear that? It came from down by the water. I'm serious, something is out there, and it knows we're here. Come on, stay close."},
-   "exaggeration": 0.5, "cfg_weight": 0.5, "f0_hz": null
+   "ref": {
+    "kokoro": "af_aoede",
+    "speed": 0.95,
+    "lang": "en-us",
+    "text": "Wait, did you hear that? It came from down by the water. I'm serious, something is out there, and it knows we're here. Come on, stay close."
+   },
+   "exaggeration": 0.5,
+   "cfg_weight": 0.5,
+   "f0_hz": 166.2
   }
  },
  "characters": {
