@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Vertical covers (1080x1920) for the Shorts, in the channel's clean two-word style: one frame from the Short,
+darkened behind the words, 2 lines of heavy block letters (white + red). The words sit in the upper-middle
+of the frame, clear of the Shorts player's buttons and title at the bottom.
+Usage: python3 render/short_covers.py   (reads the list below; frames are pulled from the rendered Shorts)"""
+import os, subprocess, sys
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H = 1080, 1920
+FONTS = os.path.join(ROOT, 'build', 'fonts')
+OUT = os.path.join(ROOT, 'output')
+WHITE, RED, ICE = (255, 255, 255), (255, 36, 36), (150, 225, 255)
+# (output name, video, time in the Short, line 1 (white), line 2 (red), y of line 2 baseline)
+COVERS = [
+    ('Lost_Legends_Episode_005_short1_cover.jpg', 'output/Lost_Legends_Episode_005_short1_the_last_entry.mp4', None, 'THE INK WAS', 'STILL WET', 760),
+    ('Lost_Legends_Episode_005_short2_cover.jpg', 'output/Lost_Legends_Episode_005_short2_the_crack.mp4', None, "DON'T", 'LOOK BACK', 760),
+    ('Lost_Legends_Episode_005_short3_cover.jpg', 'output/Lost_Legends_Episode_005_short3_the_ship.mp4', None, 'FROZEN', '200 YEARS', 760),
+]
+TIMES = {k: float(v) for k, v in (a.split('=') for a in sys.argv[1:])}  # e.g. short1=12.3 to pick the frame
+
+def frame(video, t):
+    p = os.path.join(ROOT, 'build', 'ep5', 'short', 'cover_src.png')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', os.path.join(ROOT, video), '-frames:v', '1', p], check=True)
+    return Image.open(p).convert('RGB')
+
+def words(img, text, base, size, fill, glow, max_w=980, track=5):
+    f = ImageFont.truetype(os.path.join(FONTS, 'anton.ttf'), size)
+    width = lambda f: sum(f.getlength(c) for c in text) + track * (len(text) - 1)
+    while width(f) > max_w: size -= 4; f = ImageFont.truetype(os.path.join(FONTS, 'anton.ttf'), size)
+    x0 = (W - width(f)) / 2; sw = max(4, int(size * 0.075))
+    def draw(layer, colour, stroke, dy=0):
+        d = ImageDraw.Draw(layer); x = x0
+        for c in text: d.text((x, base + dy), c, font=f, fill=colour, anchor='ls', stroke_width=stroke, stroke_fill=colour); x += f.getlength(c) + track
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw(sh, (0, 0, 0, 200), sw, 10); img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(18)))
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw(g, glow, sw * 2); img = Image.alpha_composite(img, g.filter(ImageFilter.GaussianBlur(40)))
+    t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t); x = x0
+    for c in text: d.text((x, base), c, font=f, fill=fill, anchor='ls', stroke_width=sw, stroke_fill=(0, 0, 0)); x += f.getlength(c) + track
+    return Image.alpha_composite(img, t)
+
+for i, (name, video, t, l1, l2, y2) in enumerate(COVERS):
+    t = TIMES.get(f'short{i + 1}', t if t is not None else 1.0)
+    im = ImageEnhance.Contrast(frame(video, t)).enhance(1.08).convert('RGBA')
+    shade = Image.new('L', (1, H))  # darken the band behind the words
+    for y in range(H): shade.putpixel((0, y), int(150 * max(0.0, 1 - abs(y - (y2 - 170)) / 520)))
+    dark = Image.new('RGBA', (W, H), (0, 4, 12, 255)); dark.putalpha(shade.resize((W, H))); im = Image.alpha_composite(im, dark)
+    im = words(im, l1, y2 - 240, 230, WHITE, ICE + (140,))
+    im = words(im, l2, y2, 250, RED, (255, 0, 0, 120))
+    im.convert('RGB').save(os.path.join(OUT, name), quality=92); print(os.path.join(OUT, name))

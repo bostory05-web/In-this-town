@@ -32,17 +32,17 @@ Would YOU have climbed aboard? Tell me in the comments 👇
 
 ⏱️ Chapters
 0:00 What if…
-0:25 The Northern Star
-0:42 The sky catches fire
-1:06 The walk across the ice
-1:21 Octavius, London
-1:41 The frozen crew
-2:02 The captain's cabin
-2:32 The last entry
-3:06 The lanterns
-3:16 The ice cracks
-3:53 Morning
-4:08 The pen
+0:29 The Northern Star
+0:52 The sky catches fire
+1:18 The walk across the ice
+1:35 Octavius, London
+1:58 The frozen crew
+2:23 The captain's cabin
+2:54 The last entry
+3:29 The lanterns
+3:38 The ice cracks
+4:16 Morning
+4:33 The pen
 
 This story is fiction, inspired by real legends of ghost ships found in the polar ice.
 
@@ -64,8 +64,43 @@ Test & Compare: `Lost_Legends_Episode_005_thumbnail_frozen.jpg` (your terrified 
 Run both in YouTube Studio → Test & Compare; it picks the winner by watch time.
 
 ## Shorts
-- `Lost_Legends_Episode_005_short1_the_last_entry.mp4`: the cabin and the wet ink → "Welcome aboard."
-- `Lost_Legends_Episode_005_short2_the_crack.mp4`: the run across the ice and the jump.
-- `Lost_Legends_Episode_005_short3_the_ship.mp4`: the aurora and the first sight of the Octavius.
+Post them over the days after the main video, one a day, each linking to the full story. In the YouTube app, pick the cover image as the Short's thumbnail.
 
-Short titles: "The ink was still wet… #shorts", "Don't look back. #shorts", "A ship that shouldn't be there #shorts". In each Short's description, link the full video.
+### Short 1: `Lost_Legends_Episode_005_short1_the_last_entry.mp4`
+Cover: `Lost_Legends_Episode_005_short1_cover.jpg` (THE INK WAS / STILL WET)
+Title:
+```
+He's Been Frozen for 200 Years… So Who Wrote This? #shorts
+```
+Description:
+```
+The captain's last entry was written in 1691. The line under it was written today. And the ink is still wet… 🧊🖋️
+Full story 👉 [paste the link to the full video]
+#shorts #ghostship #mystery #scarystory #animation #lostlegends
+```
+
+### Short 2: `Lost_Legends_Episode_005_short2_the_crack.mp4`
+Cover: `Lost_Legends_Episode_005_short2_cover.jpg` (DON'T / LOOK BACK)
+Title:
+```
+Don't Look Back… The Ice Is Breaking #shorts
+```
+Description:
+```
+The lanterns of a ship frozen for 200 years just lit up behind us. Then the ice started to crack. RUN. 🧊⚓
+Full story 👉 [paste the link to the full video]
+#shorts #ghostship #arctic #mystery #animation #lostlegends
+```
+
+### Short 3: `Lost_Legends_Episode_005_short3_the_ship.mp4`
+Cover: `Lost_Legends_Episode_005_short3_cover.jpg` (FROZEN / 200 YEARS)
+Title:
+```
+We Found a Ship Frozen in the Ice for 200 Years #shorts
+```
+Description:
+```
+Third night trapped in the Arctic. The northern lights fill the sky… and half a mile away, there's a ship that shouldn't be there. 🌌⚓
+Full story 👉 [paste the link to the full video]
+#shorts #ghostship #northernlights #mystery #animation #lostlegends
+```

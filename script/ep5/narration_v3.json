@@ -1,0 +1,392 @@
+{
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "speed": 0.9
+ },
+ "tail": 8.0,
+ "lines": [
+  {
+   "id": "c1a",
+   "text": "What if you found a ship... that had been missing for two hundred years?",
+   "hold": 2.6,
+   "at": 2.6,
+   "dur": 4.12
+  },
+  {
+   "id": "c1b",
+   "text": "Not a wreck. Not a pile of rotten wood. A whole ship. Sails still on her masts. Locked in the ice, exactly the way she was.",
+   "hold": 0.9,
+   "at": 7.62,
+   "dur": 9.21
+  },
+  {
+   "id": "c1c",
+   "text": "And what if, when you climbed aboard... her crew was still there?",
+   "hold": 0.9,
+   "at": 17.73,
+   "dur": 3.8
+  },
+  {
+   "id": "c1d",
+   "text": "Every man at his post. Frozen. Waiting.",
+   "hold": 0.8,
+   "at": 21.68,
+   "dur": 3.02
+  },
+  {
+   "id": "c1e",
+   "text": "This is your story.",
+   "hold": 1.2,
+   "at": 24.95,
+   "dur": 1.44
+  },
+  {
+   "id": "c2a",
+   "text": "You're sixteen. The youngest hand on the Northern Star, a whaling ship out of Dundee.",
+   "hold": 5.0,
+   "at": 32.99,
+   "dur": 5.66
+  },
+  {
+   "id": "c2b",
+   "text": "It's November, eighteen ninety-one, and you are further north than any of you have ever been. Three days ago, the sea froze around the ship... and it hasn't let go.",
+   "hold": 0.8,
+   "at": 39.45,
+   "dur": 10.9
+  },
+  {
+   "id": "c2c",
+   "text": "Captain Morrow says the ice will break when the wind turns. Nobody believes him.",
+   "hold": 0.8,
+   "at": 51.15,
+   "dur": 5.29
+  },
+  {
+   "id": "c2d",
+   "text": "Then, on the third night, the sky catches fire.",
+   "hold": 1.2,
+   "at": 57.64,
+   "dur": 2.98
+  },
+  {
+   "id": "c2e",
+   "text": "Green, then violet. Ribbons of light, moving like they're alive. And under them, half a mile to the north...",
+   "hold": 1.6,
+   "at": 62.22,
+   "dur": 7.45
+  },
+  {
+   "id": "x_jonas",
+   "who": "jonas",
+   "text": "Captain... there's a ship out there.",
+   "hold": 0.6,
+   "voice": "am_puck",
+   "speed": 1.0,
+   "at": 70.27,
+   "dur": 1.84
+  },
+  {
+   "id": "c2f",
+   "text": "Three masts. White with frost. Standing in the ice like a forest of bones.",
+   "hold": 0.9,
+   "at": 72.72,
+   "dur": 5.64
+  },
+  {
+   "id": "x_morrow1",
+   "who": "morrow",
+   "text": "Nobody sails up here this time of year. Nobody but us.",
+   "hold": 1.0,
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "at": 79.36,
+   "dur": 3.35
+  },
+  {
+   "id": "c2g",
+   "text": "But somebody did.",
+   "hold": 0.6,
+   "at": 83.43,
+   "dur": 1.31
+  },
+  {
+   "id": "c3a",
+   "text": "The captain sends three people to look. Mara, the first mate. Old Ezra, the harpooner. And you... because you asked.",
+   "hold": 4.2,
+   "at": 88.94,
+   "dur": 8.08
+  },
+  {
+   "id": "c3b",
+   "text": "The walk takes twenty minutes. The ice groans under your boots the whole way. Low and slow, like something breathing.",
+   "hold": 0.9,
+   "at": 97.92,
+   "dur": 7.56
+  },
+  {
+   "id": "c3c",
+   "text": "Up close, she's bigger than she looked. Her hull is buried in ice, and across her stern, under a crust of frost, there are letters.",
+   "hold": 1.0,
+   "at": 106.48,
+   "dur": 8.61
+  },
+  {
+   "id": "x_mara1",
+   "who": "mara",
+   "text": "Octavius... London.",
+   "hold": 0.7,
+   "voice": "af_heart",
+   "speed": 0.95,
+   "at": 115.79,
+   "dur": 1.39
+  },
+  {
+   "id": "x_ezra1",
+   "who": "ezra",
+   "text": "The Octavius. My grandfather told me about her. She sailed from London in sixteen ninety-one... and she never came home.",
+   "hold": 0.6,
+   "voice": "bm_george",
+   "speed": 0.86,
+   "at": 118.04,
+   "dur": 7.06
+  },
+  {
+   "id": "c3d",
+   "text": "Sixteen ninety-one. Two hundred years ago.",
+   "hold": 0.8,
+   "at": 127.28,
+   "dur": 3.14
+  },
+  {
+   "id": "c4a",
+   "text": "You climb aboard first.",
+   "hold": 3.2,
+   "at": 133.62,
+   "dur": 1.66
+  },
+  {
+   "id": "c4b",
+   "text": "The deck is white. The ropes are white. And at the wheel, with both hands on the spokes, stands the helmsman. Eyes open. Frost in his beard. Staring straight ahead.",
+   "hold": 0.8,
+   "at": 136.08,
+   "dur": 11.47
+  },
+  {
+   "id": "c4c",
+   "text": "There's another man by the mast. Two more at the rail. Not one of them has moved in two hundred years.",
+   "hold": 0.9,
+   "at": 148.45,
+   "dur": 6.96
+  },
+  {
+   "id": "x_ezra2",
+   "who": "ezra",
+   "text": "Don't touch them, kid. Just... don't.",
+   "hold": 0.6,
+   "voice": "bm_george",
+   "speed": 0.86,
+   "at": 156.01,
+   "dur": 2.86
+  },
+  {
+   "id": "c4d",
+   "text": "The captain's cabin is at the stern. Its door is frozen shut. It takes Mara and Ezra together to force it open.",
+   "hold": 0.9,
+   "at": 159.56,
+   "dur": 8.06
+  },
+  {
+   "id": "c5a",
+   "text": "Inside, it's darker than the night. Your lantern is the only light.",
+   "hold": 3.0,
+   "at": 170.62,
+   "dur": 4.46
+  },
+  {
+   "id": "c5b",
+   "text": "And there he is. The captain of the Octavius. Sitting at his desk, with a pen in his hand and his logbook open, as if he just stopped to think of the next word.",
+   "hold": 0.9,
+   "at": 175.98,
+   "dur": 10.76
+  },
+  {
+   "id": "c5c",
+   "text": "You lean in, and you read the last entry.",
+   "hold": 0.8,
+   "at": 187.54,
+   "dur": 2.72
+  },
+  {
+   "id": "x_log",
+   "who": "ashby",
+   "text": "Eleventh of November, sixteen ninety-one. Seventeen days in the ice. The fire is out, and the men are tired. My hands are cold... but I shall keep writing, until someone comes.",
+   "hold": 0.8,
+   "voice": "bm_fable",
+   "speed": 0.82,
+   "at": 191.06,
+   "dur": 12.29
+  },
+  {
+   "id": "c5d",
+   "text": "Until someone comes.",
+   "hold": 0.6,
+   "at": 203.66,
+   "dur": 1.59
+  },
+  {
+   "id": "c5e",
+   "text": "Then Mara lifts the lantern... and you see one more line, underneath. The same handwriting. But this ink is still wet.",
+   "hold": 1.0,
+   "at": 205.5,
+   "dur": 8.41
+  },
+  {
+   "id": "c5f",
+   "text": "Eleventh of November... eighteen ninety-one.",
+   "hold": 0.8,
+   "at": 214.71,
+   "dur": 2.84
+  },
+  {
+   "id": "c5g",
+   "text": "Today.",
+   "hold": 0.6,
+   "at": 218.15,
+   "dur": 0.79
+  },
+  {
+   "id": "x_ghost",
+   "who": "ashby",
+   "text": "Welcome aboard.",
+   "hold": 1.0,
+   "ghost": true,
+   "voice": "bm_fable",
+   "speed": 0.82,
+   "at": 219.94,
+   "dur": 1.03
+  },
+  {
+   "id": "x_mara2",
+   "who": "mara",
+   "text": "Okay. We're leaving. Right now.",
+   "hold": 0.5,
+   "voice": "af_heart",
+   "speed": 0.95,
+   "at": 222.11,
+   "dur": 2.16
+  },
+  {
+   "id": "c6a",
+   "text": "Behind you, one by one, the lanterns of the Octavius begin to glow.",
+   "hold": 1.6,
+   "at": 225.7,
+   "dur": 5.2
+  },
+  {
+   "id": "c6b",
+   "text": "You run. Across the deck, down onto the ice, out into the dark. And under your feet, the ice starts to crack.",
+   "hold": 0.6,
+   "at": 231.5,
+   "dur": 7.59
+  },
+  {
+   "id": "c6c",
+   "text": "It opens like a mouth. A black line of water between you and the Northern Star. Ezra jumps. Mara jumps. You're last.",
+   "hold": 0.7,
+   "at": 239.79,
+   "dur": 8.82
+  },
+  {
+   "id": "c6d",
+   "text": "You jump.",
+   "hold": 0.6,
+   "at": 249.21,
+   "dur": 0.98
+  },
+  {
+   "id": "c6e",
+   "text": "Your boot slips on the far edge... and a hand grabs your wrist. Captain Morrow. He came out after you.",
+   "hold": 1.6,
+   "at": 251.79,
+   "dur": 7.17
+  },
+  {
+   "id": "x_morrow2",
+   "who": "morrow",
+   "text": "I've got you. I've got you, kid. Don't look back.",
+   "hold": 0.4,
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "at": 259.36,
+   "dur": 3.12
+  },
+  {
+   "id": "c6f",
+   "text": "But you do look back.",
+   "hold": 0.9,
+   "at": 262.86,
+   "dur": 1.47
+  },
+  {
+   "id": "c6g",
+   "text": "And for one second, you could swear the helmsman has turned his head... to watch you go.",
+   "hold": 0.8,
+   "at": 265.13,
+   "dur": 5.53
+  },
+  {
+   "id": "c7a",
+   "text": "That night, the wind turned. The ice broke, just like the captain said it would. By morning, the Northern Star was sailing south.",
+   "hold": 4.0,
+   "at": 274.66,
+   "dur": 8.77
+  },
+  {
+   "id": "c7b",
+   "text": "Where the Octavius had been, there was nothing. Just a hole in the ice, and black water.",
+   "hold": 0.9,
+   "at": 284.33,
+   "dur": 5.69
+  },
+  {
+   "id": "c7c",
+   "text": "But when you took off your coat that morning, something fell out of the pocket.",
+   "hold": 1.2,
+   "at": 291.22,
+   "dur": 4.41
+  },
+  {
+   "id": "c7d",
+   "text": "A pen. An old one. Silver. Cold as ice.",
+   "hold": 0.9,
+   "at": 296.53,
+   "dur": 3.26
+  },
+  {
+   "id": "c7e",
+   "text": "You never remember taking it.",
+   "hold": 1.0,
+   "at": 300.79,
+   "dur": 1.95
+  },
+  {
+   "id": "c7f",
+   "text": "Sailors say the Octavius is still up there, somewhere in the ice. Her captain at his desk... waiting for someone to bring his pen back.",
+   "hold": 1.6,
+   "at": 304.34,
+   "dur": 9.23
+  },
+  {
+   "id": "c7g",
+   "text": "So... what would you have done? Would you have climbed aboard?",
+   "hold": 1.6,
+   "at": 315.17,
+   "dur": 3.56
+  }
+ ],
+ "duration": 326.73,
+ "dialogue_voice": {
+  "engine": "chatterbox"
+ }
+}

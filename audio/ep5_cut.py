@@ -10,7 +10,8 @@ import numpy as np, soundfile as sf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, 'script/ep5/narration.json')))
-VD = os.path.join(ROOT, 'build/ep5/narration_v2')
+VOICES = os.environ.get('VOICES', 'narration_v2')  # narration_v3 = original narrator (Kokoro) + new crew voices
+VD = os.path.join(ROOT, 'build/ep5', VOICES)
 OUTD = os.path.join(ROOT, 'build/ep5/cut'); os.makedirs(OUTD, exist_ok=True)
 src = open(os.path.join(ROOT, 'film/js/ep5/shots.js')).read()
 SHOTS = [(float(a), float(b), n) for a, b, n in re.findall(r"\{ t0: ([\d.]+), t1: ([\d.]+), set: '\w+', name: ['\"](.+?)['\"],", src)]
@@ -90,11 +91,13 @@ for L in lines:
     if M(L['at']) is None or M(min(L['at'] + L['dur'], END - 0.01)) is None: print('!! line not fully kept:', L['id'], L['at'], L['dur'])
 
 # ---- narration_v2.json: same lines, new durations (film-time starts)
-cfg2 = dict(CFG); cfg2['voice'] = {'engine': 'chatterbox', 'name': 'builtin', 'speed': 1.0}
+cfg2 = dict(CFG)
+if VOICES == 'narration_v2': cfg2['voice'] = {'engine': 'chatterbox', 'name': 'builtin', 'speed': 1.0}
+else: cfg2['dialogue_voice'] = {'engine': 'chatterbox'}  # narrator stays the original
 cfg2['lines'] = [dict(L) for L in CFG['lines']]
 by = {L['id']: L for L in lines}
 for L in cfg2['lines']: L['at'], L['dur'] = by[L['id']]['at'], by[L['id']]['dur']
-json.dump(cfg2, open(os.path.join(ROOT, 'script/ep5/narration_v2.json'), 'w'), indent=1)
+json.dump(cfg2, open(os.path.join(ROOT, f'script/ep5/{VOICES}.json'), 'w'), indent=1)
 
 # ---- mouth envelopes (24 fps) from the new takes, for every line a character speaks on screen
 LIPS = {}
@@ -110,4 +113,4 @@ for L in lines:
     LIPS[L['id']] = {'who': L['who'], 'at': L['at'], 'dur': L['dur'], 'env': [round(float(a), 2) for a in v]}
 open(os.path.join(ROOT, 'film/js/ep5/lips.js'), 'w').write(
     '// mouth envelopes (24 fps) for every spoken line, from the actual voice takes (v2: Chatterbox)\nexport const LIPS = ' + json.dumps(LIPS) + ';\n')
-print('wrote edl.json, narration_v2.json, lips.js')
+print(f'wrote edl.json, {VOICES}.json, lips.js')

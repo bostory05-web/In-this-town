@@ -22,7 +22,9 @@ EDL = ({'segments': [{'from': 0.0, 'to': B.DUR, 'out': 0.0}], 'duration': B.DUR,
 SEGS = EDL['segments']; TEASER = [s for s in SEGS if s.get('teaser')]; MAIN = [s for s in SEGS if not s.get('teaser')]
 T0 = EDL['teaser_end']; MAIN_LEN = EDL['duration'] - T0
 NM = int((MAIN_LEN + 0.5) * SR)
-CFG = json.load(open(os.path.join(B.ROOT, 'script/ep5/narration_v2.json')))
+VOICES = os.environ.get('VOICES', 'narration_v2')  # narration_v3: the original narrator (Kokoro) + the new crew voices
+TAG = {'narration_v2': 'v2', 'narration_v3': 'v3'}.get(VOICES, VOICES)
+CFG = json.load(open(os.path.join(B.ROOT, f'script/ep5/{VOICES}.json')))
 
 def M(t):
     """film time -> main-body time; for a time inside a removed piece: (next kept start, seconds skipped)"""
@@ -52,12 +54,13 @@ B.Bus.add = add
 # ---- voices
 NARR_FX = ('highpass=f=70,equalizer=f=140:t=q:w=1.0:g=1.5,equalizer=f=350:t=q:w=1.2:g=-1.5,equalizer=f=3000:t=q:w=1.5:g=1.0,'
            'deesser=i=0.3,acompressor=threshold=-21dB:ratio=2.2:attack=15:release=220:makeup=1.5')
+if VOICES == 'narration_v3': NARR_FX = A.VOICE_FX  # the original narrator keeps his original (dry) chain
 DLG_FX = ('highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-1.0,equalizer=f=3200:t=q:w=1.5:g=1.0,'
           'deesser=i=0.3,acompressor=threshold=-21dB:ratio=2.2:attack=12:release=200:makeup=1.3')
 
 def voices():
     nar, dlg = np.zeros((2, NM)), np.zeros((2, NM)); act = np.zeros(NM)
-    nd = os.path.join(B.BUILD, 'narration_v2')
+    nd = os.path.join(B.BUILD, VOICES)
     for L in CFG['lines']:
         ot, skip = M(L['at'])
         if ot is None or skip: print('!! line outside the cut:', L['id']); continue
@@ -88,10 +91,10 @@ if __name__ == '__main__':
     vo = nar + dlg
     main = vo + B.sidechain(bed, vo, act, margin_db=11)
     if os.environ.get('FULL'):
-        mix = np.tanh(main * 1.1) / 1.1; raw = os.path.join(B.BUILD, 'soundtrack_v2_film_raw.wav'); write(raw, mix)
+        mix = np.tanh(main * 1.1) / 1.1; raw = os.path.join(B.BUILD, f'soundtrack_{TAG}_film_raw.wav'); write(raw, mix)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=13', '-ar', str(SR),
-                        os.path.join(B.BUILD, 'soundtrack_v2_film.wav')], check=True)
-        print('wrote soundtrack_v2_film.wav'); sys.exit(0)
+                        os.path.join(B.BUILD, f'soundtrack_{TAG}_film.wav')], check=True)
+        print(f'wrote soundtrack_{TAG}_film.wav'); sys.exit(0)
     # ---- cold open: dialogue + bed (no narrator) cut from the main body, with hits at the cuts
     pieces = []
     for s in TEASER:
@@ -110,8 +113,8 @@ if __name__ == '__main__':
     L = int(round(EDL['duration'] * SR)); mix = mix[:, :L]
     mix = np.tanh(mix * 1.1) / 1.1
     f = int(1.2 * SR); mix[:, -f:] *= np.linspace(1, 0, f)
-    raw = os.path.join(B.BUILD, 'soundtrack_v2_raw.wav'); write(raw, mix)
-    final = os.path.join(B.BUILD, 'soundtrack_v2.wav')
+    raw = os.path.join(B.BUILD, f'soundtrack_{TAG}_raw.wav'); write(raw, mix)
+    final = os.path.join(B.BUILD, f'soundtrack_{TAG}.wav')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=13', '-ar', str(SR), final], check=True)
     db = lambda s: 20 * np.log10(np.sqrt((s ** 2).mean()) + 1e-9)
     sc = B.sidechain(bed, vo, act, margin_db=11); worst = (99, '')
