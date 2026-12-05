@@ -155,6 +155,10 @@ def say(cfg_path, out_dir, ids=None):
             with torch.inference_mode(): m.prepare_conditionals(os.path.join(VD, 'ref', who + '.wav'), exaggeration=C['exaggeration'])
             conds[who] = m.conds
         A = anchor(who); lock_f0 = C.get('f0_hz'); best = None; t0 = time.time(); k = 0; tried = []
+        # the character's other lines already in this episode (full-length ones): a new take must sound like them too
+        others = [embed(os.path.join(out_dir, O['id'] + '.wav')) for O in lines_of(cfg_path)
+                  if O['id'] != L['id'] and actor(O['who']) == who and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
+                  and sf.info(os.path.join(out_dir, O['id'] + '.wav')).duration >= D['short_line_s']]
         while k < D['max_candidates'] and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
             m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + 31 * k + sum(map(ord, L['id'])))
             with torch.inference_mode():
@@ -162,12 +166,15 @@ def say(cfg_path, out_dir, ids=None):
             y, _ = librosa.effects.trim(w, top_db=42); y = np.concatenate([np.zeros(int(0.03 * SR)), y, np.zeros(int(0.08 * SR))])
             p = os.path.join(out_dir, f"{L['id']}.cand{k}.wav"); sf.write(p, y, SR)
             seg, _ = asr.transcribe(p, beam_size=5, language='en'); hyp = ' '.join(s.text for s in seg)
-            wer = jiwer.wer(norm(L['text']), norm(hyp) or 'x'); sim = float(embed(p) @ A); fz = f0(p, home_pitch(who))
-            dev = abs(st(fz, lock_f0)) if lock_f0 and np.isfinite(fz) else 0.0
-            thr = D['short_min_similarity'] if len(y) / SR < D['short_line_s'] else D['min_similarity']
-            good = wer <= D['max_wer'] and sim >= thr and dev <= D['max_f0_dev_semitones']
-            tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'f0': round(fz, 1), 'dur': round(len(y) / SR, 2), 'good': good})
-            if good and (best is None or sim > best[1]): best = (k, sim)
+            e = embed(p); wer = float(jiwer.wer(norm(L['text']), norm(hyp) or 'x')); sim = float(e @ A); fz = f0(p, home_pitch(who))
+            dev = float(abs(st(fz, lock_f0))) if lock_f0 and np.isfinite(fz) else 0.0
+            short = len(y) / SR < D['short_line_s']
+            thr = D['short_min_similarity'] if short else D['min_similarity']
+            pmin = float(min(o @ e for o in others)) if others and not short else 1.0
+            good = bool(wer <= D['max_wer'] and sim >= thr and dev <= D['max_f0_dev_semitones'] and pmin >= D['pair_min_similarity'])
+            score = sim if pmin == 1.0 else 0.5 * (sim + pmin)
+            tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'pair_min': round(pmin, 3), 'f0': round(fz, 1), 'dur': round(len(y) / SR, 2), 'good': good})
+            if good and (best is None or score > best[1]): best = (k, score)
             k += 1
         if best is None:  # nothing passed every test: keep the closest voice among those with the right words
             okw = [t for t in tried if t['wer'] <= D['max_wer']] or tried
