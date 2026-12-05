@@ -283,18 +283,31 @@ export function buildPerson(o = {}) {
     mesh(new THREE.CylinderGeometry(0.159, 0.159, 0.035, 40), plain(0x0e0e10, 0.5), h, [0, -0.012, 0], [1, 1, 1.06]);
     mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.012, 32, 1, false, -Math.PI / 2, Math.PI), plain(0x0a0a0a, 0.3, { side: THREE.DoubleSide }), h, [0, -0.03, 0.09], [1, 1, 0.55], [0.22, 0, 0]);
     if (o.badge) mesh(S(0.018, 10, 8), plain(0xc8a040, 0.3, { metalness: 0.8 }), h, [0, 0.01, 0.168], [1.3, 1, 0.5]);
-  } else if (hat === 'flat') { // a flat cloth cap with a short peak
-    // the crown is deep enough to cover the whole hair shell (its top is at 0.292 in head space): the old
-    // shallow crown topped out at 0.264, so hair poked through it in blotches that shimmered
-    const h = new THREE.Group(); h.position.set(0, 0.2, 0.0); h.rotation.x = 0.12; hd.add(h);
-    // crown: a deep dome whose top is pulled forward over the peak (the newsboy shape), lined inside so
-    // nothing shows through from below; no separate hem ring (it read as a loose black hoop)
-    const cg = S(0.168, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), cp = cg.attributes.position;
-    for (let i = 0; i < cp.count; i++) { const y = cp.getY(i) / 0.168; cp.setZ(i, cp.getZ(i) + 0.035 * y * y); }
+  } else if (hat === 'flat') { // a flat cloth cap: deep crown, a band, and a peak tucked under the band
+    // The crown is deep enough to cover the whole hair shell (its top is at 0.292 in head space). The band
+    // meets the crown edge to edge (no overlap), and the peak is one curved piece whose back edge is hidden
+    // inside the band: the old half-disc peak lay level with the crown rim (a flickering seam with a slit
+    // of forehead showing through) and its square corners stuck out at the sides.
+    const h = new THREE.Group(); h.position.set(0, 0.214, 0.0); h.rotation.x = 0.07; hd.add(h);
+    const SX = 1.03, SZ = 1.12, R = 0.168;
+    const cg = S(R, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), cp = cg.attributes.position;
+    for (let i = 0; i < cp.count; i++) { const y = cp.getY(i) / R; cp.setZ(i, cp.getZ(i) + 0.035 * y * y); } // top pulled forward
     cg.computeVertexNormals();
-    mesh(cg, HT, h, [0, -0.012, -0.004], [1.03, 0.8, 1.12]);
-    mesh(S(0.165, 48, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), plain(new THREE.Color(hatColor).multiplyScalar(0.35).getHex(), 1, { side: THREE.BackSide }), h, [0, -0.012, -0.004], [1.03, 0.8, 1.12]); // lining
-    mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.014, 32, 1, false, -Math.PI / 2, Math.PI), HT, h, [0, -0.016, 0.13], [1, 1, 0.5], [0.18, 0, 0]);
+    mesh(cg, HT, h, [0, -0.012, -0.004], [SX, 0.8, SZ]);
+    const IN = plain(new THREE.Color(hatColor).multiplyScalar(0.3).getHex(), 1, { side: THREE.BackSide });
+    mesh(S(R - 0.003, 48, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), IN, h, [0, -0.012, -0.004], [SX, 0.8, SZ]); // lining
+    const BAND = cloth(new THREE.Color(hatColor).multiplyScalar(0.78).getHex());
+    mesh(new THREE.CylinderGeometry(R, R, 0.016, 64, 1, true), BAND, h, [0, -0.02, -0.004], [SX, 1, SZ]);
+    mesh(new THREE.CylinderGeometry(R - 0.003, R - 0.003, 0.016, 48, 1, true), IN, h, [0, -0.02, -0.004], [SX, 1, SZ]);
+    // peak: a crescent between an ellipse inside the band and one reaching 7 cm in front of it, sloping down
+    const sh = new THREE.Shape(), N = 40, ax = R * SX - 0.006, inZ = R * SZ - 0.012, outZ = R * SZ + 0.07;
+    for (let k = 0; k <= N; k++) { const t = -Math.PI / 2 + Math.PI * k / N; const x = ax * Math.sin(t), z = outZ * Math.cos(t); k ? sh.lineTo(x, z) : sh.moveTo(x, z); }
+    for (let k = N; k >= 0; k--) { const t = -Math.PI / 2 + Math.PI * k / N; sh.lineTo(ax * Math.sin(t), inZ * Math.cos(t)); }
+    const pg = new THREE.ExtrudeGeometry(sh, { depth: 0.009, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2, curveSegments: 4 });
+    pg.rotateX(Math.PI / 2); const pp = pg.attributes.position;
+    for (let i = 0; i < pp.count; i++) { const z = pp.getZ(i); pp.setY(i, pp.getY(i) - 0.22 * Math.max(0, z - inZ) ** 1.15); }
+    pg.computeVertexNormals();
+    mesh(pg, HT, h, [0, -0.024, -0.004]);
   }
 
   // ---- arms: shoulder -> elbow -> wrist -> fingers (thick, tapered, big hands)

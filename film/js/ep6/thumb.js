@@ -106,10 +106,11 @@ Object.assign(VARIANTS, {
     ctx.drawImage(get('see').img, 0, 0);
     // v3: bright yellow words (the strongest contrast on a dark-blue night) with a heavy black edge, top left
     // in the clear sky above the beam; the boy's face is lit warm below them
-    const g = ctx.createRadialGradient(330, 300, 40, 330, 300, 560); g.addColorStop(0, 'rgba(0,4,12,0.4)'); g.addColorStop(1, 'rgba(0,4,12,0)');
+    const g = ctx.createRadialGradient(420, 260, 40, 420, 260, 700); g.addColorStop(0, 'rgba(0,4,12,0.4)'); g.addColorStop(1, 'rgba(0,4,12,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    block('STILL', 70, 260, { size: 250, align: 'left', fill: '#ffe600' });
-    block('LIT', 70, 500, { size: 250, align: 'left', fill: '#ffe600' });
+    // the hook line under the big words says what is wrong with the picture: the light is on, nobody is there
+    block('STILL LIT', 64, 235, { size: 215, align: 'left', fill: '#ffe600' });
+    block('BUT NO ONE IS THERE', 70, 375, { size: 112, align: 'left', fill: '#ffffff', track: 3 });
   },
   lit() { // main: "STILL / LIT": the drowned keeper staring at you; the tower blazing behind
     ctx.drawImage(get('plate').img, 0, 0);
