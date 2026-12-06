@@ -45,7 +45,7 @@ const A = {
   night: { zenith: [0.008, 0.016, 0.042], horizon: [0.05, 0.08, 0.14], fog: [0.035, 0.055, 0.09], fogDensity: 0.002,
     sunDir: [-0.35, 0.4, -0.85], sunColor: [0.55, 0.62, 0.8], sunSize: 2.6, cloud: [0.08, 0.1, 0.14], cloudCover: 0.22, horizonFog: 0.25,
     amp: 0.06, light: [0.55, 0.66, 0.98], lightIntensity: 0.7, sky: [0.22, 0.28, 0.48], ground: [0.03, 0.03, 0.05], hemi: 0.5, deep: [0.002, 0.01, 0.02], sss: [0.0, 0.03, 0.04] },
-  haze: { zenith: [0.14, 0.14, 0.26], horizon: [1.0, 0.66, 0.46], fog: [0.86, 0.66, 0.54], fogDensity: 0.0045,
+  haze: { zenith: [0.14, 0.14, 0.26], horizon: [1.0, 0.66, 0.46], fog: [0.86, 0.66, 0.54], fogDensity: 0.0026,
     sunDir: [0.9, 0.08, -0.4], sunColor: [2.6, 1.3, 0.6], sunSize: 1.8, cloud: [0.9, 0.6, 0.5], cloudCover: 0.3, horizonFog: 0.4,
     amp: 0.06, light: [1.2, 0.75, 0.5], lightIntensity: 1.5, sky: [0.45, 0.42, 0.55], ground: [0.3, 0.22, 0.18], hemi: 0.85, deep: [0.0, 0.03, 0.05], sss: [0.05, 0.1, 0.1] },
 };
@@ -109,13 +109,14 @@ function sea(W, t, atmo, o = {}) {
   U.uGlow.value.forEach((g) => g.set(0, 0, 0, 0)); U.uRipple.value.set(0, 0, 0, 0);
   if (sharks) { U.uBeast.value.set(SX + 3 + 4 * Math.sin(t * 0.21), 9 + 2 * Math.sin(t * 0.17), 0.4 + 0.5 * Math.sin(t * 0.2), 0.55 * sharks); U.uBeastSize.value.set(3.2, 0.9); }
   else U.uBeast.value.set(0, 0, 0, 0);
-  for (const p of [...Object.values(S.P), ...S.extras]) { p.group.visible = false; p.group.rotation.set(0, 0, 0); p.lookEyes(0, 0); }
+  for (const p of [...Object.values(S.P), ...S.extras]) { p.group.visible = false; p.group.rotation.set(0, 0, 0); p.lookEyes(0, 0); if (p.h) p.group.scale.setScalar(p.h); }
   S.msail.forEach((p) => { p.group.visible = false; });
   Object.values(S.props).forEach((m) => { m.visible = false; m.rotation.set(0, 0, 0); });
   S.merchant.group.visible = !!merchant;
   if (merchant) { const m = S.merchant; m.group.position.set(SX + merchant.dx, -0.35 + 0.08 * Math.sin(t * 0.7), merchant.dz); m.group.rotation.set(0.02 * Math.sin(t * 0.6), merchant.h ?? 0, 0, 'YXZ'); m.sails.forEach((s) => { s.scale.y = merchant.sails ?? 1; }); m.group.updateMatrixWorld(true); }
   S.bay.visible = bay;
-  S.sunGlow.material.opacity = 0; S.moonKey.intensity = 0;
+  S.sunGlow.material.opacity = 0; S.moonKey.intensity = atmo === A.night ? 1.2 : 0;
+  if (atmo === A.night) { S.moonKey.position.copy(L2W(S, V(-30, 40, -60))); S.moonKey.target.position.copy(L2W(S, V(0, 2, 0))); S.moonKey.target.updateMatrixWorld(); }
   return S;
 }
 function on(S, id, x, z, yaw = 0, y = DECK) { const p = S.P[id] || S.extras[id]; p.group.visible = true; p.group.position.set(x, y, z); p.group.rotation.set(0, yaw, 0); return p; }
@@ -145,15 +146,16 @@ function crew(S, t, mode = 'work', skip = []) {
   });
 }
 // Finn and Tom on the starboard mainmast shrouds: ratline r (float), across a (0..1); body outside the shrouds facing in
-function onShrouds(S, p, r, a, t, { reachUp = 4, look = 0, expr = 'determined', phase = 0, still = false } = {}) {
+// (drop: lower the body half a rung in close-ups so no ratline crosses the face)
+function onShrouds(S, p, r, a, t, { reachUp = 3, look = 0, expr = 'determined', phase = 0, still = false, drop = 0 } = {}) {
   const sh = S.ship, n = sh.ratN;
-  const foot = sh.ratline(1, r, a), nrm = V(0, 0.275, 0.961);
-  p.group.visible = true; p.group.position.copy(foot).addScaledVector(nrm, 0.16); p.group.rotation.set(0.24, PI, 0, 'YXZ');
+  const foot = sh.ratline(1, r, a), nrm = V(0, 0.275, 0.961), up = sh.ratline(1, r + 1, a).sub(foot).normalize();
+  p.group.visible = true; p.group.position.copy(foot).addScaledVector(nrm, 0.16).addScaledVector(up, -drop); p.group.rotation.set(0.24, PI, 0, 'YXZ');
   const ph = still ? 0 : phase;
   p.pose(idle(t, 0, { expr, legL: -0.55 - 0.35 * Math.max(0, Math.sin(ph)), kneeL: 0.8 + 0.5 * Math.max(0, Math.sin(ph)), legR: -0.55 - 0.35 * Math.max(0, -Math.sin(ph)), kneeR: 0.8 + 0.5 * Math.max(0, -Math.sin(ph)), yaw: look, pitch: -0.15, curl: 0.9 }));
   p.group.updateMatrixWorld(true);
   const rl = Math.min(n - 1, Math.round(r + reachUp + (still ? 0 : 0.5 * Math.sin(ph)))), rr = Math.min(n - 1, Math.round(r + reachUp - 0.6 + (still ? 0 : -0.5 * Math.sin(ph))));
-  p.reach(0, L2W(S, sh.ratline(1, rl, clamp(a - 0.13))), { point: 'hold' }); p.reach(1, L2W(S, sh.ratline(1, rr, clamp(a + 0.13))), { point: 'hold' });
+  const sp = still ? 0.166 : 0.13; p.reach(0, L2W(S, sh.ratline(1, rl, clamp(a - sp))), { point: 'hold' }); p.reach(1, L2W(S, sh.ratline(1, rr, clamp(a + sp))), { point: 'hold' });
 }
 
 // ------------------------------------------------------------------ inside, every frame
@@ -161,13 +163,15 @@ function inside(W, t, mode = 'berth', o = {}) {
   const I = W.inside; I.update(t);
   for (const p of [...Object.values(I.P), ...I.extras]) { p.group.visible = false; p.group.rotation.set(0, 0, 0); p.lookEyes(0, 0); }
   I.myBiscuit.visible = false; I.weevils.forEach((w) => { w.visible = false; }); I.cartridge.visible = false;
-  I.openList.visible = false; I.logbook.position.set(0.2, I.TOP + 0.061, 0.05); I.logbook.rotation.set(0, 0, 0); I.doorPiv.rotation.y = 0;
+  I.openList.visible = false; I.oldBook.visible = true; I.logbook.position.set(0.2, I.TOP + 0.061, 0.05); I.logbook.rotation.set(0, 0, 0); I.doorPiv.rotation.y = 0;
   const dark = mode === 'predawn', morning = mode === 'morning', powder = mode === 'powder', cab = mode === 'cabin';
-  I.lanterns.forEach((l, k) => l.set(dark ? 0.75 : powder ? (k === 2 ? 1 : 0.6) : morning ? 0.45 : 0));
+  I.hammocks.forEach((h) => { h.g.visible = dark; h.piv.rotation.x = 0; }); // slung at night, stowed by day
+  I.lanterns.forEach((l, k) => l.set(dark ? 0.75 : powder ? (k === 2 ? 1.6 : 1.0) : morning ? 0.45 : 0));
   I.shaft.intensity = morning ? 55 : powder ? 30 : 0; I.shaftGlow.material.opacity = morning ? 0.07 : powder ? 0.04 : 0;
   I.skyM.color.setRGB(...(dark ? [0.05, 0.07, 0.12] : [1.0, 0.95, 0.85]));
-  I.hemiB.intensity = dark ? 0.12 : morning ? 0.35 : powder ? 0.2 : 0.45;
-  I.winSun.intensity = cab ? 3.6 : 0; I.cabFill.intensity = cab ? 1.4 : 0; I.dust.material.opacity = cab ? 0.05 : 0;
+  I.hemiB.intensity = dark ? 0.12 : morning ? 0.35 : powder ? 0.32 : 0.45;
+  I.winSun.intensity = cab ? 3.6 : 0; I.cabFill.intensity = cab ? 2.2 : 0; I.dust.material.opacity = 0;
+  I.cabFill.position.set(CABIN.x - 0.2, 1.45, 0.5); // bounce off the sunlit table onto faces
   return I;
 }
 function inP(I, id, x, z, yaw = 0, y = 0) { const p = I.P[id]; p.group.visible = true; p.group.position.set(x, y, z); p.group.rotation.set(0, yaw, 0); return p; }
@@ -188,17 +192,17 @@ const cut = (at, name, set, run) => CUTS.push({ at, name, set, run });
 cut(0, 'open: the Kestrel under sail', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work');
   const b = on(S, 'boy', 12.6, 1.4, 0.6); b.pose(idle(t, 0, { expr: 'happy' }));
-  camS(S, cam, V(lerp(46, 36, k), lerp(1.4, 2.6, k), lerp(20, 24, k)), V(2, 6.5, 0), 42); shade(S, V(2, 2, 0), 18); glowSun(S, cam, 0.35);
+  camS(S, cam, V(lerp(34, 27, k), lerp(1.6, 2.6, k), lerp(17, 20, k)), V(1, 6.0, 0), 44); shade(S, V(2, 2, 0), 18); glowSun(S, cam, 0.35);
   return G('day');
 });
 cut(S_('c1a', 2.4), 'open: Finn at the rail', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work', ['x0', 'x3']);
   const b = on(S, 'boy', -2.2, 2.85, 0.15); b.pose(idle(t, 0, { expr: 'awe', yaw: 0.25 - 0.15 * k, armL: [-0.6, 0.3], armR: [-0.6, 0.3], elbowL: 0.7, elbowR: 0.7 }));
-  camS(S, cam, V(-1.2 + 0.4 * k, DECK + 1.25, 6.0), V(-2.2, DECK + 1.2, 2.8), 34); shade(S, V(-2, 2, 2), 10);
+  const h = S.ship.group.worldToLocal(headW(b)); camS(S, cam, V(h.x + 0.9 - 0.3 * k, h.y + 0.05, h.z + 2.0), V(h.x, h.y - 0.12, h.z), 30); shade(S, V(-2, 2, 2), 10);
   return G('day', { focus: 3.2, aperture: 0.012 });
 });
 cut(S_('c1b', -0.2), 'open: what everyone tells you', 'sea', (W, t, k, cam) => {
-  const S = sea(W, t, A.day); crew(S, t, 'work', ['bosun', 'sailor']);
+  const S = sea(W, t, A.day); crew(S, t, 'work', ['bosun', 'sailor', 'x3', 'x1']);
   const b = on(S, 'boy', -2.2, 2.85, PI - 0.5 + 0.4 * E(k * 2)); b.pose(idle(t, 0, { expr: 'worried', yaw: -0.3 }));
   const bo = on(S, 'bosun', -4.4, 1.0, 1.0); bo.pose(idle(t, 3, { expr: 'happy', armL: [0, 0.3], armR: [-1.1, 0.2], elbowR: 1.6 }));
   const sa = on(S, 'sailor', -3.4, -0.2, 0.6); sa.pose(idle(t, 5, { expr: 'happy', yaw: 0.4 }));
@@ -222,12 +226,12 @@ cut(S_('c1d', -0.2), 'open: your eyes over the barrels', 'sea', (W, t, k, cam) =
 // ===== 2. waking up
 cut(S_('c2a', -1.2), 'berth: in the hammock', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'predawn'); const b = inHammock(I, t, { wake: smooth(S_('c2a', 1.5), S_('c2a', 2.5), t) });
-  const h = headW(b); camI(cam, h.clone().add(V(0.45, 0.42, 0.55)), h, 40);
+  const h = headW(b); camI(cam, h.clone().add(V(0.3, 0.55, -0.32)), h.clone().add(V(0, 0, 0.12)), 40);
   return G('berth');
 });
 cut(S_('c2b', -0.2), 'berth: forty pirates', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'predawn'); inHammock(I, t, { wake: 1 });
-  camI(cam, V(lerp(3.5, 1.0, k), 1.5, 0.2), V(-5.5, 1.1, -0.6), 52);
+  camI(cam, V(lerp(3.6, 2.2, k), 1.2, -0.45), V(-5.5, 1.05, -0.9), 52);
   return G('berth');
 });
 cut(S_('c2c', -0.2), 'berth: the bosun\'s whistle', 'inside', (W, t, k, cam) => {
@@ -237,7 +241,7 @@ cut(S_('c2c', -0.2), 'berth: the bosun\'s whistle', 'inside', (W, t, k, cam) => 
   I.hammocks[0].piv.rotation.x = 0.35 * Math.sin((t - S_('c2c', 2.8)) * 5) * Math.exp(-Math.max(0, t - S_('c2c', 2.8)) * 1.2) * (t > S_('c2c', 2.8) ? 1 : 0);
   if (k2 < 1) inHammock(I, t, { wake: 1 });
   else { const b = inP(I, 'boy', -5.0, -0.7, 0.5); b.pose(idle(t, 0, { ...SIT, expr: 'scared', lean: -0.2, armL: [0.5, 0.4], armR: [0.5, 0.4] })); }
-  camI(cam, V(-1.0, 1.35, 1.6), V(-4.6, 0.9, -0.6), 50);
+  camI(cam, V(-1.2, 1.15, 0.45), V(-4.6, 0.95, -0.7), 52);
   return G('berth');
 });
 cut(S_('c2d', -0.2), 'berth: a hand pulls you up', 'inside', (W, t, k, cam) => {
@@ -281,7 +285,7 @@ cut(S_('c3b', -0.2), 'dawn: the holystone', 'sea', (W, t, k, cam) => {
   const scrub = (p, x, z, ph) => { const s = Math.sin(t * 3.2 + ph); p.group.position.set(x, DECK, z); p.group.rotation.set(0, PI / 2, 0); p.pose(idle(t, ph, { ...KNEEL, armL: [-0.95 + 0.18 * s, 0.12], armR: [-0.95 + 0.18 * s, -0.05], lean: 0.6 + 0.08 * s, expr: 'determined' })); return s; };
   const b = on(S, 'boy', 0, 0, 0); const s = scrub(b, -5.4, 0.6, 0);
   const tm = on(S, 'tom', 0, 0, 0); scrub(tm, -5.2, -0.6, 1.3);
-  [S.extras[3], S.extras[4]].forEach((p, i) => { p.group.visible = true; scrub(p, -2.6 + i * 0.6, 1.8 - i * 3.3, 2 + i); });
+  [S.extras[3], S.extras[4]].forEach((p, i) => { p.group.visible = true; scrub(p, -7.4 + i * 0.5, 1.7 - i * 3.4, 2 + i); });
   S.props.stone.visible = true; S.props.stone.position.set(-5.4 + 0.62 + 0.12 * s, DECK + 0.046, 0.6); S.props.stone2.visible = true; S.props.stone2.position.set(-5.2 + 0.62 + 0.12 * Math.sin(t * 3.2 + 1.3), DECK + 0.046, -0.6);
   camS(S, cam, V(lerp(-1.4, -2.0, k), DECK + 0.45, lerp(2.2, 1.6, k)), V(-5.0, DECK + 0.45, 0), 40); shade(S, V(-5, 2, 0), 7); glowSun(S, cam, 0.45);
   return G('dawn', { focus: 4.0, aperture: 0.01 });
@@ -289,12 +293,12 @@ cut(S_('c3b', -0.2), 'dawn: the holystone', 'sea', (W, t, k, cam) => {
 cut(S_('c3c', -0.2), 'dawn: raw hands, the cook\'s pot', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.dawn, { sand: 0.8 });
   const b = on(S, 'boy', -5.4, 0.6, PI / 2); b.pose(idle(t, 0, { ...KNEEL, lean: 0.1, bob: -0.36, armL: [-0.7, 0.0], armR: [-0.7, 0.0], elbowL: 1.4, elbowR: 1.4, expr: 'worried', pitch: 0.3, curl: 0.2 }));
-  const ck = on(S, 'cook', -2.2, -0.4, -PI / 2 - 0.3); const hit = Math.max(0, Math.sin(t * 6));
+  const ck = on(S, 'cook', -7.6, -1.1, PI / 2 + 0.4); const hit = Math.max(0, Math.sin(t * 6));
   ck.pose(idle(t, 3, { expr: 'shout', mouth: 0.5, armL: [-1.0, 0.1], elbowL: 1.3, armR: [-1.3 - 0.5 * hit, 0.2], elbowR: 1.1, curl: 0.9 }));
   S.ship.group.updateMatrixWorld(true);
   const pp = S.ship.group.worldToLocal(ck.handPoint(0, 'hold')); S.props.pot.visible = true; S.props.pot.position.copy(pp).add(V(0, -0.13, 0));
   const lp = S.ship.group.worldToLocal(ck.handPoint(1, 'hold')); S.props.ladle.visible = true; S.props.ladle.position.copy(lp); S.props.ladle.rotation.set(0, 0, 1.2);
-  camS(S, cam, V(-6.6, DECK + 0.9, 1.6), V(-3.6, DECK + 0.8, -0.2), 44); shade(S, V(-4, 2, 0), 7);
+  camS(S, cam, V(-4.2, DECK + 0.95, 1.5), V(-5.6, DECK + 0.75, 0.3), 46); shade(S, V(-6, 2, 0), 7);
   return G('dawn', { focus: 1.9, aperture: 0.012 });
 });
 cut(S_('c3d', -0.2), 'breakfast: knock the biscuit', 'inside', (W, t, k, cam) => {
@@ -305,8 +309,8 @@ cut(S_('c3d', -0.2), 'breakfast: knock the biscuit', 'inside', (W, t, k, cam) =>
   I.myBiscuit.visible = true; I.myBiscuit.position.copy(hp); I.myBiscuit.rotation.set(PI / 2, 0, 0);
   const fall = t - S_('c3d', 3.2);
   I.weevils.forEach((w, i) => { w.visible = fall > i * 0.15; if (w.visible) { const f = fall - i * 0.15; w.position.set(hp.x + 0.03 * Math.sin(i * 2.1), Math.max(0.79, hp.y - 4.9 * f * f), hp.z + 0.02 * Math.cos(i * 1.7)); w.rotation.z = i; } });
-  camI(cam, V(MESS.x + 0.55, 1.12, MESS.z + 0.35), V(MESS.x - 0.35, 0.84, MESS.z + 0.45), 40);
-  return G('berth', { focus: 0.9, aperture: 0.02 });
+  camI(cam, V(MESS.x + 0.3, 0.98, MESS.z + 0.02), V(MESS.x - 0.3, 0.9, MESS.z + 0.6), 42);
+  return G('berth', { focus: 0.8, aperture: 0.02 });
 });
 cut(S_('c3e', -0.2), 'breakfast: Tom doesn\'t eat', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
@@ -314,20 +318,20 @@ cut(S_('c3e', -0.2), 'breakfast: Tom doesn\'t eat', 'inside', (W, t, k, cam) => 
   const b = inP(I, 'boy', MESS.x - 0.3, MESS.z + 0.78, PI); b.pose(idle(t, 0, { ...SIT, bob: -0.46, expr: 'happy', yaw: -0.5, armR: [lerp(-0.6, -1.2, offer), lerp(0.05, -0.4, offer)], elbowR: lerp(1.2, 0.5, offer) }));
   const tm = inP(I, 'tom', MESS.x - 1.0, MESS.z + 0.78, PI); const shake = t > S_('c3e', 3.4) ? Math.sin((t - S_('c3e', 3.4)) * 9) * Math.exp(-(t - S_('c3e', 3.4)) * 1.5) : 0;
   tm.pose(idle(t, 1, { ...SIT, bob: -0.46, expr: 'happy', yaw: 0.45 + 0.35 * shake, armL: [-0.5, 0.1], elbowL: 1.3, armR: [-0.5, 0.1], elbowR: 1.3 }));
-  camI(cam, V(MESS.x - 0.65, 1.15, MESS.z - 0.75), V(MESS.x - 0.65, 1.0, MESS.z + 0.75), 44);
+  camI(cam, V(MESS.x - 0.65, 1.08, MESS.z - 0.3), V(MESS.x - 0.65, 1.02, MESS.z + 0.78), 46);
   return G('berth', { focus: 1.5, aperture: 0.015 });
 });
 cut(S_('c3f', -0.2), 'breakfast: Ruth is watching', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
   const r = inP(I, 'mate', MESS.x - 0.6, MESS.z - 0.78, 0); r.pose(idle(t, 2, { ...SIT, bob: -0.46, expr: 'worried', armL: [-0.6, 0.1], elbowL: 1.4, armR: [-0.6, 0.1], elbowR: 1.4 })); r.lookEyes(0.15, -0.1);
   const b = inP(I, 'boy', MESS.x - 0.3, MESS.z + 0.78, PI); b.pose(idle(t, 0, { ...SIT, bob: -0.46, yaw: -0.5 }));
-  faceCam(cam, r, { dist: lerp(1.6, 1.25, k), side: 0.35, fov: 32 });
+  faceCam(cam, r, { dist: lerp(1.5, 1.2, k), side: 0.35, up: 0.1, fov: 32, aim: [0, -0.04, 0] });
   return G('berth', { focus: 1.4, aperture: 0.018 });
 });
 cut(S_('x_ruth1', -0.15), 'breakfast: who are you talking to?', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
   const r = inP(I, 'mate', MESS.x - 0.6, MESS.z - 0.78, 0); r.pose(talk('x_ruth1', t, 2, { ...SIT, bob: -0.46, expr: 'worried', armL: [-0.6, 0.1], elbowL: 1.4, armR: [-0.6, 0.1], elbowR: 1.4 })); r.lookEyes(0.15, -0.1);
-  faceCam(cam, r, { dist: 1.0, side: 0.22, fov: 30 });
+  faceCam(cam, r, { dist: 1.0, side: 0.22, up: 0.08, fov: 30, aim: [0, -0.03, 0] });
   return G('berth', { focus: 1.0, aperture: 0.02 });
 });
 cut(S_('c3g', -0.2), 'breakfast: Tom walks up into the sun', 'inside', (W, t, k, cam) => {
@@ -344,11 +348,11 @@ cut(S_('c3g', -0.2), 'breakfast: Tom walks up into the sun', 'inside', (W, t, k,
 cut(S_('c4a', -1.2), 'morning: the working deck from aloft', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work');
   const b = on(S, 'boy', 0, 0, 0); walkTo(b, [-6.0, 1.5], [4.0, 1.0], k, 1.1, { expr: 'determined' });
-  camS(S, cam, V(MAINX - 1.2, TOPY + 3.2, -2.0), V(lerp(-3.0, 3.0, k), DECK, 1.0), 50); shade(S, V(0, 2, 0), 16);
+  camS(S, cam, V(9.0, DECK + 8.5, 7.5), V(lerp(-3.0, 1.0, k), DECK, 0.5), 50); shade(S, V(0, 2, 0), 16);
   return G('day');
 });
 cut(S_('c4b', -0.2), 'morning: buckets over the side', 'sea', (W, t, k, cam) => {
-  const S = sea(W, t, A.day); crew(S, t, 'work', ['x0', 'x3']);
+  const S = sea(W, t, A.day); crew(S, t, 'work', ['x0', 'x3', 'bosun', 'x4']);
   const tip = E(smooth(0.25, 0.65, k));
   const b = on(S, 'boy', 1.6, 2.75, 0); b.pose(idle(t, 0, { expr: 'determined', armL: [-1.3 - 0.6 * tip, 0.15], armR: [-1.3 - 0.6 * tip, -0.15], elbowL: 0.6, elbowR: 0.6, lean: 0.15 * tip }));
   S.ship.group.updateMatrixWorld(true);
@@ -369,13 +373,13 @@ cut(S_('c4b', 5.2), 'morning: picking old rope', 'sea', (W, t, k, cam) => {
 });
 cut(S_('c4b2', -0.2), 'morning: somebody does half your work', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work', ['x0', 'x3', 'x5']);
-  const b = on(S, 'boy', 1.0, 2.3, 0.2); b.pose(idle(t, 0, { expr: 'awe', pitch: 0.35, yaw: k > 0.55 ? 0.7 : 0 }));
+  const b = on(S, 'boy', 0.3, 2.0, 0.9); b.pose(idle(t, 0, { expr: 'awe', pitch: k > 0.55 ? 0 : 0.4, yaw: k > 0.55 ? -0.6 : 0 }));
   const bk = S.props.bucket; bk.visible = true; bk.position.set(1.1, DECK + 0.002, 2.9);
   const tm = on(S, 'tom', FOREX + 2.4, 1.4, -PI / 2 - 0.4); tm.pose(idle(t, 1, { expr: 'happy' }));
-  if (k < 0.55) camS(S, cam, V(1.0, DECK + 1.25, 1.1), V(1.1, DECK + 0.1, 2.9), 40);
-  else camS(S, cam, V(-0.2, DECK + 1.5, 2.0), V(FOREX + 2.4, DECK + 1.2, 1.4), 30);
+  if (k < 0.55) camS(S, cam, V(2.3, DECK + 1.1, 1.7), V(0.9, DECK + 0.45, 2.6), 42);
+  else camS(S, cam, V(-0.6, DECK + 1.45, 1.6), V(FOREX + 2.4, DECK + 1.2, 1.4), 28);
   shade(S, V(3, 2, 1.5), 10);
-  return G('day', { focus: k < 0.55 ? 1.3 : 9, aperture: 0.01 });
+  return G('day', { focus: k < 0.55 ? 1.6 : 9, aperture: 0.01 });
 });
 cut(S_('c4c', -0.2), 'morning: the captain\'s door', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work');
@@ -392,7 +396,7 @@ cut(S_('c4d', -0.2), 'morning: Captain Crane walks the deck', 'sea', (W, t, k, c
 });
 cut(S_('x_crane1', -0.15), 'morning: up the mainmast', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work', ['x3']);
-  const c = on(S, 'captain', -2.2, 0.4, yawTo(-2.2, 0.4, -1.4, 1.5)); c.pose(talk('x_crane1', t, 0, { expr: 'determined', armR: t > S_('x_crane1', 1.4) ? [-1.4, 0.5] : [0, 0.1], elbowR: 0.15 }));
+  const c = on(S, 'captain', -2.2, 0.4, yawTo(-2.2, 0.4, -1.4, 1.5)); c.pose(talk('x_crane1', t, 0, { expr: 'determined', armR: [lerp(0, -2.7, E(smooth(S_('x_crane1', 1.2), S_('x_crane1', 1.8), t))), 0.3], elbowR: 0.15 }));
   const b = on(S, 'boy', -1.4, 1.5, yawTo(-1.4, 1.5, -2.2, 0.4)); b.pose(idle(t, 0, { expr: 'scared', pitch: -0.3 }));
   faceCam(cam, c, { dist: 1.35, side: -0.45, up: -0.12, fov: 32, aim: [0, -0.05, 0] }); shade(S, V(-2, 2, 1), 6);
   return G('day', { focus: 1.4, aperture: 0.015 });
@@ -402,44 +406,45 @@ cut(S_('x_crane1', -0.15), 'morning: up the mainmast', 'sea', (W, t, k, cam) => 
 cut(S_('c5a', -1.4), 'mast: a hundred feet of rope', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day); crew(S, t, 'work');
   const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, lerp(0.5, 2.2, k), 0.5, t, { phase: t * 4 });
-  camS(S, cam, V(MAINX - 2.2, DECK + 0.4, 1.2), V(MAINX, DECK + 9, 2.6), 58); shade(S, V(MAINX, 6, 3), 10);
+  const f = S.ship.ratline(1, 0, 0.5); camS(S, cam, V(f.x - 1.0, f.y + 0.7, f.z + 2.4), V(MAINX - 0.3, DECK + 7.5, 2.4), 64); shade(S, V(MAINX, 6, 3), 10);
   return G('day');
 });
 cut(S_('c5a', 4.2), 'mast: climbing', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day, { sharks: 1 }); crew(S, t, 'work');
   const r = lerp(6, 12, k); const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, r, 0.5, t, { phase: t * 4 });
-  const p = S.ship.ratline(1, r + 2, 0.5); camS(S, cam, V(p.x + 3.2, p.y + 0.6, p.z + 2.8), V(p.x, p.y + 0.5, p.z), 40); shade(S, V(MAINX, p.y, 3), 6);
+  const p = S.ship.ratline(1, r + 2, 0.5); camS(S, cam, V(p.x - 3.4, p.y + 0.4, p.z + 2.6), V(p.x, p.y + 0.3, p.z), 40); shade(S, V(MAINX, p.y, 3), 6);
   return G('day', { focus: 4.3, aperture: 0.008 });
 });
 cut(S_('c5b', -0.2), 'mast: looking down', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day, { sharks: 1.2 }); crew(S, t, 'work');
   const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.5, t, { still: true, look: 0.2, expr: 'scared' });
   const h = S.ship.group.worldToLocal(headW(b));
-  if (k < 0.3) camS(S, cam, V(h.x + 0.7, h.y + 0.25, h.z + 1.1), h, 34);
-  else camS(S, cam, V(h.x + 0.1, h.y + 0.1, h.z + 0.45), V(h.x - 0.8, DECK - 2, h.z + 3.2), lerp(60, 52, k));
+  if (k < 0.3) camS(S, cam, V(h.x - 1.2, h.y + 0.25, h.z + 1.2), V(h.x, h.y - 0.1, h.z), 34);
+  else camS(S, cam, V(h.x - 0.25, h.y + 0.15, h.z + 0.5), V(h.x - 0.6, -2, h.z + 2.2), lerp(62, 54, k));
   shade(S, V(MAINX, 6, 3), 14);
   return G('day', { exposure: 1.02 });
 });
 cut(S_('c5c', -0.2), 'mast: frozen', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day, { sharks: 1 });
-  const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.5, t, { still: true, expr: 'scared', look: 0.1 * Math.sin(t * 3) });
-  faceCam(cam, b, { dist: 0.9, side: 0.2, up: 0.05, fov: 32 }); shade(S, V(MAINX, 9, 3), 5);
+  const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.5, t, { still: true, expr: 'scared', look: 0.1 * Math.sin(t * 3), drop: 0.19 });
+  faceCam(cam, b, { dist: 0.95, side: 0.3, up: 0.02, fov: 32 }); shade(S, V(MAINX, 9, 3), 5);
   return G('day', { focus: 0.9, aperture: 0.02 });
 });
 cut(S_('c5d', -0.2), 'mast: Tom beside you', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day);
-  const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.62, t, { still: true, expr: 'scared', look: 0.5 * E(k * 2) });
-  const tm = on(S, 'tom', 0, 0, 0); onShrouds(S, tm, 13.3, 0.2, t, { still: true, expr: 'happy', look: -0.5 });
+  const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.5, t, { still: true, expr: 'scared', look: 0.5 * E(k * 2) });
+  const tm = on(S, 'tom', 0, 0, 0); onShrouds(S, tm, 13, 0.167, t, { still: true, expr: 'happy', look: -0.5 });
   const p = S.ship.ratline(1, 15, 0.4); camS(S, cam, V(p.x + 0.9, p.y + 0.3, p.z + 2.4), V(p.x, p.y - 0.2, p.z), 40); shade(S, V(MAINX, p.y, 3), 5);
   return G('day', { focus: 2.5, aperture: 0.012 });
 });
 cut(S_('x_tom2', -0.15), 'mast: one rope at a time', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day);
-  const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.62, t, { still: true, expr: 'worried', look: 0.5 });
-  const tm = on(S, 'tom', 0, 0, 0); onShrouds(S, tm, 13.3, 0.2, t, { still: true, expr: 'happy', look: -0.5 }); tm.pose(talk('x_tom2', t, 1, { expr: 'happy', legL: -0.55, kneeL: 0.8, legR: -0.55, kneeR: 0.8, yaw: -0.5, pitch: -0.15, curl: 0.9 }));
+  const b = on(S, 'boy', 0, 0, 0); onShrouds(S, b, 13, 0.5, t, { still: true, expr: 'worried', look: 0.5, drop: 0.19 });
+  const tm = on(S, 'tom', 0, 0, 0); tm.pose(talk('x_tom2', t, 1, { expr: 'happy' })); onShrouds(S, tm, 13, 0.167, t, { still: true, expr: 'happy', look: -0.5, drop: 0.19 });
+  tm.pose(talk('x_tom2', t, 1, { expr: 'happy', legL: -0.55, kneeL: 0.8, legR: -0.55, kneeR: 0.8, yaw: -0.45, pitch: -0.1, curl: 0.9 }));
   S.ship.group.updateMatrixWorld(true);
-  tm.reach(0, L2W(S, S.ship.ratline(1, 17, 0.07))); tm.reach(1, L2W(S, S.ship.ratline(1, 17, 0.33)));
-  faceCam(cam, tm, { dist: 1.0, side: -0.3, fov: 32 }); shade(S, V(MAINX, 9, 3), 5);
+  tm.reach(0, L2W(S, S.ship.ratline(1, 16, 0.0)), { point: 'hold' }); tm.reach(1, L2W(S, S.ship.ratline(1, 16, 0.333)), { point: 'hold' });
+  faceCam(cam, tm, { dist: 1.05, side: -0.35, fov: 32 }); shade(S, V(MAINX, 9, 3), 5);
   return G('day', { focus: 1.0, aperture: 0.02 });
 });
 cut(S_('c5e', -0.2), 'mast: you make it', 'sea', (W, t, k, cam) => {
@@ -450,16 +455,17 @@ cut(S_('c5e', -0.2), 'mast: you make it', 'sea', (W, t, k, cam) => {
 });
 cut(S_('c5f', -0.2), 'top: Marek', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day);
-  const b = on(S, 'boy', MAINX + 0.25, 0.75, PI + 0.3, TOPY); b.pose(idle(t, 0, { expr: 'worried' }));
-  const m = on(S, 'lookout', MAINX - 0.7, 0.45, 0.6, TOPY); const pt = smooth(0.55, 0.75, k);
-  m.pose(idle(t, 3, { expr: 'neutral', armR: [lerp(0, -1.3, pt), lerp(0.1, 0.5, pt)], elbowR: 0.2, yaw: 0.3 }));
-  camS(S, cam, V(MAINX + 1.6, TOPY + 1.55, 2.4), V(MAINX - 0.2, TOPY + 1.3, 0.4), 40); shade(S, V(MAINX, TOPY, 0), 4);
+  const b = on(S, 'boy', MAINX - 0.4, 0.5, 0.25, TOPY); b.pose(idle(t, 0, { expr: 'worried', yaw: k > 0.75 ? 0.8 : 0 }));
+  const m = on(S, 'lookout', MAINX + 0.2, 1.3, PI - 0.25, TOPY); const pt = E(smooth(0.5, 0.7, k));
+  m.pose(idle(t, 3, { expr: 'neutral', armR: [lerp(0, -1.45, pt), lerp(0.1, -0.15, pt)], elbowR: 0.15, curl: 0.6, pointR: pt }));
+  if (pt > 0) { S.ship.group.updateMatrixWorld(true); const a = m.handPoint(1, 'palm'); m.reach(1, a.lerp(L2W(S, V(MAINX + 0.05, TOPY + 1.35, 0.6)), pt), { point: 'palm' }); }
+  camS(S, cam, V(MAINX - 1.9, TOPY + 1.5, 1.9), V(MAINX - 0.05, TOPY + 1.3, 0.75), 40); shade(S, V(MAINX, TOPY, 0), 4);
   return G('day', { focus: 2.2, aperture: 0.012 });
 });
 cut(S_('c5g', -0.2), 'top: T. W. and eleven tallies', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day);
   const ty = DECK + S.ship.TALLY_Y;
-  camS(S, cam, V(MAINX + 0.12, ty + 0.05, lerp(1.15, 0.95, k)), V(MAINX, ty, 0.2), 32); shade(S, V(MAINX, ty, 0), 3);
+  camS(S, cam, V(MAINX - 0.03, ty + 0.1, lerp(0.95, 0.78, k)), V(MAINX - 0.03, ty + 0.08, 0.2), 42); shade(S, V(MAINX, ty, 0), 3);
   return G('day', { focus: 0.8, aperture: 0.02, sat: 1.0 });
 });
 cut(S_('c5h', -0.2), 'top: one more line', 'sea', (W, t, k, cam) => {
@@ -467,28 +473,29 @@ cut(S_('c5h', -0.2), 'top: one more line', 'sea', (W, t, k, cam) => {
   if (k > 0.35) S.ship.tally.material.map = S.ship.tally56;
   const m = on(S, 'lookout', MAINX - 0.05, 0.62, PI + 0.1, TOPY); const cutA = Math.sin(t * 7) * (k < 0.35 ? 1 : 0);
   m.pose(idle(t, 3, { expr: k > 0.45 ? 'worried' : 'determined', armR: [-1.75 + 0.1 * cutA, -0.1], elbowR: 1.5, curl: 1, pitch: -0.1, mouth: k > 0.5 ? 0.15 * Math.abs(Math.sin(t * 9)) : 0 }));
-  const b = on(S, 'boy', MAINX + 0.6, 1.0, PI + 0.6, TOPY); b.pose(idle(t, 0, { expr: 'scared', yaw: -0.3 }));
-  camS(S, cam, V(MAINX + 1.3, TOPY + 1.5, 2.2), V(MAINX + 0.1, TOPY + 1.4, 0.5), 38); shade(S, V(MAINX, TOPY, 0), 4);
+  const b = on(S, 'boy', MAINX - 0.75, 0.35, yawTo(MAINX - 0.75, 0.35, MAINX - 0.05, 0.62), TOPY); b.pose(idle(t, 0, { expr: 'scared', yaw: 0.2 }));
+  camS(S, cam, V(MAINX + 0.25, TOPY + 1.5, 1.95), V(MAINX - 0.4, TOPY + 1.25, 0.45), 42); shade(S, V(MAINX, TOPY, 0), 4);
   return G('day', { focus: 2.0, aperture: 0.014 });
 });
 
 // ===== 6. the chase
 cut(S_('c6a', -1.2), 'top: a white sail', 'sea', (W, t, k, cam) => {
-  const S = sea(W, t, A.noon, { merchant: { dx: 320, dz: -170, h: 0.4 } });
-  const b = on(S, 'boy', MAINX + 0.7, 0.6, PI * 0.82, TOPY); const pt = E(smooth(0.25, 0.45, k));
-  b.pose(idle(t, 0, { expr: pt > 0.5 ? 'awe' : 'neutral', armR: [lerp(0, -1.55, pt), lerp(0.1, 0.15, pt)], elbowR: 0.05, yaw: 0.2, pitch: -0.05, curl: 0.4 }));
-  camS(S, cam, V(MAINX + 1.6, TOPY + 1.7, 1.9), V(MAINX + 40, TOPY - 6, -22), 44); shade(S, V(MAINX, TOPY, 0), 4);
+  const S = sea(W, t, A.noon, { merchant: { dx: 150, dz: -85, h: 0.4 } });
+  const yw = Math.atan2(150, -85); const b = on(S, 'boy', MAINX + 0.75, -0.6, yw, TOPY); const pt = E(smooth(0.25, 0.45, k));
+  b.pose(idle(t, 0, { expr: pt > 0.5 ? 'awe' : 'neutral', armR: [lerp(0, -1.6, pt), lerp(0.1, 0.05, pt)], elbowR: 0.05, pitch: -0.05, curl: 0.4, pointR: pt }));
+  const h = S.ship.group.worldToLocal(headW(b)), fw = V(Math.sin(yw), 0, Math.cos(yw));
+  camS(S, cam, V(h.x - fw.x * 0.85 + fw.z * 0.35, h.y + 0.12, h.z - fw.z * 0.85 - fw.x * 0.35), V(MAINX + 150, 6, -85), 30); shade(S, V(MAINX, TOPY, 0), 4);
   return G('noon');
 });
 cut(S_('c6b', -0.2), 'top: sail ho', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.noon);
-  const b = on(S, 'boy', MAINX + 0.7, 0.6, PI * 0.82, TOPY); b.pose(idle(t, 0, { expr: 'shout', mouth: 0.6 + 0.3 * Math.sin(t * 7), armR: [-1.55, 0.15], elbowR: 0.05, armL: [-0.6, 0.4], elbowL: 1.6, pitch: 0.15 }));
+  const b = on(S, 'boy', MAINX + 0.7, 0.6, PI * 0.82, TOPY); b.pose(idle(t, 0, { expr: 'shout', mouth: 0.6 + 0.3 * Math.sin(t * 7), armR: [-1.55, 0.15], elbowR: 0.05, armL: [-0.6, 0.4], elbowL: 1.6, pitch: 0.15, pointR: 1 }));
   faceCam(cam, b, { dist: 1.1, side: 0.3, fov: 34, up: -0.1 }); shade(S, V(MAINX, TOPY, 0), 4);
   return G('noon');
 });
 cut(S_('c6b', 3.2), 'chase: the Kestrel starts to fly', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.noon, { speed: 4.5, heel: -0.07 * E(k), wind: 2 }); crew(S, t, 'work');
-  camS(S, cam, V(lerp(30, 24, k), 0.9, -16), V(-2, 7, 0), 40); shade(S, V(0, 2, 0), 18); glowSun(S, cam, 0.3);
+  camS(S, cam, V(lerp(30, 24, k), 3.6, -16), V(-2, 6, 0), 40); shade(S, V(0, 2, 0), 18); glowSun(S, cam, 0.3);
   return G('noon');
 });
 cut(S_('c6c', -0.2), 'chase: the powder room', 'inside', (W, t, k, cam) => {
@@ -497,8 +504,8 @@ cut(S_('c6c', -0.2), 'chase: the powder room', 'inside', (W, t, k, cam) => {
   if (k < 0.35) { b.group.position.set(POWDER.x - 0.1, 0, -0.9); b.group.rotation.y = PI + 0.2; b.pose(idle(t, 0, { expr: 'determined', lean: 0.4, armL: [-1.2, 0.0], armR: [-1.2, -0.1], elbowL: 0.5, elbowR: 0.5 })); }
   else walkTo(b, [POWDER.x + 0.2, -0.6], [LADDER.x - 1.0, 0.0], E((k - 0.35) / 0.65), 1.5, { expr: 'determined', armL: [-1.0, 0.1], elbowL: 1.6 });
   I.P.boy.group.updateMatrixWorld(true); I.cartridge.visible = true; I.cartridge.position.copy(b.handPoint(0, 'hold')); I.cartridge.rotation.set(0, 0, PI / 2);
-  camI(cam, V(POWDER.x + 2.4, 1.2, 1.6), V(lerp(POWDER.x, 0, E(k)), 0.8, -0.3), 52);
-  return G('berth', { exposure: 1.15 });
+  camI(cam, V(POWDER.x + 3.3, 1.25, 0.75), V(lerp(POWDER.x - 0.2, POWDER.x + 1.2, E(k)), 0.7, lerp(-1.0, -0.3, E(k))), 54);
+  return G('berth', { exposure: 1.55 });
 });
 cut(S_('c6c', 5.4), 'chase: running powder to the guns', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.noon, { speed: 4.5, heel: -0.07, wind: 2 }); crew(S, t, 'work', ['x0', 'x1', 'x3']);
@@ -525,12 +532,12 @@ cut(S_('c6e', -0.2), 'chase: the black flag goes up', 'sea', (W, t, k, cam) => {
   return G('noon');
 });
 cut(S_('c6f', -0.2), 'chase: hands up', 'sea', (W, t, k, cam) => {
-  const S = sea(W, t, A.noon, { speed: 2.0, flag: 1, merchant: { dx: 12, dz: -19, h: 0.05, sails: lerp(1, 0.35, E(k)) } }); crew(S, t, 'work', ['bosun']);
+  const S = sea(W, t, A.noon, { speed: 2.0, flag: 1, merchant: { dx: 12, dz: -15, h: 0.05, sails: lerp(1, 0.35, E(k)) } }); crew(S, t, 'work', ['bosun']);
   const up = E(smooth(0.35, 0.6, k));
-  S.msail.forEach((p, i) => { p.group.visible = true; p.group.position.set(-3 + i * 2.2, S.merchant.deckY, 1.2 + 0.4 * (i - 1)); p.group.rotation.y = PI; p.pose(idle(t, i, { expr: 'scared', armL: [lerp(0, -2.9, up), 0.3], armR: [lerp(0, -2.9, up), 0.3], elbowL: 0.3, elbowR: 0.3 })); });
+  S.msail.forEach((p, i) => { p.group.visible = true; p.group.position.set(-3 + i * 2.2, S.merchant.deckY, 1.2 + 0.4 * (i - 1)); p.group.rotation.y = 0; p.pose(idle(t, i, { expr: 'scared', armL: [lerp(0, -2.9, up), 0.3], armR: [lerp(0, -2.9, up), 0.3], elbowL: 0.3, elbowR: 0.3 })); });
   const b = on(S, 'boy', 9.6, -2.6, PI - 0.25); b.pose(idle(t, 0, { expr: 'awe' }));
   const bo = on(S, 'bosun', 8.4, -2.4, PI - 0.1); bo.pose(idle(t, 2, { expr: 'happy' }));
-  camS(S, cam, V(11.6, DECK + 1.6, 0.6), V(12, DECK - 0.5, -18), 40); shade(S, V(10, 2, -2), 8);
+  camS(S, cam, V(11.0, DECK + 2.7, 0.2), V(12, 1.0, -15), 40); shade(S, V(10, 2, -2), 8);
   return G('noon', { focus: 4, aperture: 0.006 });
 });
 cut(S_('x_crane2', -0.15), 'chase: the flag does the fighting', 'sea', (W, t, k, cam) => {
@@ -565,34 +572,37 @@ cut(S_('c7a', -1.4), 'cabin: sunlight through real windows', 'inside', (W, t, k,
   return G('cabin');
 });
 cut(S_('c7b', -0.2), 'cabin: another book underneath', 'inside', (W, t, k, cam) => {
-  const I = inside(W, t, 'cabin'); const lift = E(smooth(0.2, 0.55, k));
-  const b = inP(I, 'boy', CABIN.x + 0.35, 0.05, -PI / 2); b.pose(idle(t, 0, { expr: 'awe', lean: 0.25, pitch: 0.5, armR: [-1.0, 0.0], elbowR: 0.6 }));
-  I.logbook.position.set(0.2 + 0.4 * lift, I.TOP + 0.061 + 0.25 * Math.sin(lift * PI), 0.05 + 0.45 * lift);
-  camI(cam, V(CABIN.x - 0.3 + 0.15 * k, 1.35, -0.55), V(CABIN.x - 0.3, 0.84, 0.05), 40);
+  const I = inside(W, t, 'cabin'); const grab = E(smooth(0.05, 0.3, k)), lift = E(smooth(0.35, 0.7, k));
+  const b = inP(I, 'boy', CABIN.x + 0.42, 0.12, -PI / 2); b.pose(idle(t, 0, { expr: 'awe', lean: 0.3, pitch: 0.5, armR: [-1.0, 0.0], elbowR: 0.6 }));
+  const T0 = I.table.localToWorld(V(0.2, I.TOP + 0.061 + 0.03, 0.05)), T1 = I.table.localToWorld(V(0.48, I.TOP + 0.3, 0.32));
+  const tgt = T0.clone().lerp(T1, lift); I.P.boy.group.updateMatrixWorld(true);
+  const rest = b.handPoint(1, 'hold'); b.reach(1, rest.lerp(tgt, grab));
+  if (grab > 0.98) { const hp = I.table.worldToLocal(b.handPoint(1, 'hold')); I.logbook.position.set(hp.x, hp.y - 0.03, hp.z); I.logbook.rotation.z = 0.5 * lift; }
+  camI(cam, V(CABIN.x - 0.45 + 0.1 * k, 1.3, -0.5), V(CABIN.x - 0.25, 0.86, 0.1), 40);
   return G('cabin', { focus: 0.9, aperture: 0.02 });
 });
 cut(S_('c7c', -0.2), 'cabin: the crew list', 'inside', (W, t, k, cam) => {
-  const I = inside(W, t, 'cabin'); I.openList.visible = true; I.logbook.position.set(0.6, I.TOP + 0.001, 0.5);
+  const I = inside(W, t, 'cabin'); I.openList.visible = true; I.oldBook.visible = false; I.logbook.position.set(0.48, I.TOP + 0.001, 0.42);
   const tp = I.table.localToWorld(I.openList.position.clone());
-  camI(cam, tp.clone().add(V(0.02, lerp(0.55, 0.42, k), 0.02)), tp.clone().add(V(0, 0, 0.05)), 40);
+  camI(cam, tp.clone().add(V(lerp(0.3, 0.24, k), lerp(0.62, 0.5, k), 0)), tp.clone().add(V(0.02, 0, 0)), 40);
   return G('cabin', { focus: 0.5, aperture: 0.02 });
 });
 cut(S_('c7e', -0.3), 'cabin: Thomas Wick', 'inside', (W, t, k, cam) => {
-  const I = inside(W, t, 'cabin'); I.openList.visible = true; I.logbook.position.set(0.6, I.TOP + 0.001, 0.5);
+  const I = inside(W, t, 'cabin'); I.openList.visible = true; I.oldBook.visible = false; I.logbook.position.set(0.48, I.TOP + 0.001, 0.42);
   const tp = I.table.localToWorld(I.openList.position.clone());
-  // the list is turned 90 degrees on the table: its lower lines lie toward +x
-  const line = tp.clone().add(V(0.07, 0, -0.06));
-  camI(cam, line.clone().add(V(0.02, lerp(0.3, 0.2, k), 0.0)), line, 38);
+  // the list is turned 90 degrees on the table: its lower lines lie toward +x, the lines read toward -z
+  const line = tp.clone().add(V(0.1, 0.023, 0.04));
+  camI(cam, line.clone().add(V(lerp(0.16, 0.12, k), lerp(0.3, 0.22, k), 0)), line, 38);
   return G('cabin', { focus: 0.25, aperture: 0.03, sat: 0.95 });
 });
 cut(S_('c7g', -0.2), 'cabin: eleven years ago tonight', 'inside', (W, t, k, cam) => {
-  const I = inside(W, t, 'cabin'); I.openList.visible = true;
+  const I = inside(W, t, 'cabin'); I.openList.visible = true; I.oldBook.visible = false; I.logbook.position.set(0.48, I.TOP + 0.001, 0.42);
   const b = inP(I, 'boy', CABIN.x + 0.35, 0.05, -PI / 2); b.pose(idle(t, 0, { expr: 'scared', lean: 0.15, pitch: 0.35 })); b.lookEyes(0, -0.4);
   faceCam(cam, b, { dist: lerp(1.0, 0.8, k), side: 0.15, fov: 32, up: -0.1 });
   return G('cabin', { focus: 0.9, aperture: 0.02 });
 });
 cut(S_('c7h', -0.2), 'cabin: the door is open', 'inside', (W, t, k, cam) => {
-  const I = inside(W, t, 'cabin'); I.openList.visible = true;
+  const I = inside(W, t, 'cabin'); I.openList.visible = true; I.oldBook.visible = false; I.logbook.position.set(0.48, I.TOP + 0.001, 0.42);
   const turn = E(smooth(0.2, 0.42, k));
   const b = inP(I, 'boy', CABIN.x + 0.35, 0.05, lerp(-PI / 2, PI / 2 - 0.2, turn)); b.pose(idle(t, 0, { expr: turn > 0.5 ? 'scared' : 'worried' }));
   I.doorPiv.rotation.y = -1.4 * smooth(0.0, 0.01, k);
@@ -619,7 +629,7 @@ cut(S_('c8b', -0.2), 'sunset: have you seen Tom?', 'sea', (W, t, k, cam) => {
   const b = on(S, 'boy', 0, 0, 0);
   if (k < 0.5) { b.group.position.set(4.8, DECK, 2.0); b.group.rotation.y = yawTo(4.8, 2.0, 5.4, 1.2); b.pose(idle(t, 0, { expr: 'worried', mouth: 0.3 * Math.abs(Math.sin(t * 8)), armR: [-0.8, 0.2], elbowR: 0.9 })); }
   else { b.group.position.set(3.3, DECK, 3.0); b.group.rotation.y = yawTo(3.3, 3.0, 3.0, 2.3); b.pose(idle(t, 0, { expr: 'worried', mouth: 0.3 * Math.abs(Math.sin(t * 8)) })); }
-  camS(S, cam, V(2.0, DECK + 1.2, 4.2 - 0.6), V(4.6, DECK + 1.2, 1.6), 42); shade(S, V(4, 2, 2), 7);
+  camS(S, cam, V(6.4, DECK + 1.3, 3.0), V(4.4, DECK + 1.1, 1.7), 40); shade(S, V(4, 2, 2), 7);
   return G('sunset', { focus: 3.0, aperture: 0.01 });
 });
 cut(S_('c8c', -0.2), 'sunset: nobody laughs', 'sea', (W, t, k, cam) => {
@@ -652,13 +662,13 @@ cut(S_('x_ruth2', -0.15), 'sunset: there\'s no Tom', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.sunset, { flag: 1, speed: 1.6 });
   const r = on(S, 'mate', 0.55, 2.4, yawTo(0.55, 2.4, 0.2, 2.95)); r.pose(talk('x_ruth2', t, 2, { expr: 'worried', armL: [-0.7, -0.3], elbowL: 0.9 }));
   const b = on(S, 'boy', 0.2, 2.95, yawTo(0.2, 2.95, 0.55, 2.4)); b.pose(idle(t, 0, { expr: 'worried', pitch: -0.25 }));
-  faceCam(cam, r, { dist: 1.15, side: 0.3, fov: 32, up: -0.06 }); shade(S, V(0.5, 2, 2.5), 5); glowSun(S, cam, 0.4);
+  faceCam(cam, r, { dist: 1.0, side: -0.6, fov: 32, up: -0.04 }); shade(S, V(0.5, 2, 2.5), 5); glowSun(S, cam, 0.4);
   return G('sunset', { focus: 1.15, aperture: 0.018 });
 });
 cut(S_('c8e', -0.2), 'sunset: you don\'t go to bed', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.sunset, { flag: 1, speed: 1.6 });
-  const b = on(S, 'boy', -8.0, 1.4, -PI / 2 - 0.2); b.pose(idle(t, 0, { expr: 'determined', pitch: -0.25 }));
-  camS(S, cam, V(-6.4, DECK + 1.2, 2.6), V(LAMP.x, QDECK + 1.6, 0), 38); shade(S, V(-9, 3, 0), 8);
+  const b = on(S, 'boy', -6.2, 0.9, -PI / 2 - 0.15); b.pose(idle(t, 0, { expr: 'determined', pitch: -0.3 }));
+  camS(S, cam, V(1.5, DECK + 1.5, 2.0), V(LAMP.x, QDECK + 0.5, -0.2), 26); shade(S, V(-9, 3, 0), 8);
   return G('sunset', { focus: 1.9, aperture: 0.01 });
 });
 
@@ -709,9 +719,9 @@ cut(S_('c9f', -0.2), 'midnight: a hand on your shoulder', 'sea', (W, t, k, cam) 
   const gone = k > 0.55;
   if (!gone) { const tm = on(S, 'tom', LAMP.x + 0.75, 0.55, yawTo(LAMP.x + 0.75, 0.55, -12.0, -1.85), QDECK); tm.pose(idle(t, 1, { expr: 'sad' })); }
   const b = on(S, 'boy', -12.0, -1.85, gone ? -PI / 2 + 0.4 : 0.6, QDECK); b.pose(idle(t, 0, { expr: 'scared' }));
-  const c = on(S, 'captain', -11.2, -2.4, yawTo(-11.2, -2.4, -12.0, -1.85), QDECK); c.pose(idle(t, 2, { expr: 'worried', armR: [-0.9, -0.3], elbowR: 0.4 }));
+  const c = on(S, 'captain', -11.45, -2.35, yawTo(-11.45, -2.35, -12.0, -1.85), QDECK); c.pose(idle(t, 2, { expr: 'worried', armR: [-0.9, -0.3], elbowR: 0.4 }));
   S.ship.group.updateMatrixWorld(true); if (!gone) c.reach(1, b.group.localToWorld(V(-0.16, 1.1, 0)));
-  if (!gone) camS(S, cam, V(-10.2, QDECK + 1.5, -0.8), V(-11.8, QDECK + 1.1, -2.0), 40);
+  if (!gone) camS(S, cam, V(-10.4, QDECK + 1.45, -0.6), V(-11.8, QDECK + 1.1, -2.1), 44);
   else camS(S, cam, V(-11.4, QDECK + 1.4, -2.6), V(LAMP.x + 0.5, QDECK + 1.2, 0.4), 38);
   shade(S, V(-12, 4, -1), 6);
   return G('night');
@@ -740,8 +750,8 @@ cut(S_('c10a', -1.8), 'dawn: she turns north', 'sea', (W, t, k, cam) => {
 });
 cut(S_('c10b', -0.2), 'Sandy Bay: three warships waiting', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.haze, { bay: true, sand: 0 }); S.ship.group.visible = false;
-  S.bay.position.set(SX, 0, -260);
-  cam.position.set(SX + lerp(-20, 10, k), 4, -60); cam.up.set(0, 1, 0); cam.lookAt(SX, 6, -270); cam.fov = 40; cam.updateProjectionMatrix();
+  S.bay.position.set(SX, 0, -200);
+  cam.position.set(SX + lerp(-20, 10, k), 5, -40); cam.up.set(0, 1, 0); cam.lookAt(SX, 5, -210); cam.fov = 40; cam.updateProjectionMatrix();
   fitShadow(S, V(SX, 0, -250), 60);
   return G('dawn', { sat: 0.9, contrast: 1.04 });
 });
@@ -760,8 +770,8 @@ cut(S_('c10d', -0.2), 'years: she sails on', 'sea', (W, t, k, cam) => {
 });
 cut(S_('c10e', -0.2), 'years: the youngest on the ship', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.sunset, { speed: 1.4 });
-  const b = on(S, 'boy', -12.0, -0.3, -PI / 2, QDECK); b.pose(idle(t, 0, { expr: 'neutral', pitch: -0.2 }));
-  camS(S, cam, V(-9.6, QDECK + 1.4, 1.8), V(LAMP.x, QDECK + 1.5, 0), 36); shade(S, V(-12, 4, 0), 6);
+  const b = on(S, 'boy', -12.3, -0.95, -PI / 2 + 0.3, QDECK); b.group.scale.setScalar(b.h * 1.12); b.pose(idle(t, 0, { expr: 'neutral', pitch: -0.15 }));
+  camS(S, cam, V(-14.1, QDECK + 1.45, -1.6), V(-12.6, QDECK + 1.5, -0.45), 40); shade(S, V(-12, 4, 0), 6);
   return G('sunset', { focus: 2.8, aperture: 0.01 });
 });
 cut(S_('c10f', -0.4), 'night: the lantern alone', 'sea', (W, t, k, cam) => {

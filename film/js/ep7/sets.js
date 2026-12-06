@@ -71,6 +71,20 @@ export function buildSea() {
     sh.group.position.set(-70 + k * 62, -1.2, 10 + (k % 2) * 18); sh.group.rotation.y = 0.3 - k * 0.25; bay.add(sh.group); return sh; });
   const { P, extras } = makePeople(ship.group);
   U.uIsleTex.value = sandTexture(); U.uIsleK.value = 0; U.uIsleY.value = 0;
+  // small props that travel with the ship (ship space): bucket, holystone, powder cartridge, the cook's pot and ladle
+  const propM = std({ map: woodTexture({ seed: 61, base: [120, 86, 54], planks: 6, vertical: true }), roughness: 0.8 });
+  const bucket = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.26, 20, 1, true), std({ map: propM.map, side: THREE.DoubleSide, roughness: 0.8 })); b.position.y = 0.13; b.castShadow = true; bucket.add(b);
+    const bb = new THREE.Mesh(new THREE.CircleGeometry(0.12, 20), propM); bb.rotation.x = -Math.PI / 2; bb.position.y = 0.006; bucket.add(bb);
+    const water = new THREE.Mesh(new THREE.CircleGeometry(0.14, 20), std({ color: 0x3a7a8a, roughness: 0.1, metalness: 0.2 })); water.rotation.x = -Math.PI / 2; water.position.y = 0.2; water.name = 'water'; bucket.add(water);
+    const hb = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.006, 6, 24, Math.PI), std({ color: 0x2a2420, metalness: 0.5, roughness: 0.5 })); hb.position.y = 0.26; bucket.add(hb); }
+  bucket.visible = false; ship.group.add(bucket);
+  const stone = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.09, 0.16), std({ color: 0xbab0a0, roughness: 1 })); stone.castShadow = true; stone.visible = false; ship.group.add(stone);
+  const stone2 = stone.clone(); ship.group.add(stone2);
+  const cart = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.26, 16), std({ color: 0xd8ccae, roughness: 1 })); cart.castShadow = true; cart.visible = false; ship.group.add(cart);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.22, 20), std({ color: 0x222224, metalness: 0.6, roughness: 0.45 })); pot.castShadow = true; pot.visible = false; ship.group.add(pot);
+  const ladle = new THREE.Group(); { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.36, 8), std({ color: 0x6a4a2a })); h.position.y = 0.18; ladle.add(h); const c = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), std({ color: 0x8a8a88, metalness: 0.7, roughness: 0.4, side: THREE.DoubleSide })); ladle.add(c); }
+  ladle.visible = false; ship.group.add(ladle);
+  const props = { bucket, stone, stone2, cart, pot, ladle };
   const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialGlowTexture(), color: 0xffc070, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0, fog: false }));
   scene.add(sunGlow);
   // the lantern's warm pool on the quarterdeck at midnight (a spot so it lights Tom's face and the deck)
@@ -78,7 +92,7 @@ export function buildSea() {
   const moonKey = new THREE.DirectionalLight(0x9ab0ff, 0); scene.add(moonKey, moonKey.target);
   const ocean = S.ocean;
   return {
-    ...S, ship, merchant, msail, bay, navy, P, extras, sunGlow, lampKey, moonKey,
+    ...S, ship, merchant, msail, bay, navy, P, extras, props, sunGlow, lampKey, moonKey,
     // keep the 700 m ocean mesh under the ship (snapped to its vertex spacing so the waves don't swim)
     follow(x, z) { const st = 700 / 320; ocean.position.set(Math.round(x / st) * st, 0, Math.round(z / st) * st); U.uIsleBox.value.set(Math.round(x / 64) * 64 - 160, Math.round(z / 64) * 64 - 160, 320, 320); },
   };
@@ -200,9 +214,15 @@ export function buildInside() {
   const brass = std({ color: 0xb08a3c, metalness: 0.85, roughness: 0.3 });
   const scope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.8, 20), brass); scope.rotation.z = Math.PI / 2; scope.rotation.y = 0.5; scope.position.set(0.25, TOP + 0.05, 0.55); scope.castShadow = true; table.add(scope);
   const rum = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.26, 20), std({ color: 0x2a3a1a, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.85 })); rum.position.set(-0.4, TOP + 0.13, 0.7); table.add(rum);
-  const book = (w, d, h, color) => { const g = new THREE.Group(); const cov = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std({ color, roughness: 0.8 })); cov.position.y = h / 2; cov.castShadow = true; g.add(cov); const pages = new THREE.Mesh(new THREE.BoxGeometry(w - 0.012, h - 0.008, d - 0.01), std({ color: 0xe8dcc0, roughness: 1 })); pages.position.set(0.004, h / 2, 0); g.add(pages); return g; };
+  const book = (w, d, h, color, map) => { const g = new THREE.Group(); const cov = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std(map ? { map, roughness: 0.85 } : { color, roughness: 0.8 })); cov.position.y = h / 2; cov.castShadow = true; g.add(cov); const pages = new THREE.Mesh(new THREE.BoxGeometry(w - 0.012, h - 0.008, d - 0.01), std({ color: 0xe8dcc0, roughness: 1 })); pages.position.set(0.004, h / 2, 0); g.add(pages); return g; };
   const logbook = book(0.24, 0.32, 0.045, 0x4a2a18); logbook.position.set(0.2, TOP + 0.001, 0.05); table.add(logbook);
-  const oldBook = book(0.26, 0.34, 0.06, 0x3a3226); oldBook.position.set(0.21, TOP + 0.001, 0.04); table.add(oldBook); // under the logbook (logbook lifted onto it in the shots)
+  const oldCover = (() => { const c = canvas(512, 512), x = c.getContext('2d'); x.fillStyle = '#3c3024'; x.fillRect(0, 0, 512, 512);
+    let sd = 17; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '20,14,8' : '90,74,56'},${0.05 + 0.08 * r()})`; x.beginPath(); x.arc(r() * 512, r() * 512, 2 + 14 * r(), 0, 7); x.fill(); }
+    for (let i = 0; i < 4; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(200,190,170,0)'); g.addColorStop(0.8, 'rgba(200,190,170,0.05)'); g.addColorStop(0.95, 'rgba(200,190,170,0.14)'); g.addColorStop(1, 'rgba(200,190,170,0)'); x.save(); x.translate(r() * 512, r() * 512); const rr = 50 + 110 * r(); x.scale(rr, rr * (0.7 + 0.3 * r())); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 1, 0, 7); x.fill(); x.restore(); } // soft salt tide-marks
+    x.strokeStyle = 'rgba(150,120,90,0.35)'; x.lineWidth = 2; for (let i = 0; i < 7; i++) { let px = r() * 512, py = r() * 512; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 6; j++) { px += (r() - 0.5) * 60; py += (r() - 0.5) * 60; x.lineTo(px, py); } x.stroke(); } // cracks
+    return toTex(c); })();
+  const oldBook = book(0.26, 0.34, 0.06, 0x3a3226, oldCover); oldBook.position.set(0.21, TOP + 0.001, 0.04); table.add(oldBook); // under the logbook (logbook lifted onto it in the shots)
   // the open crew list (pages with names; the last legible line is Thomas Wick's)
   const listTex = (() => { const c = canvas(1024, 720); parchment(c, 81, 0.7); const ctx = c.getContext('2d'); ctx.fillStyle = 'rgba(30,18,10,0.9)';
     ctx.font = 'italic 54px Georgia'; ctx.fillText('Black Kestrel. Her Company. 1705', 60, 90);

@@ -455,15 +455,16 @@ export function buildPerson(o = {}) {
     lip.scale.set(1, 0.3 + Math.abs(e.smile) * 0.35, 1);
     lip.position.y = e.smile >= 0 ? 0.012 : -0.016;
   }
-  function hands(curlL = 0.3, curlR = 0.3) {
-    [curlL, curlR].forEach((c, i) => { fingers[i].forEach(([f, f2], k) => { f.rotation.x = c * 1.25 + k * 0.03 * c; f2.rotation.x = c * 1.4; }); fingers[i].thumb.rotation.x = 0.5 + c * 0.6; });
+  function hands(curlL = 0.3, curlR = 0.3, ptL = 0, ptR = 0) { // pt: the index finger straightens (pointing), the rest make a fist
+    [curlL, curlR].forEach((c, i) => { const pt = i ? ptR : ptL; if (pt) c = Math.max(c, pt);
+      fingers[i].forEach(([f, f2], k) => { const cc = k === 0 ? c * (1 - pt) : c; f.rotation.x = cc * 1.25 + k * 0.03 * cc; f2.rotation.x = cc * 1.4; }); fingers[i].thumb.rotation.x = 0.5 + c * 0.6; });
   }
   const PALM = new THREE.Vector3(0, -0.052, -0.014); // palm surface (wrist space)
   const P = {
     group: root, hips, torso, spine, chest, neck, head, arms, elbows, wrists, legs, knees, ankles, eyes,
     // Angles in radians. arm: [forward(-)/back(+), out], elbow: bend, leg: forward(-)/back(+), knee: bend.
     pose({ armL = [0, 0], armR = [0, 0], elbowL = 0.15, elbowR = 0.15, wristL = 0, wristR = 0, legL = 0, legR = 0, kneeL = 0.04, kneeR = 0.04,
-      lean = 0, chestLean = 0, yaw = 0, pitch = 0, tilt = 0, bob = 0, twist = 0, side = 0, mouth: mo, curl = 0.3, curlL, curlR, breath = 0, ...f } = {}) {
+      lean = 0, chestLean = 0, yaw = 0, pitch = 0, tilt = 0, bob = 0, twist = 0, side = 0, mouth: mo, curl = 0.3, curlL, curlR, pointL = 0, pointR = 0, breath = 0, ...f } = {}) {
       arms[0].rotation.set(armL[0], armL[2] || 0, -0.12 - armL[1]); arms[1].rotation.set(armR[0], -(armR[2] || 0), 0.12 + armR[1]);
       elbows[0].rotation.x = -elbowL; elbows[1].rotation.x = -elbowR;
       wrists[0].rotation.x = wristL; wrists[1].rotation.x = wristR;
@@ -475,7 +476,7 @@ export function buildPerson(o = {}) {
       // keep the feet on the ground when knees bend
       const drop = Math.max(0, Math.min(kneeL, kneeR) - 0.04) * 0.11;
       hips.position.y = HIP + bob - drop;
-      hands(curlL ?? curl, curlR ?? curl);
+      hands(curlL ?? curl, curlR ?? curl, pointL, pointR);
       face({ ...f, open: mo !== undefined ? mo : f.open });
     },
     // natural walk: heel strike, knee bend in swing, counter-swinging arms, a little bounce and twist
