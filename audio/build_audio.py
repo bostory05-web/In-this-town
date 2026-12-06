@@ -180,8 +180,11 @@ def thunder(dist=1.0):
 # ----------------------------------------------------------------- mix
 def sidechain(bed, vo, act, margin_db=10, win=0.35):
     """Duck the bed so narration sits at least margin_db above it."""
-    k = np.ones(int(win * SR)) / int(win * SR)
-    rms = lambda s: np.sqrt(np.convolve((s ** 2).mean(axis=0), k, 'same') + 1e-12)
+    M = int(win * SR)
+    def box(x):  # == np.convolve(x, ones(M)/M, 'same'), as a running sum: O(N) instead of O(N*M) (hours on a 9-min episode)
+        n = len(x); c = np.concatenate(([0.0], np.cumsum(x, dtype=np.float64))); s = (M - 1) // 2; i = np.arange(n)
+        return (c[np.clip(i + s + 1, 0, n)] - c[np.clip(i + s + 1 - M, 0, n)]) / M
+    rms = lambda s: np.sqrt(np.maximum(box((s ** 2).mean(axis=0)), 0) + 1e-12)
     vo_r = np.maximum.accumulate(rms(vo)[::-1])[::-1] * 0 + rms(vo)
     need = (vo_r / 10 ** (margin_db / 20)) / rms(bed)
     g = np.where(act > 0.3, np.minimum(1.0, need), 1.0)
