@@ -60,3 +60,7 @@ Would you have climbed the stairs? 👇
 
 ## Voices (locked)
 Narrator: the channel narrator, the same as in every episode. Dialogue: Captain Reid (the captain voice), Joseph (the sailor voice) and old Donald (the elder voice), from the locked cast. The voice check passed: ALL CONSISTENT.
+
+## Thumbnail option A (swap in at ~1k impressions, or run it in Test & Compare)
+**`Lost_Legends_Episode_006_thumbnail_A_who_lit_it.jpg`**: the shocked boy's face fills the left half, warm-lit by the boat's lantern; the lighthouse blazes top right; three huge yellow words on the dark rock: **WHO LIT IT?** Made after launch, when the first thumbnail had 1.2% CTR on 566 impressions (71% from Suggested): at phone size it was mostly dark blue with a small subject and an unreadable second line. Option A reads clearly at feed size.
+

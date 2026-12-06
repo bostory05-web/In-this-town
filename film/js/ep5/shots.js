@@ -977,7 +977,27 @@ export function overlay(t) {
 export { CROSS, across };
 
 // ------------------------------------------------------------------ thumbnails (plates + faces, composited in thumb.js)
+export const T5 = { px: -16, pz: 8, turn: -1.5, head: -0.5, pitch: -0.15, ex: 0.9, ey: 0.25, cs: -0.65, cf: -0.45, cu: -0.1, wH: 0.9, fov: 58, lan: 0.4, exp: 1.45 };
+export const T5S = [{ turn: -1.5 }, { turn: 0.3 }, { turn: -1.5, head: 0.1 }];
 export function thumbShot(W, cam, v = 'plateIce') {
+  if (v.startsWith('see')) { // one real frame (no cut-out): you, huge and shocked, lit by your lantern; the Octavius in the ice under the aurora
+    const P = { ...T5, ...(T5S[+v.slice(3)] || {}) };
+    const S = ice(W, 300, A.night, { aur: 1.6, octLights: 1 }); frozenCrew(S, { helmTurn: -0.9 });
+    const O = S.oct, y = S.people.you, at = SL(O, P.px, 0, P.pz), tgt = SL(O, -7, 6, 0);
+    const yawT = Math.atan2(tgt.x - at.x, tgt.z - at.z);
+    onIce(y, at.x, at.z, yawT + P.turn);
+    y.pose({ expr: 'scared', brow: 1, browIn: 0.9, lid: -0.55, open: 0.7, smile: -0.6, pitch: P.pitch, yaw: P.head, tilt: 0.0,
+      armL: [-0.1, 0.1], armR: [-0.1, 0.1], elbowL: 0.3, elbowR: 0.3, curl: 0.6 });
+    y.lookEyes(P.ex, P.ey); y.group.updateMatrixWorld(true);
+    const hd = headOf(y), f = V(Math.sin(yawT), 0, Math.cos(yawT)), side = V(f.z, 0, -f.x);
+    const cp = hd.clone().addScaledVector(side, P.cs).addScaledVector(f, P.cf).add(V(0, P.cu, 0));
+    const dH = hd.clone().sub(cp).normalize(), dS = tgt.clone().sub(cp).normalize();
+    camLook(cam, cp, cp.clone().add(dH.multiplyScalar(P.wH).add(dS).normalize()), P.fov);
+    S.lanterns[0].group.position.copy(hd.clone().lerp(cp, 0.5).add(V(0, -0.75, 0)).addScaledVector(f, 0.25)); S.lanterns[0].set(P.lan);
+    S.key.intensity = 0.8; S.key.position.copy(SL(O, -26, 10, 10)); S.key.target.position.copy(tgt);
+    follow(S, cam);
+    return { ...G.night, focus: cp.distanceTo(hd), aperture: 0, grain: 0.02, vignette: 0.35, sat: 1.3, contrast: 1.12, exposure: P.exp, bloom: 0.7, set: 'ice' };
+  }
   if (v === 'plateIce') { // the Octavius in the ice under a blazing aurora, her windows lit, the helmsman at the wheel
     const S = ice(W, 300, A.night, { aur: 1.6, octLights: 1 }); frozenCrew(S, { helmTurn: -0.9 }); follow(S, cam);
     const O = S.oct, h = S.people.helm;

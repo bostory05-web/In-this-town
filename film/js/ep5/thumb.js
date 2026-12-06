@@ -80,6 +80,9 @@ function sweat(x, y, s = 1) { // a comic sweat drop
 let cache = {};
 const get = (v) => cache[v] || (cache[v] = shot(v));
 const VARIANTS = {
+  rawSee0() { ctx.drawImage(get('see0').img, 0, 0); },
+  rawSee1() { ctx.drawImage(get('see1').img, 0, 0); },
+  rawSee2() { ctx.drawImage(get('see2').img, 0, 0); },
   rawIce() { ctx.drawImage(get('plateIce').img, 0, 0); },
   rawFace() { ctx.drawImage(get('faceYou').img, 0, 0); },
   rawCabin() { ctx.drawImage(get('plateCabin').img, 0, 0); },
@@ -129,6 +132,14 @@ function shade(x0, x1, a = 0.6, col = '0,4,12') { // darken one side so the word
   ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H);
 }
 Object.assign(VARIANTS, {
+  see() { // v4: one real frame (no cut-out, no sticker): you, shocked, lantern-lit; the Octavius in the ice behind you.
+    // Big yellow number + a short white line, both on the dark hull so they read at phone size.
+    ctx.drawImage(get('see0').img, 0, 0);
+    const g = ctx.createRadialGradient(1380, 640, 40, 1380, 640, 640); g.addColorStop(0, 'rgba(0,4,16,0.5)'); g.addColorStop(1, 'rgba(0,4,16,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    block('200 YEARS', 1880, 640, { size: 230, align: 'right', fill: '#ffe600' });
+    block('THEY NEVER LEFT', 1880, 800, { size: 140, align: 'right', fill: '#ffffff', track: 3 });
+  },
   stare() { // "FROZEN / 200 YEARS": the frozen helmsman staring at you; his ship locked in the ice behind
     ctx.drawImage(get('plateIce').img, 0, 0);
     shade(0, 1100, 0.75);

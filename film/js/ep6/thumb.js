@@ -77,6 +77,9 @@ const VARIANTS = {
   rawDonald() { ctx.drawImage(get('faceDonald').img, 0, 0); },
   rawKeepers() { ctx.drawImage(get('keepers').img, 0, 0); },
   rawBig() { ctx.drawImage(get('bigface').img, 0, 0); },
+  rawBig0() { ctx.drawImage(get('bigface0').img, 0, 0); },
+  rawBig1() { ctx.drawImage(get('bigface1').img, 0, 0); },
+  rawBig2() { ctx.drawImage(get('bigface2').img, 0, 0); },
   rawYou() { ctx.drawImage(get('faceYou').img, 0, 0); },
 };
 // clean two-word style (the big explainer channels): plain heavy sans, white + one accent colour, no comic extras
@@ -113,6 +116,13 @@ Object.assign(VARIANTS, {
     // the hook line under the big words says what is wrong with the picture: the light is on, nobody is there
     block('STILL LIT', 64, 235, { size: 215, align: 'left', fill: '#ffe600' });
     block('BUT NO ONE IS THERE', 70, 375, { size: 112, align: 'left', fill: '#ffffff', track: 3 });
+  },
+  big() { // option A (for an A/B test): the scared face huge on the left, the lit tower top right, a 3-word question on the dark rock
+    ctx.drawImage(get('bigface2').img, 0, 0);
+    const g = ctx.createRadialGradient(1500, 790, 40, 1500, 790, 620); g.addColorStop(0, 'rgba(0,4,12,0.45)'); g.addColorStop(1, 'rgba(0,4,12,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    block('WHO', 1870, 725, { size: 250, align: 'right', fill: '#ffe600' });
+    block('LIT IT?', 1870, 965, { size: 250, align: 'right', fill: '#ffe600' });
   },
   lit() { // main: "STILL / LIT": the drowned keeper staring at you; the tower blazing behind
     ctx.drawImage(get('plate').img, 0, 0);

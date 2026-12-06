@@ -726,7 +726,12 @@ void PI; void STAIR_TOP; void YARD; void LROOM; void setDrown;
 
 // ------------------------------------------------------------------ thumbnail layers (film/thumb6.html)
 export const TH = { bx: 10, bz: 20, ang: 2.2, moon: [0.7, 0.4, 0.75], turn: -0.85, head: -0.55, pitch: -0.3, ex: 0.95, ey: 0.5, cs: -1.1, cf: -0.5, cu: -0.12, wH: 1.15, fov: 52, face: 1.6 };
-export const TB = { cs: -0.62, cf: -0.32, cu: -0.06, wH: 2.6, fov: 44 }; // bigface: the scared face fills the left half
+export const TBS = [ // bigface tries: the scared face fills the left half, the lit tower on the right
+  { cs: -0.75, cf: -0.3, cu: -0.1, wH: 1.0, fov: 50, face: 1.0 },
+  { cs: -0.85, cf: -0.15, cu: -0.15, wH: 0.8, fov: 54, face: 1.0 },
+  { cs: -0.65, cf: -0.45, cu: -0.12, wH: 0.9, fov: 58, face: 1.0 },
+];
+export let TB = TBS[0];
 export const TK = { az: 1.2, dist: 6.5, up: -1.2, aimUp: 0.3, side: -1.6, fov: 34, ang: 2.0, halo: 4, exp: 1.3 };
 export function thumbShot(W, cam, v = 'plate') {
   const t = 200;
@@ -751,8 +756,8 @@ export function thumbShot(W, cam, v = 'plate') {
     follow(S, cam);
     return { ...G.night, grain: 0.02, vignette: 0.35, sat: 1.1, contrast: 1.15, exposure: TK.exp, bloom: 0.7, thresh: 0.65, set: 'rock' };
   }
-  if (v === 'see' || v === 'bigface') { // one real frame: you on the Kittiwake at night, shocked, staring up at the lit tower (the keepers at the lamp)
-    const P = v === 'bigface' ? { ...TH, ...TB } : TH, bt = { x: OFF.x + P.bx, z: OFF.z + P.bz, h: PI * 0.95, amp: 0.3, sail: false };
+  if (v === 'see' || v.startsWith('bigface')) { // one real frame: you on the Kittiwake at night, shocked, staring up at the lit tower (the keepers at the lamp)
+    const P = v.startsWith('bigface') ? { ...TH, ...(TBS[+v.slice(7)] || TB) } : TH, bt = { x: OFF.x + P.bx, z: OFF.z + P.bz, h: PI * 0.95, amp: 0.3, sail: false };
     const S = rock(W, t, { ...A.night, sunDir: P.moon }, { lamp: 1, ang: P.ang, halo: 3.5, boat: bt }); S.__cam = cam;
     keepersAtLamp(S, t);
     const y = S.people.you, at = DL(S, 1.5, 1.2), tw = V(TOWER.x, GF + 1.4, TOWER.z);

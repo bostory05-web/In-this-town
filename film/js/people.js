@@ -260,8 +260,9 @@ export function buildPerson(o = {}) {
     mesh(new THREE.CylinderGeometry(0.178, 0.178, 0.014, 48), HT, h, [0, -0.012, 0]); // band: 1 cm outside the brim cone (was coincident with it)
   } else if (hat === 'beanie') {
     brows.forEach((b) => (b.visible = false)); // pulled down over the brows (they would poke through the band)
-    mesh(S(0.158, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), HT, hd, [0, 0.165, -0.01], [1, 1.05, 1.04]);
-    mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 24), HT, hd, [0, 0.165, -0.01], [1, 1, 1.04], [Math.PI / 2 - 0.08, 0, 0]);
+    // finely tessellated: the old 24-sided roll cut across the forehead in a jagged, faceted line
+    mesh(S(0.158, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.55), HT, hd, [0, 0.165, -0.01], [1, 1.05, 1.04]);
+    mesh(new THREE.TorusGeometry(0.15, 0.028, 16, 72), HT, hd, [0, 0.165, -0.01], [1, 1, 1.04], [Math.PI / 2 - 0.08, 0, 0]);
   } else if (hat === 'fur') {
     brows.forEach((b) => (b.visible = false)); // the fur roll comes down over the brows
     const FUR = new THREE.MeshPhysicalMaterial({ color: hatColor, map: fabricTex(), roughness: 1, sheen: 1, sheenRoughness: 0.9, sheenColor: new THREE.Color(hatColor).lerp(new THREE.Color(0xffffff), 0.5) });
@@ -396,7 +397,8 @@ export function buildPerson(o = {}) {
     const op = THREE.MathUtils.clamp(e.open, 0, 1);
     const sy = 0.15 + op * 0.95; mouthIn.scale.set(1.1 + e.smile * 0.25 - op * 0.2, sy, 0.5);
     mouthIn.position.y = -op * 0.012;
-    const ry = 0.03 * sy; teeth.visible = op > 0.3; teeth.position.set(0, mouthIn.position.y + ry * 0.62, 0.015 * 0.78 + 0.002);
+    const ry = 0.03 * sy; teeth.visible = false; // the tooth bar floated as a white block above the open mouth: the open "O" reads better without it
+    void op; teeth.position.set(0, mouthIn.position.y + ry * 0.62, 0.015 * 0.78 + 0.002);
     teeth.scale.x = Math.min(1, (1.1 + e.smile * 0.25 - op * 0.2) * 0.75);
     lip.visible = op < 0.35 && Math.abs(e.smile) > 0.2;
     lip.rotation.z = e.smile >= 0 ? Math.PI * 1.1 : Math.PI * 0.1;

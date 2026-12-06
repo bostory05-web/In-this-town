@@ -59,6 +59,8 @@ The pen was still cold the next morning. Sailors say the captain is still waitin
 Would you go? 👇
 
 ## Thumbnail
+**Newest (v4, recommended): `Lost_Legends_Episode_005_thumbnail_v4_they_never_left.jpg`**: one real frame (no cut-out, no sticker outline): you in the red cap, shocked and lantern-lit, huge on the left; the Octavius locked in the ice behind you under the aurora, her windows lit, the helmsman at the wheel; on her dark hull, **200 YEARS** in big yellow and **THEY NEVER LEFT** in white. Same style as Ep6's thumbnails, and it reads at phone size.
+
 **Main (new): `Lost_Legends_Episode_005_thumbnail_v3_frozen_200_years.jpg`**: the clean two-word style of the big explainer channels. One subject: the frozen helmsman, frost-white, glaring straight at you with glowing ice-blue eyes; his ship locked in the ice behind him; just two words, **FROZEN** (white) and **200 YEARS** (red). It reads at phone size.
 Test & Compare: `Lost_Legends_Episode_005_thumbnail_frozen.jpg` (your terrified face, comic style, "200 YEARS IN ICE?!").
 Run both in YouTube Studio → Test & Compare; it picks the winner by watch time.
