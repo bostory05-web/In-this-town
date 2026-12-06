@@ -153,7 +153,7 @@ export function buildPerson(o = {}) {
   // Hair: the skull itself, pushed out 7 mm above the hairline and sunk 4 mm inside below it, so the
   // hair never runs parallel to the skin (the old separate dome crossed the forehead at a grazing
   // angle and shimmered). The hairline stays above the brows; shallow grooves give clay strands.
-  const hairShell = () => {
+  const hairShell = (line0 = 0.235, vol = 0.011) => {
     // a fine mesh and a 2.4 cm soft edge: the old 8 mm edge spanned under two rows of the mesh, so the
     // slanted hairline at the temples came out as a stair-step of square notches
     const g = deformHead(new THREE.SphereGeometry(0.15, 192, 128)), p = g.attributes.position, n = g.attributes.normal;
@@ -161,9 +161,9 @@ export function buildPerson(o = {}) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i), az = Math.atan2(x, z), yy = y + 0.12;
       // forehead, temples, down in front of the ear, then down behind the ear to the nape (the old single
       // slope left a bare diagonal patch between the ear and the nape)
-      const A = Math.abs(az), line = 0.235 - 0.08 * sstep(0.6, 1.4, A) - 0.125 * sstep(1.4, 1.85, A);
+      const A = Math.abs(az), line = line0 - 0.08 * sstep(0.6, 1.4, A) - 0.125 * sstep(1.4, 1.85, A);
       const m = sstep(line - 0.012, line + 0.012, yy);
-      const off = -0.004 + m * (0.011 + 0.0016 * Math.sin(az * 34 + yy * 18));
+      const off = -0.004 + m * (vol + 0.0016 * Math.sin(az * 34 + yy * 18));
       p.setXYZ(i, x + n.getX(i) * off, y + n.getY(i) * off, z + n.getZ(i) * off);
     }
     g.computeVertexNormals(); return g;
@@ -218,15 +218,27 @@ export function buildPerson(o = {}) {
   const lip = mesh(new THREE.TorusGeometry(0.026, 0.0035, 6, 16, Math.PI * 0.8), lipM, mouthG, [0, 0.0, 0.012], null, [0, 0, Math.PI * 1.1]);
 
   // hair
+  // kids get a lower hairline and fuller hair (a high, thin hairline read as half bald on the boys)
+  const kid = height < 0.9, LINE0 = o.hairLine ?? (kid ? 0.205 : 0.235), VOL = kid ? 0.017 : 0.011;
   if (hairStyle === 'short' || hairStyle === 'long' || hairStyle === 'tied') {
-    mesh(hairShell(), HR, hd, [0, 0.12, 0]);
+    mesh(hairShell(LINE0, VOL), HR, hd, [0, 0.12, 0]);
     for (const s of [-1, 1]) mesh(S(0.034, 24, 16), HR, hd, [s * 0.13, 0.15, 0.015], [0.42, 1.05, 0.75]); // sideburns (smooth, tucked into the hair edge)
     if (hairStyle === 'tied') mesh(cap(0.03, 0.1), HR, hd, [0, 0.07, -0.15], null, [0.35, 0, 0]);
     if (hairStyle === 'long') mesh(S(0.14, 16, 10, 0, Math.PI * 2, Math.PI * 0.3, Math.PI * 0.45), HR, hd, [0, 0.12, -0.03], [1.02, 1.25, 1.0]);
   } else if (hairStyle === 'curly') {
-    for (let k = 0; k < 26; k++) {
-      const a = (k / 26) * Math.PI * 2 * 2.3, el = 0.32 + (k % 5) * 0.13;
-      mesh(S(0.045, 8, 6), HR, hd, [Math.cos(a) * 0.13 * Math.cos(el), 0.17 + Math.sin(el) * 0.12, Math.sin(a) * 0.13 * Math.cos(el) - 0.02]);
+    // one full head of hair (the shell: no scalp shows anywhere) with small round curls set into it all over
+    // (the old version was 26 loose balls with bald gaps between them)
+    const line0 = o.hairLine ?? (kid ? 0.21 : 0.225);
+    mesh(hairShell(line0, 0.016), HR, hd, [0, 0.12, 0]);
+    const NC = 260, cg = S(kid ? 0.023 : 0.025, 14, 10);
+    for (let k = 0; k < NC; k++) {
+      const yv = 1 - 2 * (k + 0.5) / NC, rr = Math.sqrt(1 - yv * yv), ph = k * 2.39996;
+      const dx = Math.cos(ph) * rr, dz = Math.sin(ph) * rr, yy = 0.12 + 0.165 * yv, A = Math.abs(Math.atan2(dx, dz));
+      const line = line0 - 0.08 * sstep(0.6, 1.4, A) - 0.125 * sstep(1.4, 1.85, A);
+      if (yy < line + 0.006) continue;
+      const nx = dx / 0.1455, ny = yv / 0.165, nz = dz / 0.153, nl = Math.hypot(nx, ny, nz);
+      const out = 0.012 + 0.003 * Math.sin(k * 1.7);
+      mesh(cg, HR, hd, [0.1455 * dx + nx / nl * out, yy + ny / nl * out, 0.153 * dz + nz / nl * out]);
     }
   } else if (hairStyle === 'bald') {
     for (const s of [-1, 1]) mesh(S(0.05, 8, 6), HR, hd, [s * 0.125, 0.12, -0.04], [0.55, 0.9, 1.2]);

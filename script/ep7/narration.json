@@ -15,380 +15,529 @@
   {
    "id": "c1a",
    "text": "Summer, seventeen sixteen. You're the youngest pirate on the ship.",
-   "hold": 0.4
+   "hold": 0.4,
+   "at": 0.4,
+   "dur": 4.19
   },
   {
    "id": "c1b",
    "text": "At least... that's what everyone tells you.",
-   "hold": 0.4
+   "hold": 0.4,
+   "at": 4.99,
+   "dur": 2.34
   },
   {
    "id": "c1c",
    "text": "Because every night, after the whole crew is asleep, somebody lights the lantern at the back of the ship.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 7.83,
+   "dur": 6.56
   },
   {
    "id": "c1d",
    "text": "Tonight, you're going to see who.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 14.89,
+   "dur": 1.71
   },
   {
    "id": "c2a",
    "text": "Four in the morning. Still dark. You wake up in a hammock, packed so tight between two snoring men that you can't even turn over.",
-   "hold": 2.0
+   "hold": 2.0,
+   "at": 18.6,
+   "dur": 8.63
   },
   {
    "id": "c2b",
    "text": "Forty pirates sleep down here. It smells like tar, wet wool, and feet. You've been on the Black Kestrel for three days, and you still can't get used to it.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 27.73,
+   "dur": 10.54
   },
   {
    "id": "c2c",
    "text": "Then the bosun's whistle shrieks, a boot hits your hammock, and you're on the floor before you're even awake.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 38.77,
+   "dur": 6.62
   },
   {
    "id": "c2d",
    "text": "A hand pulls you up. It's a boy, about your age. Pale. Dark hair. Clothes that look older than the ship.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 45.89,
+   "dur": 7.46
   },
   {
    "id": "x_tom1",
    "who": "tom",
    "text": "First week's the worst. Stay close to me, and keep your head down. I'm Tom.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 53.85,
+   "dur": 3.94
   },
   {
    "id": "c2e",
    "text": "You've seen him every day since you came aboard. He always knows where you're supposed to be. He's the only one here who's been kind to you.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 58.29,
+   "dur": 8.85
   },
   {
    "id": "c3a",
    "text": "Up on deck, the sun is coming up out of the sea, and the whole sky is gold. It's beautiful. You don't get to look at it.",
-   "hold": 1.8
+   "hold": 1.8,
+   "at": 68.94,
+   "dur": 7.61
   },
   {
    "id": "c3b",
    "text": "Your first job, every single morning, is the deck. On your knees, with sand, seawater, and a heavy block of stone the men call the holystone.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 77.05,
+   "dur": 9.94
   },
   {
    "id": "c3c",
    "text": "Two hours of it. Your hands are raw by the time the cook bangs his pot.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 87.49,
+   "dur": 5.06
   },
   {
    "id": "c3d",
    "text": "Breakfast is a ship's biscuit, hard as a roof tile. Before you bite it, you knock it on the table, and little black weevils fall out. Everyone does it. Nobody even talks about it.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 93.05,
+   "dur": 11.83
   },
   {
    "id": "c3e",
    "text": "Tom sits beside you. He doesn't eat. When you offer him half of yours, he just smiles and shakes his head.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 105.38,
+   "dur": 7.37
   },
   {
    "id": "c3f",
    "text": "Across the table, the first mate, Ruth, is watching you. Not Tom. You.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 113.25,
+   "dur": 4.68
   },
   {
    "id": "x_ruth1",
    "who": "ruth",
    "text": "Who are you talking to, Finn?",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 118.43,
+   "dur": 1.37
   },
   {
    "id": "c3g",
    "text": "You turn around. Tom is already walking away, up the steps, into the sun.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 120.3,
+   "dur": 4.96
   },
   {
    "id": "c4a",
    "text": "On a pirate ship, the youngest gets every job nobody else wants.",
-   "hold": 1.5
+   "hold": 1.5,
+   "at": 126.76,
+   "dur": 4.65
   },
   {
    "id": "c4b",
    "text": "You empty the buckets over the side. You carry water. You pick old rope apart, strand by strand, to plug the leaks. You run for anyone who shouts your name, and everyone shouts your name.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 131.91,
+   "dur": 13.07
   },
   {
    "id": "c4b2",
    "text": "And when nobody's looking, somebody does half your work for you. Buckets you left empty are full when you come back. Knots you couldn't tie are tied. Perfectly.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 145.48,
+   "dur": 10.56
   },
   {
    "id": "c4c",
    "text": "But there is one rule you learned on your very first day. Never go into the captain's cabin unless you're sent.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 156.54,
+   "dur": 6.91
   },
   {
    "id": "c4d",
    "text": "Captain Elias Crane doesn't shout. He doesn't need to. When he walks past, the whole deck goes quiet.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 163.95,
+   "dur": 6.8
   },
   {
    "id": "x_crane1",
    "who": "crane",
    "text": "You. Boy. Up the mainmast. Marek needs younger eyes than his.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 171.25,
+   "dur": 4.76
   },
   {
    "id": "c5a",
    "text": "The mainmast is a hundred feet tall. There's no ladder. Just ropes, tied across in rows, and they sway every time the ship rolls.",
-   "hold": 1.6
+   "hold": 1.6,
+   "at": 177.61,
+   "dur": 9.34
   },
   {
    "id": "c5b",
    "text": "Halfway up, you make the mistake of looking down. The deck is the size of a table. The water is so clear you can see the shadow of the ship on the sand... and dark shapes moving across it.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 187.45,
+   "dur": 12.94
   },
   {
    "id": "c5c",
    "text": "You freeze. You can't go up. You can't go down.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 200.89,
+   "dur": 3.09
   },
   {
    "id": "c5d",
    "text": "Then someone is next to you on the ropes. Tom. You never even heard him climb.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 204.48,
+   "dur": 5.25
   },
   {
    "id": "x_tom2",
    "who": "tom",
    "text": "Don't look at the water. Look at your hands. One rope at a time. I'm right here.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 210.23,
+   "dur": 4.51
   },
   {
    "id": "c5e",
    "text": "And somehow, you make it.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 215.24,
+   "dur": 1.47
   },
   {
    "id": "c5f",
    "text": "At the top, in the lookout's nest, old Marek gives you a long, strange look. Then he points at the wood beside your head.",
-   "hold": 0.7
+   "hold": 0.7,
+   "at": 217.41,
+   "dur": 8.02
   },
   {
    "id": "c5g",
    "text": "Carved into the mast are little lines, counted in groups. Eleven groups. And above them, two letters. T. W.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 225.93,
+   "dur": 7.95
   },
   {
    "id": "c5h",
    "text": "Marek won't tell you what they mean. He just cuts one more line with his knife, and says, very quietly, that you shouldn't be up here today. Not on Midsummer.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 234.38,
+   "dur": 10.38
   },
   {
    "id": "c6a",
    "text": "Then you see it. A white sail, far out on the blue.",
-   "hold": 1.6
+   "hold": 1.6,
+   "at": 246.36,
+   "dur": 3.35
   },
   {
    "id": "c6b",
    "text": "You shout so loud your voice cracks. And in one minute, the whole ship changes. Men run up the ropes. The big sails drop and fill, and the Kestrel leans over and starts to fly.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 250.21,
+   "dur": 12.37
   },
   {
    "id": "c6c",
    "text": "You get a new job. Powder monkey. Down into the dark belly of the ship where the gunpowder is kept, then up to the guns, then down again. Down. Up. Down. Up. One spark near you, and there won't be anything left to bury.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 263.08,
+   "dur": 15.61
   },
   {
    "id": "c6d",
    "text": "The merchant ship is fast. Not fast enough. By noon you're close enough to see the faces on her deck.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 279.19,
+   "dur": 6.91
   },
   {
    "id": "c6e",
    "text": "Then the captain gives one order. The black flag goes up.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 286.6,
+   "dur": 3.75
   },
   {
    "id": "c6f",
    "text": "And you learn the biggest secret of pirate life. Most of the time, nobody fights. The merchant sailors see that flag, and they drop their sails, and they put their hands up.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 290.85,
+   "dur": 11.84
   },
   {
    "id": "x_crane2",
    "who": "crane",
    "text": "Not one shot fired. That's how it's done, lad. The flag does the fighting.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 303.19,
+   "dur": 4.51
   },
   {
    "id": "c6g",
    "text": "Tonight there'll be fresh bread, oranges, and a barrel of real wine. The whole crew is happy.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 308.2,
+   "dur": 6.18
   },
   {
    "id": "c6h",
    "text": "And then the captain does something nobody expects. He sends you to his cabin, to fetch his logbook.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 314.88,
+   "dur": 6.53
   },
   {
    "id": "c7a",
    "text": "The captain's cabin is the only room on the ship with real windows. Sunlight pours in across maps, a brass telescope, a bottle of rum... and the logbook, right where he said.",
-   "hold": 1.8
+   "hold": 1.8,
+   "at": 323.21,
+   "dur": 12.62
   },
   {
    "id": "c7b",
    "text": "But under it there's another book. Older. The cover is cracked and stained with seawater.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 336.33,
+   "dur": 5.46
   },
   {
    "id": "c7c",
    "text": "It's the crew list. Every man who ever sailed on the Kestrel, and what happened to him. Paid off. Died of fever. Hanged.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 342.29,
+   "dur": 8.06
   },
   {
    "id": "c7d",
    "text": "You turn to the oldest pages. Summer, seventeen oh five.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 350.85,
+   "dur": 4.06
   },
   {
    "id": "c7e",
    "text": "And there it is. Thomas Wick. Ship's boy. Twelve years old.",
-   "hold": 0.9
+   "hold": 0.9,
+   "at": 355.81,
+   "dur": 3.96
   },
   {
    "id": "c7f",
    "text": "Lost from the mainmast. Midsummer night.",
-   "hold": 0.8
+   "hold": 0.8,
+   "at": 360.57,
+   "dur": 2.64
   },
   {
    "id": "c7g",
    "text": "Eleven years ago. Tonight.",
-   "hold": 0.9
+   "hold": 0.9,
+   "at": 364.11,
+   "dur": 1.97
   },
   {
    "id": "c7h",
    "text": "Behind you, a floorboard creaks. You spin around. Nobody's there. But the door, the one you closed behind you... is standing open.",
-   "hold": 1.0
+   "hold": 1.0,
+   "at": 367.08,
+   "dur": 9.09
   },
   {
    "id": "c8a",
    "text": "By sunset, the whole crew is up on deck. Singing, eating, dancing to a fiddle, while the sky turns pink and orange over the sea.",
-   "hold": 2.0
+   "hold": 2.0,
+   "at": 378.17,
+   "dur": 9.28
   },
   {
    "id": "c8b",
    "text": "You go from man to man. Have you seen Tom? Pale boy, dark hair, about my size?",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 387.95,
+   "dur": 6.02
   },
   {
    "id": "c8c",
    "text": "Nobody laughs. That's the worst part. They just stop smiling, and look away.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 394.47,
+   "dur": 4.97
   },
   {
    "id": "c8c2",
    "text": "The cook drops his spoon. And the bosun, the biggest man on the ship, goes pale, and walks away without a word.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 399.94,
+   "dur": 7.41
   },
   {
    "id": "c8d",
    "text": "Finally, Ruth takes you by the arm and pulls you away from the music.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 407.85,
+   "dur": 4.41
   },
   {
    "id": "x_ruth2",
    "who": "ruth",
    "text": "Listen to me. There's no Tom on this ship. There hasn't been for a long time. Go to bed, Finn.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 412.76,
+   "dur": 5.78
   },
   {
    "id": "c8e",
    "text": "But you don't go to bed.",
-   "hold": 0.8
+   "hold": 0.8,
+   "at": 419.34,
+   "dur": 1.35
   },
   {
    "id": "c9a",
    "text": "Midnight. The deck is empty. The moon is full, and the sea is silver.",
-   "hold": 2.2
+   "hold": 2.2,
+   "at": 422.89,
+   "dur": 4.45
   },
   {
    "id": "c9b",
    "text": "You hide behind the barrels at the back of the ship, and you wait.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 427.84,
+   "dur": 3.97
   },
   {
    "id": "c9c",
    "text": "And just as the bell rings for midnight, the lantern at the stern lights up.",
-   "hold": 0.8
+   "hold": 0.8,
+   "at": 432.61,
+   "dur": 4.83
   },
   {
    "id": "c9d",
    "text": "There's someone standing beside it.",
-   "hold": 0.6
+   "hold": 0.6,
+   "at": 438.04,
+   "dur": 1.85
   },
   {
    "id": "c9e",
    "text": "Tom. He looks at you like he's been waiting for you all day.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 440.39,
+   "dur": 3.5
   },
   {
    "id": "x_tom3",
    "who": "tom",
    "text": "Every Midsummer, I light it, so they don't forget me. Tell the captain. Not the bay tomorrow. They're waiting for him in the bay.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 444.39,
+   "dur": 6.13
   },
   {
    "id": "c9f",
    "text": "Then a hand lands on your shoulder. The captain. When you look back, the lantern is still burning. But Tom is gone.",
-   "hold": 0.8
+   "hold": 0.8,
+   "at": 451.32,
+   "dur": 7.53
   },
   {
    "id": "x_crane3",
    "who": "crane",
    "text": "You saw him, didn't you. Eleven years I've sailed with that light, and I've never once seen him.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 459.35,
+   "dur": 5.95
   },
   {
    "id": "c9g",
    "text": "So you tell him everything. The bay. The warning. And for a long time, the captain doesn't say a word.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 465.8,
+   "dur": 6.96
   },
   {
    "id": "c10a",
    "text": "At dawn, the Kestrel was meant to sail into Sandy Bay for fresh water. Instead, the captain turns the ship north. Nobody understands why.",
-   "hold": 2.0
+   "hold": 2.0,
+   "at": 474.76,
+   "dur": 10.32
   },
   {
    "id": "c10b",
    "text": "Two days later, a fishing boat brings the news. Three navy warships had been hiding in Sandy Bay, waiting for the Kestrel. Every pirate they caught was going to hang.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 485.58,
+   "dur": 11.44
   },
   {
    "id": "c10c",
    "text": "Nobody on the crew ever found out why the captain changed course. Only you.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 497.52,
+   "dur": 5.08
   },
   {
    "id": "c10c2",
    "text": "He never told anyone what he saw that night. And neither did you.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 503.1,
+   "dur": 4.01
   },
   {
    "id": "c10d",
    "text": "You sailed on the Kestrel for years after that. You grew taller, and stronger, and one day there was a new boy on board, younger than you.",
-   "hold": 1.0
+   "hold": 1.0,
+   "at": 508.11,
+   "dur": 9.03
   },
   {
    "id": "c10e",
    "text": "But you never forgot what they told you that first week. That you were the youngest pirate on the ship.",
-   "hold": 0.5
+   "hold": 0.5,
+   "at": 517.64,
+   "dur": 5.94
   },
   {
    "id": "c10f",
    "text": "You weren't.",
-   "hold": 1.4
+   "hold": 1.4,
+   "at": 524.98,
+   "dur": 0.88
   },
   {
    "id": "c10g",
    "text": "Because every Midsummer night, that lantern still lights up. And somewhere up in the rigging, a twelve-year-old boy is still keeping watch.",
-   "hold": 1.4
+   "hold": 1.4,
+   "at": 527.26,
+   "dur": 8.94
   }
- ]
+ ],
+ "duration": 544.2
 }

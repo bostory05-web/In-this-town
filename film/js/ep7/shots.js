@@ -129,19 +129,23 @@ function glowSun(S, cam, op = 0.5, scale = 220) { S.sunGlow.material.opacity = o
 // the working deck: hands busy about the ship (background life)
 function crew(S, t, mode = 'work', skip = []) {
   const spots = {
-    work: [['x0', 5.6, 2.6, -0.3, 'haul'], ['x1', -5.0, -2.4, 1.4, 'idle'], ['x2', 9.6, -1.8, -1.2, 'haul'], ['x3', -1.8, 2.2, 0.2, 'idle'], ['x4', 2.6, -2.6, 2.6, 'idle'], ['x5', 11.5, 1.2, -2.0, 'haul'],
-      ['bosun', 3.6, 0.9, -1.4, 'idle'], ['sailor', -6.2, 1.6, 0.8, 'haul'], ['navigator', -10.2, -1.2, 1.6, 'idle', QDECK], ['cook', 7.0, -0.6, 2.0, 'idle']],
-    party: [['x0', 3.0, 1.2, -1.2, 'dance'], ['x1', 4.2, -0.4, 1.6, 'dance'], ['x2', 2.0, -1.4, 0.6, 'clap'], ['x3', 5.4, 1.6, -2.4, 'clap'], ['x4', 1.2, 0.8, 2.6, 'dance'], ['x5', 6.2, -1.4, -1.0, 'clap'],
-      ['bosun', 3.4, -2.4, 0.3, 'clap'], ['sailor', 6.0, 0.3, -1.8, 'dance'], ['navigator', 0.4, 2.4, 2.8, 'idle'], ['cook', 7.0, -2.6, -0.6, 'idle'], ['lookout', 1.6, -2.8, 0.9, 'fiddle']],
+    work: [['x0', 5.6, 2.6, -0.3, 'look'], ['x1', -5.0, -2.4, 1.4, 'idle'], ['x2', 9.6, -1.8, -1.2, 'talk'], ['x3', -1.8, 2.2, 0.2, 'idle'], ['x4', 2.6, -2.6, 2.6, 'look'], ['x5', 11.5, 1.2, -2.0, 'talk'],
+      ['bosun', 3.6, 0.9, -1.4, 'idle'], ['sailor', -6.2, 1.6, 0.8, 'talk'], ['navigator', -10.2, -1.2, 1.6, 'idle', QDECK], ['cook', 7.0, -0.6, 2.0, 'idle']],
+    party: [['x0', 3.0, 1.2, -1.2, 'dance'], ['x1', 4.2, -0.4, 1.6, 'dance'], ['x2', 2.0, -1.4, 0.6, 'clap'], ['x3', 5.4, 1.6, -2.4, 'cheer'], ['x4', 1.2, 0.8, 2.6, 'clap'], ['x5', 6.2, -1.4, -1.0, 'clap'],
+      ['bosun', 3.4, -2.4, 0.3, 'clap'], ['sailor', 6.0, 0.3, -1.8, 'dance'], ['navigator', 0.4, 2.4, 2.8, 'idle'], ['cook', 7.0, -2.6, -0.6, 'cheer'], ['lookout', 1.6, -2.8, 0.9, 'fiddle']],
   }[mode];
   spots.forEach(([id, x, z, yaw, act, y = DECK], i) => {
     if (skip.includes(id)) return;
     const p = id[0] === 'x' ? S.extras[+id[1]] : S.P[id]; p.group.visible = true; p.group.position.set(x, y, z); p.group.rotation.set(0, yaw, 0);
     const k = i * 1.3;
-    if (act === 'haul') { const h = Math.sin(t * 1.6 + k); p.pose(idle(t, k, { armL: [-1.9 + 0.35 * h, 0.15], armR: [-1.6 - 0.35 * h, 0.1], elbowL: 0.4, elbowR: 0.5, lean: -0.15 + 0.1 * h, curl: 1, legL: -0.25, kneeL: 0.25 })); }
-    else if (act === 'dance') { const b = Math.abs(Math.sin(t * 4.2 + k)); p.pose(idle(t, k, { expr: 'happy', bob: 0.06 * b, armL: [-0.4, 0.9 + 0.3 * b, 0.4], armR: [-0.4, 0.9 + 0.3 * (1 - b), 0.4], elbowL: 1.2, elbowR: 1.2, legL: -0.4 * b, kneeL: 0.7 * b, twist: 0.3 * Math.sin(t * 2.1 + k) })); }
-    else if (act === 'clap') { const c = Math.max(0, Math.sin(t * 8.4 + k)); p.pose(idle(t, k, { expr: 'happy', armL: [-1.0, -0.25 + 0.2 * c], armR: [-1.0, -0.25 + 0.2 * c], elbowL: 1.3, elbowR: 1.3, curl: 0.1 })); }
-    else if (act === 'fiddle') { const s = Math.sin(t * 7); p.pose(idle(t, k, { expr: 'happy', armL: [-1.2, 0.5], elbowL: 1.9, armR: [-0.9, 0.4 + 0.25 * s], elbowR: 1.4 + 0.3 * s, tilt: 0.3, curl: 0.8 })); }
+    // simple, readable actions only (arms flung about with nothing in the hands read as random)
+    if (act === 'talk') { const g = Math.sin(t * 1.3 + k); p.pose(idle(t, k, { mouth: 0.25 * Math.max(0, Math.sin(t * 7 + k)) * (g > -0.3 ? 1 : 0), armR: [-0.45 - 0.12 * g, 0.12], elbowR: 1.25, yaw: 0.25 * Math.sin(t * 0.5 + k) })); }
+    else if (act === 'look') p.pose(idle(t, k, { yaw: 0.5 * Math.sin(t * 0.25 + k), pitch: -0.05 }));
+    else if (act === 'dance') { const s2 = Math.sin(t * 4.4 + k), b = Math.abs(s2); p.pose(idle(t, k, { expr: 'happy', bob: 0.035 * b, armL: [-0.55 + 0.3 * s2, 0.12], armR: [-0.55 - 0.3 * s2, 0.12], elbowL: 1.5, elbowR: 1.5, curl: 0.9,
+      legL: -0.5 * Math.max(0, s2), kneeL: 0.04 + 0.9 * Math.max(0, s2), legR: -0.5 * Math.max(0, -s2), kneeR: 0.04 + 0.9 * Math.max(0, -s2), twist: 0.15 * s2 })); }
+    else if (act === 'clap') { const c = Math.max(0, Math.sin(t * 8.4 + k)); p.pose(idle(t, k, { expr: 'happy', armL: [-0.95, -0.42 + 0.14 * c], armR: [-0.95, -0.42 + 0.14 * c], elbowL: 1.35, elbowR: 1.35, curl: 0.1 })); }
+    else if (act === 'cheer') { const c = Math.abs(Math.sin(t * 2.2 + k)); p.pose(idle(t, k, { expr: 'happy', mouth: 0.35 * c, armR: [-2.75, 0.2], elbowR: 0.35 + 0.3 * c, curl: 1, bob: 0.02 * c })); }
+    else if (act === 'fiddle') { const s2 = Math.sin(t * 7); p.pose(idle(t, k, { expr: 'happy', armL: [-1.2, 0.5], elbowL: 1.9, armR: [-0.9, 0.4 + 0.15 * s2], elbowR: 1.4 + 0.2 * s2, tilt: 0.3, curl: 0.8 })); }
     else p.pose(idle(t, k, { expr: mode === 'party' ? 'happy' : 'neutral' }));
   });
 }
@@ -155,7 +159,7 @@ function onShrouds(S, p, r, a, t, { reachUp = 3, look = 0, expr = 'determined', 
   p.pose(idle(t, 0, { expr, legL: -0.55 - 0.35 * Math.max(0, Math.sin(ph)), kneeL: 0.8 + 0.5 * Math.max(0, Math.sin(ph)), legR: -0.55 - 0.35 * Math.max(0, -Math.sin(ph)), kneeR: 0.8 + 0.5 * Math.max(0, -Math.sin(ph)), yaw: look, pitch: -0.15, curl: 0.9 }));
   p.group.updateMatrixWorld(true);
   const rl = Math.min(n - 1, Math.round(r + reachUp + (still ? 0 : 0.5 * Math.sin(ph)))), rr = Math.min(n - 1, Math.round(r + reachUp - 0.6 + (still ? 0 : -0.5 * Math.sin(ph))));
-  const sp = still ? 0.166 : 0.13; p.reach(0, L2W(S, sh.ratline(1, rl, clamp(a - sp))), { point: 'hold' }); p.reach(1, L2W(S, sh.ratline(1, rr, clamp(a + sp))), { point: 'hold' });
+  const sp = still ? 0.166 : 0.13; p.reach(0, L2W(S, sh.ratline(1, rl, clamp(a + sp))), { point: 'hold' }); p.reach(1, L2W(S, sh.ratline(1, rr, clamp(a - sp))), { point: 'hold' });
 }
 
 // ------------------------------------------------------------------ inside, every frame
@@ -166,10 +170,10 @@ function inside(W, t, mode = 'berth', o = {}) {
   I.openList.visible = false; I.oldBook.visible = true; I.logbook.position.set(0.2, I.TOP + 0.061, 0.05); I.logbook.rotation.set(0, 0, 0); I.doorPiv.rotation.y = 0;
   const dark = mode === 'predawn', morning = mode === 'morning', powder = mode === 'powder', cab = mode === 'cabin';
   I.hammocks.forEach((h) => { h.g.visible = dark; h.piv.rotation.x = 0; }); // slung at night, stowed by day
-  I.lanterns.forEach((l, k) => l.set(dark ? 0.75 : powder ? (k === 2 ? 1.6 : 1.0) : morning ? 0.45 : 0));
+  I.lanterns.forEach((l, k) => l.set(dark ? 0.75 : powder ? (k === 2 ? 1.6 : 1.0) : morning ? 1.0 : 0));
   I.shaft.intensity = morning ? 55 : powder ? 30 : 0; I.shaftGlow.material.opacity = morning ? 0.07 : powder ? 0.04 : 0;
   I.skyM.color.setRGB(...(dark ? [0.05, 0.07, 0.12] : [1.0, 0.95, 0.85]));
-  I.hemiB.intensity = dark ? 0.12 : morning ? 0.35 : powder ? 0.32 : 0.45;
+  I.hemiB.intensity = dark ? 0.12 : morning ? 0.55 : powder ? 0.32 : 0.45;
   I.winSun.intensity = cab ? 3.6 : 0; I.cabFill.intensity = cab ? 2.2 : 0; I.dust.material.opacity = 0;
   I.cabFill.position.set(CABIN.x - 0.2, 1.45, 0.5); // bounce off the sunlit table onto faces
   return I;
@@ -177,10 +181,10 @@ function inside(W, t, mode = 'berth', o = {}) {
 function inP(I, id, x, z, yaw = 0, y = 0) { const p = I.P[id]; p.group.visible = true; p.group.position.set(x, y, z); p.group.rotation.set(0, yaw, 0); return p; }
 function camI(cam, p, l, fov = 45) { cam.position.copy(p); cam.up.set(0, 1, 0); cam.lookAt(l); cam.fov = fov; cam.updateProjectionMatrix(); }
 // Finn lying in his hammock (hammocks[0]): on his back, head toward the hull (-z), facing up
-function inHammock(I, t, { wake = 0 } = {}) {
+function inHammock(I, t, { wake = 0, look = 0 } = {}) {
   const h = I.hammocks[0].g, b = I.P.boy;
   b.group.visible = true; b.group.position.set(h.position.x, 0.86, -0.98); b.group.rotation.set(-PI / 2, 0, 0);
-  b.pose({ expr: wake > 0.5 ? 'worried' : 'neutral', blink: wake < 0.3 ? 1 : blink(t), lid: wake < 0.3 ? 1 : undefined, armL: [0, 0.1], armR: [0, 0.1], kneeL: 0.2, kneeR: 0.25, pitch: -0.2 });
+  b.pose({ expr: wake > 0.5 ? 'worried' : 'neutral', blink: wake < 0.5 ? 1 : blink(t), breath: Math.sin(t * (wake < 0.5 ? 1.1 : 1.8)), armL: [0, 0.1], armR: [0, 0.1], kneeL: 0.2, kneeR: 0.25, pitch: -0.2, yaw: look * wake });
   return b;
 }
 
@@ -225,9 +229,11 @@ cut(S_('c1d', -0.2), 'open: your eyes over the barrels', 'sea', (W, t, k, cam) =
 
 // ===== 2. waking up
 cut(S_('c2a', -1.2), 'berth: in the hammock', 'inside', (W, t, k, cam) => {
-  const I = inside(W, t, 'predawn'); const b = inHammock(I, t, { wake: smooth(S_('c2a', 1.5), S_('c2a', 2.5), t) });
-  const h = headW(b); camI(cam, h.clone().add(V(0.3, 0.55, -0.32)), h.clone().add(V(0, 0, 0.12)), 40);
-  return G('berth');
+  const I = inside(W, t, 'predawn'); const b = inHammock(I, t, { wake: smooth(S_('c2a', 2.6), S_('c2a', 3.0), t), look: t > S_('c2a', 3.4) ? 0.6 * Math.sin((t - S_('c2a', 3.4)) * 0.9) : 0 });
+  const h = headW(b), q = new THREE.Quaternion(); b.head.getWorldQuaternion(q);
+  const f = V(0, 0, 1).applyQuaternion(q), u = V(0, 1, 0).applyQuaternion(q); // where his face points, and his head's up
+  cam.position.copy(h).addScaledVector(f, 0.66).addScaledVector(u, -0.05).add(V(0.12, 0, 0)); cam.up.copy(u); cam.lookAt(h.clone().addScaledVector(u, 0.03)); cam.fov = 38; cam.updateProjectionMatrix();
+  return G('berth', { exposure: 1.5 });
 });
 cut(S_('c2b', -0.2), 'berth: forty pirates', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'predawn'); inHammock(I, t, { wake: 1 });
@@ -281,13 +287,12 @@ cut(S_('c3a', 3.4), 'dawn: up through the hatch', 'sea', (W, t, k, cam) => {
   return G('dawn', { focus: 2.8, aperture: 0.01 });
 });
 cut(S_('c3b', -0.2), 'dawn: the holystone', 'sea', (W, t, k, cam) => {
-  const S = sea(W, t, A.dawn, { sand: 0.8 }); crew(S, t, 'work', ['x3', 'x4', 'bosun']);
+  const S = sea(W, t, A.dawn, { sand: 0.8 }); crew(S, t, 'work', ['x1', 'x3', 'x4', 'bosun', 'sailor']);
   const scrub = (p, x, z, ph) => { const s = Math.sin(t * 3.2 + ph); p.group.position.set(x, DECK, z); p.group.rotation.set(0, PI / 2, 0); p.pose(idle(t, ph, { ...KNEEL, armL: [-0.95 + 0.18 * s, 0.12], armR: [-0.95 + 0.18 * s, -0.05], lean: 0.6 + 0.08 * s, expr: 'determined' })); return s; };
-  const b = on(S, 'boy', 0, 0, 0); const s = scrub(b, -5.4, 0.6, 0);
-  const tm = on(S, 'tom', 0, 0, 0); scrub(tm, -5.2, -0.6, 1.3);
-  [S.extras[3], S.extras[4]].forEach((p, i) => { p.group.visible = true; scrub(p, -7.4 + i * 0.5, 1.7 - i * 3.4, 2 + i); });
-  S.props.stone.visible = true; S.props.stone.position.set(-5.4 + 0.62 + 0.12 * s, DECK + 0.046, 0.6); S.props.stone2.visible = true; S.props.stone2.position.set(-5.2 + 0.62 + 0.12 * Math.sin(t * 3.2 + 1.3), DECK + 0.046, -0.6);
-  camS(S, cam, V(lerp(-1.4, -2.0, k), DECK + 0.45, lerp(2.2, 1.6, k)), V(-5.0, DECK + 0.45, 0), 40); shade(S, V(-5, 2, 0), 7); glowSun(S, cam, 0.45);
+  const b = on(S, 'boy', 0, 0, 0); const s = scrub(b, -6.3, 0.55, 0);
+  const tm = on(S, 'tom', 0, 0, 0); scrub(tm, -6.1, -0.65, 1.3);
+  S.props.stone.visible = true; S.props.stone.position.set(-6.3 + 0.62 + 0.12 * s, DECK + 0.046, 0.55); S.props.stone2.visible = true; S.props.stone2.position.set(-6.1 + 0.62 + 0.12 * Math.sin(t * 3.2 + 1.3), DECK + 0.046, -0.65);
+  camS(S, cam, V(lerp(-4.1, -4.4, k), DECK + 0.7, lerp(2.1, 1.8, k)), V(-6.0, DECK + 0.4, 0), 42); shade(S, V(-6, 2, 0), 7); glowSun(S, cam, 0.45);
   return G('dawn', { focus: 4.0, aperture: 0.01 });
 });
 cut(S_('c3c', -0.2), 'dawn: raw hands, the cook\'s pot', 'sea', (W, t, k, cam) => {
@@ -310,7 +315,7 @@ cut(S_('c3d', -0.2), 'breakfast: knock the biscuit', 'inside', (W, t, k, cam) =>
   const fall = t - S_('c3d', 3.2);
   I.weevils.forEach((w, i) => { w.visible = fall > i * 0.15; if (w.visible) { const f = fall - i * 0.15; w.position.set(hp.x + 0.03 * Math.sin(i * 2.1), Math.max(0.79, hp.y - 4.9 * f * f), hp.z + 0.02 * Math.cos(i * 1.7)); w.rotation.z = i; } });
   camI(cam, V(MESS.x + 0.3, 0.98, MESS.z + 0.02), V(MESS.x - 0.3, 0.9, MESS.z + 0.6), 42);
-  return G('berth', { focus: 0.8, aperture: 0.02 });
+  return G('berth', { focus: 0.8, aperture: 0.02, exposure: 1.5 });
 });
 cut(S_('c3e', -0.2), 'breakfast: Tom doesn\'t eat', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
@@ -319,20 +324,20 @@ cut(S_('c3e', -0.2), 'breakfast: Tom doesn\'t eat', 'inside', (W, t, k, cam) => 
   const tm = inP(I, 'tom', MESS.x - 1.0, MESS.z + 0.78, PI); const shake = t > S_('c3e', 3.4) ? Math.sin((t - S_('c3e', 3.4)) * 9) * Math.exp(-(t - S_('c3e', 3.4)) * 1.5) : 0;
   tm.pose(idle(t, 1, { ...SIT, bob: -0.46, expr: 'happy', yaw: 0.45 + 0.35 * shake, armL: [-0.5, 0.1], elbowL: 1.3, armR: [-0.5, 0.1], elbowR: 1.3 }));
   camI(cam, V(MESS.x - 0.65, 1.08, MESS.z - 0.3), V(MESS.x - 0.65, 1.02, MESS.z + 0.78), 46);
-  return G('berth', { focus: 1.5, aperture: 0.015 });
+  return G('berth', { focus: 1.5, aperture: 0.015, exposure: 1.55 });
 });
 cut(S_('c3f', -0.2), 'breakfast: Ruth is watching', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
   const r = inP(I, 'mate', MESS.x - 0.6, MESS.z - 0.78, 0); r.pose(idle(t, 2, { ...SIT, bob: -0.46, expr: 'worried', armL: [-0.6, 0.1], elbowL: 1.4, armR: [-0.6, 0.1], elbowR: 1.4 })); r.lookEyes(0.15, -0.1);
   const b = inP(I, 'boy', MESS.x - 0.3, MESS.z + 0.78, PI); b.pose(idle(t, 0, { ...SIT, bob: -0.46, yaw: -0.5 }));
   faceCam(cam, r, { dist: lerp(1.5, 1.2, k), side: 0.35, up: 0.1, fov: 32, aim: [0, -0.04, 0] });
-  return G('berth', { focus: 1.4, aperture: 0.018 });
+  return G('berth', { focus: 1.4, aperture: 0.018, exposure: 1.6 });
 });
 cut(S_('x_ruth1', -0.15), 'breakfast: who are you talking to?', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
   const r = inP(I, 'mate', MESS.x - 0.6, MESS.z - 0.78, 0); r.pose(talk('x_ruth1', t, 2, { ...SIT, bob: -0.46, expr: 'worried', armL: [-0.6, 0.1], elbowL: 1.4, armR: [-0.6, 0.1], elbowR: 1.4 })); r.lookEyes(0.15, -0.1);
   faceCam(cam, r, { dist: 1.0, side: 0.22, up: 0.08, fov: 30, aim: [0, -0.03, 0] });
-  return G('berth', { focus: 1.0, aperture: 0.02 });
+  return G('berth', { focus: 1.0, aperture: 0.02, exposure: 1.6 });
 });
 cut(S_('c3g', -0.2), 'breakfast: Tom walks up into the sun', 'inside', (W, t, k, cam) => {
   const I = inside(W, t, 'morning');
@@ -443,7 +448,7 @@ cut(S_('x_tom2', -0.15), 'mast: one rope at a time', 'sea', (W, t, k, cam) => {
   const tm = on(S, 'tom', 0, 0, 0); tm.pose(talk('x_tom2', t, 1, { expr: 'happy' })); onShrouds(S, tm, 13, 0.167, t, { still: true, expr: 'happy', look: -0.5, drop: 0.19 });
   tm.pose(talk('x_tom2', t, 1, { expr: 'happy', legL: -0.55, kneeL: 0.8, legR: -0.55, kneeR: 0.8, yaw: -0.45, pitch: -0.1, curl: 0.9 }));
   S.ship.group.updateMatrixWorld(true);
-  tm.reach(0, L2W(S, S.ship.ratline(1, 16, 0.0)), { point: 'hold' }); tm.reach(1, L2W(S, S.ship.ratline(1, 16, 0.333)), { point: 'hold' });
+  tm.reach(0, L2W(S, S.ship.ratline(1, 16, 0.333)), { point: 'hold' }); tm.reach(1, L2W(S, S.ship.ratline(1, 16, 0.0)), { point: 'hold' });
   faceCam(cam, tm, { dist: 1.05, side: -0.35, fov: 32 }); shade(S, V(MAINX, 9, 3), 5);
   return G('day', { focus: 1.0, aperture: 0.02 });
 });
@@ -456,9 +461,9 @@ cut(S_('c5e', -0.2), 'mast: you make it', 'sea', (W, t, k, cam) => {
 cut(S_('c5f', -0.2), 'top: Marek', 'sea', (W, t, k, cam) => {
   const S = sea(W, t, A.day);
   const b = on(S, 'boy', MAINX - 0.4, 0.5, 0.25, TOPY); b.pose(idle(t, 0, { expr: 'worried', yaw: k > 0.75 ? 0.8 : 0 }));
-  const m = on(S, 'lookout', MAINX + 0.2, 1.3, PI - 0.25, TOPY); const pt = E(smooth(0.5, 0.7, k));
-  m.pose(idle(t, 3, { expr: 'neutral', armR: [lerp(0, -1.45, pt), lerp(0.1, -0.15, pt)], elbowR: 0.15, curl: 0.6, pointR: pt }));
-  if (pt > 0) { S.ship.group.updateMatrixWorld(true); const a = m.handPoint(1, 'palm'); m.reach(1, a.lerp(L2W(S, V(MAINX + 0.05, TOPY + 1.35, 0.6)), pt), { point: 'palm' }); }
+  const pt = E(smooth(0.5, 0.7, k)), mx = MAINX + 0.35, mz = 1.25;
+  const m = on(S, 'lookout', mx, mz, lerp(PI - 0.25, yawTo(mx, mz, MAINX + 0.05, 0.25) + 0.25, pt), TOPY);
+  m.pose(idle(t, 3, { expr: 'neutral', armR: [lerp(0, -1.5, pt), lerp(0.1, 0.0, pt)], elbowR: 0.1, curl: 0.6, pointR: pt, yaw: -0.2 * pt }));
   camS(S, cam, V(MAINX - 1.9, TOPY + 1.5, 1.9), V(MAINX - 0.05, TOPY + 1.3, 0.75), 40); shade(S, V(MAINX, TOPY, 0), 4);
   return G('day', { focus: 2.2, aperture: 0.012 });
 });
