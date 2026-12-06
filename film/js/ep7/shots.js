@@ -807,13 +807,16 @@ export function thumbShot(W, cam, v = 'point') {
   const toC = Math.atan2(C.x - F.x, C.z - F.z), toT = Math.atan2(T.x - F.x, T.z - F.z);
   let dy = toT - toC; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI;
   const b = on(S, 'boy', F.x, F.z, toC + Math.sign(dy) * 0.25);
-  b.pose({ expr: 'scared', mouth: 0.85, blink: 0, yaw: Math.sign(dy) * 0.3, pitch: -0.22, armL: [-0.45, 0.3], elbowL: 1.0, armR: [-0.45, 0.3], elbowR: 1.0, curl: 0.55, curlL: 1, curlR: 1, pointL: 1, pointR: 1 });
+  b.pose({ expr: 'awe', brow: 1, browIn: 0.05, lid: -0.5, smile: -0.2, mouth: 0.95, blink: 0, yaw: Math.sign(dy) * 0.3, pitch: -0.22, armL: [-0.45, 0.3], elbowL: 1.0, armR: [-0.45, 0.3], elbowR: 1.0, curl: 0.55, curlL: 1, curlR: 1, pointL: 1, pointR: 1 });
   b.lookEyes(Math.sign(dy) * 0.6, 0.5);
   S.ship.group.updateMatrixWorld(true);
   const tw = headW(tm), tl = b.group.worldToLocal(tw.clone()), arm = tl.x > 0 ? 1 : 0;
   tm.lookEyes(-0.45, -0.45);
-  const bo = on(S, 'bosun', 0.28, 2.6, yawTo(0.28, 2.6, F.x, F.z)); bo.pose({ expr: 'worried', blink: 0, yaw: 0.3, pitch: 0.06, armL: [-0.12, 0.08], armR: [-0.12, 0.08] });
-  const lk = on(S, 'lookout', -0.55, 2.7, yawTo(-0.55, 2.7, F.x, F.z)); lk.pose({ expr: 'neutral', blink: 0, yaw: 0.35, pitch: 0.05 });
+  const bo = on(S, 'bosun', 0.28, 2.6, yawTo(0.28, 2.6, F.x, F.z)); bo.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: 0.3, pitch: 0.06, armL: [-0.12, 0.08], armR: [-0.12, 0.08] }); bo.lookEyes(-0.3, 0);
+  const lk = on(S, 'lookout', -0.55, 2.7, yawTo(-0.55, 2.7, F.x, F.z)); lk.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: 0.35, pitch: 0.05, armL: [-0.2, 0.1], armR: [-0.2, 0.1] }); lk.lookEyes(-0.3, 0);
+  // the rest of the crew at the rail, all staring at the boy who points at nothing they can see
+  const crew = [['mate', 1.2, 2.85, -0.35]];
+  for (const [id, x, z, yw] of crew) { const p = on(S, id, x, z, yawTo(x, z, F.x, F.z)); p.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: yw, pitch: 0.06, armL: [-0.15, 0.1], armR: [-0.15, 0.1] }); p.lookEyes(-Math.sign(yw) * 0.3, 0); }
   const fh = S.ship.group.worldToLocal(headW(b));
   camS(S, cam, C, fh.clone().lerp(T, B ? 0.6 : 0.55), B ? 43 : 52); if (nudge) cam.position.add(V(0.0015, 0.001, -0.001)); cam.updateMatrixWorld(true);
   // point across the picture (not into it): aim at where Tom sits on screen, at the depth of the shoulder

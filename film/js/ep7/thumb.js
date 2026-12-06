@@ -66,12 +66,11 @@ const VARIANTS = {
   turn0() { ctx.drawImage(get('turn0').img, 0, 0); }, turn1() { ctx.drawImage(get('turn1').img, 0, 0); },
   turn2() { ctx.drawImage(get('turn2').img, 0, 0); }, turn3() { ctx.drawImage(get('turn3').img, 0, 0); },
   turn0_n() { ctx.drawImage(get('turn0_n').img, 0, 0); },
-  main() { // the frame + big yellow question top left + the white hook line that explains the picture
+  main() { // the frame + one big yellow line top left (the viewer's pick)
     ctx.drawImage(get('pointB').img, 0, 0);
-    const g = ctx.createRadialGradient(430, 200, 40, 430, 200, 720); g.addColorStop(0, 'rgba(0,4,12,0.38)'); g.addColorStop(1, 'rgba(0,4,12,0)');
+    const g = ctx.createRadialGradient(430, 190, 40, 430, 190, 700); g.addColorStop(0, 'rgba(0,4,12,0.4)'); g.addColorStop(1, 'rgba(0,4,12,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    block('WHO IS HE?', 60, 225, { size: 210, align: 'left', fill: '#ffe600' });
-    block("THE CREW CAN'T SEE HIM", 66, 350, { size: 100, align: 'left', fill: '#ffffff', track: 3 });
+    block('HE IS 12', 60, 300, { size: 270, align: 'left', fill: '#ffe600' });
   },
 };
 window.THUMB = { variants: Object.keys(VARIANTS), render(n) { ctx.clearRect(0, 0, W, H); VARIANTS[n](); return out.toDataURL('image/png'); }, ready: true };

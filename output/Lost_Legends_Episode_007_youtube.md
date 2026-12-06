@@ -57,8 +57,7 @@ Narrator: the channel narrator, the same as in every episode. Dialogue (3 speake
 ## Thumbnail
 `Lost_Legends_Episode_007_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
 
-WHO IS HE? / THE CREW CAN'T SEE HIM: a real frame from the ship, not a cut-out. Finn is big in the foreground, shocked,
-pointing straight up at Tom on the rope ladder, while the bosun stands right under Tom and stares at Finn, not at the boy.
-It uses the hands, the shocked face and a pointing finger, as you asked, plus one simple mystery. Same style as Ep6: bright yellow
-#FFE600 words top left, one white hook line that explains the picture. Checked at phone size, and checked for
-z-fighting (a turnaround of Finn's head and a camera-nudge diff): clean.
+HE IS 12 (your pick): a real frame from the ship, not a cut-out. Finn is big in the foreground, surprised (brows up,
+eyes wide, mouth open), pointing straight at Tom on the rope ladder. The crew (Ruth, the bosun and Marek) are all shocked
+and staring at Finn, not at the boy. One big yellow #FFE600 line top left. Checked at phone size and for z-fighting
+(a turnaround of Finn's head and a camera-nudge diff): clean.
