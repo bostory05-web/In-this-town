@@ -75,6 +75,8 @@ const VARIANTS = {
   rawSee() { ctx.drawImage(get('see').img, 0, 0); },
   rawPlate() { ctx.drawImage(get('plate').img, 0, 0); },
   rawDonald() { ctx.drawImage(get('faceDonald').img, 0, 0); },
+  rawKeepers() { ctx.drawImage(get('keepers').img, 0, 0); },
+  rawBig() { ctx.drawImage(get('bigface').img, 0, 0); },
   rawYou() { ctx.drawImage(get('faceYou').img, 0, 0); },
 };
 // clean two-word style (the big explainer channels): plain heavy sans, white + one accent colour, no comic extras
