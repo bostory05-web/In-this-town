@@ -161,7 +161,7 @@ def cheer(dur=3.0):  # forty men shouting at once
     for k in range(18):
         f0 = 140 + rng.random() * 120; on = rng.random() * 0.4; ln = 0.6 + rng.random() * (dur - 1.0)
         e = np.clip((t - on) / 0.08, 0, 1) * np.clip((on + ln - t) / 0.5, 0, 1)
-        v = saw_voice(f0 * (1 + 0.1 * np.sin(2 * np.pi * (0.5 + rng.random()) * t)), n) * e
+        v = saw_voice(f0, n, vib=0.04, phase=rng.random() * 6) * e
         x += bp(v, 400, 1400) * 0.7 + bp(v, 1800, 3000) * 0.25
     return x + bp(noise(n), 400, 3000) * env(n, [(0, 0), (0.2, 1), (dur - 0.5, 0.7), (dur, 0)]) * 0.3
 

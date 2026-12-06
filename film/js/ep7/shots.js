@@ -796,8 +796,34 @@ cut(S_('c10g', 2.6), 'night: still keeping watch', 'sea', (W, t, k, cam) => {
 
 export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length - 1 ? CUTS[i + 1].at : DURATION, name: c.name, set: c.set, run: c.run }));
 export function overlay() { return []; }
-// thumbnail hook (thumb.js): a single still built from the same world
+// thumbnail (thumb.js): one real frame. A bright summer deck; you (Finn) big in the foreground, shocked, pointing up
+// at the pale boy on the rope ladder; two of the crew stare at YOU (they can't see him). v: 'point' | 'pointB'
 export function thumbShot(W, cam, v = 'point') {
-  const t = S_('c6a', 3);
-  return SHOTS.find((s) => s.name === 'top: a white sail').run(W, t, 0.8, cam);
+  const t = 140.0, S = sea(W, t, A.day, { roll: 0 }), B = v.startsWith('pointB'), nudge = v.endsWith('_n');
+  const tm = on(S, 'tom', 0, 0, 0); onShrouds(S, tm, B ? 1 : 2, 0.5, t, { still: true, expr: 'happy', look: -0.3, drop: 0.19 });
+  const F = V(1.55, DECK, 1.95), dC = V(-0.35, 0, -1.25).normalize(), C = F.clone().addScaledVector(dC, B ? 1.1 : 1.0); C.y = DECK + 1.1;
+  S.ship.group.updateMatrixWorld(true);
+  const T = S.ship.group.worldToLocal(headW(tm));
+  const toC = Math.atan2(C.x - F.x, C.z - F.z), toT = Math.atan2(T.x - F.x, T.z - F.z);
+  let dy = toT - toC; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI;
+  const b = on(S, 'boy', F.x, F.z, toC + Math.sign(dy) * 0.25);
+  b.pose({ expr: 'scared', mouth: 0.85, blink: 0, yaw: Math.sign(dy) * 0.3, pitch: -0.22, armL: [-0.45, 0.3], elbowL: 1.0, armR: [-0.45, 0.3], elbowR: 1.0, curl: 0.55, curlL: 1, curlR: 1, pointL: 1, pointR: 1 });
+  b.lookEyes(Math.sign(dy) * 0.6, 0.5);
+  S.ship.group.updateMatrixWorld(true);
+  const tw = headW(tm), tl = b.group.worldToLocal(tw.clone()), arm = tl.x > 0 ? 1 : 0;
+  tm.lookEyes(-0.45, -0.45);
+  const bo = on(S, 'bosun', 0.28, 2.6, yawTo(0.28, 2.6, F.x, F.z)); bo.pose({ expr: 'worried', blink: 0, yaw: 0.3, pitch: 0.06, armL: [-0.12, 0.08], armR: [-0.12, 0.08] });
+  const lk = on(S, 'lookout', -0.55, 2.7, yawTo(-0.55, 2.7, F.x, F.z)); lk.pose({ expr: 'neutral', blink: 0, yaw: 0.35, pitch: 0.05 });
+  const fh = S.ship.group.worldToLocal(headW(b));
+  camS(S, cam, C, fh.clone().lerp(T, B ? 0.6 : 0.55), B ? 43 : 52); if (nudge) cam.position.add(V(0.0015, 0.001, -0.001)); cam.updateMatrixWorld(true);
+  // point across the picture (not into it): aim at where Tom sits on screen, at the depth of the shoulder
+  const sh = b.arms[arm].getWorldPosition(V(0, 0, 0)), cp = cam.position.clone(), fw = cam.getWorldDirection(V(0, 0, 0));
+  const P2 = cp.clone().add(tw.clone().sub(cp).multiplyScalar(sh.clone().sub(cp).dot(fw) / tw.clone().sub(cp).dot(fw)));
+  b.reach(arm, sh.clone().addScaledVector(P2.sub(sh).normalize(), 0.6), { point: 'palm' });
+  shade(S, V(F.x - 0.5, 3, F.z + 0.6), 8);
+  if (v.startsWith('turn')) { // z-fight turnaround of the hero's head (hair, brows, eyes, mouth)
+    const k = parseInt(v.slice(4)), hw = headW(b), ang = k * PI / 2 + toC;
+    cam.position.copy(hw).add(V(Math.sin(ang) * 0.75, 0.12, Math.cos(ang) * 0.75)); cam.up.set(0, 1, 0); cam.lookAt(hw); if (nudge) cam.position.add(V(0.0015, 0.001, -0.001)); cam.fov = 34; cam.updateProjectionMatrix();
+  }
+  return { ...G('day', { exposure: 1.08, sat: 1.15, contrast: 1.08, vignette: 0.22 }), set: 'sea', focus: 30, aperture: 0 };
 }
