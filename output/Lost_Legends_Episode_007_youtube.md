@@ -58,6 +58,6 @@ Narrator: the channel narrator, the same as in every episode. Dialogue (3 speake
 `Lost_Legends_Episode_007_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
 
 HE IS 12 (your pick): a real frame from the ship, not a cut-out. Finn is big in the foreground, surprised (brows up,
-eyes wide, mouth open), pointing straight at Tom on the rope ladder. The crew (Ruth, the bosun and Marek) are all shocked
-and staring at Finn, not at the boy. One big yellow #FFE600 line top left. Checked at phone size and for z-fighting
+eyes wide, mouth open), pointing straight up at Tom on the rope ladder. The crew (Ruth, the bosun and Marek) stand in a row on the right,
+turned side-on toward Finn, all shocked and staring at him, not at the boy right above them. One big yellow #FFE600 line top left. Checked at phone size and for z-fighting
 (a turnaround of Finn's head and a camera-nudge diff): clean.

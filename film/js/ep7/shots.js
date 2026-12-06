@@ -799,31 +799,39 @@ export function overlay() { return []; }
 // thumbnail (thumb.js): one real frame. A bright summer deck; you (Finn) big in the foreground, shocked, pointing up
 // at the pale boy on the rope ladder; two of the crew stare at YOU (they can't see him). v: 'point' | 'pointB'
 export function thumbShot(W, cam, v = 'point') {
-  const t = 140.0, S = sea(W, t, A.day, { roll: 0 }), B = v.startsWith('pointB'), nudge = v.endsWith('_n');
-  const tm = on(S, 'tom', 0, 0, 0); onShrouds(S, tm, B ? 1 : 2, 0.5, t, { still: true, expr: 'happy', look: -0.3, drop: 0.19 });
-  const F = V(1.55, DECK, 1.95), dC = V(-0.35, 0, -1.25).normalize(), C = F.clone().addScaledVector(dC, B ? 1.1 : 1.0); C.y = DECK + 1.1;
+  const t = 140.0, S = sea(W, t, A.day, { roll: 0 }), nudge = v.endsWith('_n');
+  const tm = on(S, 'tom', 0, 0, 0); onShrouds(S, tm, 1, 0.5, t, { still: true, expr: 'happy', look: -0.2, drop: 0.19 });
   S.ship.group.updateMatrixWorld(true);
   const T = S.ship.group.worldToLocal(headW(tm));
+  // a camera-aligned layout: f looks across the deck at the shrouds, r is screen right
+  const f = V(-0.3, 0, 1).normalize(), r = V(-f.z, 0, f.x);
+  const at = (d, o) => C.clone().addScaledVector(f, d).addScaledVector(r, o);
+  const C = T.clone().addScaledVector(f, -3.4).addScaledVector(r, -0.24); C.y = DECK + 1.25;
+  // you (Finn), left, facing us, pointing up at the boy on the ratlines
+  const F = at(1.45, -0.42); F.y = DECK;
   const toC = Math.atan2(C.x - F.x, C.z - F.z), toT = Math.atan2(T.x - F.x, T.z - F.z);
   let dy = toT - toC; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI;
-  const b = on(S, 'boy', F.x, F.z, toC + Math.sign(dy) * 0.25);
+  const b = on(S, 'boy', F.x, F.z, toC + Math.sign(dy) * 0.3);
   b.pose({ expr: 'awe', brow: 1, browIn: 0.05, lid: -0.5, smile: -0.2, mouth: 0.95, blink: 0, yaw: Math.sign(dy) * 0.3, pitch: -0.22, armL: [-0.45, 0.3], elbowL: 1.0, armR: [-0.45, 0.3], elbowR: 1.0, curl: 0.55, curlL: 1, curlR: 1, pointL: 1, pointR: 1 });
   b.lookEyes(Math.sign(dy) * 0.6, 0.5);
-  S.ship.group.updateMatrixWorld(true);
-  const tw = headW(tm), tl = b.group.worldToLocal(tw.clone()), arm = tl.x > 0 ? 1 : 0;
   tm.lookEyes(-0.45, -0.45);
-  const bo = on(S, 'bosun', 0.28, 2.6, yawTo(0.28, 2.6, F.x, F.z)); bo.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: 0.3, pitch: 0.06, armL: [-0.12, 0.08], armR: [-0.12, 0.08] }); bo.lookEyes(-0.3, 0);
-  const lk = on(S, 'lookout', -0.55, 2.7, yawTo(-0.55, 2.7, F.x, F.z)); lk.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: 0.35, pitch: 0.05, armL: [-0.2, 0.1], armR: [-0.2, 0.1] }); lk.lookEyes(-0.3, 0);
-  // the rest of the crew at the rail, all staring at the boy who points at nothing they can see
-  const crew = [['mate', 1.2, 2.85, -0.35]];
-  for (const [id, x, z, yw] of crew) { const p = on(S, id, x, z, yawTo(x, z, F.x, F.z)); p.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: yw, pitch: 0.06, armL: [-0.15, 0.1], armR: [-0.15, 0.1] }); p.lookEyes(-Math.sign(yw) * 0.3, 0); }
+  // the crew in a row on the right, side-on to us, every one of them staring at YOU (they can't see him)
+  S.ship.group.updateMatrixWorld(true);
   const fh = S.ship.group.worldToLocal(headW(b));
-  camS(S, cam, C, fh.clone().lerp(T, B ? 0.6 : 0.55), B ? 43 : 52); if (nudge) cam.position.add(V(0.0015, 0.001, -0.001)); cam.updateMatrixWorld(true);
+  for (const [id, d, o] of [['mate', 1.95, 0.55], ['bosun', 2.25, 0.95], ['lookout', 2.55, 1.38]]) {
+    const q = at(d, o); const p = on(S, id, q.x, q.z, yawTo(q.x, q.z, fh.x, fh.z));
+    p.pose({ expr: 'awe', brow: 1, browIn: 0.1, lid: -0.4, smile: -0.3, mouth: 0.7, blink: 0, yaw: 0, pitch: 0.14, lean: -0.03, armL: [-0.15, 0.1], armR: [-0.15, 0.1] });
+    p.lookEyes(0, -0.15);
+  }
+  S.ship.group.updateMatrixWorld(true);
+  const look = C.clone().addScaledVector(f, 3); look.y = C.y + 3 * Math.tan(0.11);
+  camS(S, cam, C, look, 40); if (nudge) cam.position.add(V(0.0015, 0.001, -0.001)); cam.updateMatrixWorld(true);
   // point across the picture (not into it): aim at where Tom sits on screen, at the depth of the shoulder
+  const tw = headW(tm), tl = b.group.worldToLocal(tw.clone()), arm = tl.x > 0 ? 1 : 0;
   const sh = b.arms[arm].getWorldPosition(V(0, 0, 0)), cp = cam.position.clone(), fw = cam.getWorldDirection(V(0, 0, 0));
   const P2 = cp.clone().add(tw.clone().sub(cp).multiplyScalar(sh.clone().sub(cp).dot(fw) / tw.clone().sub(cp).dot(fw)));
   b.reach(arm, sh.clone().addScaledVector(P2.sub(sh).normalize(), 0.6), { point: 'palm' });
-  shade(S, V(F.x - 0.5, 3, F.z + 0.6), 8);
+  shade(S, V(F.x - 0.8, 3, F.z + 0.5), 8);
   if (v.startsWith('turn')) { // z-fight turnaround of the hero's head (hair, brows, eyes, mouth)
     const k = parseInt(v.slice(4)), hw = headW(b), ang = k * PI / 2 + toC;
     cam.position.copy(hw).add(V(Math.sin(ang) * 0.75, 0.12, Math.cos(ang) * 0.75)); cam.up.set(0, 1, 0); cam.lookAt(hw); if (nudge) cam.position.add(V(0.0015, 0.001, -0.001)); cam.fov = 34; cam.updateProjectionMatrix();
