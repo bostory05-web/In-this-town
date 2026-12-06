@@ -16,4 +16,6 @@ export const CREW = {
     opts: { skin: 0xb07650, hair: 0x1a120c, hairStyle: 'short', iris: 0x2a1a0e, nose: 'button', stripes: 0x7a1a18, trousers: 0x6a604c, hat: 'beanie', hatColor: 0x6a2a1a, build: 0.95, height: 0.98 } },
   boy: { name: 'Cabin boy Finn', note: 'Twelve years old, sees the legend begin',
     opts: { skin: 0xf0c4a0, hair: 0xc88a3a, hairStyle: 'curly', iris: 0x3a6a8a, nose: 'button', shirt: 0xe8dcc0, vest: 0x2a4a6a, trousers: 0x5a4a3a, build: 0.82, height: 0.78 } },
+  tom: { name: 'Tom Wick', note: 'The ship\'s boy of 1705, lost from the mainmast on Midsummer night (Ep7). Pale, dark hair, faded clothes',
+    opts: { skin: 0xe9d3c4, hair: 0x18120e, hairStyle: 'short', iris: 0x6a7a84, nose: 'button', shirt: 0xb4ae9e, trousers: 0x48464a, scarf: 0x6a3632, build: 0.8, height: 0.8, sleeves: 'long' } },
 };
