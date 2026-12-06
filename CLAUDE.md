@@ -32,6 +32,12 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
+- Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as
+  "half bald"). `people.js` gives kids a lower hairline and a fuller shell under the curls; render a head turnaround
+  of every new or changed hairstyle before the shots.
+- Sleeping characters have their eyes shut (`blink: 1`) until the moment they wake ("he sleeps with his eyes open").
+- No random animation: every movement is a real action (talk with a small hand gesture, look around, work with an
+  actual object, dance with steps). No arms hauling at nothing, no T-pose dances, no extras doing odd things in the background.
 
 ## What the viewer likes
 - **Ep6 "Still Lit" is the viewer's favourite episode** (and the best viral bet): one simple, self-explaining mystery
