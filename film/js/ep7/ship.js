@@ -65,9 +65,9 @@ function deckSurface(u0, u1, y, inset = 0.99) {
   return planar(g);
 }
 function tube(pts, r, seg = 8) { const c = new THREE.CatmullRomCurve3(pts); return new THREE.TubeGeometry(c, Math.max(8, pts.length * 3), r, seg, false); }
-function cyl(a, b, r0, r1 = r0, seg = 12) { // a cylinder from point a to point b
+function cyl(a, b, r0, r1 = r0, seg = 12, mat) { // a cylinder from point a to point b (always give it a material)
   const d = b.clone().sub(a), g = new THREE.CylinderGeometry(r1, r0, d.length(), seg, 1, false);
-  const m = new THREE.Mesh(g); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m;
+  const m = new THREE.Mesh(g, mat); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m;
 }
 
 export function buildKestrel({ name = 'BLACK KESTREL', seed = 7, sailTint = 0xf2ead8 } = {}) {
@@ -140,7 +140,7 @@ export function buildKestrel({ name = 'BLACK KESTREL', seed = 7, sailTint = 0xf2
   // two ladders up to the quarterdeck (port and starboard of the door)
   for (const s of [-1, 1]) {
     const z = s * 2.35, x0 = QX + 1.45;
-    for (const e of [-0.32, 0.32]) add(S(cyl(V(x0, DECK, z + e), V(QX + 0.05, QDECK + 0.05, z + e), 0.04, 0.04, 8)));
+    for (const e of [-0.32, 0.32]) add(S(cyl(V(x0, DECK, z + e), V(QX + 0.05, QDECK + 0.05, z + e), 0.04, 0.04, 8, woodM)));
     for (let k = 1; k <= 6; k++) { const f = k / 7; const st = S(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.6), woodM)); st.position.set(x0 + (QX + 0.05 - x0) * f, DECK + (QDECK - DECK) * f, z); add(st); }
   }
   // ---------------- stern lantern: a tall lantern on a post at the taffrail (the episode's light)
@@ -198,12 +198,12 @@ export function buildKestrel({ name = 'BLACK KESTREL', seed = 7, sailTint = 0xf2
   yard(foreG, 8.8, 13, 0.9); sail(foreG, 8.8, 12, 4.5, 1.3);
   yard(foreG, TOPY - DECK + 4.4, 9.5, 0.8); sail(foreG, TOPY - DECK + 4.4, 8.6, 4.4, 1.0);
   // bowsprit + jib
-  const bs = S(cyl(V(u2x(0.93), topY(0.95) - 0.3, 0), V(u2x(0.93) + 9, topY(0.95) + 2.6, 0), 0.24, 0.1, 14)); add(bs);
+  const bs = S(cyl(V(u2x(0.93), topY(0.95) - 0.3, 0), V(u2x(0.93) + 9, topY(0.95) + 2.6, 0), 0.24, 0.1, 14, mastM)); add(bs);
   { const a = V(FOREX, DECK + 17, 0), b = V(u2x(0.93) + 8.5, topY(0.95) + 2.4, 0), c = V(u2x(0.94) + 1.5, topY(0.95) + 0.4, 0);
     const g = new THREE.BufferGeometry().setFromPoints([a, b, c]); g.setIndex([0, 1, 2]); g.computeVertexNormals();
     const uv = new Float32Array([0.5, 1, 1, 0, 0, 0]); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     const jib = S(new THREE.Mesh(g, sailM)); jib.position.z = 0.0; add(jib);
-    add(S(cyl(a, b, 0.02, 0.02, 6))); }
+    add(S(cyl(a, b, 0.02, 0.02, 6, ropeM))); }
   // rigging lines (one InstancedMesh of unit cylinders): shrouds + ratlines + stays
   const segs = [];
   const line = (a, b, r) => segs.push([a, b, r]);
@@ -243,7 +243,7 @@ export function buildKestrel({ name = 'BLACK KESTREL', seed = 7, sailTint = 0xf2
   // the deck has a hole here: a black pit box hides the hull interior (the berth set is a separate interior scene)
   const pit = new THREE.Mesh(new THREE.BoxGeometry(hl - 0.02, DECK - BERTH, hw - 0.02), std({ color: 0x0c0806, roughness: 1, side: THREE.BackSide })); pit.position.set(HATCHX, (DECK + BERTH) / 2 + 0.005, 0); add(pit);
   const hole = new THREE.Mesh(new THREE.PlaneGeometry(hl - 0.04, hw - 0.04), std({ color: 0x050302, roughness: 1 })); hole.rotation.x = -Math.PI / 2; hole.position.set(HATCHX, DECK + 0.004, 0); add(hole);
-  for (const e of [-0.25, 0.25]) add(S(cyl(V(HATCHX - 0.4, BERTH, e), V(HATCHX + 0.25, DECK + 0.25, e), 0.035, 0.035, 8)));
+  for (const e of [-0.25, 0.25]) add(S(cyl(V(HATCHX - 0.4, BERTH, e), V(HATCHX + 0.25, DECK + 0.25, e), 0.035, 0.035, 8, woodM)));
   // grating covers for a second (fore) hatch
   { const gx = 4.3; coaming(1.2, 1.2, gx); const gr = S(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 1.12), std({ map: woodTexture({ seed: 44, base: [110, 80, 50], planks: 8 }), roughness: 0.85 }))); gr.position.set(gx, DECK + 0.22, 0); add(gr); }
   // ---------------- guns: three a side on carriages, muzzles at the bulwark
