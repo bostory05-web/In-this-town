@@ -96,7 +96,8 @@ function renderAt(t) {
       if (grp === 5) {
         const id = ALL[n % 8]; place(P[id], 0, 0, 0.55); P[id].pose({ expr: n % 2 ? 'happy' : 'neutral', mouth: n % 3 === 0 ? 0.6 : undefined });
         P[id].group.updateMatrixWorld(true); const h = new THREE.Vector3(); P[id].head.getWorldPosition(h);
-        cam.fov = 30; cam.position.set(h.x + 0.15 + nudge, h.y + 0.08 + nudge, h.z + 1.0); cam.lookAt(h.x, h.y + 0.02, h.z);
+        const dd = n >= 10 ? 0.55 : 1.0; // 510+: a tighter face close-up (eyes, brows, mouth, hat edges)
+        cam.fov = 30; cam.position.set(h.x + 0.15 * dd + nudge, h.y + 0.08 + nudge, h.z + dd); cam.lookAt(h.x, h.y + 0.04, h.z);
       } else {
         ALL.forEach((id, i) => { place(P[id], (i - 3.5) * 0.95, 0, grp === 4 ? 0.5 : a); grp === 4 ? act[n % 6](P[id]) : P[id].pose({ expr: 'neutral', armL: [0, 0.12], armR: [0, 0.12] }); });
         cam.fov = 40;

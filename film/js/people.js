@@ -38,7 +38,7 @@ const stripeTex = (() => {
   };
 })();
 const cloth = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, map: fabricTex(), roughness: 0.92, sheen: 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.35), ...o });
-const skinMat = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.55, sheen: 0.3, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffc8a8), clearcoat: 0.05 });
+const skinMat = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.72, sheen: 0.3, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffc8a8) }); // no clearcoat: it put white specks on foreheads and noses
 const plain = (color, roughness = 0.8, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, ...o });
 const sh = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
 const mesh = (g, m, parent, p = [0, 0, 0], s = null, r = null) => {
@@ -183,7 +183,7 @@ export function buildPerson(o = {}) {
   const EYE_R = 0.032;
   const capG = (r, th, w = 40, h = 10) => { const g = new THREE.SphereGeometry(r, w, h, 0, Math.PI * 2, 0, th); g.rotateX(Math.PI / 2); return g; };
   const WHT = plain(0xf4eee2, 0.25), IR = plain(iris, 0.3), PU = plain(0x060404, 0.2), CL = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const lidM = SK, eyes = [], lids = [], brows = [];
+  const lidM = SK, eyes = [], lids = [], brows = [], BRW = plain(new THREE.Color(hair).multiplyScalar(0.9).getHex(), 1);
   const noCast = (m) => { m.castShadow = false; return m; };
   for (const s of [-1, 1]) {
     const blind = patch && s > 0; // the patched eye is not built at all
@@ -205,7 +205,7 @@ export function buildPerson(o = {}) {
     }
     lids.push({ up, lo });
     const b = new THREE.Group(); b.position.set(s * 0.058, 0.176, 0.134); hd.add(b);
-    noCast(mesh(cap(0.0095, 0.042, 8), HR, b, [0, 0, 0], [1, 1, 0.65], [0, 0, Math.PI / 2]));
+    noCast(mesh(cap(0.0095, 0.042, 16), BRW, b, [0, 0, 0], [1, 1, 0.55], [0, 0, Math.PI / 2])); // matte: a shine ran along the top as a pale line
     brows.push(b);
   }
   // front of the skull at (x, y) in head space (same shape as the skull mesh above) — brows ride on it
@@ -243,15 +243,15 @@ export function buildPerson(o = {}) {
       for (let i = 0; i < bp.count; i++) {
         const x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i), az = Math.abs(Math.atan2(x, z)), yy = y + 0.12;
         let m;
-        if (full) { const line = 0.066 + 0.022 * sstep(0.3, 0.9, az) + 0.07 * sstep(1.15, 1.5, az); m = sstep(line + 0.004, line - 0.004, yy) * sstep(1.75, 1.55, az); }
+        if (full) { const line = 0.066 + 0.022 * sstep(0.3, 0.9, az) + 0.07 * sstep(1.15, 1.5, az); m = sstep(line + 0.009, line - 0.009, yy) * sstep(1.78, 1.5, az); } // a soft edge: a hard one stair-stepped across the cheek
         else m = sstep(0.036, 0.026, yy) * sstep(0.5, 0.38, az); // goatee: the chin
         const bulk = full ? 0.022 * sstep(0.07, -0.03, yy) * sstep(1.1, 0.2, az) : 0.006 * sstep(0.02, -0.04, yy);
-        const off = -0.004 + m * (0.011 + bulk + 0.0018 * Math.sin(Math.atan2(x, z) * 40 + yy * 30));
+        const off = -0.004 + m * (0.011 + bulk + 0.0018 * m * Math.sin(Math.atan2(x, z) * 40 + yy * 30));
         bp.setXYZ(i, x + bn.getX(i) * off, y + bn.getY(i) * off, z + bn.getZ(i) * off);
       }
       g.computeVertexNormals(); mesh(g, BD, hd, [0, 0.12, 0]);
     }
-    for (const s of [-1, 1]) mesh(cap(0.013, 0.04, 8), BD, hd, [s * 0.024, 0.07, 0.158 + (full ? 0.009 : o.beardStyle === 'mustache' ? -0.01 : 0)], null, [0, 0, s * (Math.PI / 2 - 0.4)]); // mustache
+    for (const s of [-1, 1]) mesh(cap(0.013, 0.04, 16), BD, hd, [s * 0.024, 0.07, 0.158 + (full ? 0.009 : o.beardStyle === 'mustache' ? -0.01 : 0)], null, [0, 0, s * (Math.PI / 2 - 0.4)]); // mustache
   }
   if (patch) {
     mesh(S(0.04, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), plain(0x0c0a08, 0.7), hd, [0.055, 0.135, 0.128], [1, 1, 0.5], [Math.PI / 2, 0, 0]);
@@ -269,7 +269,7 @@ export function buildPerson(o = {}) {
   const HT = cloth(hatColor);
   if (hat === 'tricorne') {
     const h = new THREE.Group(); h.position.set(0, 0.235, -0.01); h.rotation.x = -0.12; hd.add(h);
-    mesh(S(0.152, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), HT, h, [0, 0.005, 0], [1, 0.75, 1.03]); // crown
+    mesh(S(0.152, 56, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), HT, h, [0, 0.005, 0], [1, 0.75, 1.03]); // crown (smooth: the old 20-sided crown showed facet lines)
     // brim: an upturned cone pinched into three corners (one at the front)
     const corner = (x, z) => { const t = Math.atan2(x, z), c = Math.cos(1.5 * t); return 0.86 + 0.5 * Math.pow(Math.abs(c), 6); };
     const g = new THREE.CylinderGeometry(0.245, 0.16, 0.13, 96, 4, true); const pa = g.attributes.position;
@@ -279,7 +279,7 @@ export function buildPerson(o = {}) {
     }
     g.computeVertexNormals();
     DS(mesh(g, HT, h, [0, 0.04, 0]));
-    mesh(new THREE.CylinderGeometry(0.178, 0.178, 0.014, 48), HT, h, [0, -0.012, 0]); // band: 1 cm outside the brim cone (was coincident with it)
+    // (no band: it stood out of the brim's inside as a ring line)
   } else if (hat === 'beanie') {
     brows.forEach((b) => (b.visible = false)); // pulled down over the brows (they would poke through the band)
     // finely tessellated: the old 24-sided roll cut across the forehead in a jagged, faceted line
@@ -450,7 +450,7 @@ export function buildPerson(o = {}) {
     const ry = 0.03 * sy; teeth.visible = false; // the tooth bar floated as a white block above the open mouth: the open "O" reads better without it
     void op; teeth.position.set(0, mouthIn.position.y + ry * 0.62, 0.015 * 0.78 + 0.002);
     teeth.scale.x = Math.min(1, (1.1 + e.smile * 0.25 - op * 0.2) * 0.75);
-    lip.visible = op < 0.35 && Math.abs(e.smile) > 0.2;
+    lip.visible = false; // the lip arc read as a stray pale hook in the mouth: the dark mouth shape alone reads cleaner
     lip.rotation.z = e.smile >= 0 ? Math.PI * 1.1 : Math.PI * 0.1;
     lip.scale.set(1, 0.3 + Math.abs(e.smile) * 0.35, 1);
     lip.position.y = e.smile >= 0 ? 0.012 : -0.016;
