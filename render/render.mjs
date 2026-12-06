@@ -39,7 +39,7 @@ async function open() {
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   await page.addStyleTag({ content: '' }).catch(() => {});
-  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}${process.env.VERT ? "&vert=1" : ""}`, { timeout: 600000 });
+  await page.goto(`http://127.0.0.1:${srv.address().port}/${process.env.PAGE || "index.html"}?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}${process.env.VERT ? "&vert=1" : ""}`, { timeout: 600000 });
   await page.addStyleTag({ content: 'canvas{width:100vw !important;height:100vh !important}' });
   await page.waitForFunction(() => window.FILM && (window.FILM.ready || window.FILM.error), null, { timeout: 600000 });
   const err = await page.evaluate(() => window.FILM.error);

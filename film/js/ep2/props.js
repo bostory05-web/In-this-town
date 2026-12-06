@@ -3,7 +3,7 @@
 // bold so it stays crisp on screen instead of shimmering.
 import * as THREE from 'three';
 import { mulberry32 } from '../util.js';
-import { buildHull, buildPuppet, std, shadowed } from '../builders.js';
+import { buildHull, buildPuppet, std, shadowed, hullFloor } from '../builders.js';
 import { woodTexture, canvas, toTex, cached, parchment } from '../textures.js';
 
 // ------------------------------------------------------------------ cast
@@ -33,7 +33,7 @@ export function buildLongboat() {
   const g = new THREE.Group();
   const mat = std({ map: woodTexture({ seed: 33, base: [104, 80, 56], planks: 12 }), side: THREE.DoubleSide, roughness: 0.85 });
   const H = buildHull({ L: 8.6, B: 2.5, top: 0.72, depth: 0.7, castle: 0.12, fore: 0.3, mat });
-  g.add(H.hull, H.cap);
+  g.add(H.hull, H.cap, hullFloor(H, -0.01, mat)); // floorboards (feet rest at y 0); the waterline is ~0.25 below
   const thwarts = [-2.7, -1.45, -0.2, 1.05, 2.3];
   thwarts.forEach((x) => { const s = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.07, H.half(0.5 + x / 8.6) * 1.9), mat)); s.position.set(x, 0.32, 0); g.add(s); });
   const stern = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.07, 1.4), mat)); stern.position.set(-3.6, 0.42, 0); g.add(stern);

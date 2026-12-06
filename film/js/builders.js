@@ -49,6 +49,24 @@ export function buildHull({ L = 30, B = 8, top = 3, depth = 3.2, castle = 1.5, f
   return { hull, cap: new THREE.Mesh(cg, mat), half, topY, botY, L, B };
 }
 
+// Floorboards inside an open hull at height y, following the hull's inside width at that height. Small boats
+// had none: the sea plane runs through every hull, so from above an open boat showed the water inside it.
+// Keep the floor above the waterline (where the boat is placed) so the sea never covers it.
+export function hullFloor(H, y, mat, { NU = 48, inset = 0.985 } = {}) {
+  const p = [], uv = [], ix = [];
+  for (let i = 0; i <= NU; i++) {
+    const u = i / NU, t = H.topY(u), b = H.botY(u), x = (u - 0.5) * H.L;
+    let w = 0;
+    if (y > b && y < t) { const s = Math.pow((t - y) / (t - b), 1 / 1.4), c = Math.sqrt(Math.max(0, 1 - s * s)); w = H.half(u) * Math.pow(c, 0.7) * inset; }
+    p.push(x, y, -w, x, y, w); uv.push(u * H.L * 0.5, 0, u * H.L * 0.5, 1);
+    if (i) { const a = (i - 1) * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(ix); g.computeVertexNormals();
+  const m = shadowed(new THREE.Mesh(g, mat), false, true); m.name = 'floor'; return m;
+}
+
 // ===================================================================== sail
 class Sail {
   constructor(w, h, tex, billow) {
@@ -321,7 +339,7 @@ export function buildBoat({ pole = true, rod = true, oars = false } = {}) {
   const g = new THREE.Group();
   const mat = std({ map: woodTexture({ seed: 31, base: [96, 74, 52], planks: 12, vertical: false }), side: THREE.DoubleSide, roughness: 0.85 });
   const H = buildHull({ L: 5.2, B: 1.9, top: 0.55, depth: 0.55, castle: 0.1, fore: 0.25, mat });
-  g.add(H.hull, H.cap);
+  g.add(H.hull, H.cap, hullFloor(H, 0.02, mat));
   for (const x of [-0.8, 0.6]) {
     const seat = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.06, 1.6), mat)); seat.position.set(x, 0.25, 0); g.add(seat);
   }

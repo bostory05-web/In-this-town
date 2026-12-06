@@ -47,6 +47,16 @@ const mesh = (g, m, parent, p = [0, 0, 0], s = null, r = null) => {
 const cap = (r, len, seg = 10) => new THREE.CapsuleGeometry(r, Math.max(0.001, len), 4, seg);
 const lathe = (pts, seg = 20, phiStart = 0, phiLength = Math.PI * 2) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg, phiStart, phiLength);
 const S = (r, w = 14, h = 10, ...rest) => new THREE.SphereGeometry(r, w, h, ...rest);
+// a box with rounded edges and corners (exact: every vertex pushed out from the inner box by r)
+const roundBox = (w, h, d, r, n = 4) => {
+  const g = new THREE.BoxGeometry(w, h, d, n, n, n), p = g.attributes.position, hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), cx = Math.max(-hx, Math.min(hx, x)), cy = Math.max(-hy, Math.min(hy, y)), cz = Math.max(-hz, Math.min(hz, z));
+    v.set(x - cx, y - cy, z - cz); if (v.lengthSq() < 1e-12) v.set(0, 0, Math.sign(z) || 1); v.normalize().multiplyScalar(r);
+    p.setXYZ(i, cx + v.x, cy + v.y, cz + v.z);
+  }
+  g.computeVertexNormals(); return g;
+};
 
 // ------------------------------------------------------------------ the person
 export function buildPerson(o = {}) {
@@ -57,61 +67,73 @@ export function buildPerson(o = {}) {
     earring = false, patch = false, gloves = null,
   } = o;
   const root = new THREE.Group();
-  const HIP = 0.74;
+  const HIP = 0.9;
   const SK = skinMat(skin), HK = gloves !== null ? cloth(gloves, { roughness: 0.95 }) : SK, HR = plain(hair, 0.95), TR = cloth(trousers), BT = plain(boots, 0.6, { roughness: 0.55 });
   const SH = stripes !== null ? new THREE.MeshPhysicalMaterial({ map: stripeTex(stripes), roughness: 0.9, sheen: 0.5, sheenColor: new THREE.Color(0xffffff) }) : cloth(shirt);
   const CT = coat !== null ? cloth(coat) : null, VS = vest !== null ? cloth(vest) : null;
   const sleeveM = CT || SH;
 
-  // ---- skeleton (chunky storybook proportions: big head and hands, short sturdy legs)
+  // ---- skeleton: human proportions, stylized (Ep7 redesign). Legs ~ half the height, a head of about
+  // 1/6 of an adult (bigger for children), shoulders wider than the waist, real arm and leg lengths.
   const hips = new THREE.Group(); hips.position.y = HIP; root.add(hips);
   const spine = new THREE.Group(); hips.add(spine);
   const chest = new THREE.Group(); chest.position.y = 0.2; spine.add(chest);
-  const neck = new THREE.Group(); neck.position.y = 0.33; chest.add(neck);
-  const head = new THREE.Group(); head.position.y = 0.06; neck.add(head);
-  const hd = new THREE.Group(); hd.scale.setScalar(1.16); head.add(hd);
+  const neck = new THREE.Group(); neck.position.y = 0.3; chest.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.085; neck.add(head);
+  const hd = new THREE.Group(); hd.scale.setScalar(1.05 * (1 + Math.max(0, 1 - height) * 0.75)); head.add(hd);
   const torso = spine; // compatibility: old code rotates `torso`
 
-  // ---- one continuous body: pelvis (trousers) -> waist/belly (shirt) -> chest (shirt)
-  const bw = 1.25 * build, bz = 0.86 + belly * 0.1;
-  mesh(lathe([[0.001, -0.17], [0.1, -0.165], [0.16, -0.12], [0.188, -0.04], [0.195, 0.04], [0.19, 0.08], [0.001, 0.08]], 24), TR, spine, [0, 0, 0], [bw, 1, bz]);
-  mesh(lathe([[0.001, 0.04], [0.192, 0.04], [0.2 + belly * 0.045, 0.12], [0.205 + belly * 0.05, 0.2], [0.21, 0.26], [0.001, 0.26]], 24), SH, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08]);
-  // chest is deeper than the waist (z 0.9 vs 0.86) so the two shirt pieces never run parallel where they overlap
-  mesh(lathe([[0.001, -0.04], [0.208, -0.04], [0.222, 0.06], [0.225, 0.15], [0.21, 0.23], [0.17, 0.29], [0.1, 0.325], [0.001, 0.335]], 32), SH, chest, [0, 0, 0], [bw * 1.02, 1, 0.9]);
-  const beltM = plain(0x23170f, 0.5);
-  mesh(new THREE.TorusGeometry(0.194, 0.024, 6, 28), beltM, spine, [0, 0.06, 0], [bw, bz, 0.9], [Math.PI / 2, 0, 0]);
-  mesh(new THREE.BoxGeometry(0.075, 0.06, 0.022), plain(0xb08a40, 0.35, { metalness: 0.7 }), spine, [0, 0.06, 0.194 * bz + 0.012]);
-  if (sash !== null) mesh(new THREE.TorusGeometry(0.2, 0.04, 6, 28), cloth(sash), spine, [0, 0.11, 0], [bw, bz, 1], [Math.PI / 2, 0, 0]);
+  // ---- the torso, built like a person: pelvis (trousers) -> narrow waist (shirt) -> chest that widens to
+  // the shoulders and slopes in to the neck. Wider than deep (no barrel). Pieces that overlap are kept
+  // >= 8 mm apart, and the pelvis/waist seam sits inside the belt.
+  const sxP = 1.2 * build, szP = 0.76 + belly * 0.06, sxW = 1.17 * build, szW = 0.7 + belly * 0.14, sxC = 1.22 * build, szC = 0.78;
+  const PEL = [[0.001, -0.16], [0.09, -0.155], [0.148, -0.11], [0.165, -0.04], [0.16, 0.04], [0.155, 0.08], [0.001, 0.08]];
+  const WST = [[0.001, 0.045], [0.153, 0.045], [0.146 + belly * 0.06, 0.12], [0.15 + belly * 0.06, 0.19], [0.158 + belly * 0.02, 0.27], [0.001, 0.27]];
+  const CHS = [[0.001, -0.05], [0.152, -0.05], [0.166, 0.04], [0.178, 0.12], [0.182, 0.18], [0.172, 0.225], [0.135, 0.268], [0.085, 0.295], [0.001, 0.305]];
+  // the outer surface of a profile, d further out, between heights lo and hi (ends interpolated exactly)
+  const grow = (P, d, lo = -1, hi = 1) => {
+    const Q = P.filter(([r]) => r > 0.01), at = (y) => { for (let i = 0; i < Q.length - 1; i++) { const [r0, y0] = Q[i], [r1, y1] = Q[i + 1]; if (y >= y0 && y <= y1) return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return y < Q[0][1] ? Q[0][0] : Q[Q.length - 1][0]; };
+    const a = Math.max(lo, Q[0][1]), b = Math.min(hi, Q[Q.length - 1][1]);
+    return [[at(a) + d, a], ...Q.filter(([, y]) => y > a && y < b).map(([r, y]) => [r + d, y]), [at(b) + d, b]];
+  };
+  mesh(lathe(PEL, 40), TR, spine, [0, 0, 0], [sxP, 1, szP]);
+  mesh(lathe(WST, 40), SH, spine, [0, 0, belly * 0.015], [sxW, 1, szW]);
+  mesh(lathe(CHS, 48), SH, chest, [0, 0, 0], [sxC, 1, szC]);
+  const beltM = plain(0x23170f, 0.5), BR = 0.157;
+  const bX = 0.157 * (sxP + sxW) / 2, bZ = 0.157 * (szP + szW) / 2; // the belt rides over both seams
+  mesh(new THREE.TorusGeometry(BR, 0.022, 8, 48), beltM, spine, [0, 0.06, 0], [bX / BR, (bZ + belly * 0.01) / BR, 1], [Math.PI / 2, 0, 0]);
+  mesh(new THREE.BoxGeometry(0.06, 0.05, 0.02), plain(0xb08a40, 0.35, { metalness: 0.7 }), spine, [0, 0.06, bZ + belly * 0.01 + 0.02]);
+  if (sash !== null) mesh(new THREE.TorusGeometry(0.163, 0.032, 8, 48), cloth(sash), spine, [0, 0.115, 0], [sxW, szW + 0.06, 1], [Math.PI / 2, 0, 0]);
   const DS = (m) => { m.material.side = THREE.DoubleSide; return m; };
-  if (VS) {
-    // open at the front (phi = 0 is +z): layers keep >= 1 cm apart from the shirt
-    DS(mesh(lathe([[0.216, -0.05], [0.232, 0.06], [0.236, 0.15], [0.222, 0.23], [0.18, 0.29], [0.11, 0.322]], 32, Math.PI * 0.14, Math.PI * 1.72), VS, chest, [0, 0, 0], [bw * 1.02, 1, 0.95]));
-    DS(mesh(lathe([[0.205 + belly * 0.05, 0.08], [0.215 + belly * 0.05, 0.18], [0.22, 0.27]], 32, Math.PI * 0.14, Math.PI * 1.72), VS, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08 + 0.03]));
+  if (VS) { // open at the front (phi = 0 is +z), 9-10 mm off the shirt
+    DS(mesh(lathe(grow(CHS, 0.012, -0.05, 0.27), 48, Math.PI * 0.14, Math.PI * 1.72), VS, chest, [0, 0, 0], [sxC, 1, szC]));
+    DS(mesh(lathe(grow(WST, 0.014, 0.09, 0.2), 40, Math.PI * 0.14, Math.PI * 1.72), VS, spine, [0, 0, belly * 0.015], [sxW, 1, szW]));
   }
+  let coatR = null;
   if (CT) {
-    const coatR = [[0.226, -0.05], [0.24, 0.06], [0.242, 0.15], [0.228, 0.23], [0.19, 0.29], [0.12, 0.33]];
-    DS(mesh(lathe(coatR, 32, Math.PI * 0.1, Math.PI * 1.8), CT, chest, [0, 0, 0], [bw * 1.02, 1, 0.98]));
-    DS(mesh(lathe([[0.222 + belly * 0.05, 0.27], [0.222 + belly * 0.05, 0.12], [0.228 + belly * 0.02, 0.04]], 32, Math.PI * 0.1, Math.PI * 1.8), CT, spine, [0, 0, belly * 0.02], [bw, 1, bz + belly * 0.08 + 0.045]));
-    // tails: hang from the belt, open at the front, split at the back
-    for (const s of [-1, 1]) {
-      DS(mesh(lathe([[0.205, 0.06], [0.215, -0.05], [0.235, -0.2 * coatLen / 0.5], [0.255, -0.36 * coatLen / 0.5]], 16, s > 0 ? Math.PI * 0.6 : Math.PI * 1.03, Math.PI * 0.37), CT, spine, [0, 0, 0], [bw * 0.98, 1, 0.95]));
+    coatR = grow(CHS, 0.022, -0.05, 0.29);
+    DS(mesh(lathe(coatR, 48, Math.PI * 0.1, Math.PI * 1.8), CT, chest, [0, 0, 0], [sxC, 1, szC]));
+    DS(mesh(lathe(grow(WST, 0.024, 0.08, 0.17), 40, Math.PI * 0.1, Math.PI * 1.8), CT, spine, [0, 0, belly * 0.015], [sxW, 1, szW]));
+    for (const s of [-1, 1]) { // tails: from the belt down, open at the front, split at the back
+      DS(mesh(lathe([[0.185 + belly * 0.03, 0.07], [0.19, -0.05], [0.2, -0.2 * coatLen / 0.5], [0.215, -0.36 * coatLen / 0.5]], 20, s > 0 ? Math.PI * 0.6 : Math.PI * 1.03, Math.PI * 0.37), CT, spine, [0, 0, 0], [sxP, 1, szP + 0.04]));
     }
     if (trim !== null) { // buttons sit ON the coat, along each front edge (half sunk, never grazing)
       const TM = plain(trim, 0.35, { metalness: 0.75 });
       const rAt = (y) => { for (let i = 0; i < coatR.length - 1; i++) { const [r0, y0] = coatR[i], [r1, y1] = coatR[i + 1]; if (y <= y1) return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return coatR[coatR.length - 1][0]; };
       for (const s of [-1, 1]) for (let k = 0; k < 3; k++) {
         const y = -0.02 + k * 0.075, ph = Math.PI * 0.1 + 0.12, r = rAt(y);
-        mesh(S(0.013, 10, 8), TM, chest, [s * Math.sin(ph) * r * bw * 1.02, y, Math.cos(ph) * r * 0.98 + 0.002]);
+        mesh(S(0.011, 12, 8), TM, chest, [s * Math.sin(ph) * r * sxC, y, Math.cos(ph) * r * szC + 0.001]);
       }
     }
   }
   if (scarf !== null) {
     const SC = cloth(scarf);
-    mesh(new THREE.TorusGeometry(0.085, 0.034, 8, 18), SC, neck, [0, -0.01, 0.005], [1, 1, 0.95], [Math.PI / 2, 0, 0]);
-    mesh(cap(0.025, 0.08), SC, neck, [0.035, -0.08, 0.08], null, [0.3, 0, 0.4]);
-    mesh(cap(0.022, 0.065), SC, neck, [-0.01, -0.09, 0.085], null, [0.25, 0, -0.2]);
+    mesh(new THREE.TorusGeometry(0.072, 0.026, 10, 32), SC, neck, [0, 0.0, 0.004], [1.05, 1, 0.95], [Math.PI / 2, 0, 0]);
+    mesh(cap(0.02, 0.07), SC, neck, [0.03, -0.075, 0.07], null, [0.3, 0, 0.4]);
+    mesh(cap(0.018, 0.06), SC, neck, [-0.01, -0.085, 0.074], null, [0.25, 0, -0.2]);
   }
-  mesh(cap(0.07, 0.06), SK, neck, [0, 0.02, 0]);
+  // neck: a real neck (slightly wider at the base, into the jaw), not a ball
+  mesh(lathe([[0.001, -0.06], [0.06, -0.06], [0.055, 0.0], [0.05, 0.07], [0.052, 0.12], [0.001, 0.13]], 28), SK, neck, [0, 0, -0.005], [1, 1, 0.95]);
 
   // ---- head
   // one smooth head: an egg with fuller cheeks, a forward jaw and a rounded chin (no seams)
@@ -192,7 +214,7 @@ export function buildPerson(o = {}) {
   const mouthG = new THREE.Group(); mouthG.position.set(0, 0.045, 0.137 + (beard !== null && o.beardStyle !== 'mustache' && o.beardStyle !== 'goatee' ? 0.012 : 0)); hd.add(mouthG);
   const mouthIn = mesh(S(0.03, 16, 10), plain(0x3a120c, 0.9), mouthG, [0, 0, 0], [1.2, 0.15, 0.5]);
   const teeth = mesh(new THREE.BoxGeometry(0.034, 0.007, 0.004), plain(0xeee6d4, 0.4), mouthG, [0, 0, 0]); teeth.visible = false;
-  const lipM = plain(new THREE.Color(skin).multiplyScalar(0.6).getHex(), 0.6);
+  const lipM = plain(new THREE.Color(skin).multiplyScalar(0.5).getHex(), 1); // matte: a glossy lip caught the sun as a white hook
   const lip = mesh(new THREE.TorusGeometry(0.026, 0.0035, 6, 16, Math.PI * 0.8), lipM, mouthG, [0, 0.0, 0.012], null, [0, 0, Math.PI * 1.1]);
 
   // hair
@@ -311,59 +333,87 @@ export function buildPerson(o = {}) {
     mesh(pg, HT, h, [0, -0.024, -0.004]);
   }
 
-  // ---- arms: shoulder -> elbow -> wrist -> fingers (thick, tapered, big hands)
+  // ---- arms: shoulder -> elbow -> wrist -> fingers. Shaped like arms: a deltoid at the shoulder, the biceps
+  // swelling and narrowing to the elbow, a forearm thick below the elbow and slim at the wrist; a real-sized
+  // hand (palm + jointed fingers + thumb), not a ball with sausages.
   const arms = [], elbows = [], wrists = [], fingers = [];
+  const UA = [[0.001, -0.3], [0.046, -0.296], [0.051, -0.27], [0.057, -0.2], [0.063, -0.12], [0.065, -0.05], [0.061, 0.0], [0.045, 0.035], [0.001, 0.045]];
+  const FA = [[0.001, -0.268], [0.032, -0.264], [0.034, -0.22], [0.042, -0.14], [0.05, -0.07], [0.049, -0.02], [0.038, 0.02], [0.001, 0.03]];
+  const kA = 0.8 + 0.2 * build, kL = build; // limbs follow the build (thighs exactly, so they never touch)
+  const sl = (P, d) => P.map(([r, y]) => [r > 0.01 ? r + d : r, y]);
   for (const s of [-1, 1]) {
-    const sho = new THREE.Group(); sho.rotation.order = 'XZY'; sho.position.set(s * 0.215 * bw, 0.245, -0.01); chest.add(sho);
-    mesh(S(0.082, 14, 12), sleeveM, sho, [0, -0.005, 0]);
-    mesh(cap(0.076, 0.12, 12), sleeveM, sho, [0, -0.1, 0]);
-    const elb = new THREE.Group(); elb.position.y = -0.215; sho.add(elb);
-    mesh(S(0.07, 12, 10), sleeveM, elb);
+    const sho = new THREE.Group(); sho.rotation.order = 'XZY'; sho.position.set(s * 0.17 * sxC, 0.222, -0.005); chest.add(sho);
+    const dg = S(0.068, 24, 18); { const uv = dg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1); } // one band of the sleeve's colour: stripes made a target of rings on top of the shoulder
+    mesh(dg, sleeveM, sho, [0, -0.022, 0], [kA, 1.0, kA * 1.0]); // deltoid: blends into the slope of the shoulder
+    mesh(lathe(sl(UA, 0.008), 28), sleeveM, sho, [0, 0, 0], [kA, 1, kA]);
+    const elb = new THREE.Group(); elb.position.y = -0.29; sho.add(elb);
+    mesh(S(0.056, 20, 14), sleeveM, elb, [0, 0, 0], [kA, 1, kA]);
     const rolled = sleeves === 'rolled' && !CT;
     if (rolled) {
-      mesh(new THREE.TorusGeometry(0.066, 0.026, 8, 18), sleeveM, elb, [0, -0.035, 0], null, [Math.PI / 2, 0, 0]);
-      mesh(cap(0.06, 0.11, 12), SK, elb, [0, -0.1, 0], [1, 1, 0.92]);
+      mesh(new THREE.TorusGeometry(0.052, 0.017, 10, 28), sleeveM, elb, [0, -0.03, 0], [kA, kA, 1], [Math.PI / 2, 0, 0]);
+      mesh(lathe(FA, 28), SK, elb, [0, 0, 0], [kA, 1, kA]);
     } else {
-      mesh(cap(0.067, 0.1, 12), sleeveM, elb, [0, -0.09, 0]);
-      mesh(new THREE.CylinderGeometry(0.078, 0.074, 0.06, 16), CT || sleeveM, elb, [0, -0.17, 0]); // cuff
-      mesh(cap(0.05, 0.03, 10), HK, elb, [0, -0.19, 0]); // wrist
+      mesh(lathe(sl(FA.filter(([, y]) => y > -0.21).concat([[0.001, -0.215]]).sort((p, q) => p[1] - q[1]), 0.008), 28), sleeveM, elb, [0, 0, 0], [kA, 1, kA]);
+      mesh(new THREE.CylinderGeometry(0.051, 0.049, 0.05, 24), CT || sleeveM, elb, [0, -0.205, 0], [kA, 1, kA]); // cuff
+      mesh(lathe(FA.filter(([, y]) => y < -0.17).concat([[0.001, -0.17]]).sort((p, q) => p[1] - q[1]), 24), HK, elb, [0, 0, 0], [kA, 1, kA]);
     }
-    const wri = new THREE.Group(); wri.position.y = -0.205; elb.add(wri);
-    mesh(S(0.06, 14, 10), HK, wri, [0, -0.055, 0.004], [0.85, 1.0, 0.56]); // palm
+    const wri = new THREE.Group(); wri.position.y = -0.262; elb.add(wri);
+    mesh(cap(0.029, 0.02, 10), HK, wri, [0, -0.012, 0], [1.15 * kA, 1, 0.8 * kA]); // wrist into the hand
+    mesh(roundBox(0.078, 0.084, 0.029, 0.012), HK, wri, [0, -0.054, 0.0]); // palm
     const fs = [];
     for (let k = 0; k < 4; k++) {
-      const f = new THREE.Group(); f.position.set((k - 1.5) * 0.024, -0.105, 0.006); wri.add(f);
-      mesh(cap(0.0135, 0.036, 6), HK, f, [0, -0.024, 0]);
-      const f2 = new THREE.Group(); f2.position.y = -0.046; f.add(f2);
-      mesh(cap(0.0125, 0.022, 6), HK, f2, [0, -0.015, 0]);
+      const f = new THREE.Group(); f.position.set((k - 1.5) * 0.019, -0.093, 0.0); wri.add(f);
+      const L1 = [0.026, 0.03, 0.029, 0.024][k], L2 = [0.02, 0.024, 0.023, 0.018][k];
+      mesh(cap(0.0092, L1, 8), HK, f, [0, -L1 / 2 - 0.004, 0]);
+      const f2 = new THREE.Group(); f2.position.y = -L1 - 0.006; f.add(f2);
+      mesh(cap(0.0085, L2, 8), HK, f2, [0, -L2 / 2 - 0.004, 0]);
       fs.push([f, f2]);
     }
-    const th = new THREE.Group(); th.position.set(s * -0.042, -0.05, 0.022); wri.add(th);
-    mesh(cap(0.016, 0.04, 6), HK, th, [0, -0.024, 0]);
+    const th = new THREE.Group(); th.position.set(s * -0.03, -0.035, -0.006); wri.add(th);
+    mesh(cap(0.0105, 0.032, 8), HK, th, [0, -0.02, 0]);
     th.rotation.set(0.5, 0, s * 0.6);
     fs.thumb = th;
-    const grip = new THREE.Group(); grip.position.set(0, -0.1, 0.04); wri.add(grip);
+    const grip = new THREE.Group(); grip.position.set(0, -0.085, 0.03); wri.add(grip);
     sho.userData.grip = grip;
     // `hold`: the centre of the closed fist (the palm faces local -z, fingers curl toward -z).
     // Parent held props here: they then follow the hand exactly, with no drift.
-    const hold = new THREE.Group(); hold.position.set(0, -0.112, -0.03); wri.add(hold);
+    const hold = new THREE.Group(); hold.position.set(0, -0.09, -0.024); wri.add(hold);
     sho.userData.hold = hold;
     arms.push(sho); elbows.push(elb); wrists.push(wri); fingers.push(fs);
   }
 
-  // ---- legs: hip -> knee -> ankle (sturdy, with big boots)
+  // ---- legs: hip -> knee -> ankle. A thigh that tapers to the knee, a calf that swells below it and slims
+  // to the ankle, trousers tucked into boots, and shoes with a real footprint (heel, waist, ball, toe).
   const legs = [], knees = [], ankles = [];
+  const TH = [[0.001, -0.415], [0.058, -0.41], [0.063, -0.36], [0.072, -0.25], [0.081, -0.13], [0.086, -0.04], [0.084, 0.02], [0.06, 0.065], [0.001, 0.075]];
+  const SHN = [[0.001, -0.215], [0.057, -0.21], [0.061, -0.15], [0.066, -0.08], [0.063, -0.02], [0.055, 0.03], [0.001, 0.04]];
+  const footprint = (() => { // heel at -0.075, toe at 0.195 (z); half-widths along the foot
+    const sh2 = new THREE.Shape(), N = 28, zs = (t) => -0.075 + 0.27 * t, hw = (t) => 0.034 + 0.02 * Math.sin(Math.PI * Math.min(1, t * 1.35)) * (t < 0.35 ? 0.6 : 1) - (t > 0.8 ? 0.06 * (t - 0.8) ** 1.5 * 8 : 0);
+    const pts = []; for (let k = 0; k <= N; k++) { const t = k / N; pts.push([hw(t), zs(t)]); }
+    sh2.moveTo(0, -0.075 - 0.002); pts.forEach(([x, z]) => sh2.lineTo(x, z)); sh2.lineTo(0, 0.197); for (let k = N; k >= 0; k--) { const [x, z] = pts[k]; sh2.lineTo(-x, z); }
+    const g = new THREE.ExtrudeGeometry(sh2, { depth: 0.014, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.003, bevelSegments: 2, curveSegments: 4 });
+    g.rotateX(Math.PI / 2); return g;
+  })();
+  const shoeUpper = (() => { // a half-egg on the footprint: low toe, higher instep, flat underside
+    const g = new THREE.SphereGeometry(1, 32, 20), pa = g.attributes.position;
+    for (let i = 0; i < pa.count; i++) {
+      let x = pa.getX(i), y = Math.max(-0.72, pa.getY(i)), z = pa.getZ(i);
+      const front = Math.max(0, z); y *= 1 - 0.38 * front * front; // the toe is lower than the instep
+      pa.setXYZ(i, x * 0.05, y * 0.042, z * 0.128);
+    }
+    g.computeVertexNormals(); return g;
+  })();
   for (const s of [-1, 1]) {
-    const hip = new THREE.Group(); hip.position.set(s * 0.1 * build, -0.07, 0); hips.add(hip);
-    mesh(cap(0.1, 0.14, 12), TR, hip, [0, -0.12, 0]);
-    const kn = new THREE.Group(); kn.position.y = -0.3; hip.add(kn);
-    mesh(S(0.088, 12, 10), TR, kn);
-    mesh(cap(0.082, 0.1, 12), TR, kn, [0, -0.09, 0]);
-    mesh(new THREE.CylinderGeometry(0.094, 0.088, 0.16, 16), BT, kn, [0, -0.2, 0]); // boot shaft
-    mesh(new THREE.TorusGeometry(0.094, 0.014, 6, 18), BT, kn, [0, -0.12, 0], null, [Math.PI / 2, 0, 0]); // boot cuff
-    const an = new THREE.Group(); an.position.y = -0.285; kn.add(an);
-    mesh(S(0.088, 16, 12), BT, an, [0, -0.035, 0.055], [0.95, 0.6, 1.6]); // foot
-    mesh(new THREE.BoxGeometry(0.16, 0.026, 0.28), plain(0x120c08, 0.7), an, [0, -0.072, 0.05]); // sole
+    const hip = new THREE.Group(); hip.position.set(s * 0.104 * build, -0.06, 0); hips.add(hip);
+    mesh(lathe(sl(TH, 0.006), 32), TR, hip, [0, 0, 0], [kL, 1, kL]);
+    const kn = new THREE.Group(); kn.position.y = -0.4; hip.add(kn);
+    mesh(S(0.061, 20, 14), TR, kn, [0, -0.005, 0], [kL, 1.1, kL]); // the knee: no wider than the thigh above it
+    mesh(lathe(SHN, 32), TR, kn, [0, 0, 0], [kL, 1, kL]);
+    mesh(lathe([[0.001, -0.392], [0.048, -0.388], [0.05, -0.33], [0.057, -0.25], [0.068, -0.175], [0.001, -0.17]], 32), BT, kn, [0, 0, 0], [kL, 1, kL]); // boot shaft
+    mesh(new THREE.TorusGeometry(0.068, 0.01, 8, 32), BT, kn, [0, -0.178, 0], [kL, kL, 1], [Math.PI / 2, 0, 0]); // boot cuff
+    const an = new THREE.Group(); an.position.y = -0.385; kn.add(an);
+    mesh(shoeUpper, BT, an, [0, -0.018, 0.06], [kL, 1, 1]);
+    mesh(footprint, plain(0x120c08, 0.7), an, [0, -0.04, 0], [kL, 1, 1]); // sole: top at -0.04, bottom at -0.056 (the ground)
     legs.push(hip); knees.push(kn); ankles.push(an);
   }
   root.scale.setScalar(height);
@@ -408,7 +458,7 @@ export function buildPerson(o = {}) {
   function hands(curlL = 0.3, curlR = 0.3) {
     [curlL, curlR].forEach((c, i) => { fingers[i].forEach(([f, f2], k) => { f.rotation.x = c * 1.25 + k * 0.03 * c; f2.rotation.x = c * 1.4; }); fingers[i].thumb.rotation.x = 0.5 + c * 0.6; });
   }
-  const PALM = new THREE.Vector3(0, -0.062, -0.031); // palm surface (wrist space)
+  const PALM = new THREE.Vector3(0, -0.052, -0.014); // palm surface (wrist space)
   const P = {
     group: root, hips, torso, spine, chest, neck, head, arms, elbows, wrists, legs, knees, ankles, eyes,
     // Angles in radians. arm: [forward(-)/back(+), out], elbow: bend, leg: forward(-)/back(+), knee: bend.
@@ -423,7 +473,7 @@ export function buildPerson(o = {}) {
       chest.scale.set(1 + breath * 0.012, 1 + breath * 0.01, 1 + breath * 0.02);
       neck.rotation.set(pitch * 0.4, yaw * 0.4, tilt * 0.5); head.rotation.set(pitch * 0.6, yaw * 0.6, tilt * 0.5);
       // keep the feet on the ground when knees bend
-      const drop = Math.max(0, Math.min(kneeL, kneeR) - 0.04) * 0.09;
+      const drop = Math.max(0, Math.min(kneeL, kneeR) - 0.04) * 0.11;
       hips.position.y = HIP + bob - drop;
       hands(curlL ?? curl, curlR ?? curl);
       face({ ...f, open: mo !== undefined ? mo : f.open });
