@@ -723,11 +723,13 @@ cut(S_('c9f', -0.2), 'midnight: a hand on your shoulder', 'sea', (W, t, k, cam) 
   const S = sea(W, t, A.night, { speed: 1.0, sand: 0.4, lamp: 1 });
   const gone = k > 0.55;
   if (!gone) { const tm = on(S, 'tom', LAMP.x + 0.75, 0.55, yawTo(LAMP.x + 0.75, 0.55, -12.0, -1.85), QDECK); tm.pose(idle(t, 1, { expr: 'sad' })); }
-  const b = on(S, 'boy', -12.0, -1.85, gone ? -PI / 2 + 0.4 : 0.6, QDECK); b.pose(idle(t, 0, { expr: 'scared' }));
+  const b = on(S, 'boy', -12.0, -1.85, gone ? yawTo(-12.0, -1.85, LAMP.x + 0.75, 0.55) : 0.6, QDECK); b.pose(idle(t, 0, { expr: 'scared' }));
   const c = on(S, 'captain', -11.45, -2.35, yawTo(-11.45, -2.35, -12.0, -1.85), QDECK); c.pose(idle(t, 2, { expr: 'worried', armR: [-0.9, -0.3], elbowR: 0.4 }));
   S.ship.group.updateMatrixWorld(true); if (!gone) c.reach(1, b.group.localToWorld(V(-0.16, 1.1, 0)));
   if (!gone) camS(S, cam, V(-10.4, QDECK + 1.45, -0.6), V(-11.8, QDECK + 1.1, -2.1), 44);
-  else camS(S, cam, V(-11.4, QDECK + 1.4, -2.6), V(LAMP.x + 0.5, QDECK + 1.2, 0.4), 38);
+  else { // you look back: the same view as when he spoke (over your shoulder), the lantern still burning, and he is gone
+    camS(S, cam, V(-12.2, QDECK + 1.3, -2.8), V(LAMP.x + 0.6, QDECK + 1.1, 0.4), 36);
+  }
   shade(S, V(-12, 4, -1), 6);
   return G('night');
 });
