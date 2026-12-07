@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Word-by-word captions (the cartoon style): big white heavy words with a thick black outline, one to three words
+at a time, popping in on each word's time. Dialogue words are yellow. Reads a timeline JSON
+({"words": [{"w", "t0", "t1", "who"}]}, who = 'n' narrator / anything else dialogue) and writes an ASS file.
+Usage: python3 render/captions.py build/epst/aud/timeline.json build/epst/captions.ass [W H]"""
+import json, sys
+
+src, out = sys.argv[1], sys.argv[2]
+W, H = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1920, 1080)
+words = json.load(open(src))['words']
+
+# chunks: break after punctuation, after 2 words, or when a chunk is long enough; never across speakers
+chunks, cur = [], []
+for i, w in enumerate(words):
+    cur.append(w)
+    nxt = words[i + 1] if i + 1 < len(words) else None
+    text = ' '.join(x['w'] for x in cur)
+    if (nxt is None or w['w'][-1] in ',.!?' or nxt['who'] != w['who'] or len(cur) >= 3 or len(text) >= 9
+            or nxt['t0'] - w['t1'] > 0.25):
+        chunks.append(cur); cur = []
+
+def ts(t):
+    t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f'{h}:{m:02d}:{s:05.2f}'
+
+S = H / 1080
+head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,{round(78 * S)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,{round(7 * S)},{round(2 * S)},2,60,60,{round(215 * S)},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+lines = []
+for k, c in enumerate(chunks):
+    t0 = c[0]['t0']; nxt = chunks[k + 1][0]['t0'] if k + 1 < len(chunks) else None
+    t1 = c[-1]['t1'] + 0.3
+    if nxt is not None: t1 = min(max(c[-1]['t1'] + 0.05, t1), nxt) if nxt - c[-1]['t1'] < 0.45 else min(t1, nxt)
+    col = '' if c[0]['who'] == 'n' else r'\c&H00E6FF&'
+    text = ' '.join(w['w'] for w in c)
+    lines.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},Cap,,0,0,0,,{{\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100){col}}}{text}")
+open(out, 'w').write(head + '\n'.join(lines) + '\n')
+print(len(chunks), 'captions:', ' | '.join(' '.join(w['w'] for w in c) for c in chunks))

@@ -61,6 +61,7 @@ async function init() {
     P.uTint.value.setRGB(...o.tint); P.uLift.value.setRGB(...o.lift); P.uSat.value = o.sat; P.uContrast.value = o.contrast;
     P.uVignette.value = o.vignette; P.uGrain.value = QA ? 0 : o.grain; P.uSepia.value = o.sepia; P.uFade.value = o.fade; P.uFlash.value = o.flash;
     P.uAberration.value = o.aberr; P.uTime.value = t;
+    if (!VERT) P.uBars.value = o.bars ?? 0.1; // letterbox (the cartoon style has none)
     const lines = VERT ? [] : overlay(t);
     const key = JSON.stringify(lines);
     if (key !== lastText) { post.setText(lines); lastText = key; }

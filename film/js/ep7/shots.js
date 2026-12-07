@@ -840,3 +840,5 @@ export function thumbShot(W, cam, v = 'point') {
   }
   return { ...G('day', { exposure: 1.08, sat: 1.15, contrast: 1.08, vignette: 0.22 }), set: 'sea', focus: 30, aperture: 0 };
 }
+// shared with the cartoon style test (epst)
+export { A, G, sea, camS, shade, L2W, glowSun };

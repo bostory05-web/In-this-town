@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Toon cast sheet</title>
+<style>:root{--bg:#7fc4f0}html,body{margin:0;background:var(--bg)}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script></head>
+<body><canvas id="out" width="2400" height="1300"></canvas><script type="module">
+import { toon } from './js/toon.js';
+const out = document.getElementById('out'), g = out.getContext('2d');
+g.fillStyle = '#8fd0f4'; g.fillRect(0, 0, 2400, 1300); g.fillStyle = '#c99a62'; g.fillRect(0, 560, 2400, 90); g.fillRect(0, 1210, 2400, 90);
+const P = [
+  ['finn', {}], ['finn', { brows: 'worried', sweat: 1, mouth: 0.0, smile: -0.6, armL: { hold: 'bucket', ...[-0.05, 0] }, armR: { hold: 'bucket' } }],
+  ['bosun', {}], ['bosun', { brows: 'angry', mouth: 0.8, shout: 1, armL: [0.9, -2.2], armR: [1.9, -0.1, ], look: 0.3 }],
+  ['captain', { look: -0.4 }], ['sailor', { look: 0.5, smile: 0.5 }],
+  ['finn', { view: 'side', kneel: 1, lean: 0.9, brows: 'worried', mouth: 0.4, fly: 1, t: 0.2, legL: [0.25, -1.82], legR: [0.3, -1.87], bob: -0.195, armL: { reach: [0.42, 0.11], hold: 'brick' }, armR: { reach: [0.46, 0.11] }, foam: [0.45], sweat: 1 }],
+  ['finn', { brows: 'tired', lid: 0.55, mouth: 0.35, sweat: 2, t: 0.3, fly: 0 }],
+  ['bosun', { brows: 'angry', smile: -0.4, look: -0.5, armL: { reach: [-0.33, 0.62] }, armR: { reach: [0.33, 0.62] } }],
+  ['finn', { view: 'side', dir: -1, legL: [0.4, -0.1], legR: [-0.35, -0.6], armL: { hold: 'bucket', 0: -0.2, 1: 0 }, armR: { hold: 'bucket', 0: 0.25, 1: 0 }, brows: 'worried', sweat: 1 }],
+];
+// arm specs given as objects with hold need their angles; fill in defaults
+const fix = (o) => { for (const s of ['armL', 'armR']) { const a = o[s]; if (a && !Array.isArray(a) && !a.reach && a[0] === undefined) { a[0] = s === 'armL' ? -0.08 : 0.08; a[1] = 0; } } return o; };
+let px = 20, py = 20;
+for (const [id, o] of P) {
+  const c = toon(id, 300); c.pose(fix(o));
+  const w = c.canvas.width, h = c.canvas.height; if (px + w > 2400) { px = 20; py = 680; }
+  g.drawImage(c.canvas, px, py + 600 - h); px += w - 120;
+}
+window.DONE = true;
+</script></body></html>
