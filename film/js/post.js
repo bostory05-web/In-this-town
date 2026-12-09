@@ -119,6 +119,16 @@ export class Post {
     ctx.clearRect(0, 0, this.w, this.h);
     const S = this.h / 720;
     for (const L of lines) {
+      if (L.block) { // the thumbnail's words on the living opening: heavy block letters, a black edge, a soft drop shadow
+        const k = this.h / 1080, size = L.size * k * (L.scale ?? 1);
+        ctx.save(); ctx.globalAlpha = L.alpha ?? 1; ctx.translate((L.x ?? 0.05) * this.w, L.y * this.h);
+        ctx.font = `${size}px "${L.font || 'Anton'}"`; ctx.textAlign = L.align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+        ctx.letterSpacing = `${(L.track ?? 4) * k}px`;
+        ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 30 * k; ctx.shadowOffsetY = 8 * k;
+        ctx.lineWidth = size * 0.07; ctx.strokeStyle = '#000'; ctx.strokeText(L.text, 0, 0);
+        ctx.shadowColor = 'transparent'; ctx.fillStyle = L.color || '#fff'; ctx.fillText(L.text, 0, 0);
+        ctx.restore(); ctx.letterSpacing = '0px'; continue;
+      }
       ctx.font = L.font.replace(/(\d+)px/, (m, n) => `${Math.round(n * S)}px`);
       ctx.fillStyle = L.color || '#e9e1cf'; ctx.textAlign = L.align || 'center'; ctx.textBaseline = 'middle';
       if (L.spacing) ctx.letterSpacing = `${parseFloat(L.spacing) * S}px`;

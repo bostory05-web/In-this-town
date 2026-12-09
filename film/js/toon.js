@@ -44,6 +44,39 @@ export const LOOKS = {
     hip: 0.57, thigh: 0.295, shin: 0.275, neck: 1.06, shoulder: 0.16, hipW: 0.085, upper: 0.27, fore: 0.25, headR: 0.28, hand: 0.045,
     body: 'plain', shirt: '#7cbbe0', hat: 'bandana', hatColor: '#3f8f3a', beard: '#6b4a2a', box: [1.9, 1.85], line: 0.033,
   },
+  mum: { // Haldor's mum (Ep9), leader of the village riders: Haldor's build, the same red spotted headscarf, grey hair, green wool, a yellow shawl
+    hip: 0.56, thigh: 0.29, shin: 0.27, neck: 1.05, shoulder: 0.18, hipW: 0.095, upper: 0.27, fore: 0.25, headR: 0.29, hand: 0.047,
+    body: 'belly', shirt: '#3f7a5a', belt: '#5a3a22', buckle: '#c9a040', hat: 'bandana', hatColor: '#d8312b', sideHair: '#dcd6cc', scarf: '#f0c43a', lashes: true,
+    box: [2.1, 1.9], line: 0.035,
+  },
+  rider1: { // a young villager: fur hat, green coat
+    hip: 0.58, thigh: 0.3, shin: 0.28, neck: 1.08, shoulder: 0.16, hipW: 0.085, upper: 0.27, fore: 0.25, headR: 0.27, hand: 0.045,
+    body: 'coat', coat: '#4a7a3a', vest: '#e8dcc0', shirt: '#e8dcc0', trim: '#c8a860', coatLen: 0.22, hat: 'fur', hatColor: '#7a5434', box: [1.9, 1.9], line: 0.033,
+  },
+  rider2: { // an old fisherman: grey beard, fur hat, blue coat
+    hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.17, hipW: 0.09, upper: 0.28, fore: 0.26, headR: 0.28, hand: 0.046,
+    body: 'coat', coat: '#2f5a8a', vest: '#d8c8a0', shirt: '#efe6d2', trim: '#d0b070', coatLen: 0.26, hat: 'fur', hatColor: '#5a3e2a', beard: '#cfc8bc', box: [1.95, 1.95], line: 0.034,
+  },
+  rider3: { // a village woman: brown coat, red scarf, a knitted cap
+    hip: 0.57, thigh: 0.295, shin: 0.275, neck: 1.06, shoulder: 0.15, hipW: 0.08, upper: 0.27, fore: 0.25, headR: 0.27, hand: 0.042,
+    body: 'coat', coat: '#8a5a34', vest: '#f1e6cf', shirt: '#f1e6cf', trim: '#d9b25a', coatLen: 0.2, scarf: '#c8302a', hat: 'beanie', hatColor: '#e8a03a', lashes: true, box: [1.9, 1.9], line: 0.032,
+  },
+  swede: { // a Swedish soldier, 1658 (old-picture cutaway): blue coat, yellow trim, a broad black hat
+    hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.17, hipW: 0.09, upper: 0.28, fore: 0.26, headR: 0.27, hand: 0.046,
+    body: 'coat', coat: '#2a4a8a', vest: '#e8c84a', shirt: '#efe6d2', trim: '#e8c84a', coatLen: 0.3, hat: 'tricorne', hatColor: '#1c1816', beard: '#6a4a2a', box: [1.95, 2.0], line: 0.034,
+  },
+  hussar: { // a French hussar, 1795: blue jacket with yellow braid, a tall red shako, a moustache
+    hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.17, hipW: 0.09, upper: 0.28, fore: 0.26, headR: 0.27, hand: 0.046,
+    body: 'coat', coat: '#2a3f8a', vest: '#e8c84a', shirt: '#efe6d2', trim: '#f0d050', coatLen: 0.14, hat: 'shako', hatColor: '#b8282a', stache: '#3a2418', box: [1.95, 2.2], line: 0.034,
+  },
+  fair1: { // a gentleman at the frost fair, 1814: a top hat, a long brown coat
+    hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.16, hipW: 0.085, upper: 0.28, fore: 0.26, headR: 0.27, hand: 0.045,
+    body: 'coat', coat: '#6a4a2a', vest: '#e8dcc0', shirt: '#f4eee0', trim: '#c8a860', coatLen: 0.34, hat: 'tophat', hatColor: '#221c18', sideHair: '#5a3a22', box: [1.9, 2.2], line: 0.033,
+  },
+  fair2: { // a lady at the frost fair, 1814: a red shawl, a bonnet over her curls
+    hip: 0.56, thigh: 0.29, shin: 0.27, neck: 1.04, shoulder: 0.15, hipW: 0.08, upper: 0.26, fore: 0.24, headR: 0.27, hand: 0.042,
+    body: 'coat', coat: '#5a6a8a', vest: '#f1e6cf', shirt: '#f1e6cf', trim: '#d9b25a', coatLen: 0.4, scarf: '#c8302a', puff: '#4a3020', puffDark: '#6a4a30', hat: 'bonnet', hatColor: '#e8dcc0', lashes: true, box: [1.9, 1.95], line: 0.032,
+  },
   vane: { // Charles Vane, the real captain voted out in 1718 (a cutaway): red coat, grey hair, black tricorne
     hip: 0.62, thigh: 0.32, shin: 0.3, neck: 1.15, shoulder: 0.17, hipW: 0.09, upper: 0.29, fore: 0.27, headR: 0.28, hand: 0.046,
     body: 'coat', coat: '#9a2a26', vest: '#e9dcb8', shirt: '#f1e8d4', trim: '#d9b25a', coatLen: 0.3, hat: 'tricorne', hatColor: '#2a1c14',
@@ -63,7 +96,7 @@ function reach(s, t, l1, l2, bend = 1) {
 }
 
 export function toon(id, res = 760, opts = {}) {
-  const L = LOOKS[id], [BW, BH] = opts.box || L.box, PAD = 0.04;
+  let L = LOOKS[id]; const [BW, BH] = opts.box || L.box, PAD = 0.04;
   let cv, x, tex;
   const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, fog: false });
   const make = (r) => { // the drawing canvas at r pixels a metre (close-ups need more)
@@ -81,6 +114,7 @@ export function toon(id, res = 760, opts = {}) {
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; shadow.renderOrder = 1; group.add(shadow);
   me = { id, look: L, group, card, shadow, canvas: cv, P: {} };
   me.setRes = (r) => { if (r !== res) make(r); return me; };
+  me.as = (nid) => { L = LOOKS[nid]; me.id = nid; me.look = L; return me; };  // a crowd card plays another look (its box stays)
 
   me.face = (cam) => { // turn the card to the camera (about the vertical only)
     group.updateMatrixWorld(true);
@@ -127,12 +161,14 @@ function draw(x, cv, res, L, o, PAD) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height);
   x.setTransform(res * dir, 0, 0, -res, cv.width / 2, cv.height - PAD * res);
   x.lineJoin = x.lineCap = 'round';
+  if (o.under) { x.save(); o.under(x); x.restore(); x.lineJoin = x.lineCap = 'round'; }  // e.g. the horse under a rider
   const S = skeleton(L, o), R = L.headR, lw = 0.011;
   // the whole figure can tip over (spin, about the hip) and leave the ground (lift): a slip, a jump, a dive
   const spin = o.spin || 0, lift = o.lift || 0, piv = [0, L.hip];
   const TF = (p) => { const q = rot(p, piv, spin); return [q[0], q[1] + lift]; };
   if (spin || lift) { x.translate(0, lift); x.translate(...piv); x.rotate(spin); x.translate(-piv[0], -piv[1]); }
   if (o.waterY != null) { x.save(); x.beginPath(); x.rect(-5, o.waterY, 10, 10); x.clip(); } // swimming: nothing below the water
+  else if (o.clipY != null) { x.save(); x.beginPath(); x.rect(-5, o.clipY, 10, 10); x.clip(); } // inside a barrel: nothing below its rim
   const stroke = (w = lw, c = INK) => { x.lineWidth = w; x.strokeStyle = c; x.stroke(); };
   const line = (pts, w, c) => { x.beginPath(); x.moveTo(...pts[0]); for (const p of pts.slice(1)) x.lineTo(...p); stroke(w, c); };
   const circ = (p, r, fill, w = lw) => { x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.fillStyle = fill; x.fill(); if (w) stroke(w); };
@@ -147,12 +183,16 @@ function draw(x, cv, res, L, o, PAD) {
   const prop = (s, layer) => { const a = S.arms[s], p = a.spec.hold; if (!p) return;
     if (p === 'bucket' && layer === 'back') bucket(x, a.h, t + (s === 'L' ? 0 : 1.3));
     if (p === 'brick' && layer === 'back') brick(x, a.h);
+    if (p === 'saw' && layer === 'back') iceSaw(x, a.h);
+    if (p === 'stick' && layer === 'back') stick(x, a.h, a.spec.tip || [a.h[0] + 0.3, 0]);
+    if (p === 'axe' && layer === 'front') axe(x, a.h, a.a);
+    if (p === 'coil' && layer === 'front') coil(x, a.h);
     if (layer === 'back') { if (p === 'hammer') hammer(x, a.h, a.a); if (p === 'rod') rod(x, a.h, o.rodA ?? 2.2, o.rodLen ?? 1.35, o.rodLine);
       if (p === 'fish') fish(x, a.h[0] + 0.01, a.h[1] - 0.16, 1, Math.PI / 2, Math.sin(t * 14), '#f0a040'); return; }
     if (p === 'quill') quill(x, a.h, a.a); if (p === 'brush') brush(x, a.h); if (p === 'biscuit') biscuit(x, a.h[0], a.h[1] + 0.05, 0.12, o.bugs || 0, t);
     if (p === 'scrap') scrap(x, a.h[0], a.h[1] + 0.035); if (p === 'notice') notice(x, a.h[0] + (s === 'L' ? 0.12 : -0.12), a.h[1] + 0.12, 0.36, 0.46, 0.05);
     if (p === 'paper') notice(x, a.h[0] + (s === 'L' ? 0.07 : -0.07), a.h[1] + 0.08, 0.2, 0.15, 0);
-    if (p === 'hat') { x.save(); x.translate(a.h[0], a.h[1] - 0.12); tricorne(x, 0.28); x.restore(); }
+    if (p === 'hat') { x.save(); x.translate(a.h[0], a.h[1] - 0.12); if (o.hatSpin) x.rotate(o.hatSpin); tricorne(x, 0.28, undefined, undefined, o.plume); x.restore(); }
     if (p === 'fiddle') fiddle(x, a.h, [S.head[0] - 0.1, S.head[1] - L.headR * 0.95]);
     if (p === 'bow') bow(x, a.h, o.bowA ?? -1.9); };
 
@@ -172,6 +212,7 @@ function draw(x, cv, res, L, o, PAD) {
   }
   if (o.foam) foam(x, o.foam, t);
   if (o.waterY != null) { x.restore(); ripple(x, S.hip[0], o.waterY, L.body === 'belly' ? 0.45 : 0.3, t); }
+  else if (o.clipY != null) x.restore();
   return { S, TF };
 }
 
@@ -349,8 +390,26 @@ function hair(x, L, o, R, lx, side) {
   if (L.sideHair && !side) { x.fillStyle = L.sideHair; for (const sg of [-1, 1]) { x.beginPath(); x.ellipse(sg * R * 0.9, R * 0.22, R * 0.17, R * 0.32, sg * 0.25, 0, TAU); x.fill(); x.stroke(); } }
   if (hatOn === 'tricorne') { // (hatScale: someone else's, too big; hatDrop 0..1 slides it down over the eyes)
     const sc = o.hatScale || 1, dr = o.hatDrop || 0; x.save(); x.translate(o.hatX || 0, R * 0.45 * (1 - sc) - dr * R * 0.68); x.rotate(o.hatTilt || 0); x.scale(sc, sc);
-    tricorne(x, R, o.hatColor || L.hatColor || '#1c1816'); x.restore(); x.lineWidth = 0.011; x.strokeStyle = INK;
+    tricorne(x, R, o.hatColor || L.hatColor || '#1c1816', undefined, o.plume); x.restore(); x.lineWidth = 0.011; x.strokeStyle = INK;
   }
+  if (hatOn === 'fur') { // a round fur hat with ear flaps
+    x.fillStyle = L.hatColor; for (const sg of [-1, 1]) { x.beginPath(); x.ellipse(sg * R * 0.92, R * 0.05, R * 0.2, R * 0.36, sg * 0.15, 0, TAU); x.fill(); x.stroke(); }
+    const p = new Path2D(); p.moveTo(-R * 1.08, R * 0.3); curls(p, R, Math.PI * 0.95, Math.PI * 0.05, 11, 1.08, 1.2); p.lineTo(R * 1.08, R * 0.3); p.quadraticCurveTo(0, R * 0.42, -R * 1.08, R * 0.3); p.closePath();
+    x.fill(p); x.stroke(p); x.save(); x.clip(p); x.strokeStyle = 'rgba(0,0,0,0.25)'; x.lineWidth = R * 0.03; for (let i = 0; i < 9; i++) { const a = 0.3 + i * 0.32; x.beginPath(); x.moveTo(Math.cos(a) * R * 0.6, R * 0.4 + Math.sin(a) * R * 0.4); x.lineTo(Math.cos(a) * R * 0.95, R * 0.45 + Math.sin(a) * R * 0.6); x.stroke(); } x.restore(); x.strokeStyle = INK; x.lineWidth = 0.011;
+  }
+  if (hatOn === 'shako' || hatOn === 'tophat') { // a tall hat: the hussar's red shako with a plume, a gentleman's top hat
+    const tall = hatOn === 'shako' ? 0.95 : 1.05, w0 = R * 0.78, w1 = R * (hatOn === 'shako' ? 0.9 : 0.74);
+    if (hatOn === 'tophat') { x.beginPath(); x.ellipse(0, R * 0.55, R * 1.15, R * 0.14, 0, 0, TAU); x.fillStyle = L.hatColor; x.fill(); x.stroke(); }
+    x.beginPath(); x.moveTo(-w0, R * 0.5); x.lineTo(-w1, R * (0.5 + tall)); x.lineTo(w1, R * (0.5 + tall)); x.lineTo(w0, R * 0.5); x.closePath(); x.fillStyle = L.hatColor; x.fill(); x.stroke();
+    if (hatOn === 'shako') { x.fillStyle = '#f0d050'; x.fillRect(-w0, R * 0.5, 2 * w0, R * 0.1); x.beginPath(); x.ellipse(R * 0.1, R * (0.62 + tall), R * 0.12, R * 0.32, 0.1, 0, TAU); x.fillStyle = '#f4f0e6'; x.fill(); x.stroke();
+      x.beginPath(); x.ellipse(0, R * 0.5, R * 0.95, R * 0.1, 0, 0, Math.PI); x.fillStyle = '#1c1816'; x.fill(); }
+    else { x.fillStyle = '#6a2a2a'; x.fillRect(-w0 * 0.98, R * 0.62, 2 * w0 * 0.98, R * 0.12); }
+  }
+  if (hatOn === 'bonnet') { // a bonnet: a deep brim round the face, tied under the chin
+    const p = new Path2D(); p.arc(0, R * 0.1, R * 1.12, Math.PI * 1.08, Math.PI * -0.08); p.quadraticCurveTo(0, R * 0.6, -R * 1.12 * Math.cos(Math.PI * 0.08), -R * 1.12 * Math.sin(Math.PI * 0.08) + R * 0.1); p.closePath();
+    x.fillStyle = L.hatColor; x.fill(p); x.stroke(p); x.beginPath(); x.moveTo(-R * 0.9, -R * 0.3); x.quadraticCurveTo(0, -R * 1.25, R * 0.9, -R * 0.3); x.lineWidth = R * 0.05; x.strokeStyle = '#c8302a'; x.stroke(); x.lineWidth = 0.011; x.strokeStyle = INK;
+  }
+  if (L.stache && !side) { x.fillStyle = L.stache; for (const sg of [-1, 1]) { x.beginPath(); x.moveTo(lx, -R * 0.3); x.quadraticCurveTo(lx + sg * R * 0.3, -R * 0.2, lx + sg * R * 0.45, -R * 0.42); x.quadraticCurveTo(lx + sg * R * 0.25, -R * 0.38, lx, -R * 0.36); x.fill(); x.stroke(); } }
   if (hatOn === 'beanie') {
     const p = new Path2D(); p.arc(0, 0, R * 1.04, Math.PI * 0.95, Math.PI * 0.05, true); p.lineTo(R * 1.04, R * 0.28); p.lineTo(-R * 1.04, R * 0.28); p.closePath();
     x.fillStyle = L.hatColor; x.fill(p); x.stroke(p); x.beginPath(); x.rect(-R * 1.06, R * 0.18, R * 2.12, R * 0.2); x.fillStyle = '#e8e2d8'; x.fill(); x.stroke();
@@ -375,6 +434,24 @@ function bucket(x, h, t) { // a wooden pail hanging from the hand by its handle
   x.beginPath(); x.ellipse(0, top, 0.14, 0.03, 0, 0, TAU); x.fillStyle = '#4aa8d8'; x.fill(); x.stroke();
   x.beginPath(); x.moveTo(-0.14, top); x.quadraticCurveTo(-0.12, h[1] - 0.01, 0, h[1]); x.quadraticCurveTo(0.12, h[1] - 0.01, 0.14, top); x.lineWidth = 0.008; x.stroke();
   x.restore();
+}
+function iceSaw(x, h) { // a long ice saw, both hands on the cross handle, the blade down through the ice
+  x.beginPath(); x.rect(h[0] - 0.045, -0.4, 0.09, h[1] + 0.35); x.fillStyle = '#c4cad0'; x.fill(); x.lineWidth = 0.01; x.strokeStyle = INK; x.stroke();
+  x.beginPath(); for (let y = -0.4; y < h[1] - 0.1; y += 0.05) { x.lineTo(h[0] + 0.045, y); x.lineTo(h[0] + 0.07, y + 0.025); } x.lineTo(h[0] + 0.045, h[1] - 0.08); x.fillStyle = '#9aa2aa'; x.fill(); x.stroke();
+  x.beginPath(); x.rect(h[0] - 0.17, h[1] - 0.03, 0.34, 0.06); x.fillStyle = '#9a6a3a'; x.fill(); x.stroke();
+}
+function stick(x, h, tip) { // a long testing pole, through the fist down to the tip
+  const dx = tip[0] - h[0], dy = tip[1] - h[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+  x.beginPath(); x.moveTo(h[0] - ux * 0.35, h[1] - uy * 0.35); x.lineTo(tip[0], tip[1]); x.lineWidth = 0.04; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.026; x.strokeStyle = '#a8784a'; x.stroke();
+}
+function axe(x, h, a) { // an axe: the handle on past the fist, the head at the end
+  const [dx, dy] = [Math.sin(a), -Math.cos(a)], e = [h[0] + dx * 0.5, h[1] + dy * 0.5];
+  x.beginPath(); x.moveTo(h[0] - dx * 0.12, h[1] - dy * 0.12); x.lineTo(...e); x.lineWidth = 0.04; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.026; x.strokeStyle = '#a8784a'; x.stroke();
+  x.save(); x.translate(...e); x.rotate(Math.atan2(dy, dx)); x.beginPath(); x.moveTo(-0.06, 0.02); x.lineTo(0.03, 0.03); x.lineTo(0.05, 0.15); x.quadraticCurveTo(-0.04, 0.12, -0.08, 0.06); x.closePath();
+  x.fillStyle = '#b8c0c8'; x.fill(); x.lineWidth = 0.01; x.strokeStyle = INK; x.stroke(); x.restore();
+}
+function coil(x, h) { // a coil of rope hung over the hand
+  for (const [r, c] of [[0.16, '#b89860'], [0.13, '#d8b878']]) { x.beginPath(); x.ellipse(h[0], h[1] - 0.12, r, r * 1.15, 0, 0, TAU); x.lineWidth = 0.05; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.034; x.strokeStyle = c; x.stroke(); }
 }
 function brick(x, h) { // the holystone: a red brick under both hands
   const bx = h[0], y0 = 0.0, w = 0.22, hh = 0.075;

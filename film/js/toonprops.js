@@ -13,7 +13,11 @@ export function text(x, s, px, py, size, { font = 'Caveat', color = INK, align =
 }
 
 // Captain Crane's black tricorne (centred on the wearer's head; R = head radius)
-export function tricorne(x, R, color = '#1c1816', trim = '#f2c230') {
+export function tricorne(x, R, color = '#1c1816', trim = '#f2c230', plume = false) {
+  if (plume) { // the best hat: a big white ostrich plume curling back over the crown
+    const p = new Path2D(); p.moveTo(R * 0.3, R * 1.1); p.bezierCurveTo(R * 0.1, R * 1.9, -R * 0.9, R * 2.0, -R * 1.45, R * 1.25); p.bezierCurveTo(-R * 1.0, R * 1.55, -R * 0.2, R * 1.55, R * 0.1, R * 1.0); p.closePath();
+    x.fillStyle = '#fbf8f2'; x.fill(p); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
+    x.strokeStyle = 'rgba(120,110,100,0.5)'; x.lineWidth = R * 0.03; for (let i = 0; i < 6; i++) { const u = i / 6; x.beginPath(); x.moveTo(R * (0.1 - u * 1.3), R * (1.2 + 0.35 * Math.sin(u * 3))); x.lineTo(R * (-0.1 - u * 1.3), R * (1.42 + 0.3 * Math.sin(u * 3))); x.stroke(); } }
   const p = new Path2D(); p.moveTo(-R * 1.35, R * 0.45); p.quadraticCurveTo(-R * 0.9, R * 0.75, -R * 0.6, R * 0.95); p.quadraticCurveTo(0, R * 1.55, R * 0.6, R * 0.95);
   p.quadraticCurveTo(R * 0.9, R * 0.75, R * 1.35, R * 0.45); p.quadraticCurveTo(0, R * 0.62, -R * 1.35, R * 0.45);
   x.fillStyle = color; x.fill(p); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
