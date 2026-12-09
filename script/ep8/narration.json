@@ -51,7 +51,7 @@
   {"id": "l2", "who": "finn", "hold": 0.4, "text": "Okay. The island is up here. So we sail... up!"},
   {"id": "l3", "who": "narrator", "hold": 0.6, "text": "So you sailed up. And up. And up. For a whole day."},
   {"id": "l4", "who": "haldor", "hold": 0.9, "text": "Captain... are we lost?"},
-  {"id": "l5", "who": "finn", "hold": 0.9, "text": "A little bit."},
+  {"id": "l5", "who": "finn", "hold": 0.9, "text": "A little bit... Okay, a lot."},
   {"id": "l6", "who": "narrator", "hold": 0.5, "text": "And the cake? That was all the food. Now everyone was hungry, sticky, lost, and looking at you."},
 
   {"id": "e1", "who": "narrator", "hold": 1.0, "chapter": "The last vote", "text": "So you did the hardest thing a captain ever has to do."},

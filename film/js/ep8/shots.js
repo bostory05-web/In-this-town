@@ -683,9 +683,9 @@ cut(S_('l4', -0.1), 'l4: captain... are we lost?', (W, t, k, c) => {
   cu(S, c, C.bosun, { d: 1.9, fov: 36, dy: -0.12, side: 0.3 });
   finish(S, c, V(QX - 1.5, 4, 0.5)); return SUNG();
 });
-cut(S_('l5', -0.12), 'l5: a little bit', (W, t, k, c) => {
-  const S = deck(W, t, A.sunset);
-  put('finn', HELM[0] + 0.1, HELM[1] + 0.12, { ...FHAT(0.15), armL: arm(-0.55, 1.5), armR: arm(0.55, -1.5), smile: 0.35, brows: 'worried', blush: 0.7, look: 0.15, headY: -0.02 }, QDECK);
+cut(S_('l5', -0.12), 'l5: a little bit... okay, a lot', (W, t, k, c) => {
+  const S = deck(W, t, A.sunset), lot = t >= W_('l5', 'okay', 0, -0.1);  // the shrug, then the wince
+  put('finn', HELM[0] + 0.1, HELM[1] + 0.12, { ...FHAT(0.15), armL: arm(-0.55, 1.5), armR: arm(0.55, -1.5), smile: lot ? -0.25 : 0.35, brows: 'worried', blush: 0.7, sweat: lot ? 1 : 0, look: 0.15, headY: -0.02 }, QDECK);
   cu(S, c, C.finn, { d: 1.35, fov: 34, dy: -0.05 });
   finish(S, c, V(QX - 2, 4, 0.5)); return SUNG();
 });
