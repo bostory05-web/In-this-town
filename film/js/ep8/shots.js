@@ -721,7 +721,7 @@ cut(S_('e1', -0.1), 'e1: the hardest thing a captain has to do', (W, t, k, c) =>
   cam(S, c, cp, [4.2, DECK + 1.0, 2.2], 46); glowSun(S, c, 0.55);
   finish(S, c, V(4.2, 2, 2), 8); return SUN();
 });
-cut(END('e1', 1.4), 'e2: Captain Crane? I need help', (W, t, k, c) => {
+cut(END('e1', 1.4), 'e2: Captain Crane? I need your help. I don\'t know where we are.', (W, t, k, c) => {
   const S = deck(W, t, A.sunset), cp = [4.7, DECK + 1.3, 0.0];
   CR2(sitFish({ look: 0 }));
   put('finn', FSPOT[0], FSPOT[1], (g) => ({ ...FHAT(0.15), brows: 'worried', smile: -0.1, armL: arm(-0.3, 0.6), armR: arm(0.3, -0.6), look: 0.4 }));
