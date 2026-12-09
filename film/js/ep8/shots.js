@@ -864,3 +864,18 @@ cut(S_('e16', -0.1), 'e16: what would your first order be? (the crew waves)', (W
 CUTS.sort((a, b) => a.at - b.at);
 export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length - 1 ? CUTS[i + 1].at : DURATION, name: c.name, set: c.set, run: c.run }));
 export function overlay() { return []; }
+
+// thumbnail (thumb.js): one real frame from the ship. Finn up on a barrel in the captain's hat (far too big), arm up,
+// yelling his first order; the crew cheering beside him; Crane, hatless, arms crossed, not pleased. The camera looks
+// forward past the mainmast so the sky top left is clear for the words. v: a camera ('d' | 'e' | 'f')
+export function thumbShot(W, c, v = 'k') {
+  const t = END('k2', 0.4), S = deck(W, t), [bx, bz] = [3.5, 1.5]; barrel(bx, bz);
+  put('finn', bx, bz, { ...FHAT(0.08), mute: true, brows: 'shock', wide: 1, smile: 0.95, mouth: 0.72, armL: arm(-2.55, 0.15, { point: true }), armR: { reach: [HIPS.finn[0], HIPS.finn[1]] }, look: -0.1, blush: 0.2, lid: 0 }, DECK + BTOP);
+  const cr = { sailor2: [2.4, -0.9], bosun: [2.95, 0.35], sailor: [3.0, -0.55], sailor3: [3.55, -1.05], ruth: [4.4, -1.0] };
+  for (const [i, [id, [x, z]]] of Object.entries(cr).entries()) put(id, x, z, { ...cheer(1.3 + i * 0.37, i * 1.7), look: x < bx ? 0.4 : -0.4, lid: 0 });
+  put('captain', 4.7, 1.55, { hatOff: true, ...cross('captain'), brows: 'angry', smile: -0.55, look: -0.6, lid: 0 });
+  const V0 = { j: [[1.6, DECK + 1.0, 3.05], [3.4, DECK + 1.95, 0.35], 46], k: [[1.55, DECK + 0.9, 3.0], [3.4, DECK + 2.1, 0.35], 48], l: [[1.6, DECK + 1.1, 3.05], [3.4, DECK + 1.9, 0.35], 44] };
+  cam(S, c, ...(V0[v.replace(/_.*/, '')] || V0.j));
+  finish(S, c, V(3.6, 2.5, 1.2), 10);
+  return GR({ exposure: 1.08, sat: 1.32, contrast: 1.1 });
+}
