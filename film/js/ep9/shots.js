@@ -298,13 +298,15 @@ function riders(t, n, from, head, { i0 = 0, speed = 1.6, gait = 'walk', spread =
 }
 
 // ===== the cold open: the thumbnail's own picture, alive (FROZEN SEA / THEN THE HORSES CAME.), the narrator already talking
-// Finn on the ice off the starboard bow, hands to his cheeks; the Kestrel frozen in behind him on the right; riders far out
-const TH = { finn: [23.5, 9.35], cam: [26.0, 1.02, 10.0], look: [-20, 2.5, 8.0], fov: 44, riders: [-3, 8.4] };
+// Finn on the ice off the starboard bow, both hands up in shock; the Kestrel frozen in behind him on the right; the riders coming
+// across the ice in the clear gap between the words and Finn
+const TH = { finn: [23.5, 9.1], cam: [26.0, 1.02, 10.0], look: [-20, 2.5, 8.0], fov: 44, riders: [6.04, 7.84] };
+const THR = (t, o = {}) => riders(t, 7, o.from || TH.riders, [1, -0.05], { speed: 0.5, spread: o.spread || [1.0, 1.8] });   // the riders between the words and Finn
 function thumbScene(W, t, c, k = 0, o = {}) {
   const S = DAY(W, t, { squeeze: 0.2 });
   const g = 0.012 * Math.sin(t * 2.1);
-  ice('finn', ...TH.finn, { mute: true, brows: 'shock', wide: 1, mouth: 0.72, round: 0.75, armL: arm(-1.95 - g, 1.15), armR: arm(1.95 + g, -1.15), look: 0.04, lid: 0, blush: 0.25, ...o.finn });
-  riders(t, 7, TH.riders, [1, -0.05], { speed: 1.4, spread: [2.3, 3.0] });
+  ice('finn', ...(o.finnAt || TH.finn), { mute: true, brows: 'shock', wide: 1, mouth: 0.72, round: 0.75, armL: arm(-2.6 - g, 0.2), armR: arm(2.6 + g, -0.2), look: -0.15, lid: 0, blush: 0.25, ...o.finn });
+  THR(t, o);
   const [cx, cy, cz] = TH.cam, z = o.push ?? k;
   camW(c, [cx - 0.45 * z, cy, cz - 0.05 * z], TH.look, TH.fov - 2 * z);
   finish(S, c, V(18, 2.4, 6), 14); glowSun(S, c, 0.25); return GR({ exposure: 1.04, sat: 1.3 });
@@ -312,8 +314,8 @@ function thumbScene(W, t, c, k = 0, o = {}) {
 cut(0, 'open: the thumbnail, alive (FROZEN SEA)', (W, t, k, c) => thumbScene(W, t, c, E(k)));
 cut(W_('o1', 'middle', 0, -0.2), 'open: the middle of a frozen sea (crane up)', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.2 }), u = E(k);
-  ice('finn', ...TH.finn, { mute: true, brows: 'shock', wide: 1, mouth: 0.4, round: 0.6, armL: arm(-2.6, 0.2), armR: arm(2.6, -0.2), look: 0 });
-  riders(t, 7, TH.riders, [1, -0.2], { speed: 1.4, spread: [3.4, 3.6] });
+  ice('finn', ...TH.finn, { mute: true, brows: 'shock', wide: 1, mouth: 0.4, round: 0.6, armL: arm(-2.6, 0.2), armR: arm(2.6, -0.2), look: -0.15 });
+  THR(t);
   camW(c, [lerp(26, 60, u), lerp(3, 46, u), lerp(14, 58, u)], [lerp(16, 0, u), lerp(1.5, 0, u), lerp(8, -10, u)], lerp(44, 50, u));
   finish(S, c, V(10, 2, 4), 30); glowSun(S, c, 0.3); return GR();
 });
