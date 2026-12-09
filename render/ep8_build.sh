@@ -42,10 +42,12 @@ EOF
     -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -r 24 -c:a aac -b:a 320k -ar 48000 \
     -movflags +faststart -shortest $OUT.mp4
   ls -la $OUT.mp4; ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT.mp4
-  # the send copy: two passes at 8.5 Mbit/s keeps a 5-6 minute episode well under 400 MB
+  # the send copy: the master itself when it is under 400 MB (flat toon frames compress well: Ep8's master is 190 MB,
+  # smaller than an 8.5 Mbit/s re-encode), else two passes at 8.5 Mbit/s
+  if [ $(stat -c %s $OUT.mp4) -lt 400000000 ]; then cp $OUT.mp4 ${OUT}_send.mp4; else
   ffmpeg -y -loglevel error -i $OUT.mp4 -c:v libx264 -preset medium -b:v 8.5M -pass 1 -passlogfile $D/send8 -an -f null /dev/null
   ffmpeg -y -loglevel error -i $OUT.mp4 -c:v libx264 -preset medium -b:v 8.5M -maxrate 12M -bufsize 16M -pass 2 -passlogfile $D/send8 \
-    -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ${OUT}_send.mp4
+    -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ${OUT}_send.mp4; fi
   ls -la ${OUT}_send.mp4
   ffmpeg -v error -i ${OUT}_send.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" || true ;;
 *) echo "usage: $0 chunks [i ...] | finish"; exit 1 ;;
