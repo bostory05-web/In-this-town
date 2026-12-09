@@ -24,7 +24,7 @@
   {"id": "a15", "who": "narrator", "hold": 0.3, "text": "That's why the open ocean almost never freezes. But in a shallow, quiet bay, on a very cold night... it can."},
   {"id": "a16", "who": "haldor", "hold": 0.5, "text": "Well, if it's ice now, can we walk on it?"},
   {"id": "a17", "who": "crane", "hold": 0.3, "text": "Finn, you're the lightest. You go first."},
-  {"id": "a18", "who": "narrator", "hold": 0.3, "text": "Of course. Every job nobody else wants."},
+  {"id": "a18", "who": "narrator", "hold": 0.3, "text": "So you go first. Lucky you."},
   {"id": "a19", "who": "narrator", "hold": 0.4, "text": "People who live by frozen water have a rule. About ten centimetres of good, clear ice can hold one person. Sea ice is weaker, so you want more than that."},
   {"id": "a20", "who": "narrator", "hold": 0.3, "text": "So you test it the old way. Tap the ice with a stick. Listen. Then take one small step."},
   {"id": "a21", "who": "finn", "hold": 0.8, "text": "It's holding! I'm standing on the sea! I'm actually standing on the sea!"},

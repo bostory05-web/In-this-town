@@ -158,7 +158,7 @@ def score():
     end = waltz(m, S('a13', -0.2), S('a16', -0.4), 0.36, 0.03, inst=xylo, chord_inst=pluck, button=True)
     m.add(glass(hz(81), 3.0), W1('a15', 'can', 0, 0.05), 0.04)
     uhoh(m, E('a17', 0.05), 0.08)
-    womp(m, E('a18', 0.1), 0.09)                                       # "every job nobody else wants"
+    womp(m, E('a18', 0.1), 0.09)                                       # "Lucky you."
     # the ice test: careful, a slow pulse under a cold pad; nothing on the taps; a held note for the step
     fills(m, S('a19', -0.2), BT['step'], ['Dm', 'Bb', 'Gm', 'A7', 'Dm', 'A7'], 0.04, bright=900)
     pulse(m, S('a19', 0.3), BT['taps'][0] - 0.3, 1.1, 0.06)

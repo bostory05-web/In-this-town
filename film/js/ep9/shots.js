@@ -484,7 +484,7 @@ cut(S_('a17', -0.15), 'a17: Crane — Finn, you are the lightest', (W, t, k, c) 
   cam(S, c, [3.5, DECK + 1.4, -2.2], [3.5, DECK + 1.05, 1.5], 44);
   finish(S, c, V(3.4, 2, 1.4)); return GR();
 });
-cut(S_('a18', -0.1), 'a18: every job nobody else wants (the whole crew points)', (W, t, k, c) => {
+cut(S_('a18', -0.1), 'a18: so you go first. Lucky you. (the whole crew points)', (W, t, k, c) => {
   const S = DAY(W, t);
   put('finn', LADDER, RAILZ(LADDER) + 0.1, { brows: 'worried', smile: -0.45, ...rest, look: 0.1, headY: -0.02 });
   const P = { captain: [3.3, 1.4], bosun: [2.4, 0.95], ruth: [5.5, 1.15], sailor: [6.4, 0.6], sailor2: [3.0, 0.25] };
