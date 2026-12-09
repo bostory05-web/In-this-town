@@ -785,7 +785,7 @@ cut(S_('e8', -0.12), 'e8: every hand went up', (W, t, k, c) => {
   cam(S, c, [BARREL[0] + 0.6, DECK + 1.3, 2.4], [BARREL[0] + 0.75, DECK + 1.6, -0.4], 56);
   finish(S, c, V(3, 2, 0), 10); return SUNG();
 });
-cut(S_('e9', -0.12), 'e9: and who still wants me?', (W, t, k, c) => {
+cut(S_('e9', -0.12), 'e9: and everyone who still wants me as captain... hands up?', (W, t, k, c) => {
   const S = deck(W, t, A.sunset, { tint: DUSK }); barrel();
   onBarrel({ ...FHAT(0.25), armL: arm(-0.1, 0.05), armR: arm(1.9, 0.6), smile: 0.0, brows: 'worried', look: 0 });
   cu(S, c, C.finn, { d: 1.6, fov: 34, dy: -0.08, up: -0.1 });

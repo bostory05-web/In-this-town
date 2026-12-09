@@ -62,7 +62,7 @@
   {"id": "e6", "who": "narrator", "hold": 1.0, "text": "That evening, Crane caught fish for the whole crew. And you called one last vote."},
   {"id": "e7", "who": "finn", "hold": 0.7, "text": "Everyone who wants Captain Crane back, hands up!"},
   {"id": "e8", "who": "narrator", "hold": 1.0, "text": "Every hand went up."},
-  {"id": "e9", "who": "finn", "hold": 0.6, "text": "And who still wants me?"},
+  {"id": "e9", "who": "finn", "hold": 0.6, "text": "And everyone who still wants me as captain... hands up?"},
   {"id": "e10", "who": "narrator", "hold": 1.2, "text": "One hand. The captain's."},
   {"id": "e11", "who": "crane", "hold": 1.6, "text": "New rules! Breakfast at seven. Singing is allowed. And every Friday... cake for breakfast!"},
   {"id": "e12", "who": "narrator", "hold": 1.0, "text": "The crew called it Finn's Friday."},
