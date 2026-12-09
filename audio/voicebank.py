@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Locked character voices for Lost Legends (audio/voices/cast.json).
 
-Every character has ONE voice: one reference clip (audio/voices/ref/<id>.wav, synthetic, no real person), one set of
+Every character has ONE voice: one reference clip (audio/voices/ref/<id>.wav: since Dec 2026 short readings by human
+LibriTTS-R speakers, CC BY 4.0, which sound natural; the older Kokoro-made ones are marked LEGACY), one set of
 Chatterbox settings, and, once approved, one voice print (anchor/<id>.npy speaker embedding + f0_hz median pitch).
 Every line a character speaks, in any episode, is generated with exactly those settings, and a take is only kept if
   - the words are right (faster-whisper WER <= max_wer),
@@ -12,7 +13,9 @@ Among the takes that pass, the closest to the voice print wins. If none pass, mo
   say     <narration.json> <out_dir> [ids]   generate every dialogue line (resumable)
   report  <narration.json> <dir>             consistency check of a set of takes (per character); exit 1 on FAIL
   lock    <narration.json> <dir> [who ...]   save the voice print (anchor + f0) from approved takes
-  refs                                       re-make the reference clips from their Kokoro recipe (if lost)
+  refs                                       re-make the LEGACY Kokoro reference clips (if lost); the human ones are in git
+
+The narrator is an actor too (who: narrator); its long pauses are shortened ("tighten"), nothing is pitch-shifted.
 
 Run with the Python that has chatterbox-tts + faster-whisper (the cbenv venv)."""
 import json, os, re, sys, time
@@ -136,6 +139,16 @@ def report(cfg_path, d, verbose=True):
 
 
 # ------------------------------------------------------------------ generation with the locked settings
+def tighten(y, sr, longer_s=0.24, keep_s=0.14):
+    """shorten pauses longer than longer_s to keep_s (the narrator's pace); nothing is time-stretched"""
+    import librosa
+    iv = librosa.effects.split(y, top_db=38, frame_length=1024, hop_length=256); out, prev = [], None
+    for a, b in iv:
+        if prev is not None: g = (a - prev) / sr; out.append(np.zeros(int((keep_s if g > longer_s else g) * sr), dtype=y.dtype))
+        out.append(y[a:b]); prev = b
+    return np.concatenate(out) if out else y
+
+
 def say(cfg_path, out_dir, ids=None):
     import copy, torch, jiwer, librosa
     from chatterbox.tts import ChatterboxTTS
@@ -143,7 +156,7 @@ def say(cfg_path, out_dir, ids=None):
     torch.set_num_threads(4); os.makedirs(out_dir, exist_ok=True)
     m = ChatterboxTTS.from_pretrained(device='cpu'); SR = m.sr
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
-    NUM = {'1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
+    NUM = {'1716': 'seventeen sixteen', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
     norm = lambda s: ' '.join(NUM.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', re.sub(r"['’]", '', s.lower()).replace('-', ' ')).split())  # "Lantern's" = "Lanterns"
     conds = {}
     for L in lines_of(cfg_path, ids):
@@ -163,7 +176,9 @@ def say(cfg_path, out_dir, ids=None):
             m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + 31 * k + sum(map(ord, L['id'])))
             with torch.inference_mode():
                 w = m.generate(L['text'], exaggeration=C['exaggeration'], cfg_weight=C['cfg_weight'], temperature=D['temperature']).squeeze(0).cpu().numpy()
-            y, _ = librosa.effects.trim(w, top_db=42); y = np.concatenate([np.zeros(int(0.03 * SR)), y, np.zeros(int(0.08 * SR))])
+            y, _ = librosa.effects.trim(w, top_db=42)
+            if C.get('tighten'): y = tighten(y, SR, **C['tighten'])
+            y = np.concatenate([np.zeros(int(0.03 * SR)), y, np.zeros(int(0.08 * SR))])
             p = os.path.join(out_dir, f"{L['id']}.cand{k}.wav"); sf.write(p, y, SR)
             seg, _ = asr.transcribe(p, beam_size=5, language='en'); hyp = ' '.join(s.text for s in seg)
             e = embed(p); wer = float(jiwer.wer(norm(L['text']), norm(hyp) or 'x')); sim = float(e @ A); fz = f0(p, home_pitch(who))
@@ -213,7 +228,7 @@ def refs():
     k = Kokoro(os.path.join(md, 'kokoro-v1.0.onnx'), os.path.join(md, 'voices-v1.0.bin'))
     for who, C in CAST['actors'].items():
         p = os.path.join(VD, 'ref', who + '.wav')
-        if os.path.exists(p): continue
+        if os.path.exists(p) or 'kokoro' not in C['ref']: continue
         r = C['ref']; s, sr = k.create(r['text'], voice=r['kokoro'], speed=r['speed'], lang=r['lang']); sf.write(p, s, sr); print('made', p)
 
 

@@ -24,7 +24,7 @@ import ep5_audio as A
 from ep5_audio import hz, glass, drone, sparkle, heartbeat, wind, slosh, groan, crackle, flame, lantern_on, steps
 
 CAST = json.load(open(os.path.join(B.ROOT, 'audio/voices/cast.json')))
-NARR_FX = CAST['narrator']['fx']
+NARR_FX = CAST['narrator'].get('legacy_kokoro', CAST['narrator'])['fx']  # this episode's (Kokoro) narrator
 DLG_FX = CAST['dialogue']['fx'] if 'fx' in CAST.get('dialogue', {}) else (
     'highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-1.0,equalizer=f=3200:t=q:w=1.5:g=1.0,deesser=i=0.3,'
     'acompressor=threshold=-21dB:ratio=2.2:attack=12:release=200:makeup=1.3')

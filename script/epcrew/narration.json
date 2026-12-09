@@ -1,0 +1,30 @@
+{
+ "about": "The cartoon crew voice test (Dec 2026). The viewer picked VOICE 1 for every role; these takes are the voice prints.",
+ "lines": [
+  {
+   "id": "narr",
+   "who": "narrator",
+   "text": "In seventeen sixteen, the youngest pirate on the ship got every job nobody wanted."
+  },
+  {
+   "id": "capt",
+   "who": "crane",
+   "text": "Listen up, you lot! We sail at dawn, and nobody touches my rum."
+  },
+  {
+   "id": "bos",
+   "who": "haldor",
+   "text": "Oi, kid! You call that clean? Scrub it again!"
+  },
+  {
+   "id": "finn",
+   "who": "finn",
+   "text": "Again? But I already scrubbed it three times!"
+  },
+  {
+   "id": "ruth",
+   "who": "ruth",
+   "text": "Easy, Haldor. The boy's been up since four. Let him eat something."
+  }
+ ]
+}

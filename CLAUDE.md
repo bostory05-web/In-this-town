@@ -5,10 +5,17 @@ Per-episode code lives in `film/js/epN/`, `audio/epN_*.py`, `script/epN/`; build
 deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are committed).
 
 ## Voices — LOCKED (the viewer's #1 complaint was voices changing)
-- **Narrator:** always Kokoro `am_michael`, speed 0.9, with the narrator chain in `audio/voices/cast.json`. The viewer
-  rejected a "more natural" replacement narrator as boring; do not swap it.
-- **Dialogue:** only the fixed voice actors in `audio/voices/cast.json` (`captain`, `elder`, `sailor`, `young`, `mate`,
-  `lass`). They were picked to sound clearly different from each other and from the narrator.
+- **Narrator (since Dec 2026):** the `narrator` actor in `audio/voices/cast.json`, a Chatterbox clone of a human
+  audiobook reader that the viewer picked ("VOICE 1" in the cartoon crew voice test). Generate it with
+  `voicebank.py say` (`who: narrator`); long pauses are shortened, never pitch-shifted or time-stretched. The old Kokoro
+  `am_michael` narrator (Ep1-Ep7) is retired: the viewer called it robotic, with an echo.
+- **Dialogue:** only the fixed voice actors in `audio/voices/cast.json`. Current, approved, human-based:
+  `captain` (Captain Crane), `bosun` (Bosun Haldor), `kid` (Finn, 12), `mate` (First Mate Ruth). `elder`, `sailor`,
+  `young`, `lass` are LEGACY Kokoro-based clones: rebuild and audition them (see below) before they speak again.
+- Human references come from LibriTTS-R (CC BY 4.0): every video description that uses these voices carries the credit
+  line "Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings."
+- **No pitch shifting, no Kokoro, no rubberband** on any voice (that is what made the style-test voices robotic and
+  smeared, like an echo).
   - Cast every speaking character of a new episode to one actor in `characters` before generating anything.
     A returning character keeps their actor. Two characters in one scene should not share an actor.
   - Generate with `audio/voicebank.py say <narration.json> <dir>` (cbenv Python). Never give a line its own
@@ -23,12 +30,21 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   - Reference clips are in `audio/voices/ref/` (re-make with `voicebank.py refs`); voice prints in `audio/voices/anchor/`.
 - If the viewer asks for a voice change, change it in `cast.json` (one place), never per line.
 - **Character voices must sound human, not robotic.** The viewer found old Donald (Ep6, `elder` actor) robotic.
-  Cause: every dialogue actor is a Chatterbox clone of a *Kokoro-made* reference clip, so it inherits TTS flatness
+  Cause: every dialogue actor was a Chatterbox clone of a *Kokoro-made* reference clip, so it inherited TTS flatness
   (worst on the older, slower `elder` voice), and Donald's ghost line also had an echo tail on top.
-  Before the next episode with an old man (or any new speaking role): rebuild that actor from a natural, human-sounding
-  reference (an openly licensed recording or a more natural TTS engine, not Kokoro), make 2-3 short auditions of the
-  same line, let the viewer pick, then lock the winner in `cast.json` and re-anchor it. Keep ghost lines dry or with a
+  Fixed for the narrator and the crew (Dec 2026, human LibriTTS-R references, 2 auditions per role, viewer picked).
+  Do the same for any LEGACY actor or new speaking role: build ~12 s of the reader's liveliest clips as the reference,
+  audition 2 voices on the same line, let the viewer pick, add the winner to `cast.json`, then `voicebank.py lock` and
+  `report` (must say ALL CONSISTENT). The test reel tool is `audio/crew_voices.py`. Keep ghost lines dry or with a
   barely-there tail.
+
+## Cartoon style and the crew (current look, Dec 2026)
+- Flat 2D stickmen on camera-facing cards in the bright 3D ship world (`film/js/toon.js`; cast sheet `film/toonsheet.html`),
+  no letterbox (`bars: 0`), saturated sunny grade, mouths driven by the voice audio (24 shapes a second, one frame early).
+- The recurring crew of the Kestrel: **Captain Crane** (tricorne, black beard, blue coat), **Bosun Haldor** (big belly,
+  striped shirt, red spotted bandana, eye patch), **Finn, 12** (ginger curls, blue vest; the youngest, the viewer's eyes),
+  **First Mate Ruth** (curly black hair, brown coat, teal scarf, gold earring). Crew photo: `output/Lost_Legends_Crew_Photo.png`.
+- Toon cards must never share a depth (stagger z) and must stay clear of the deck's masts, cannons, barrels and hatch.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
