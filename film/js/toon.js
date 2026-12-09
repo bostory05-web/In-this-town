@@ -6,7 +6,7 @@
 //   c.pose({ view: 'side', dir: 1, lean: 0.8, armR: { reach: [0.4, 0.1] }, mouth: 0.5, brows: 'worried' });
 //   c.face(camera)   // once the camera is placed: turn the card to it
 import * as THREE from 'three';
-import { tricorne, hatBowl, scrap, notice, hammer, quill, brush, biscuit, cake, map, rod, fish, plate, ripple } from './toonprops.js';
+import { tricorne, hatBowl, scrap, notice, hammer, quill, brush, biscuit, cake, map, rod, fish, plate, ripple, fiddle, bow } from './toonprops.js';
 
 const INK = '#1b1714', LIMB = '#221c18', SKIN = '#f7f2e9', SKIN_SH = '#d8d0c3';
 const TAU = Math.PI * 2;
@@ -152,7 +152,9 @@ function draw(x, cv, res, L, o, PAD) {
     if (p === 'quill') quill(x, a.h, a.a); if (p === 'brush') brush(x, a.h); if (p === 'biscuit') biscuit(x, a.h[0], a.h[1] + 0.05, 0.12, o.bugs || 0, t);
     if (p === 'scrap') scrap(x, a.h[0], a.h[1] + 0.035); if (p === 'notice') notice(x, a.h[0] + (s === 'L' ? 0.12 : -0.12), a.h[1] + 0.12, 0.36, 0.46, 0.05);
     if (p === 'paper') notice(x, a.h[0] + (s === 'L' ? 0.07 : -0.07), a.h[1] + 0.08, 0.2, 0.15, 0);
-    if (p === 'hat') { x.save(); x.translate(a.h[0], a.h[1] - 0.12); tricorne(x, 0.28); x.restore(); } };
+    if (p === 'hat') { x.save(); x.translate(a.h[0], a.h[1] - 0.12); tricorne(x, 0.28); x.restore(); }
+    if (p === 'fiddle') fiddle(x, a.h, [S.head[0] - 0.1, S.head[1] - L.headR * 0.95]);
+    if (p === 'bow') bow(x, a.h, o.bowA ?? -1.9); };
 
   // back limbs, body, front limbs (side view: far leg and arm are behind the body)
   if (side) { x.globalAlpha = 1; leg('L', false); arm('L'); leg('R'); }

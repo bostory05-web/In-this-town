@@ -83,6 +83,24 @@ export function bug(x, px, py, a, ph) { // a weevil: a black bead with wiggling 
   x.beginPath(); x.ellipse(0, 0, 0.011, 0.007, 0, 0, TAU); x.fillStyle = '#2a1e16'; x.fill(); x.restore();
 }
 
+// a fiddle tucked under the chin: the neck in the left hand at h, the body at chin c; and its bow (in the right hand)
+export function fiddle(x, h, c) {
+  const a = Math.atan2(c[1] - h[1], c[0] - h[0]), L = Math.hypot(c[0] - h[0], c[1] - h[1]);
+  x.save(); x.translate(...c); x.rotate(a);
+  x.beginPath(); x.moveTo(-L - 0.03, 0); x.lineTo(-0.1, 0); x.lineWidth = 0.03; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.018; x.strokeStyle = '#2a1a10'; x.stroke(); // neck
+  x.beginPath(); x.ellipse(-L - 0.04, 0, 0.035, 0.022, 0, 0, TAU); x.fillStyle = '#7a3a18'; x.fill(); outline(x, 0.006); // scroll
+  const b = new Path2D(); b.ellipse(0.0, 0, 0.1, 0.075, 0, 0, TAU); b.ellipse(-0.13, 0, 0.075, 0.06, 0, 0, TAU);
+  x.fillStyle = '#b8642a'; x.fill(b, 'nonzero'); x.lineWidth = 0.008; x.strokeStyle = INK; x.stroke(b);
+  x.beginPath(); x.rect(-0.12, -0.012, 0.1, 0.024); x.fillStyle = '#2a1a10'; x.fill();
+  x.strokeStyle = '#f4ead0'; x.lineWidth = 0.003; for (const dy of [-0.008, 0.008]) { x.beginPath(); x.moveTo(-L, dy * 0.5); x.lineTo(0.05, dy); x.stroke(); }
+  x.restore();
+}
+export function bow(x, h, a) { // a fiddle bow through the right fist, along angle a (dv convention)
+  const dx = Math.sin(a), dy = -Math.cos(a);
+  x.beginPath(); x.moveTo(h[0] - dx * 0.1, h[1] - dy * 0.1); x.lineTo(h[0] + dx * 0.55, h[1] + dy * 0.55); x.lineWidth = 0.014; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.007; x.strokeStyle = '#6a3a18'; x.stroke();
+  x.beginPath(); x.moveTo(h[0] - dx * 0.06 + dy * 0.02, h[1] - dy * 0.06 - dx * 0.02); x.lineTo(h[0] + dx * 0.53 + dy * 0.02, h[1] + dy * 0.53 - dx * 0.02); x.lineWidth = 0.004; x.strokeStyle = '#f4ead0'; x.stroke();
+}
+
 // the cake: two tiers, pink icing dripping, cherries and three lit candles. (cx, y0) = middle of its bottom edge
 export function cake(x, cx, y0, w = 0.5, t = 0, eaten = 0) {
   const h1 = w * 0.42, w2 = w * 0.66, h2 = w * 0.3;
