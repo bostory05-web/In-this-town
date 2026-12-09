@@ -16,7 +16,7 @@
   {"id": "r8", "who": "narrator", "hold": 0.2, "text": "Pirate ships were run by a vote. A real pirate rule book from the seventeen twenties says it plainly: every man has a vote."},
   {"id": "r9", "who": "narrator", "hold": 0.3, "text": "And if the crew didn't like their captain, they could vote him out."},
   {"id": "r10", "who": "narrator", "hold": 0.3, "text": "In seventeen eighteen, a pirate captain named Charles Vane was voted out by his own crew. They gave him a little sloop, and sailed away without him."},
-  {"id": "r11", "who": "haldor", "hold": 0.5, "text": "That's it. I call a vote!"},
+  {"id": "r11", "who": "haldor", "hold": 0.5, "text": "Right. That's it, then. I call a vote."},
 
   {"id": "v1", "who": "narrator", "hold": 0.6, "chapter": "The vote", "text": "So everyone wrote a name on a scrap of paper, and dropped it into the only thing on the ship shaped like a ballot box."},
   {"id": "v2", "who": "narrator", "hold": 0.15, "text": "The captain's hat."},
