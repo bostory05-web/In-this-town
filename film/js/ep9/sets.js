@@ -92,8 +92,9 @@ function hullIce() {
   for (let i = 0; i < 16; i++) { const a = -0.9 + 1.8 * (i / 15); ring.push({ x: 15.3 + 0.8 * Math.cos(a) + 0.5 * ((i * 0.41) % 1), z: 1.6 * Math.sin(a), side: Math.sign(a) || 1, k: (i * 0.53) % 1, bow: 1 }); }
   const m = slabs(ring.length, 21, (i) => ({ p: [ring[i].x, ICE, ring[i].z], rot: [0, 0, 0], s: [0.9, 0.2, 0.8] }));
   const d = new THREE.Object3D();
-  m.userData.set = (squeeze, shipX = 0) => {
+  m.userData.set = (squeeze, shipX = 0, cut = 0) => {   // cut: the crew has sawn the ice away in front of the stem
     ring.forEach((b, i) => {
+      if (cut && b.x > 14.8) { d.scale.set(0, 0, 0); d.updateMatrix(); m.setMatrixAt(i, d.matrix); return; }
       const s = Math.max(0, squeeze * (0.4 + 0.8 * b.k)), tip = Math.min(1.25, s * (0.6 + 0.8 * b.k));
       d.position.set(b.x + shipX, ICE + 0.06 + s * 0.35 * b.k, b.z - b.side * s * 0.25);
       d.rotation.set(b.side * tip, (b.k - 0.5) * 0.9, (b.k - 0.5) * 0.4 * s);
@@ -106,16 +107,16 @@ function hullIce() {
 
 // the night freeze: grease ice (a matte slick over the dark water) and pancake ice (round plates with raised rims)
 function greaseIce() {
-  const t = canvasTex(512, (x, N) => { const r = mulberry32(31); x.fillStyle = 'rgba(196,212,222,0.5)'; x.fillRect(0, 0, N, N);
-    for (let i = 0; i < 220; i++) { const px = r() * N, py = r() * N, rr = 16 + r() * 60; wrap(N, px, py, (a, b) => { const g = x.createRadialGradient(a, b, 2, a, b, rr); g.addColorStop(0, `rgba(226,236,242,${0.45 + 0.4 * r()})`); g.addColorStop(1, 'rgba(226,236,242,0)'); x.fillStyle = g; x.fillRect(a - rr, b - rr, 2 * rr, 2 * rr); }); } });
+  const t = canvasTex(512, (x, N) => { const r = mulberry32(31); x.fillStyle = 'rgba(150,170,184,0.82)'; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 220; i++) { const px = r() * N, py = r() * N, rr = 16 + r() * 60; wrap(N, px, py, (a, b) => { const g = x.createRadialGradient(a, b, 2, a, b, rr); g.addColorStop(0, `rgba(212,226,234,${0.5 + 0.45 * r()})`); g.addColorStop(1, 'rgba(212,226,234,0)'); x.fillStyle = g; x.fillRect(a - rr, b - rr, 2 * rr, 2 * rr); }); } });
   t.repeat.set(60, 60);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: 1, roughness: 0.95, depthWrite: false }));
-  m.rotation.x = -PI / 2; m.position.y = 0.04; return m;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: t, emissive: 0x3a4652, emissiveMap: t, transparent: true, opacity: 1, roughness: 0.95, depthWrite: false }));
+  m.rotation.x = -PI / 2; m.position.y = 0.09; m.renderOrder = 3; return m;   // above the (opaque, gently moving) ocean; only shown when the sheet ice is off
 }
 function pancakes(n = 1300) {
   const top = canvasTex(256, (x, N) => { const g = x.createRadialGradient(N / 2, N / 2, N * 0.1, N / 2, N / 2, N / 2); g.addColorStop(0, '#b9c8d0'); g.addColorStop(0.72, '#cfdce2'); g.addColorStop(0.86, '#f6fbfd'); g.addColorStop(1, '#e4eef2'); x.fillStyle = g; x.fillRect(0, 0, N, N); }, false);
   const g = new THREE.CylinderGeometry(1, 1, 0.1, 22, 1);
-  const m = new THREE.InstancedMesh(g, std({ map: top, roughness: 0.6 }), n); m.receiveShadow = true;
+  const m = new THREE.InstancedMesh(g, std({ map: top, roughness: 0.6, emissive: 0x1c242c, emissiveMap: top }), n); m.receiveShadow = true;
   const r = mulberry32(77), base = [];
   for (let i = 0; i < n; i++) { let x, z; do { const a = r() * 6.283, d = 4.5 + Math.sqrt(r()) * 30; x = Math.cos(a) * d * 1.5; z = Math.sin(a) * d; } while (Math.abs(z) < 4.6 && Math.abs(x) < 16.5);
     base.push({ x, z, rad: 0.55 + 0.8 * r() * r() + 0.35 * r(), ph: r() * 6.28 }); }

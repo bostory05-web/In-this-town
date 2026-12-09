@@ -31,7 +31,7 @@ const u2x = (u) => (u - 0.5) * SHIP.L;
 const A9 = {
   day: { ...A.day, zenith: [0.05, 0.22, 0.64], horizon: [0.7, 0.84, 0.96], fog: [0.8, 0.88, 0.96], fogDensity: 0.0011, sunDir: [0.5, 0.42, 0.62], cloudCover: 0.16, horizonFog: 0.16,
     amp: 0.01, light: [1.2, 1.15, 1.08], lightIntensity: 2.3, sky: [0.55, 0.68, 0.95], ground: [0.72, 0.78, 0.88], hemi: 0.95 },
-  dusk: { ...A.golden, sunDir: [-0.8, 0.14, 0.45], amp: 0.01, fogDensity: 0.0013, ground: [0.45, 0.38, 0.36] },
+  dusk: { ...A.golden, sunDir: [-0.8, 0.14, 0.45], amp: 0.01, fogDensity: 0.0013, ground: [0.45, 0.38, 0.36], deep: [0.004, 0.016, 0.038], sss: [0.01, 0.045, 0.065] },   // a dark northern sea, not tropical turquoise
   night: { ...A.night, amp: 0.008, ground: [0.06, 0.07, 0.1], hemi: 0.6, lightIntensity: 0.8 },
   dawn: { ...A.dawn, sunDir: [0.15, 0.1, -1], amp: 0.01, fogDensity: 0.0014, ground: [0.6, 0.5, 0.5], hemi: 1.05, lightIntensity: 2.2, horizon: [1.05, 0.66, 0.5] },
   old: { ...A.day, zenith: [0.3, 0.34, 0.4], horizon: [0.78, 0.8, 0.82], fog: [0.8, 0.81, 0.83], fogDensity: 0.0035, sunDir: [0.4, 0.5, 0.6], cloudCover: 0.75, horizonFog: 0.3,
@@ -202,13 +202,13 @@ function bay(W, t, atmo = A9.day, o = {}) {
   S.ice.sheet.visible = S.ice.edge.visible = !!iceOn; S.ice.sheet.position.x = S.ice.home.x + (o.iceX || 0); S.ice.edge.position.x = o.iceX || 0;
   S.ocean.visible = (o.ocean ?? !old) && !window.DBG_NOOCEAN;
   S.ridges.visible = !!iceOn && (o.ridges ?? !old); S.bigRidges.visible = !!o.big;
-  S.hullIce.visible = !!iceOn && o.ship !== false && !old; S.hullIce.userData.set(o.squeeze || 0, sx);
+  S.hullIce.visible = !!iceOn && o.ship !== false && !old; S.hullIce.userData.set(o.squeeze || 0, sx, o.chan ? 1 : 0); S.channel.material.emissive.setScalar(0);
   S.grease.visible = !!o.grease; S.grease.material.opacity = o.grease || 0;
   S.pancakes.visible = !!o.pan; if (o.pan) S.pancakes.userData.set(t, o.pan);
   S.channel.userData.set(...(o.chan || [0, 0, 0])); S.lane.userData.set(...(o.lane || [0, 0, 0])); S.crack.userData.set(o.crack || 0);
   S.village.visible = o.village ?? !old; S.fleet.visible = !!o.fleet; S.frost.visible = !!iceOn || !!o.frost;
   furl(S, o.sails ?? 0);
-  if (Array.isArray(o.fleet)) S.navy.forEach((n, i) => { const f = o.fleet[i]; n.group.visible = !!f; if (f) { n.group.position.set(f[0], f[3] ?? -1.2, f[1]); n.group.rotation.set(f[4] || 0, f[2] || 0, 0, 'YXZ'); } });
+  if (Array.isArray(o.fleet)) S.navy.forEach((n, i) => { const f = o.fleet[i]; n.group.visible = !!f; if (f) { n.group.position.set(f[0], f[3] ?? -1.2, f[1]); n.group.rotation.set(f[4] || 0, f[2] || 0, 0, 'YXZ'); furlShip(n, 0); } });   // frozen-in ships: sails furled
   for (const c of ALL) { c.group.visible = false; c._o = {}; }
   for (const k of Object.values(P3)) if (k.isObject3D) k.visible = false; P3.slates.forEach((s) => { s.visible = false; });
   ROPES.forEach((r) => { r.visible = false; });
@@ -216,13 +216,15 @@ function bay(W, t, atmo = A9.day, o = {}) {
   return S;
 }
 // the sails furled up to their yards (stuck at anchor) or set (k = 1: sailing away)
-let JIBS = null;
-function furl(S, set = 0) {
-  const sh = S.ship; if (!JIBS) { JIBS = []; const m0 = sh.sails[0].m.material; sh.group.traverse((m) => { if (m.isMesh && m.material === m0 && !sh.sails.some((q) => q.m === m)) JIBS.push(m); }); }
+const JIBS = new Map();
+function furlShip(sh, set = 0) {   // sails rolled up to their yards (set 0) or set (1); the jibs (same cloth, not in sails) hidden when furled
+  const M = (q) => q.m || q.mesh;   // the Kestrel's sails ({m}) or a builders.js Sail ({mesh}) on the navy ships
+  if (!JIBS.has(sh)) { const js = [], m0 = M(sh.sails[0]).material; sh.group.traverse((m) => { if (m.isMesh && (m.name === 'jib' || (m.material === m0 && !sh.sails.some((q) => M(q) === m)))) js.push(m); }); JIBS.set(sh, js); }
   const k = lerp(0.07, 1, set);
-  for (const q of sh.sails) { const m = q.m; if (m.userData.y0 == null) m.userData.y0 = m.position.y; m.scale.y = k; m.scale.z *= lerp(0.55, 1, set); m.position.y = m.userData.y0 + (q.h * (1 - k)) / 2; }
-  JIBS.forEach((m) => { m.visible = set > 0.5; });
+  for (const q of sh.sails) { const m = M(q); if (m.userData.y0 == null) { m.userData.y0 = m.position.y; m.userData.z0 = m.scale.z; } m.scale.y = k; m.scale.z = m.userData.z0 * lerp(0.55, 1, set); m.position.y = m.userData.y0 + (q.h * (1 - k)) / 2; }
+  JIBS.get(sh).forEach((m) => { m.visible = set > 0.5; });
 }
+const furl = (S, set = 0) => furlShip(S.ship, set);
 const barrel = (x, z) => { P3.barrel.visible = true; P3.barrel.position.set(x, DECK, z); };
 
 // ------------------------------------------------------------------ poses
@@ -297,12 +299,12 @@ function riders(t, n, from, head, { i0 = 0, speed = 1.6, gait = 'walk', spread =
 
 // ===== the cold open: the thumbnail's own picture, alive (FROZEN SEA / THEN THE HORSES CAME.), the narrator already talking
 // Finn on the ice off the starboard bow, hands to his cheeks; the Kestrel frozen in behind him on the right; riders far out
-const TH = { finn: [23.5, 9.35], cam: [26.0, 1.02, 10.0], look: [-20, 2.5, 8.0], fov: 44 };
+const TH = { finn: [23.5, 9.35], cam: [26.0, 1.02, 10.0], look: [-20, 2.5, 8.0], fov: 44, riders: [-3, 8.4] };
 function thumbScene(W, t, c, k = 0, o = {}) {
   const S = DAY(W, t, { squeeze: 0.2 });
   const g = 0.012 * Math.sin(t * 2.1);
   ice('finn', ...TH.finn, { mute: true, brows: 'shock', wide: 1, mouth: 0.72, round: 0.75, armL: arm(-1.95 - g, 1.15), armR: arm(1.95 + g, -1.15), look: 0.04, lid: 0, blush: 0.25, ...o.finn });
-  riders(t, 8, [-50, 28], [1, -0.35], { speed: 1.4, spread: [6, 5] });
+  riders(t, 7, TH.riders, [1, -0.05], { speed: 1.4, spread: [2.3, 3.0] });
   const [cx, cy, cz] = TH.cam, z = o.push ?? k;
   camW(c, [cx - 0.45 * z, cy, cz - 0.05 * z], TH.look, TH.fov - 2 * z);
   finish(S, c, V(18, 2.4, 6), 14); glowSun(S, c, 0.25); return GR({ exposure: 1.04, sat: 1.3 });
@@ -311,7 +313,7 @@ cut(0, 'open: the thumbnail, alive (FROZEN SEA)', (W, t, k, c) => thumbScene(W, 
 cut(W_('o1', 'middle', 0, -0.2), 'open: the middle of a frozen sea (crane up)', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.2 }), u = E(k);
   ice('finn', ...TH.finn, { mute: true, brows: 'shock', wide: 1, mouth: 0.4, round: 0.6, armL: arm(-2.6, 0.2), armR: arm(2.6, -0.2), look: 0 });
-  riders(t, 8, [-50, 28], [1, -0.35], { speed: 1.4, spread: [6, 5] });
+  riders(t, 7, TH.riders, [1, -0.2], { speed: 1.4, spread: [3.4, 3.6] });
   camW(c, [lerp(26, 60, u), lerp(3, 46, u), lerp(14, 58, u)], [lerp(16, 0, u), lerp(1.5, 0, u), lerp(8, -10, u)], lerp(44, 50, u));
   finish(S, c, V(10, 2, 4), 30); glowSun(S, c, 0.3); return GR();
 });
@@ -328,8 +330,9 @@ cut(S_('o3', -0.1), 'open: you will walk on the sea', (W, t, k, c) => {
   finish(S, c, V(5, 1, 9), 10); return GR();
 });
 // 1658: the Swedish army on the ice (sepia)
-function army(W, t, k, c, o = {}) {
-  const S = bay(W, t, A9.old, { ice: 1, old: true, ship: false, village: false, ridges: false });
+const AT = (t, t0) => t0 == null ? t : t - t0 + 15;     // the march clock: 15 s in at the first army shot of a scene
+function army(W, t0, k, c, o = {}) {
+  const S = bay(W, t0, A9.old, { ice: 1, old: true, ship: false, village: false, ridges: false }), t = AT(t0, o.t0);
   let n = 0;
   for (let i = 0; i < 12; i++) { const x = -30 + (i % 6) * 2.4 + t * 1.1 + (i > 5 ? 1.2 : 0), z = 8 + (i > 5 ? 2.6 : 0) + ((i * 0.7) % 1);
     const c2 = stand(POOL[n++], 'swede', x, z, { ...walk(t * 6 + i * 1.7, { dir: 1 }), hold: undefined, armR: arm(0.6, -0.3, { hold: 'stick' }) }); c2._shadow = [0.5, 0.3]; }
@@ -345,13 +348,9 @@ cut(W_('o3', 'army', 0, -0.25), 'open: an army that marched across one (1658)', 
 });
 cut(W_('o3', 'watch', 0, -0.15), 'open: a horse will eat the captain\'s hat (tease)', (W, t, k, c) => {
   const T = B.bow + 0.8 + (t - W_('o3', 'watch', 0, -0.15)) * 0.6;          // the bow from Act 4, stopped just before the bite
-  const S = DAY(W, T, iceAt(T)); bowing(S, Math.min(T, B.bite - 0.15));
-  camW(c, [BW[0] + 1.3, 1.45, BW[1] + 3.6], [BW[0] + 1.4, 1.3, BW[1]], lerp(36, 32, k));
+  const S = DAY(W, T, iceAt(T)); bowing(S, B.bite + 0.7 + (T - B.bow) * 0.3, { mum: false, crane: { view: 'front', lean: 0, armL: arm(-2.4, 0.4), armR: arm(2.4, -0.4), brows: 'shock', wide: 1, mouth: 0.6, round: 1, smile: -0.2, happyEyes: 0, lid: 0, hatOff: true } });
+  camW(c, [BW[0] + 1.25, 1.4, BW[1] + 3.3], [BW[0] + 1.35, 1.3, BW[1]], lerp(34, 30, k));
   finish(S, c, V(BW[0] + 1, 1, BW[1]), 8); return GR();
-});
-  prop(PC.hatHorse, bx + 2.35, ICE, bz - 0.05, { coat: MUMHORSE, head: lerp(0.1, 0.42, E(u)), bridle: true, dir: -1, t });
-  camW(c, [bx + 1.2, 1.25, bz + 4.4], [bx + 1.25, 1.15, bz], lerp(36, 30, k));
-  finish(S, c, V(bx + 1, 1, bz), 8); return GR();
 });
 
 
@@ -378,9 +377,9 @@ cut(S_('a2', -0.1), 'a2: a quiet bay far up north, a fishing village', (W, t, k,
 cut(S_('a3', -0.1), 'a3: everybody was happy to rest', (W, t, k, c) => {
   const S = DUSK(W, t);
   put('ruth', 1.2, RAILZ(1.2), { ...cross('ruth'), smile: 0.6, happyEyes: 1, look: -0.4 });
-  put('sailor', 4.2, 1.0, { ...hips('sailor'), smile: 0.7, look: -0.3 }); put('sailor2', 5.1, -0.4, { armL: arm(-2.4, 1.6), armR: arm(2.4, -1.6), smile: 0.6, happyEyes: 1 });
-  put('captain', 2.1, -1.0, { ...hips('captain'), smile: 0.5, look: 0.2 }); put('finn', 3.2, 0.35, { ...rest, smile: 0.8, look: 0.3 });
-  cam(S, c, [lerp(2.7, 3.1, k), DECK + 1.45, -2.9], [3.0, DECK + 1.0, 1.6], 46); glowSun(S, c, 0.4);
+  put('sailor', 3.3, 1.5, { ...hips('sailor'), smile: 0.7, look: -0.3 }); put('sailor2', 2.2, 1.85, { armL: arm(-2.4, 1.6), armR: arm(2.4, -1.6), smile: 0.6, happyEyes: 1 });
+  put('captain', 1.6, -0.55, { ...hips('captain'), smile: 0.5, look: 0.2 }); put('finn', 2.65, 0.5, { ...rest, smile: 0.8, look: 0.3 });
+  cam(S, c, [lerp(4.6, 4.3, k), DECK + 1.6, -2.2], [2.0, DECK + 1.0, 1.2], 46); glowSun(S, c, 0.4);
   finish(S, c, V(3, 2, 0.3), 9); return DUSKG();
 });
 cut(W_('a3', 'except', 0, -0.15), 'a3: except Bosun Haldor', (W, t, k, c) => {
@@ -445,7 +444,7 @@ cut(B.hatch, 'a11: Crane comes up — ice? impossible', (W, t, k, c) => {
 cut(S_('a12', -0.1), 'a12: Captain Crane is almost right', (W, t, k, c) => {
   const S = DAY(W, t);
   put('captain', 1.6, RAILZ(1.6), { ...hips('captain'), brows: 'worried', smile: -0.3, look: 0.1 }); put('finn', 2.25, RAILZ(2.25) - 0.08, { ...rest, smile: 0.4, look: -0.4 });
-  camW(c, [lerp(3.2, 2.9, k), 3.35, 7.4], [1.9, 2.85, 3.3], 36);
+  cam(S, c, [lerp(1.45, 1.6, k), DECK + 1.45, 0.9], [2.0, DECK + 1.25, 3.4], 36);
   finish(S, c, V(2, 2, 3)); return GR();
 });
 // the slate on its easel by the mainmast, Ruth with a pointer
@@ -473,7 +472,7 @@ cut(S_('a16', -0.2), 'a16: Haldor — can we walk on it?', (W, t, k, c) => {
   const S = DAY(W, t);
   put('bosun', 4.5, RAILZ(4.5), (g) => ({ brows: 'neutral', smile: 0.3, armL: arm(-0.1, 0.05), armR: arm(1.0 + 0.3 * g, 0.2, { point: true }), look: -0.1 }));
   put('captain', 5.25, RAILZ(5.25) - 0.15, { ...hips('captain'), look: -0.4 });
-  camW(c, [lerp(5.5, 5.2, k), 3.3, 7.0], [4.8, 2.85, 3.3], 36);
+  cam(S, c, [lerp(3.7, 3.9, k), DECK + 1.45, 0.9], [4.85, DECK + 1.25, 3.4], 38);
   finish(S, c, V(4.8, 2, 3)); return GR();
 });
 cut(S_('a17', -0.15), 'a17: Crane — Finn, you are the lightest', (W, t, k, c) => {
@@ -487,8 +486,8 @@ cut(S_('a18', -0.1), 'a18: every job nobody else wants (the whole crew points)',
   const S = DAY(W, t);
   put('finn', LADDER, RAILZ(LADDER) + 0.1, { brows: 'worried', smile: -0.45, ...rest, look: 0.1, headY: -0.02 });
   const P = { captain: [3.3, 1.4], bosun: [2.4, 0.95], ruth: [5.5, 1.15], sailor: [6.4, 0.6], sailor2: [3.0, 0.25] };
-  for (const [id, [x, z]] of Object.entries(P)) put(id, x, z, { armR: arm(x < LADDER ? 1.45 : -1.45, 0.05, { point: true }), armL: arm(-0.1, 0.05), look: x < LADDER ? 0.5 : -0.5, smile: 0.4 });
-  cam(S, c, [lerp(4.4, 4.5, k), DECK + 1.5, -1.3], [4.6, DECK + 1.0, 2.4], 46);
+  for (const [id, [x, z]] of Object.entries(P)) put(id, x, z, { armR: arm(x < LADDER ? -1.45 : 1.45, 0.05, { point: true }), armL: arm(-0.1, 0.05), look: x < LADDER ? -0.5 : 0.5, smile: 0.4 });   // (+x is screen left here)
+  cam(S, c, [4.55, DECK + 1.5, lerp(-2.5, -2.3, k)], [4.6, DECK + 1.05, 3.4], 26);
   finish(S, c, V(4.5, 2, 1.5)); return GR();
 });
 // Finn on the rope ladder (world): rung r from the top (0) to the ice (1)
@@ -547,8 +546,7 @@ cut(S_('a24', -0.1), 'a24: don\'t laugh (Haldor dizzy; Ruth skates past)', (W, t
   const S = DAY(W, t);
   show(IC.lying, 'bosun', 5.6, ICE, 4.95, { spin: -PI / 2, lift: -0.22, dir: 1, view: 'front', happyEyes: 1, smile: 0.3, armL: arm(-0.6, 0.2), armR: arm(0.6, -0.2) });
   IC.lying._shadow = [1.6, 0.5];
-  ice('ruth', lerp(10, 1, k), 6.4, skate(t, 0, { dir: -1 }));
-  camW(c, [6.4, 0.95, 10.4], [5.4, 0.55, 5.0], 40);
+  camW(c, [6.4, 0.95, 9.6], [5.4, 0.55, 5.0], 38);
   finish(S, c, V(5, 1, 6), 8); return GR();
 });
 // 1814: the frost fair on the frozen Thames (sepia): tents, flags, the crowd, St Paul's behind
@@ -637,7 +635,7 @@ cut(S_('b4', -0.1), 'b4: the ice squeezed her until she sank', (W, t, k, c) => {
   finish(S, c, V(0, 2, 0), 30); return OLD();
 });
 cut(S_('b5', -0.1), 'b5: found in 2022, 3 km down, her name on the back', (W, t, k, c) => {
-  pic(W, t, k); camW(c, [0, 0, 7.8], [0, 0, 0], 60); return GR({ vignette: 0.35, sat: 1.1, bloom: 0.2 });
+  pic(W, t, lerp(0.08, -0.08, k)); camW(c, [0, 0, lerp(7.8, 7.0, k)], [0, 0, 0], 60); return GR({ vignette: 0.35, sat: 1.1, bloom: 0.2 });
 }, 'pic');
 cut(S_('b6', -0.15), 'b6: Haldor — three kilometres down?', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6 });
@@ -656,24 +654,24 @@ cut(S_('b7', -0.15), 'b7: Crane — grab a saw, we are cutting her free', (W, t,
 // the crew sawing the channel in front of the bow (world; the channel grows from the stem along +x)
 const CH = (t) => 15.5 + lerp(0.25, 1.8, U(B.saw[0], S_('b13', 1), t));  // its far end
 function sawing(S, t, o = {}) {
-  const x1 = CH(t); S.channel.userData.set(15.5, x1, 1.0, 0);
+  const x1 = CH(t); S.channel.userData.set(15.5, x1, 1.0, 0); S.hullIce.userData.set(0.6, 0, 1);
   ice('bosun', x1 - 0.2, 1.15, saw(t, 0, { dir: 1, view: 'side' }));
   ice('sailor', x1 + 0.3, -1.05, saw(t, 1.7, { dir: -1, view: 'side' }));
   ice('ruth', x1 + 1.6, 0.9, chop(t, 0.6, { dir: -1, view: 'side' }));
-  ice('sailor2', 17.0, 2.1, saw(t, 2.9, { dir: 1, view: 'side' }));
+  ice('sailor2', 16.9, -2.0, saw(t, 2.9, { dir: 1, view: 'side' }));
   ice('finn', x1 + 0.9, 1.7, saw(t, 4.1, { dir: -1, view: 'side', ...o.finn }));
   ice('captain', 18.9, -1.6, { ...hips('captain'), look: -0.3, ...o.captain });
 }
 cut(S_('b8', -0.1), 'b8: saws and axes (a real trick)', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6 }); sawing(S, t);
-  camW(c, [lerp(19, 20, k), 2.2, 8.5], [17.4, 0.9, 0.4], 42);
+  camW(c, [lerp(19.2, 19.7, k), 1.8, 6.0], [17.5, 0.9, 0.4], 42);
   finish(S, c, V(17, 1, 0), 8); return GR();
 });
 cut(W_('b8', 'gunpowder', 0, -0.5), 'b8: and sometimes even gunpowder (pfft)', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6 }), hop = t > B.powder ? Math.max(0, Math.sin((t - B.powder) * 9)) * Math.exp(-(t - B.powder) * 3) * 0.25 : 0;
-  prop('keg', 19.8, ICE + hop, 0.2, {});
+  prop('keg', 19.5, ICE + hop, 1.0, {});
   ice('bosun', 18.6, 1.3, { armL: { reach: [-0.42, 1.42] }, armR: { reach: [0.42, 1.42] }, brows: 'worried', wide: 1, smile: -0.3, look: 0.4, eyeX: 1 });
-  camW(c, [19.6, 0.9, 4.2], [19.3, 0.75, 0.6], 38);
+  camW(c, [19.3, 1.1, 4.9], [19.0, 0.85, 1.0], 40);
   finish(S, c, V(19, 1, 0.5), 6); return GR();
 });
 cut(S_('b9', -0.1), 'b9: Shackleton\'s men tried it too (sepia)', (W, t, k, c) => {
@@ -694,18 +692,18 @@ cut(S_('b11', -0.15), 'b11: Crane — sometime next spring', (W, t, k, c) => {
   finish(S, c, V(18, 1, -1), 8); return GR();
 });
 cut(S_('b12', -0.1), 'b12: the saws were slow, the ice was thick', (W, t, k, c) => {
-  const S = DAY(W, t, { squeeze: 0.6 }); sawing(S, t);
-  cu(S, c, IC.bosun, { d: 1.5, side: 0.4, up: -0.55, fov: 36, dy: -0.75 });
+  const S = DAY(W, t, { squeeze: 0.6 }); sawing(S, t); const x1 = CH(t);
+  camW(c, [x1 - 1.5, 0.6, 3.2], [x1 - 0.35, 0.75, 1.15], 40);
   finish(S, c, V(17, 1, 1), 6); return GR();
 });
 cut(W_('b12', 'every', 0, -0.2), 'b12: new ice behind you', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6 }); sawing(S, t);
-  S.grease.visible = true; S.grease.material.opacity = 0.5 * k;
-  camW(c, [15.0, 2.4, 3.6], [16.4, 0.1, 0.2], 36);
+  S.channel.material.emissive.setRGB(0.2 * k, 0.24 * k, 0.28 * k);   // a grey film of new ice skins the channel
+  camW(c, [15.9, 2.2, 3.4], [16.2, 0.0, 0.0], 40);
   finish(S, c, V(16, 1, 0), 6); return GR();
 });
 cut(S_('b13', -0.1), 'b13: by sunset, a channel as long as Bosun Haldor', (W, t, k, c) => {
-  const S = bay(W, t, A9.dusk, { ice: 1, squeeze: 0.6 }); S.channel.userData.set(15.5, CH(t), 1.0, 0);
+  const S = bay(W, t, A9.dusk, { ice: 1, squeeze: 0.6, chan: [15.5, CH(t), 1.0] });
   for (const [id, x, z] of [['ruth', 19.6, 1.4], ['sailor', 20.2, -1.5], ['finn', 18.3, 1.9], ['captain', 19.0, -1.9]]) ice(id, x, z, { ...rest, brows: 'worried', smile: -0.2, sweat: 1, look: x > 19 ? -0.4 : 0.3 });
   const ly = t > B.lie ? 1 : 0;
   if (!ly) ice('bosun', 16.4, 1.35, { ...rest, look: 0.3, brows: 'neutral' });
@@ -713,9 +711,9 @@ cut(S_('b13', -0.1), 'b13: by sunset, a channel as long as Bosun Haldor', (W, t,
   finish(S, c, V(17, 1, 0), 10); return DUSKG();
 });
 cut(B.lie, 'b14: Haldor lies down by it — a very good channel', (W, t, k, c) => {
-  const S = bay(W, t, A9.dusk, { ice: 1, squeeze: 0.6 }); S.channel.userData.set(15.5, CH(t), 1.0, 0);
+  const S = bay(W, t, A9.dusk, { ice: 1, squeeze: 0.6, chan: [15.5, CH(t), 1.0] });
   const d = E(U(B.lie, B.lie + 0.5, t));
-  show(IC.lying, 'bosun', 16.38, ICE, 1.05, (g) => ({ spin: d * PI / 2, lift: d * -0.24, view: 'front', dir: 1, armL: arm(-2.6, 0.2), armR: arm(2.6 + 0.2 * g, -0.2), smile: 0.7, brows: 'neutral' }));
+  show(IC.lying, 'bosun', 16.38, ICE, 1.05, (g) => ({ spin: -d * PI / 2, lift: d * -0.24, view: 'front', dir: 1, armL: arm(-2.6, 0.2), armR: arm(2.6 + 0.2 * g, -0.2), smile: 0.7, brows: 'neutral' }));
   IC.lying._shadow = [0.0001, 0.0001];
   camW(c, [16.4, 1.4, 4.8], [16.4, 0.35, 0.8], 40); glowSun(S, c, 0.4);
   finish(S, c, V(16.4, 1, 1), 6); return DUSKG();
@@ -743,7 +741,7 @@ cut(S_('b17', -0.1), 'b17: riders, dozens of them, heading straight for the ship
 cut(S_('b18', -0.2), 'b18: Finn — somebody\'s coming across the ice!', (W, t, k, c) => {
   const S = DAWN(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] });
   put('finn', 2.0, -RAILZ(2.0) + 0.3, (g) => ({ armL: arm(-1.55, 0.05, { point: true }), armR: arm(2.4 + 0.2 * Math.sin(t * 9), -0.4), brows: 'shock', wide: 1, shout: 1, look: 0.1 }));
-  cu(S, c, C.finn, { d: -2.1, side: 0.3, fov: 38, dy: -0.25 });
+  cam(S, c, [2.9, DECK + 1.25, -1.4], [2.0, DECK + 1.1, -3.4], 38);
   finish(S, c, V(2, 2, -3)); return DAWNG();
 });
 
@@ -761,27 +759,28 @@ cut(S_('c2', -0.1), 'c2: soldiers on horses have crossed frozen seas before', (W
   camW(c, [-6, 0.7, -38], [-14, 1.5, -70], 34); glowSun(S, c, 0.6);
   finish(S, c, V(-10, 1, -60), 20); return DAWNG();
 });
+const C3 = () => W_('c3', 'sixteen', 0, -0.2);
 cut(W_('c3', 'sixteen', 0, -0.2), 'c3: 1658, the King of Sweden marches across a frozen sea', (W, t, k, c) => {
-  const S = army(W, t, k, c);
-  camW(c, [lerp(-16, -12, k), 1.5, 16], [-14 + (t - S_('c3')) * 1.0, 1.6, 5], 42);
+  const S = army(W, t, k, c, { t0: C3() });
+  camW(c, [lerp(-16, -12, k), 1.5, 16], [-14 + (t - C3()) * 1.0, 1.6, 5], 42);
   finish(S, c, V(-14, 1.5, 6), 24); return OLD();
 });
 cut(W_('c3', 'cannons', 0, -0.4), 'c3: and even cannons', (W, t, k, c) => {
-  const S = army(W, t, k, c), x = -24 + t * 1.1;
-  camW(c, [x + 1.5, 0.9, 9.6], [x + 0.8, 0.7, 5.2], 36);
+  const S = army(W, t, k, c, { t0: C3() }), x = -24 + AT(t, C3()) * 1.1;
+  camW(c, [x + 4.2, 1.3, 6.6], [x + 0.6, 0.7, 5.2], 38);
   finish(S, c, V(x, 1, 5), 10); return OLD();
 });
 cut(S_('c4', -0.1), 'c4: the ice broke, some riders fell through', (W, t, k, c) => {
-  const S = army(W, t, k, c), f = B.fell, d = E(U(f, f + 0.8, t)), x0 = -30 + f * 1.1 + 8;
+  const S = army(W, t, k, c, { t0: C3() }), f = B.fell, d = E(U(f, f + 0.8, t)), x0 = -30 + AT(f, C3()) * 1.1 + 8;
   POOL[12].group.visible = false; POOL[13].group.position.y = ICE - 2.2 * d; POOL[13].group.position.x = x0;
   P3.hole.visible = t > f - 0.1; P3.hole.position.set(x0 + 0.3, ICE + 0.01, 2.5 + 1.6); P3.hole.scale.setScalar(lerp(0.3, 3, E(U(f - 0.1, f + 0.2, t))));
   if (t > f) prop('splash', x0 + 0.3, ICE, 4.3, { u: clamp((t - f) / 0.9), s: 1.6 });
-  camW(c, [x0 - 1, 1.4, 14], [x0, 0.8, 4], 36);
+  camW(c, [x0 - 0.5, 2.0, -6], [x0, 0.5, 4], 36);
   finish(S, c, V(x0, 1, 4), 12); return OLD();
 });
 cut(W_('c4', 'denmark', 0, -0.2), 'c4: Denmark gave up a huge piece of land', (W, t, k, c) => {
-  const S = army(W, t, k, c);
-  camW(c, [lerp(-4, 2, k), 3.5, 22], [-6 + (t - S_('c4')) * 1.0, 1.4, 5], 40);
+  const S = army(W, t, k, c, { t0: C3() }), ax = -30 + AT(t, C3()) * 1.1 + 6;
+  camW(c, [ax + lerp(-10, -6, k), 4.0, 26], [ax, 1.2, 6], 40);
   finish(S, c, V(-10, 1.5, 6), 24); return OLD();
 });
 cut(S_('c5', -0.15), 'c5: Haldor — that\'s not fair at all', (W, t, k, c) => {
@@ -838,7 +837,7 @@ cut(S_('c10', -0.15), 'c10: Crane — fetch the swords, and my best hat', (W, t,
   cu(S, c, C.captain, { d: 2.2, side: 0.4, fov: 38, dy: -0.15 });
   finish(S, c, V(2, 2, 0)); glowSun(S, c, 0.3); return DAWNG();
 });
-const BAR = [0.8, -1.35];                                  // Haldor's barrel on deck (ship space), by the mainmast, clear of the hatches, guns and bell
+const BAR = [-0.4, -1.35];                                 // Haldor's barrel on deck (ship space), aft of the mainmast (so the mast never hides it), clear of the hatches, guns and bell
 cut(S_('c11', -0.1), 'c11: Haldor climbs into a barrel', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] }), b = B.barrel, hop = U(b, b + 0.35, t), sink = E(U(b + 0.35, b + 1.3, t));
   barrel(...BAR);
@@ -846,7 +845,7 @@ cut(S_('c11', -0.1), 'c11: Haldor climbs into a barrel', (W, t, k, c) => {
   put('bosun', x, BAR[1] + 0.02, { ...(pre ? { armL: arm(-0.1, 0.05), armR: arm(0.1, -0.05), look: Math.sin(t * 3) * 0.6, eyeX: Math.sin(t * 3), brows: 'worried', sweat: 2 } : { armL: arm(-2.5, 0.3), armR: arm(2.5, -0.3), brows: 'worried', wide: 1 }),
     lift: pre ? 0 : 0.95 * Math.sin(hop * PI * 0.5) - (hop >= 1 ? 0.85 + 1.0 * sink : 0), clipY: pre || hop < 0.6 ? undefined : 0.9 - (0.95 * Math.sin(hop * PI * 0.5) - (hop >= 1 ? 0.85 + 1.0 * sink : 0)) });
   C.bosun._shadow = pre ? null : [0.0001, 0.0001];
-  cam(S, c, [lerp(2.2, 2.0, k), DECK + 1.3, 1.9], [BAR[0], DECK + 0.9, BAR[1]], 40);
+  cam(S, c, [lerp(-1.9, -1.7, k), DECK + 1.3, 1.7], [BAR[0] + 0.3, DECK + 0.9, BAR[1]], 40);
   finish(S, c, V(BAR[0], 2, BAR[1])); return GR();
 });
 // the riders arrive at the far end of the little channel (world, in front of the bow)
@@ -882,8 +881,8 @@ cut(S_('c14', -0.1), 'c14: they came from the fishing village across the bay', (
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] });
   arrived(t); horseAt(0, 23.5, 0.4, [-1, 0], { coat: MUMHORSE, gait: 'stand', saddle: true, bridle: true });
   ice('mum', 22.4, 1.4, { armL: { reach: [-0.32, 0.78], hold: 'coil' }, armR: wave(t).armR, smile: 0.9 });
-  camW(c, [lerp(20, 18, k), 2.2, 12], [lerp(28, 20, k), 2.0, -40], 42);
-  finish(S, c, V(26, 1, 0), 14); return GR();
+  camW(c, [lerp(34, 33.5, k), 2.6, 8], [-48, 0, -220], lerp(30, 26, k));
+  finish(S, c, V(28, 1, 0), 14); return GR();
 });
 // the ice road: sledges with nets and mail, a man fishing through a hole (world, out on the bay)
 cut(S_('c15', -0.1), 'c15: the frozen sea as a road (horses and sledges)', (W, t, k, c) => {
@@ -916,7 +915,7 @@ cut(S_('c16', -0.1), 'c16: when a ship got stuck, they came to help', (W, t, k, 
 cut(W_('c16', 'next', 0, -0.25), 'c16: on the ice, next time, it could be you', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] });
   arrived(t);
-  camW(c, [lerp(26, 27, k), 1.5, 5], [30, 1.8, 0], 40);
+  camW(c, [lerp(22.5, 23.5, k), 2.2, 9.5], [29.5, 1.5, 0], 40);
   finish(S, c, V(28, 1, 0), 10); return GR();
 });
 cut(S_('c17', -0.15), 'c17: Finn — they rode all the way out here to help us?', (W, t, k, c) => {
@@ -927,7 +926,7 @@ cut(S_('c17', -0.15), 'c17: Finn — they rode all the way out here to help us?'
   finish(S, c, V(9, 2, 0)); return GR();
 });
 // the crew lined up on deck (ship space, starboard of the fore hatch), the barrel at the end
-const LINE = [['captain', -2.6], ['ruth', -2.05], ['finn', -1.5], ['sailor', -0.95], ['sailor2', -0.4], ['sailor3', 0.15]];
+const LINE = [['captain', -3.8], ['ruth', -3.25], ['finn', -2.7], ['sailor', -2.15], ['sailor2', -1.6], ['sailor3', -1.05]];
 const LZD = -1.3;
 cut(S_('c18', -0.1), 'c18: she walks along the line of pirates', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] }), w = U(B.walk, B.halt, t), x = lerp(-2.75, BAR[0] - 0.55, w), st = t >= B.halt;
@@ -948,38 +947,38 @@ cut(B.pop - 0.4, 'd1: Haldor pops up — hello, Mum', (W, t, k, c) => {
   put('bosun', BAR[0], BAR[1], (g) => inBarrel(t, { armL: arm(-0.1, 0.05), armR: arm(1.6 + 0.6 * Math.max(0, Math.sin(t * 7)) * g, 0.6), smile: 0.5, brows: 'worried', sweat: 1, blush: 0.6, look: -0.3 }));
   C.bosun._shadow = [0.0001, 0.0001];
   put('mum', ...MUMAT, { ...hips('mum'), smile: 0.2, brows: 'neutral', look: 0.4 });
-  cam(S, c, [lerp(0.6, 0.5, k), DECK + 1.45, 1.9], [0.45, DECK + 1.2, -1.0], 40);
-  finish(S, c, V(0.5, 2, -1)); return GR();
+  cam(S, c, [lerp(-0.6, -0.7, k), DECK + 1.45, 1.9], [-0.75, DECK + 1.2, -1.0], 40);
+  finish(S, c, V(-0.7, 2, -1)); return GR();
 });
 cut(S_('d2', -0.1), 'd2: that\'s right — Haldor grew up in this village', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] }), fish = t > W_('d2', 'fisherman', 0, -0.4); barrel(...BAR);
   put('bosun', BAR[0], BAR[1], inBarrel(t, { ...rest, smile: 0.4, brows: 'worried', look: -0.4 }));
   C.bosun._shadow = [0.0001, 0.0001];
   put('mum', ...MUMAT, fish ? { ...hips('mum'), brows: 'angry', smile: -0.3, look: 0.5 } : { ...rest, smile: 0.5, look: 0.4 });
-  cam(S, c, [lerp(0.35, 0.45, k), DECK + 1.5, 0.75], [0.4, DECK + 1.4, -1.0], lerp(36, 32, k));
-  finish(S, c, V(0.5, 2, -1)); return GR();
+  cam(S, c, [lerp(0.2, 0.3, k), DECK + 1.5, 1.2], [-0.7, DECK + 1.35, -1.0], lerp(36, 32, k));
+  finish(S, c, V(-0.7, 2, -1)); return GR();
 });
 cut(W_('d2', 'and', 0, -0.2), 'd2: his mum thought he was a fisherman (the crew stares)', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] }); barrel(...BAR);
   LINE.forEach(([id, lx], i) => put(id, lx, LZD - (i % 2) * 0.12, { ...rest, ...(id === 'captain' ? best(t) : {}), brows: 'shock', wide: 1, mouth: 0.3, round: 0.8, look: 0.5 }));
   put('bosun', BAR[0], BAR[1], inBarrel(t, { ...rest, smile: -0.2, brows: 'worried', sweat: 2 }));
   put('mum', ...MUMAT, { ...hips('mum'), brows: 'angry', smile: -0.3, look: 0.5 });
-  cam(S, c, [-1.0, DECK + 1.6, 2.6], [-0.9, DECK + 1.0, -1.2], 50);
-  finish(S, c, V(-1, 2, -1)); return GR();
+  cam(S, c, [-2.2, DECK + 1.6, 2.6], [-2.1, DECK + 1.0, -1.2], 50);
+  finish(S, c, V(-2, 2, -1)); return GR();
 });
 cut(S_('d3', -0.15), 'd3: Haldor — I was waiting for the right moment', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] }); barrel(...BAR);
   put('bosun', BAR[0], BAR[1], (g) => inBarrel(t, { armL: arm(-0.7 - 0.2 * g, 1.3), armR: arm(0.7 + 0.2 * g, -1.3), smile: 0.3, brows: 'worried', sweat: 1, look: -0.5 }));
   put('mum', ...MUMAT, { ...hips('mum'), brows: 'angry', smile: -0.3, look: 0.5 });
-  cu(S, c, C.bosun, { d: 1.9, side: -0.3, fov: 36, dy: -0.15 });
-  finish(S, c, V(0.6, 2, -1)); return GR();
+  cu(S, c, C.bosun, { d: 1.9, side: 0.6, fov: 36, dy: -0.15 });
+  finish(S, c, V(-0.6, 2, -1)); return GR();
 });
 cut(S_('d4', -0.1), 'd4: she\'d deal with him later — first, the ship', (W, t, k, c) => {
   const S = DAY(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] }), first = t > W_('d4', 'first', 0, -0.2); barrel(...BAR);
   put('bosun', BAR[0], BAR[1], inBarrel(t, { ...rest, smile: -0.3, brows: 'worried', look: -0.5 }));
   put('mum', ...MUMAT, first ? { armR: arm(-1.5, 0.05, { point: true }), armL: { reach: [-0.32, 0.78], hold: 'coil' }, smile: 0.6, look: -0.2 } : { armR: arm(1.4, 0.6 + 0.3 * Math.sin(t * 9)), armL: { reach: [-0.32, 0.78], hold: 'coil' }, brows: 'angry', smile: -0.2, look: 0.5 });
-  cam(S, c, [0.5, DECK + 1.45, 1.7], [0.35, DECK + 1.2, -1.0], 40);
-  finish(S, c, V(0.5, 2, -1)); return GR();
+  cam(S, c, [-0.7, DECK + 1.45, 1.7], [-0.85, DECK + 1.2, -1.0], 40);
+  finish(S, c, V(-0.7, 2, -1)); return GR();
 });
 // the pull: four horses in front of the bow on ropes to the stem; the ship moves along x (SX) once the crack opens
 const SX = (t) => t < S_('d10') ? 0 : t < END('d10') ? 12 * E(U(S_('d10'), END('d10'), t)) : t < S_('d15') ? 12 : 12 + 40 * U(S_('d15'), END('d16', 1), t) + (t > END('d16', 1) ? 4 * (t - END('d16', 1)) : 0);
@@ -1076,7 +1075,7 @@ function bowing(S, t, o = {}) {
   ice('captain', BW[0], BW[1], { view: 'side', dir: 1, lean: 0.5 * b, armR: inHand ? { reach: [lerp(0.3, 0.62, b), lerp(1.6, 0.9, b)], hold: 'hat' } : arm(1.1, 0.3), ...CRANEHAT, hatOff: b > 0.05 || !inHand, armL: arm(-0.6 * b, 0.4 * b), smile: inHand ? 0.6 : -0.3, happyEyes: inHand ? 1 : 0, brows: inHand ? 'neutral' : 'shock', ...o.crane });
   const reach = inHand ? E(U(B.bite - 0.5, B.bite, t)) : 1 - E(U(B.bite, B.bite + 0.4, t));
   prop('hatHorse', BW[0] + 2.35, ICE, BW[1] - 0.05, { coat: MUMHORSE, head: lerp(0.1, 0.42, reach), bridle: true, dir: -1, t, hat: !inHand, plume: true, chew: inHand ? 0 : 1, happy: !inHand, ...o.horse });
-  ice('mum', BW[0] + 3.3, BW[1] - 0.9, { ...rest, smile: 0.7, look: -0.4, ...o.mum });
+  if (o.mum !== false) ice('mum', BW[0] + 3.3, BW[1] - 0.9, { ...rest, smile: 0.7, look: -0.4, ...o.mum });
 }
 cut(S_('d12', -0.1), 'd12: Crane takes off his best hat and bows', (W, t, k, c) => {
   const S = DAY(W, t, iceAt(t)); bowing(S, t);

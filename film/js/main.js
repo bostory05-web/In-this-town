@@ -71,7 +71,7 @@ async function init() {
   }
 
   // Compile every set once so playback doesn't hitch on first use.
-  for (const s of SHOTS) renderAt(s.t0 + 0.01);
+  if (!RENDER || params.has('warm')) for (const s of SHOTS) renderAt(s.t0 + 0.01); // (frame-by-frame renders don't need the warm-up)
   renderAt(0);
 
   window.FILM = { EP, renderAt, setFrame, DURATION, SHOTS: SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name, set: s.set })), ready: true };
