@@ -55,7 +55,7 @@
   {"id": "l6", "who": "narrator", "hold": 0.5, "text": "And the cake? That was all the food. Now everyone was hungry, sticky, lost, and looking at you."},
 
   {"id": "e1", "who": "narrator", "hold": 1.0, "chapter": "The last vote", "text": "So you did the hardest thing a captain ever has to do."},
-  {"id": "e2", "who": "finn", "hold": 1.6, "text": "Captain Crane? I... I need help."},
+  {"id": "e2", "who": "finn", "hold": 1.6, "text": "Captain Crane? I need your help."},
   {"id": "e3", "who": "crane", "hold": 0.7, "text": "I'm not the captain anymore, lad."},
   {"id": "e4", "who": "finn", "hold": 0.5, "text": "You are to me. You're the only one I voted for."},
   {"id": "e5", "who": "crane", "hold": 1.6, "text": "You had the map upside down."},
