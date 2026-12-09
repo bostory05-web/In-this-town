@@ -67,5 +67,23 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   (hair vs hat) with a turnaround + nudge diff before rendering the thumbnail. Shorts get vertical covers (`render/short_covers.py`).
 - Deliver a `_send.mp4` under 400 MB alongside the master; give title, description (with chapters), hashtags and tags.
 
+## Sound: calm, no seasick beds (Dec 2026)
+- Ep8's sea bed under almost every shot (`calm_sea`: a swell every ~4.5 s, a lap "whoosh" every 2.7 s, the swell moving
+  between left and right) plus whoosh SFX made the viewer feel sick. Ambience is steady and low: no rhythmic swells, no
+  left-right movement, waves only under shots that show the water, at most a few soft whooshes per episode.
+- No pause in the middle of a phrase (Ep8: "Every job ... nobody else wants" had 0.3 s with no comma). `voicebank.py say`
+  shortens mid-phrase silences itself (`close_gaps`, silence only, nothing stretched); still listen for it.
+
+## Growing the channel (the viewer wants it to earn; Dec 2026)
+- Format: **"What If..." stories with the Kestrel crew and real, surprising facts** (Ep8 KID CAPTAIN; next: the sea
+  freezes overnight). 8-10 minutes, so YouTube can place mid-roll ads, but just as fast: more story, not slower.
+- Retention: Ep6 lost a third of its viewers in the first 10 s (average 0:57 of 4:15, thumbnail CTR 1.4%); Ep7 (9 min)
+  had CTR 6.2% and a 3:02 average. So: open on the thumbnail scene, alive, with the thumbnail's big words for ~5 s while
+  the narrator already speaks (the viewer's idea; never a silent title card); promise the payoff early ("by the end...");
+  a new question, joke or surprise every 60-90 s; 4 acts of ~2 min, each ending on a cliffhanger (mid-roll spots);
+  history in short bites between the action; the twist near the end, then a question for the comments.
+- Thumbnails: bright, big faces with a strong emotion, two big words + one hook line (Ep7's bright crew close-up
+  out-clicked Ep6's dark night).
+
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.

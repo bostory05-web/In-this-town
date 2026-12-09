@@ -149,6 +149,46 @@ def tighten(y, sr, longer_s=0.24, keep_s=0.14):
     return np.concatenate(out) if out else y
 
 
+def close_gaps(y, sr, text, words, norm, longer_s=0.12, keep_s=0.06, quiet_db=-26):
+    """a silence in the middle of a phrase (no comma, no full stop in the script between the two words) sounds like a
+    stumble: Ep8's "Every job ... nobody else wants" had 0.3 s there. The recogniser's word times find the joint, the
+    signal's own energy finds the silence inside it, and the silence is shortened to keep_s; the voice itself is never
+    stretched. returns (audio, [(word, gap before, gap after)])"""
+    import difflib
+    toks = re.findall(r"[\w'’-]+[^\s\w'’-]*", text)                       # script words with their punctuation
+    sw = [norm(re.sub(r"[^\w'’-]", '', t)) for t in toks]
+    hw = [norm(w.word) for w in words]
+    pair = {}
+    for a, b, n in difflib.SequenceMatcher(None, sw, hw, autojunk=False).get_matching_blocks():
+        for i in range(n): pair[a + i] = b + i
+    # 10 ms frames; a 50 ms median so the soft tail of a word or a tiny click doesn't split the silence (r2's gap sat
+    # at -23..-42 dB under the peak: room tone and the end of "job", not speech)
+    hop = int(0.01 * sr); fr = np.sqrt(np.convolve(y ** 2, np.ones(hop) / hop, 'same'))[::hop]
+    db = 20 * np.log10(fr / (fr.max() + 1e-12) + 1e-9)
+    db = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(db, 2, mode='edge'), 5), axis=1)
+    quiet = db < quiet_db
+    cuts, done = [], []
+    for i in range(len(toks) - 1):
+        if re.search(r"[^\w'’-]$", toks[i]): continue                       # punctuation: a pause belongs here
+        if i not in pair or i + 1 not in pair or pair[i + 1] != pair[i] + 1: continue
+        w0, w1 = words[pair[i]], words[pair[i + 1]]
+        if w1.start - w0.end < longer_s: continue
+        lo, hi = int((w0.end - 0.06) / 0.01), int((w1.start + 0.06) / 0.01)
+        best, run, s0 = (0, 0), 0, 0
+        for f in range(max(lo, 0), min(hi, len(quiet))):
+            if quiet[f]: run += 1; s0 = f - run + 1; best = max(best, (run, s0))
+            else: run = 0
+        n, f0_ = best
+        if n * 0.01 < longer_s: continue
+        a, b = f0_ * hop + int(keep_s / 2 * sr), (f0_ + n) * hop - int(keep_s / 2 * sr)
+        if b > a: cuts.append((a, b)); done.append((toks[i], round(w1.start - w0.end, 2), round(keep_s, 2)))
+    x = 0.008; xf = int(x * sr)
+    for a, b in sorted(cuts, reverse=True):                               # from the end, so earlier places stay put
+        r = np.linspace(1, 0, xf)
+        y = np.concatenate([y[:a], y[a:a + xf] * r + y[b:b + xf] * r[::-1], y[b + xf:]])
+    return y, done
+
+
 def say(cfg_path, out_dir, ids=None):
     import copy, torch, jiwer, librosa
     from chatterbox.tts import ChatterboxTTS
@@ -183,7 +223,10 @@ def say(cfg_path, out_dir, ids=None):
             if C.get('tighten'): y = tighten(y, SR, **C['tighten'])
             y = np.concatenate([np.zeros(int(0.03 * SR)), y, np.zeros(int(0.08 * SR))])
             p = os.path.join(out_dir, f"{L['id']}.cand{k}.wav"); sf.write(p, y, SR)
-            seg, _ = asr.transcribe(p, beam_size=5, language='en'); hyp = ' '.join(s.text for s in seg)
+            seg, _ = asr.transcribe(p, beam_size=5, language='en', word_timestamps=True); seg = list(seg)
+            hyp = ' '.join(s.text for s in seg)
+            y, gaps = close_gaps(y, SR, L['text'], [w for s in seg for w in (s.words or [])], norm)  # no stumbles mid-phrase
+            if gaps: sf.write(p, y, SR)
             e = embed(p); wer = float(jiwer.wer(norm(L['text']), norm(hyp) or 'x')); sim = float(e @ A); fz = f0(p, home_pitch(who))
             dev = float(abs(st(fz, lock_f0))) if lock_f0 and np.isfinite(fz) else 0.0
             short = len(y) / SR < D['short_line_s']
@@ -191,7 +234,8 @@ def say(cfg_path, out_dir, ids=None):
             pmin = float(min(o @ e for o in others)) if others and not short else 1.0
             good = bool(wer <= D['max_wer'] and sim >= thr and dev <= D['max_f0_dev_semitones'] and pmin >= D['pair_min_similarity'])
             score = sim if pmin == 1.0 else 0.5 * (sim + pmin)
-            tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'pair_min': round(pmin, 3), 'f0': round(fz, 1), 'dur': round(len(y) / SR, 2), 'good': good})
+            tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'pair_min': round(pmin, 3), 'f0': round(fz, 1), 'dur': round(len(y) / SR, 2), 'good': good,
+                          'gaps_closed': gaps})
             if good and (best is None or score > best[1]): best = (k, score)
             k += 1
         if best is None:  # nothing passed every test: keep the closest voice among those with the right words
