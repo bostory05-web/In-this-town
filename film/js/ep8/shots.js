@@ -334,8 +334,8 @@ cut(W_('r10', 'they', 0, -0.15), 'r10: they sailed away without him', (W, t, k, 
   c.position.copy(base).add(V(-1.6, 1.9, 3.4)); c.up.set(0, 1, 0); c.lookAt(aim); c.fov = 44; c.updateProjectionMatrix();
   finish(S, c, null); return OLD();
 });
-cut(S_('r11', -0.15), 'r11: I call a vote!', (W, t, k, c) => {
-  const S = deck(W, t), up = U(W_('r11', 'i', 0, -0.25), W_('r11', 'i', 0, 0.05), t);
+cut(S_('r11', -0.15), 'r11: right. that\'s it, then. I call a vote.', (W, t, k, c) => {
+  const S = deck(W, t), up = U(W_('r11', 'call', 0, -0.4), W_('r11', 'call', 0, -0.1), t);  // the hand goes up on "I call" (not on "it")
   at('bosun', (g) => ({ brows: 'angry', armL: { reach: [-HIPS.bosun[0], HIPS.bosun[1]] }, armR: up > 0 ? arm(lerp(0.4, 2.85, E(up)), lerp(-0.3, -0.25, up)) : arm(0.5, -1.5), smile: 0.1, look: -0.1 }));
   at('ruth', { ...rest, look: 0.5, smile: 0.4 }); at('captain', { ...rest, look: 0.6, brows: 'worried', sweat: 1 });
   cu(S, c, C.bosun, { d: lerp(2.3, 2.0, k), fov: 38, dy: -0.12, side: -0.3 });
