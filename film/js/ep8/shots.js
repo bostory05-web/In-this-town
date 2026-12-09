@@ -222,7 +222,7 @@ cut(W_('o1', 'and', 0, -0.1), 'open: the crew salutes their new captain', (W, t,
   const S = deck(W, t), d = W_('o1', 'and'), dropT = U(d + 0.2, d + 0.45, t), push = U(d + 1.2, d + 1.7, t);
   const drop = lerp(lerp(0.12, 1, dropT), 0.15, push);
   put('finn', 3.0, 0.55, { ...FHAT(drop), smile: lerp(0.2, 0.9, push), mouth: push > 0.5 ? 0.3 : 0, brows: drop > 0.6 ? 'worried' : 'neutral', blush: 0.4 * push,
-    armL: [-0.1, 0.05], armR: push > 0 && push < 1 ? { reach: [0.2, 1.25] } : arm(0.1, -0.05) });
+    armL: [-0.1, 0.05], armR: push > 0 && push < 1 ? { reach: [0.3, 1.25] } : arm(0.1, -0.05) });  // pushes the brim up from the side, not across the face
   for (const id of ['captain', 'bosun', 'ruth', 'sailor', 'sailor2', 'sailor3']) at(id, { ...rest, ...(id === 'captain' ? { hatOff: true, ...cross('captain'), brows: 'angry', smile: -0.4 } : salute(id)), look: -0.15, smile: id === 'captain' ? -0.4 : 0.3 });
   cam(S, c, [lerp(2.3, 2.35, k), DECK + 0.8, lerp(2.75, 2.6, k)], [3.2, DECK + 1.2, -0.5], 50);  // inside the rail, clear of the gun
   finish(S, c, V(3, 2, 0)); return GR();
@@ -561,9 +561,9 @@ cut(W_('d1', 'and', 0, -0.3), 'd1: Haldor slips on the cake', (W, t, k, c) => {
   const S = deck(W, t); P3.smears.visible = true;
   const s = U(B.slip, B.thud, t), x = lerp(1.3, 2.9, U(W_('d1', 'and', 0, -0.3), B.slip, t)) + 0.35 * E(s);
   const o = s <= 0 ? walk((t - W_('d1', 'and')) * 6.5, { dir: 1, smile: 0.3, look: 0 })
-    : { spin: lerp(0, -1.45, E(s)), lift: 0.35 * Math.sin(PI * Math.min(1, s * 1.15)) - 0.12 * E(s), legL: [lerp(0, 1.1, s), 0], legR: [lerp(0, 0.6, s), -0.3], armL: arm(-2.4, 0.3), armR: arm(2.4, -0.3), brows: 'shock', mouth: 0.7, round: 1, wide: 1 };
-  put('bosun', x, 1.0, o);
-  cam(S, c, [lerp(1.9, 2.1, k), DECK + 0.95, 2.7], [2.5, DECK + 0.85, 0.8], 52);  // inside the rail; room for the fall
+    : { spin: lerp(0, 1.45, E(s)), lift: 0.35 * Math.sin(PI * Math.min(1, s * 1.15)) - 0.12 * E(s), legL: [lerp(0, 1.1, s), 0], legR: [lerp(0, 0.6, s), -0.3], armL: arm(-2.4, 0.3), armR: arm(2.4, -0.3), brows: 'shock', mouth: 0.7, round: 1, wide: 1 };
+  put('bosun', x, 1.0, o);  // feet fly forward, he lands on his back
+  cam(S, c, [lerp(1.9, 2.1, k), DECK + 0.95, 2.7], [2.6, DECK + 0.85, 0.8], 52);  // inside the rail; he falls back into frame
   finish(S, c, V(2.3, 2, 1)); return GR();
 });
 cut(S_('d2', -2.4), 'd2: hot and sticky', (W, t, k, c) => {
