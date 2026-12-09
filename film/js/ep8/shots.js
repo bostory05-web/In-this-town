@@ -669,7 +669,7 @@ cut(S_('l2', -0.12), 'l2: the island is up here', (W, t, k, c) => {
   cu(S, c, C.finn, { d: 1.45, fov: 36, dy: up ? 0.05 : -0.2, up: up ? -0.05 : -0.1 });
   finish(S, c, V(QX - 2, 4, 0.5)); return GR();
 });
-cut(S_('l3', -0.1), 'l3: you sailed up for a whole day', (W, t, k, c) => {
+cut(S_('l3', -0.1), 'l3: you sailed up, and up, for a whole day', (W, t, k, c) => {
   const a = k < 0.5 ? mixA(A.day, A.golden, k * 2) : mixA(A.golden, A.sunset, (k - 0.5) * 2);
   const S = deck(W, t, a, { tint: [1, lerp(1, 0.8, k), lerp(1, 0.68, k)] });
   put('finn', HELM[0] + 0.1, HELM[1] + 0.12, { ...FHAT(0.15), armL: { reach: [-0.3, 0.85] }, armR: arm(0.1, -0.05), smile: lerp(0.7, -0.1, k), brows: k > 0.6 ? 'worried' : 'neutral', look: 0.3 }, QDECK);
