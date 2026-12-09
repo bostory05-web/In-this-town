@@ -157,7 +157,7 @@ def say(cfg_path, out_dir, ids=None):
     only = set(filter(None, os.environ.get('WHO', '').split(',')))  # WHO=narrator,kid: just these actors (run two jobs side by side)
     m = ChatterboxTTS.from_pretrained(device='cpu'); SR = m.sr
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
-    NUM = {'1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
+    NUM = {'1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '12': 'twelve'}
     norm = lambda s: ' '.join(NUM.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', re.sub(r"['’]", '', s.lower()).replace('-', ' ')).split())  # "Lantern's" = "Lanterns"
     conds = {}
     for L in lines_of(cfg_path, ids):
