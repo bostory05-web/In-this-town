@@ -758,7 +758,7 @@ cut(S_('c1', -0.2), 'c1: Crane — horses on the sea? everybody up', (W, t, k, c
 cut(S_('c2', -0.1), 'c2: soldiers on horses have crossed frozen seas before', (W, t, k, c) => {
   const S = DAWN(W, t, { squeeze: 0.6, chan: [15.5, CH(t), 1.0] });
   riders(t, 10, [-14, -70], [0.2, 1], { speed: 3.0, gait: 'trot', spread: [6, 5], t0: S_('c2') });
-  camW(c, [-6, 0.7, -38], [-14, 1.5, -70], 34); glowSun(S, c, 0.6);
+  camW(c, [-2, 0.7, -38], [-18, 1.5, -70], 34); glowSun(S, c, 0.3);
   finish(S, c, V(-10, 1, -60), 20); return DAWNG();
 });
 const C3 = () => W_('c3', 'sixteen', 0, -0.2);
