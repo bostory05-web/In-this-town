@@ -15,6 +15,8 @@ EP = os.environ.get('EP', '1'); SUB = [] if EP == '1' else [f'ep{EP}']
 BUILD = os.path.join(ROOT, 'build', *SUB)
 SR = 48000
 CFG = json.load(open(os.path.join(ROOT, 'script', *SUB, 'narration.json')))
+if 'duration' not in CFG:  # Ep8 on: the timing script writes the placed lines to build/epN/timeline.json instead
+    CFG = json.load(open(os.path.join(BUILD, 'timeline.json')))
 DUR = CFG['duration']
 N = int(DUR * SR)
 rng = np.random.default_rng(1718)
