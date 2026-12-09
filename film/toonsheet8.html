@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep8 pose sheet</title>
+<style>html,body{margin:0;background:#8fd0f4}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script></head>
+<body><canvas id="out" width="2600" height="2560"></canvas><script type="module">
+// every new Ep8 pose and prop on one sheet (QA before the shots): node page.mjs toonsheet8.html out.png
+import { toon } from './js/toon.js';
+import { cake, biscuit, splash, hatBowl, plate } from './js/toonprops.js';
+await document.fonts.load('700 40px Pirata').catch(() => {});
+for (const [n, u] of [['Pirata', 'fonts/pirata.woff2'], ['Caveat', 'fonts/caveat700.woff2']]) { const f = new FontFace(n, `url(${u})`); await f.load(); document.fonts.add(f); }
+const out = document.getElementById('out'), g = out.getContext('2d');
+g.fillStyle = '#8fd0f4'; g.fillRect(0, 0, 2600, 2560);
+for (const y of [600, 1250, 1900, 2500]) { g.fillStyle = '#c99a62'; g.fillRect(0, y, 2600, 60); }
+const P = [
+  ['captain', { hatOff: true, brows: 'angry', look: 0.2 }],
+  ['finn', { hat: 'tricorne', hatScale: 1.3, hatDrop: 0.15, smile: 0.9, mouth: 0.3, blush: 0.4 }],
+  ['finn', { hat: 'tricorne', hatScale: 1.3, hatDrop: 1, mouth: 0.4, brows: 'worried' }],
+  ['captain', { view: 'side', dir: -1, mouth: 0.5, armL: Object.assign([2.2, 0.35], { hold: 'notice' }), armR: Object.assign([2.6, -0.4], { hold: 'hammer' }) }],
+  ['bosun', { spin: 1.25, lift: 0.25, legL: [0.9, -0.2], legR: [-0.3, -0.4], armL: [-2.4, 0.3], armR: [2.6, -0.3], brows: 'shock', mouth: 0.8, round: 1, wide: 1 }],
+  ['finn', { waterY: 0.66, smile: 0.9, mouth: 0.3, armL: [-1.6, 0.4], armR: [1.4, -0.6], t: 0.4 }],
+  ['ruth', { both: 'cake', cakeW: 0.4, smile: 0.7, armL: { reach: [-0.24, 0.58] }, armR: { reach: [0.24, 0.58] }, t: 0.3 }],
+  ['finn', { both: 'map', mapRot: Math.PI, armL: { reach: [-0.22, 0.66] }, armR: { reach: [0.22, 0.66] }, look: 0, brows: 'neutral', smile: 0.5 }],
+  ['finn', { both: 'map', mapRot: 0, armL: { reach: [-0.22, 0.66] }, armR: { reach: [0.22, 0.66] }, happyEyes: 1, smile: 0.9, mouth: 0.4 }],
+  ['captain', { hatOff: true, both: 'hat', votes: 7, armL: { reach: [-0.34, 0.72] }, armR: { reach: [0.34, 0.72] }, brows: 'angry' }],
+  ['bosun', { armR: Object.assign([2.4, 0.3], { hold: 'biscuit' }), bugs: 4, t: 0.6, look: 0.3, smile: -0.3, ...{ armL: { reach: [-0.33, 0.62] } } }],
+  ['sailor', { armR: [3.0, 0.1], smile: 0.6 }],
+  ['sailor2', { armL: [-3.0, -0.1], smile: 0.4, happyEyes: 1, mouth: 0.4 }],
+  ['sailor3', { armR: Object.assign([2.0, 0.4], { hold: 'scrap' }), smile: 0.5, look: 0.3 }],
+  ['vane', { brows: 'angry', smile: -0.6, armL: { reach: [-0.3, 0.62] }, armR: { reach: [0.3, 0.62] } }],
+  ['finn', { armL: Object.assign([1.25, 1.2], { hold: 'paper' }), armR: Object.assign([0.6, 1.35], { hold: 'quill' }), look: -0.2, nod: -0.6, brows: 'worried' }],
+  ['captain', { view: 'side', dir: 1, hatOff: true, bob: -0.18, legL: [1.45, -1.45], legR: [1.55, -1.5], lean: -0.05, armR: Object.assign([1.6, 0.3], { hold: 'rod' }), rodA: 2.2, rodLen: 0.75, armL: [1.2, 0.6], smile: 0.2 }, { box: [2.8, 2.1] }],
+  ['captain', { hatOff: true, both: 'plate', armL: { reach: [-0.22, 0.78] }, armR: { reach: [0.22, 0.78] }, smile: 0.6 }],
+  ['bosun', { armL: [-0.55, 0.4], armR: Object.assign([0.6, -0.4], { hold: 'brush' }), smile: 0.8, happyEyes: 1, mouth: 0.5 }],
+  ['finn', { smile: 0.4, armR: { reach: [0.16, 1.24] }, look: 0.1 }],
+  ['captain', { view: 'side', dir: 1, mouth: 0.4, armR: Object.assign([2.3, -0.5], { hold: 'hammer' }) }],
+  ['vane', { view: 'side', dir: -1, hatOff: true, brows: 'angry' }],
+];
+const fix = (o) => { for (const s of ['armL', 'armR']) { const a = o[s]; if (a && !Array.isArray(a) && !a.reach && a[0] === undefined) { a[0] = s === 'armL' ? -0.08 : 0.08; a[1] = 0; } } return o; };
+let px = 10, row = 0; const base = [600, 1250, 1900, 2500];
+for (const [id, o, opt] of P) {
+  const c = toon(id, 300, opt); c.pose(fix(o));
+  const w = c.canvas.width, h = c.canvas.height; if (px + w > 2600) { px = 10; row++; }
+  g.drawImage(c.canvas, px, base[row] - h); px += w - 150;
+}
+// standalone props
+const cv = document.createElement('canvas'); cv.width = 900; cv.height = 300; const x = cv.getContext('2d');
+x.setTransform(300, 0, 0, -300, 0, 300); x.lineJoin = x.lineCap = 'round';
+cake(x, 0.4, 0.02, 0.5, 0.2); biscuit(x, 1.0, 0.3, 0.2, 5, 0.5); splash(x, 1.6, 0.05, 0.35); hatBowl(x, 2.3, 0.05, 0.3, 7); plate(x, 2.75, 0.05);
+g.drawImage(cv, 1650, 1600);
+window.DONE = true;
+</script></body></html>

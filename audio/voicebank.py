@@ -153,14 +153,17 @@ def say(cfg_path, out_dir, ids=None):
     import copy, torch, jiwer, librosa
     from chatterbox.tts import ChatterboxTTS
     from faster_whisper import WhisperModel
-    torch.set_num_threads(4); os.makedirs(out_dir, exist_ok=True)
+    torch.set_num_threads(int(os.environ.get('THREADS', 4))); os.makedirs(out_dir, exist_ok=True)
+    only = set(filter(None, os.environ.get('WHO', '').split(',')))  # WHO=narrator,kid: just these actors (run two jobs side by side)
     m = ChatterboxTTS.from_pretrained(device='cpu'); SR = m.sr
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
-    NUM = {'1716': 'seventeen sixteen', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
+    NUM = {'1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '3': 'three'}
     norm = lambda s: ' '.join(NUM.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', re.sub(r"['’]", '', s.lower()).replace('-', ' ')).split())  # "Lantern's" = "Lanterns"
     conds = {}
     for L in lines_of(cfg_path, ids):
         dst = os.path.join(out_dir, L['id'] + '.wav')
+        if L.get('same'): continue  # a callback: the timeline reuses that line's take
+        if only and actor(L['who']) not in only: continue
         if os.path.exists(dst) and not ids: continue
         who = actor(L['who']); C = CAST['actors'][who]
         if any(k in L for k in ('exaggeration', 'cfg_weight', 'temperature')): sys.exit(f"{L['id']}: per-line voice settings are not allowed")

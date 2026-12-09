@@ -6,6 +6,7 @@
 //   c.pose({ view: 'side', dir: 1, lean: 0.8, armR: { reach: [0.4, 0.1] }, mouth: 0.5, brows: 'worried' });
 //   c.face(camera)   // once the camera is placed: turn the card to it
 import * as THREE from 'three';
+import { tricorne, hatBowl, scrap, notice, hammer, quill, brush, biscuit, cake, map, rod, fish, plate, ripple } from './toonprops.js';
 
 const INK = '#1b1714', LIMB = '#221c18', SKIN = '#f7f2e9', SKIN_SH = '#d8d0c3';
 const TAU = Math.PI * 2;
@@ -35,6 +36,19 @@ export const LOOKS = {
     hip: 0.58, thigh: 0.3, shin: 0.28, neck: 1.08, shoulder: 0.16, hipW: 0.085, upper: 0.27, fore: 0.25, headR: 0.27, hand: 0.045,
     body: 'plain', shirt: '#3f9a4a', hat: 'beanie', hatColor: '#2b4f9a', box: [1.9, 1.85], line: 0.033,
   },
+  sailor2: { // a deckhand: orange shirt, red beanie, stubble (never speaks)
+    hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.165, hipW: 0.085, upper: 0.28, fore: 0.26, headR: 0.27, hand: 0.045,
+    body: 'plain', shirt: '#ea8a2e', hat: 'beanie', hatColor: '#b8322c', stubble: true, box: [1.9, 1.9], line: 0.033,
+  },
+  sailor3: { // a deckhand: sky-blue shirt, green spotted bandana, a brown beard (never speaks)
+    hip: 0.57, thigh: 0.295, shin: 0.275, neck: 1.06, shoulder: 0.16, hipW: 0.085, upper: 0.27, fore: 0.25, headR: 0.28, hand: 0.045,
+    body: 'plain', shirt: '#7cbbe0', hat: 'bandana', hatColor: '#3f8f3a', beard: '#6b4a2a', box: [1.9, 1.85], line: 0.033,
+  },
+  vane: { // Charles Vane, the real captain voted out in 1718 (a cutaway): red coat, grey hair, black tricorne
+    hip: 0.62, thigh: 0.32, shin: 0.3, neck: 1.15, shoulder: 0.17, hipW: 0.09, upper: 0.29, fore: 0.27, headR: 0.28, hand: 0.046,
+    body: 'coat', coat: '#9a2a26', vest: '#e9dcb8', shirt: '#f1e8d4', trim: '#d9b25a', coatLen: 0.3, hat: 'tricorne', hatColor: '#2a1c14',
+    sideHair: '#cfc8bc', box: [2.0, 2.1], line: 0.034,
+  },
 };
 
 const dv = (a) => [Math.sin(a), -Math.cos(a)];             // 0 = straight down, + turns toward +x
@@ -48,8 +62,8 @@ function reach(s, t, l1, l2, bend = 1) {
   const a2 = Math.atan2(t[0] - j[0], -(t[1] - j[1])); return [j, add(j, a2, l2), a1, a2];
 }
 
-export function toon(id, res = 760) {
-  const L = LOOKS[id], [BW, BH] = L.box, PAD = 0.04;
+export function toon(id, res = 760, opts = {}) {
+  const L = LOOKS[id], [BW, BH] = opts.box || L.box, PAD = 0.04;
   let cv, x, tex;
   const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, fog: false });
   const make = (r) => { // the drawing canvas at r pixels a metre (close-ups need more)
@@ -74,7 +88,10 @@ export function toon(id, res = 760) {
     card.rotation.set(0, Math.atan2(c.x, c.z), 0);
   };
 
-  me.pose = (o = {}) => { me.P = o; draw(x, cv, res, L, o, PAD); tex.needsUpdate = true;
+  me.tint = (r = 1, g = 1, b = 1) => { mat.color.setRGB(1.12 * r, 1.12 * g, 1.12 * b); return me; };
+  // a point of the drawing (metres, as the pose sees it, e.g. me.S.arms.R.h) in world space; call after face()
+  me.pt = (p) => { card.updateMatrixWorld(true); const q = me.TF ? me.TF(p) : p; return card.localToWorld(new THREE.Vector3((me.P.dir || 1) * q[0], q[1], 0)); };
+  me.pose = (o = {}) => { me.P = o; const r = draw(x, cv, res, L, o, PAD); me.S = r.S; me.TF = r.TF; tex.needsUpdate = true;
     const k = o.view === 'side' && o.kneel ? [0.62, 0.3] : [0.5 * (L.box[0] > 2 ? 1.2 : 1) * (L.body === 'belly' ? 1.15 : 0.85), 0.32 * (L.body === 'belly' ? 1.4 : 1)];
     shadow.scale.set(k[0], k[1], 1); shadow.position.x = (o.view === 'side' && o.kneel ? -0.05 * (o.dir || 1) : 0); };
   return me;
@@ -111,6 +128,11 @@ function draw(x, cv, res, L, o, PAD) {
   x.setTransform(res * dir, 0, 0, -res, cv.width / 2, cv.height - PAD * res);
   x.lineJoin = x.lineCap = 'round';
   const S = skeleton(L, o), R = L.headR, lw = 0.011;
+  // the whole figure can tip over (spin, about the hip) and leave the ground (lift): a slip, a jump, a dive
+  const spin = o.spin || 0, lift = o.lift || 0, piv = [0, L.hip];
+  const TF = (p) => { const q = rot(p, piv, spin); return [q[0], q[1] + lift]; };
+  if (spin || lift) { x.translate(0, lift); x.translate(...piv); x.rotate(spin); x.translate(-piv[0], -piv[1]); }
+  if (o.waterY != null) { x.save(); x.beginPath(); x.rect(-5, o.waterY, 10, 10); x.clip(); } // swimming: nothing below the water
   const stroke = (w = lw, c = INK) => { x.lineWidth = w; x.strokeStyle = c; x.stroke(); };
   const line = (pts, w, c) => { x.beginPath(); x.moveTo(...pts[0]); for (const p of pts.slice(1)) x.lineTo(...p); stroke(w, c); };
   const circ = (p, r, fill, w = lw) => { x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.fillStyle = fill; x.fill(); if (w) stroke(w); };
@@ -124,7 +146,13 @@ function draw(x, cv, res, L, o, PAD) {
   const arm = (s) => { const a = S.arms[s]; prop(s, 'back'); line([a.s, a.e, a.h], L.line * 0.95, LIMB); hand(s); prop(s, 'front'); };
   const prop = (s, layer) => { const a = S.arms[s], p = a.spec.hold; if (!p) return;
     if (p === 'bucket' && layer === 'back') bucket(x, a.h, t + (s === 'L' ? 0 : 1.3));
-    if (p === 'brick' && layer === 'back') brick(x, a.h); };
+    if (p === 'brick' && layer === 'back') brick(x, a.h);
+    if (layer === 'back') { if (p === 'hammer') hammer(x, a.h, a.a); if (p === 'rod') rod(x, a.h, o.rodA ?? 2.2, o.rodLen ?? 1.35, o.rodLine);
+      if (p === 'fish') fish(x, a.h[0] + 0.01, a.h[1] - 0.16, 1, Math.PI / 2, Math.sin(t * 14), '#f0a040'); return; }
+    if (p === 'quill') quill(x, a.h, a.a); if (p === 'brush') brush(x, a.h); if (p === 'biscuit') biscuit(x, a.h[0], a.h[1] + 0.05, 0.12, o.bugs || 0, t);
+    if (p === 'scrap') scrap(x, a.h[0], a.h[1] + 0.035); if (p === 'notice') notice(x, a.h[0] + (s === 'L' ? 0.12 : -0.12), a.h[1] + 0.12, 0.36, 0.46, 0.05);
+    if (p === 'paper') notice(x, a.h[0] + (s === 'L' ? 0.07 : -0.07), a.h[1] + 0.08, 0.2, 0.15, 0);
+    if (p === 'hat') { x.save(); x.translate(a.h[0], a.h[1] - 0.12); tricorne(x, 0.28); x.restore(); } };
 
   // back limbs, body, front limbs (side view: far leg and arm are behind the body)
   if (side) { x.globalAlpha = 1; leg('L', false); arm('L'); leg('R'); }
@@ -132,7 +160,17 @@ function draw(x, cv, res, L, o, PAD) {
   body(x, L, o, S);
   headDraw(x, L, o, S, R, side, t);
   if (side) arm('R'); else { arm('L'); arm('R'); }
+  if (o.both) { // something carried in both hands, the fingers over its edges
+    const hL = S.arms.L.h, hR = S.arms.R.h, mx = (hL[0] + hR[0]) / 2, my = (hL[1] + hR[1]) / 2, w = Math.abs(hR[0] - hL[0]);
+    if (o.both === 'map') map(x, mx, my, Math.max(0.3, w + 0.06), o.mapRot || 0, dir);
+    if (o.both === 'cake') cake(x, mx, my - 0.04, o.cakeW || Math.max(0.42, w - 0.02), t, o.eaten || 0);
+    if (o.both === 'hat') hatBowl(x, mx, my - 0.15, 0.29, o.votes ?? 6, t);
+    if (o.both === 'plate') plate(x, mx, my + 0.01, 3, t);
+    hand('L'); hand('R');
+  }
   if (o.foam) foam(x, o.foam, t);
+  if (o.waterY != null) { x.restore(); ripple(x, S.hip[0], o.waterY, L.body === 'belly' ? 0.45 : 0.3, t); }
+  return { S, TF };
 }
 
 function body(x, L, o, S) {
@@ -222,6 +260,7 @@ function face(x, L, o, R, lx, ly, side, t) {
       x.beginPath(); x.moveTo(ex, ey); x.lineTo(-R * 0.97, ey + R * 0.12); x.moveTo(ex, ey); x.quadraticCurveTo(ex + R * 0.5, ey + R * 0.5, R * 0.62, R * 0.78); x.lineWidth = R * 0.05; x.strokeStyle = INK; x.stroke();
       x.beginPath(); x.ellipse(ex, ey - R * 0.02, R * 0.17, R * 0.15, 0, 0, TAU); x.fillStyle = '#16120f'; x.fill(); return; }
     const ew = R * 0.085, eh = R * 0.12 * (o.wide ? 1.3 : 1);
+    if (o.happyEyes) { x.beginPath(); x.moveTo(ex - ew * 1.35, ey - eh * 0.35); x.quadraticCurveTo(ex, ey + eh * 1.25, ex + ew * 1.35, ey - eh * 0.35); x.lineWidth = R * 0.05; x.strokeStyle = INK; x.stroke(); return; }
     if (lid > 0.92) { x.beginPath(); x.moveTo(ex - ew * 1.3, ey); x.quadraticCurveTo(ex, ey - eh * 0.8, ex + ew * 1.3, ey); x.lineWidth = R * 0.045; x.strokeStyle = INK; x.stroke(); return; }
     x.save(); if (lid > 0) { x.beginPath(); x.rect(ex - R * 0.3, ey - R * 0.5, R * 0.6, R * 0.5 + eh * (1 - 2 * lid)); x.clip(); }
     x.beginPath(); x.ellipse(ex + (o.eyeX || 0) * R * 0.05, ey + (o.eyeY || 0) * R * 0.04, ew, eh, 0, 0, TAU); x.fillStyle = INK; x.fill();
@@ -243,6 +282,10 @@ function face(x, L, o, R, lx, ly, side, t) {
     const n = 7; for (let i = 1; i <= n; i++) { const a0 = -0.05 - (Math.PI - 0.1) * (i - 1) / n, am = -0.05 - (Math.PI - 0.1) * (i - 0.5) / n, ae = -0.05 - (Math.PI - 0.1) * i / n;
       b.quadraticCurveTo(Math.cos(am) * R * 1.18 + lx * 0.3, Math.sin(am) * R * 1.32, Math.cos(ae) * R * 0.99 + lx * 0.3, Math.sin(ae) * R * 1.12); }
     b.closePath(); x.fillStyle = L.beard; x.fill(b); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(b); }
+  if (L.beard && side) { // side view: the beard along the jaw from the ear to under the nose, round the chin
+    const b = new Path2D(); b.moveTo(-R * 0.18, R * 0.08); b.quadraticCurveTo(R * 0.15, -R * 0.12, R * 0.42, -R * 0.26 + ly); b.lineTo(R * 0.97, -R * 0.3 + ly);
+    b.quadraticCurveTo(R * 1.08, -R * 0.75, R * 0.82, -R * 1.0); b.quadraticCurveTo(R * 0.62, -R * 1.22, R * 0.3, -R * 1.16); b.quadraticCurveTo(R * 0.0, -R * 1.2, -R * 0.28, -R * 0.85);
+    b.quadraticCurveTo(-R * 0.48, -R * 0.4, -R * 0.18, R * 0.08); b.closePath(); x.fillStyle = L.beard; x.fill(b); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(b); }
   if (m < 0.06) {
     const w = R * (o.mouthW || 0.17); x.beginPath(); x.moveTo(mx - w, my + sm * R * 0.04); x.quadraticCurveTo(mx, my - sm * R * 0.14, mx + w, my + sm * R * 0.04); x.lineWidth = R * 0.05; x.strokeStyle = INK; x.stroke();
   } else {
@@ -263,6 +306,7 @@ function face(x, L, o, R, lx, ly, side, t) {
 
 function hair(x, L, o, R, lx, side) {
   x.lineWidth = 0.011; x.strokeStyle = INK;
+  const hatOn = o.hatOff ? null : (o.hat || L.hat);
   if (L.hair) { // a full ginger mop: covers the whole top and back of the head, a ragged fringe over the brow
     const p = new Path2D(), fy = R * 0.38, f = side ? 0.45 : 0;
     if (side) { p.moveTo(R * 0.78, R * 0.5); curls(p, R, 0.5, Math.PI * 1.2 - 0.1, 10); p.lineTo(-R * 0.75, -R * 0.35);
@@ -277,7 +321,7 @@ function hair(x, L, o, R, lx, side) {
     for (const [cx, cy] of side ? [[-0.35, 0.55], [0.05, 0.8], [-0.7, 0.2]] : [[-0.5, 0.62], [0.0, 0.85], [0.5, 0.62]]) { x.beginPath(); x.arc(cx * R, cy * R, R * 0.12, 0.3, Math.PI * 1.5); x.stroke(); }
     x.restore(); x.lineWidth = 0.011; x.strokeStyle = INK;
   }
-  if (L.hat === 'bandana') {
+  if (hatOn === 'bandana') {
     const p = new Path2D(); p.arc(0, 0, R * 1.04, Math.PI * 0.94, Math.PI * 0.06, true); p.quadraticCurveTo(0, R * 0.22, -R * 1.03, R * 0.18); p.closePath();
     x.fillStyle = L.hatColor; x.fill(p); x.save(); x.clip(p); x.fillStyle = '#fff4e8';
     for (const [dx, dy] of [[-0.6, 0.45], [-0.2, 0.75], [0.25, 0.5], [0.6, 0.72], [0.05, 0.95], [-0.5, 0.9], [0.75, 0.36]]) { x.beginPath(); x.arc(dx * R, dy * R, R * 0.07, 0, TAU); x.fill(); }
@@ -292,20 +336,28 @@ function hair(x, L, o, R, lx, side) {
     p.quadraticCurveTo(R * 0.75, R * 0.55, lx * 0.4 + R * 0.12, R * 0.56); p.quadraticCurveTo(lx * 0.4, R * 0.5, lx * 0.4 - R * 0.12, R * 0.58); p.quadraticCurveTo(-R * 0.75, R * 0.55, -R * 1.0, R * 0.05); p.closePath();
     x.fillStyle = L.puff; x.fill(p); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
     x.save(); x.clip(p); x.strokeStyle = L.puffDark; x.lineWidth = R * 0.04; for (const [a, b] of [[-0.55, 0.78], [0.1, 0.92], [0.6, 0.72]]) { x.beginPath(); x.arc(a * R, b * R, R * 0.12, 0.4, Math.PI * 1.6); x.stroke(); } x.restore(); }
+  if (L.sideHair && hatOn !== 'tricorne' && !side) { // bare head: his own hair over the whole top of the head
+    const p = new Path2D(), a0 = Math.PI - 0.3, a1 = 0.3; p.moveTo(Math.cos(a0) * R * 1.0, Math.sin(a0) * R * 1.0); curls(p, R, a0, a1, 9, 1.03, 1.11);
+    p.quadraticCurveTo(R * 0.8, R * 0.62, lx * 0.4 + R * 0.14, R * 0.64); p.quadraticCurveTo(lx * 0.4, R * 0.55, lx * 0.4 - R * 0.14, R * 0.64); p.quadraticCurveTo(-R * 0.8, R * 0.62, Math.cos(a0) * R * 1.0, Math.sin(a0) * R * 1.0); p.closePath();
+    x.fillStyle = L.sideHair; x.fill(p); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p); }
+  if (L.sideHair && side) { // side view: hair over the top and back of the head down to the nape (the hat, if any, sits over it)
+    const p = new Path2D(), a0 = 1.05, a1 = Math.PI + 0.8, P0 = [Math.cos(a0) * R, Math.sin(a0) * R]; p.moveTo(...P0); curls(p, R, a0, a1, 9, 1.03, 1.11);
+    p.quadraticCurveTo(-R * 0.5, -R * 0.3, -R * 0.32, R * 0.08); p.quadraticCurveTo(-R * 0.05, R * 0.42, ...P0); p.closePath();
+    x.fillStyle = L.sideHair; x.fill(p); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p); }
   if (L.sideHair && !side) { x.fillStyle = L.sideHair; for (const sg of [-1, 1]) { x.beginPath(); x.ellipse(sg * R * 0.9, R * 0.22, R * 0.17, R * 0.32, sg * 0.25, 0, TAU); x.fill(); x.stroke(); } }
-  if (L.hat === 'tricorne') {
-    const p = new Path2D(); p.moveTo(-R * 1.35, R * 0.45); p.quadraticCurveTo(-R * 0.9, R * 0.75, -R * 0.6, R * 0.95); p.quadraticCurveTo(0, R * 1.55, R * 0.6, R * 0.95); p.quadraticCurveTo(R * 0.9, R * 0.75, R * 1.35, R * 0.45); p.quadraticCurveTo(0, R * 0.62, -R * 1.35, R * 0.45);
-    x.fillStyle = L.hatColor; x.fill(p); x.stroke(p); x.beginPath(); x.moveTo(-R * 1.2, R * 0.52); x.quadraticCurveTo(0, R * 0.7, R * 1.2, R * 0.52); x.strokeStyle = '#f2c230'; x.lineWidth = R * 0.05; x.stroke();
+  if (hatOn === 'tricorne') { // (hatScale: someone else's, too big; hatDrop 0..1 slides it down over the eyes)
+    const sc = o.hatScale || 1, dr = o.hatDrop || 0; x.save(); x.translate(o.hatX || 0, R * 0.45 * (1 - sc) - dr * R * 0.68); x.rotate(o.hatTilt || 0); x.scale(sc, sc);
+    tricorne(x, R, o.hatColor || L.hatColor || '#1c1816'); x.restore(); x.lineWidth = 0.011; x.strokeStyle = INK;
   }
-  if (L.hat === 'beanie') {
+  if (hatOn === 'beanie') {
     const p = new Path2D(); p.arc(0, 0, R * 1.04, Math.PI * 0.95, Math.PI * 0.05, true); p.lineTo(R * 1.04, R * 0.28); p.lineTo(-R * 1.04, R * 0.28); p.closePath();
     x.fillStyle = L.hatColor; x.fill(p); x.stroke(p); x.beginPath(); x.rect(-R * 1.06, R * 0.18, R * 2.12, R * 0.2); x.fillStyle = '#e8e2d8'; x.fill(); x.stroke();
   }
 }
 
-function curls(p, R, a0, a1, n) { // a bumpy (curly) edge along the head from angle a0 to a1
+function curls(p, R, a0, a1, n, r0 = 1.07, r1 = 1.24) { // a bumpy (curly) edge along the head from angle a0 to a1
   for (let i = 1; i <= n; i++) { const am = a0 + (a1 - a0) * (i - 0.5) / n, ae = a0 + (a1 - a0) * i / n;
-    p.quadraticCurveTo(Math.cos(am) * R * 1.24, Math.sin(am) * R * 1.24, Math.cos(ae) * R * 1.07, Math.sin(ae) * R * 1.07); }
+    p.quadraticCurveTo(Math.cos(am) * R * r1, Math.sin(am) * R * r1, Math.cos(ae) * R * r0, Math.sin(ae) * R * r0); }
 }
 function drop(x, [px, py], s) {
   x.beginPath(); x.moveTo(px, py + s * 1.6); x.quadraticCurveTo(px + s * 1.05, py + s * 0.1, px, py - s * 0.9); x.quadraticCurveTo(px - s * 1.05, py + s * 0.1, px, py + s * 1.6);
