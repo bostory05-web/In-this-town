@@ -1,0 +1,71 @@
+[
+ {
+  "from": 100.5,
+  "to": 104.75,
+  "shift": 0.015,
+  "rise": 0,
+  "name": "a16: Haldor \u2014 can we walk on it?",
+  "zoom": 0.42
+ },
+ {
+  "from": 104.75,
+  "to": 107.70833333333333,
+  "shift": -0.04,
+  "rise": 0,
+  "name": "a17: Crane \u2014 Finn, you are the lightest",
+  "zoom": 0.4
+ },
+ {
+  "from": 107.70833333333333,
+  "to": 110.5,
+  "shift": 0.0,
+  "rise": 0,
+  "name": "a18: so you go first. Lucky you. (the whole crew points)",
+  "zoom": 0.36
+ },
+ {
+  "from": 110.5,
+  "to": 121.0,
+  "shift": 0.0,
+  "rise": 0,
+  "name": "a19: the ten centimetre rule (down the ladder)"
+ },
+ {
+  "from": 121.0,
+  "to": 127.33333333333333,
+  "shift": -0.05,
+  "rise": 0,
+  "name": "a20: tap the ice with a stick, listen, one small step"
+ },
+ {
+  "from": 127.33333333333333,
+  "to": 132.95833333333334,
+  "shift": 0.0,
+  "rise": 0,
+  "name": "a21: Finn \u2014 it is holding! I am standing on the sea!"
+ },
+ {
+  "from": 132.95833333333334,
+  "to": 138.33333333333334,
+  "shift": 0.0,
+  "rise": 0,
+  "name": "a22: the whole crew climbs down",
+  "zoom": 0.45
+ },
+ {
+  "from": 138.33333333333334,
+  "to": 140.58333333333334,
+  "shift": 0.13,
+  "rise": 0,
+  "name": "a22: the worst ice skaters in the world",
+  "zoom": 0.4
+ },
+ {
+  "from": 140.58333333333334,
+  "to": 146.16666666666666,
+  "shift": -0.13,
+  "rise": 0,
+  "name": "a23: Haldor slides by on his belly \u2014 grab me!",
+  "zoom": 0.44
+ }
+]

@@ -94,3 +94,29 @@ it: THEN THE HORSES CAME.
 ## Files
 - `Lost_Legends_Episode_009.mp4` — master, 1920×1080, 24 fps, 8:24
 - `Lost_Legends_Episode_009_send.mp4` — the same video under 400 MB, for sending
+
+## Shorts
+One continuous 45-second part of the episode (no montage): Haldor asks if they can walk on it, Finn goes first, the
+ten-centimetre rule, the stick test, "It's holding!", the crew climbs down and becomes the worst ice skaters in the
+world, and Haldor slides past on his belly. Post it a day or two after the main video. In the YouTube app, pick the
+cover image as the Short's thumbnail, and in YouTube Studio set the Short's **Related video** to the full episode, so
+viewers get a tap-through link to it.
+
+### Short 1: `Lost_Legends_Episode_009_short1_walking_on_the_sea.mp4`
+1080×1920, 24 fps, 45.7 s, word-by-word captions, hook text THE SEA FROZE / OVERNIGHT for the first 4 seconds.
+Cover: `Lost_Legends_Episode_009_short1_cover.jpg` (WALKING / ON THE SEA)
+Title:
+```
+Would You Walk on a Frozen Sea? 🧊 #shorts
+```
+Description:
+```
+The sea froze overnight. Finn is the lightest, so he goes first… How thick does the ice have to be to hold you? 🧊
+Full story 👉 [paste the link to the full video]
+Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
+#shorts #whatif #frozensea #pirates #animation #cartoon #lostlegends
+```
+Pinned comment:
+```
+Finn went first. Who on the crew would you send out on the ice? 🧊👇
+```

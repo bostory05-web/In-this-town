@@ -54,7 +54,9 @@ def syl(w):
     n = len(re.findall(r'[aeiouy]+', w)) - (1 if w.endswith('e') and not w.endswith('le') and len(w) > 3 else 0)
     return max(1, n) + 0.35
 words = []
-for L in cfg['lines']:
+# WORDS_JSON: [[word, start, end], ...] in film time (the episode's own word timings, e.g. timing.js WT): exact
+if os.environ.get('WORDS_JSON'): words = [tuple(w) for w in json.load(open(os.environ['WORDS_JSON']))]
+for L in ([] if words else cfg['lines']):
     f = os.path.join(os.environ['NARR_DIR'], L['id'] + '.wav') if os.environ.get('NARR_DIR') else os.path.join(BUILD, 'narration', L['id'] + '.trim.wav')
     x, r = sf.read(f)
     if x.ndim > 1: x = x.mean(1)
