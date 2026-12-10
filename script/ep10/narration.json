@@ -51,7 +51,7 @@
   {"id": "b18", "who": "narrator", "hold": 0.5, "text": "The crew cheered. But you didn't, because you were looking over the side."},
   {"id": "b19", "who": "narrator", "hold": 0.5, "text": "Right under the ship, in the clear blue water, something was looking back at you."},
   {"id": "b20", "who": "narrator", "hold": 0.8, "text": "An eye. As big as a dinner plate."},
-  {"id": "b21", "who": "finn", "hold": 0.6, "text": "Captain, it's looking at me."},
+  {"id": "b21", "who": "finn", "hold": 0.6, "text": "Captain... it's looking right at me."},
 
   {"id": "c1", "who": "narrator", "hold": 1.0, "chapter": "The eye", "text": "Giant squid have the biggest eyes of any animal on Earth."},
   {"id": "c2", "who": "narrator", "hold": 0.3, "text": "Deep down where they live, it's almost completely dark. So why would anybody need eyes that big?"},

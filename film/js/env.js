@@ -139,7 +139,9 @@ export function createSky(U) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), mat);
   m.frustumCulled = false;
   m.renderOrder = -10;
-  m.onBeforeRender = (r, s, cam) => m.position.copy(cam.position);
+  // centred on the camera in the same frame: the renderer reads matrixWorld right after this, so update it here
+  // (with the position alone the dome lagged a frame, and a cut that moved the camera ~1 km showed black sky)
+  m.onBeforeRender = (r, s, cam) => { m.position.copy(cam.position); m.updateMatrixWorld(); };
   return m;
 }
 

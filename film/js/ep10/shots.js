@@ -406,8 +406,8 @@ cut(W_('b1', 'wrapped', 0, -0.3), 'b1: wrapped around the Kestrel', (W, t, k, c)
 });
 cut(S_('b2', -0.15), 'b2: Haldor — it is the Kraken! I told you!', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 });
-  put('bosun', 0.6, -0.9, { view: 'side', dir: 1, armL: { reach: [0.25, 1.2] }, armR: { reach: [0.3, 1.0] }, brows: 'shock', wide: 1, shout: true, look: 0.3, lean: -0.1 });   // clinging to the mainmast
-  cam(S, c, [-1.4, DECK + 1.4, -2.6], [0.6, DECK + 1.3, -0.4], 40);
+  put('bosun', 0.35, -1.5, { view: 'side', dir: 1, armL: { reach: [0.25, 1.2] }, armR: { reach: [0.3, 1.0] }, brows: 'shock', wide: 1, shout: true, look: 0.3, lean: -0.1 });   // beside the mainmast, clear of it
+  cam(S, c, [-1.4, DECK + 1.4, -2.7], [0.5, DECK + 1.3, -0.9], 40);
   finish(S, c, V(0.6, 2, -0.5)); return GR();
 });
 cutP(S_('b3', -0.1), 'b3: not the Kraken — a giant squid', (W, t, k, c) => { pic(W, 'body', { t, mode: 'none' }); PICCAM(c, k, 8.2, 7.4); return PICG(); });
@@ -418,7 +418,7 @@ cutP(S_('b6', -0.1), 'b6: a hard sharp beak like a parrot', (W, t, k, c) => { pi
 cut(S_('b7', -0.15), 'b7: Finn — so that cut the fishing line!', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }); armNow(S, t);
   as('finnRod', 'finn', 2.2, 0.9, { armR: arm2(1.3, 0.3, { hold: 'rod' }), rodA: 1.2, rodLen: 0.6, armL: arm2(-1.4, 0.2, { point: true }), brows: 'shock', wide: 1, look: 0.4 });
-  cam(S, c, [0.8, DECK + 1.25, -0.6], [2.8, DECK + 1.3, 2.0], 40);
+  cam(S, c, [1.7, DECK + 1.25, -0.9], [2.9, DECK + 1.35, 2.4], 40);   // the arm beside him, not behind his head
   finish(S, c, V(2.5, 2, 1.5)); return GR();
 });
 cutP(S_('b8', -0.1), 'b8: three hearts, and blue blood', (W, t, k, c) => { pic(W, 'body', { t, mode: t > W_('b8', 'blood', 0, -0.4) ? 'blood' : 'hearts' }); PICCAM(c, k); return PICG(); });
@@ -675,7 +675,7 @@ cut(S_('d18', -0.1), 'd18: that evening the wind came back', (W, t, k, c) => {
 });
 cut(W_('d18', 'next', 0, -0.2), 'd18: the next morning, something on the deck', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A10.morning, wind: 0.5, flag: 0.4 });
-  put('bosun', lerp(1.2, 3.4, E(k)), 2.4, walk(t * 5, { dir: 1, look: 0.2, brows: t > END('d18', -0.6) ? 'shock' : 'neutral' }));
+  put('bosun', lerp(1.2, 3.6, E(k)), 1.7, walk(t * 5, { dir: 1, look: 0.2, brows: t > END('d18', -0.6) ? 'shock' : 'neutral' }));
   prop('fishDeck', 4.3, DECK, 3.1, { t, flap: 0.6 });
   cam(S, c, [2.0, DECK + 1.3, -0.8], [4.0, DECK + 0.6, 2.8], 42);
   finish(S, c, V(3.5, 2, 2.5)); return GR();
