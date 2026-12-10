@@ -84,7 +84,7 @@ export function makeMarks(x0 = 1.0, x1 = 4.6) {
 
 export function buildSquidWorld() {
   const S = buildSea(), sh = S.ship.group;
-  const arms = [makeArm(), makeArm()]; arms.forEach((a) => { a.group.visible = false; sh.add(a.group); });
+  const arms = [makeArm(), makeArm(), makeArm()]; arms.forEach((a) => { a.group.visible = false; sh.add(a.group); });   // the third: only the cold open
   const marks = makeMarks(); marks.visible = false; sh.add(marks);
   return Object.assign(S, { arms, marks });
 }

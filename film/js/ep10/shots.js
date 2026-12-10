@@ -4,7 +4,8 @@
 // the three speakers (Finn, Captain Crane, Bosun Haldor) are on screen, mouths on their own voice, when they talk.
 // Ruth and the hands never speak. The squid's arms are 3D (sets.js); its eye, the sperm whale, its spout and flukes
 // are drawn cards (draw.js); the history and the deep sea are whole drawn pictures (the 'pic' set).
-// Opening: the thumbnail's own picture, alive, with its big words for the first seconds (the narrator already talking).
+// Opening (the viewer, Dec 2026: no thumbnail picture, no big words at the start): Haldor's tall tale, alive. The squid
+// drags the crew into the sea and Finn is left alone; then the truth (that's just how Haldor tells it) and the promise.
 import * as THREE from 'three';
 import { clamp, lerp, ease } from '../util.js';
 import { DECK, WATERLINE } from '../ep7/ship.js';
@@ -14,7 +15,7 @@ import { propCard, splash, fish as fishDraw, INK } from '../toonprops.js';
 import { whale, flukes, spout, eye as eyeDraw, drench, picture } from './draw.js';
 import { buildSquidWorld } from './sets.js';
 import { DURATION as DUR, T, LIP, WHO } from './timing.js';
-import { S_, END, W_, W1, B } from './events.js';
+import { S_, END, W_, W1, B, INWATER } from './events.js';
 
 export const DURATION = DUR;
 export const NEAR = { sea: 0.05, pic: 0.05 };
@@ -69,6 +70,7 @@ export async function buildWorld() {
   PC.flukes = add(propCard(6.6, 4.6, 140, (x, o) => flukes(x, o)), S.scene);
   PC.splash = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
   PC.splash2 = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
+  PC.splash3 = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
   PC.drench = add(propCard(2.0, 3.0, 320, (x, o) => drench(x, o)));
   PC.zzz = add(propCard(2.4, 2.6, 160, (x, o) => { // the sleeping whale's z z z, drifting up
     for (let i = 0; i < 3; i++) { const u = ((o.t || 0) * 0.35 + i / 3) % 1, a = Math.sin(u * PI); x.save(); x.translate(-0.6 + u * 1.0 + 0.15 * Math.sin(u * 6 + i), 0.2 + u * 2.0); x.scale(0.01, -0.01);
@@ -110,7 +112,7 @@ function poseNow(c) {
   const t = NOW, tid = c._tid, lp = lipOf(tid, t), g = lp ? lp[2] : 0;
   const o = typeof c._o === 'function' ? c._o(g) : c._o;
   const p = { t, lid: blink(t, BK[tid] ?? 0), ...o };
-  if (lp && !o.mute) { p.mouth = Math.min(1, lp[0] * 1.1); p.round = lp[1]; p.headY = (p.headY || 0) + 0.012 * lp[0]; p.tilt = (p.tilt || 0) + 0.035 * Math.sin(t * 5.3) * g; if (o.shout) p.shout = lp[0] > 0.35 ? 1 : 0; }
+  if (lp && !o.mute) { p.mouth = Math.min(1, lp[0] * 1.1); p.round = Math.max(lp[1], o.minRound || 0); p.headY = (p.headY || 0) + 0.012 * lp[0]; p.tilt = (p.tilt || 0) + 0.035 * Math.sin(t * 5.3) * g; if (o.shout) p.shout = lp[0] > 0.35 ? 1 : 0; }
   c.pose(p); c.tint(...TINT);
 }
 function finish(S, cam, at, r = 8) {
@@ -209,9 +211,9 @@ const CUTS = [];
 const cut = (at, name, run, set = 'sea') => CUTS.push({ at, name, set, run });
 const cutP = (at, name, draw) => cut(at, name, (W, t, k, c) => { const g = draw(W, t, k, c); return g; }, 'pic');
 
-// ===== the cold open: the thumbnail's own picture, alive (GIANT SQUID / IT GRABBED THE SHIP.), the narrator already talking
-// the camera low on the deck looking up at starboard: the words over the sky (left), the tall arm curling over the
-// deck (middle), the thick arm over the rail (behind), Finn screaming (right, close)
+// ===== the thumbnail's picture (now only the YouTube thumbnail and a21, Finn's shout; no longer the opening): the camera
+// low on the deck looking up at starboard: the tall arm curling over the deck (middle), the thick arm over the rail
+// (behind), Finn screaming (right, close)
 const TH = { a: { cam: [5.2, DECK + 0.8, -1.2], look: [2.4, DECK + 3.4, 4.0], fov: 58, finn: [3.95, 0.0] },
   b: { cam: [5.6, DECK + 0.8, -1.0], look: [2.6, DECK + 3.2, 4.0], fov: 56, finn: [4.35, 0.15] },
   c: { cam: [5.2, DECK + 0.9, -1.6], look: [2.2, DECK + 3.6, 4.2], fov: 56, finn: [3.95, -0.45] } };
@@ -226,18 +228,87 @@ function thumbScene(W, t, c, k = 0, o = {}) {
   cam(S, c, [cx - 0.2 * z, cy, cz + 0.25 * z], V0.look, V0.fov - 3 * z);
   finish(S, c, V(2.5, 3, 2), 10); return GR({ exposure: 1.05, sat: 1.3 });
 }
-cut(0, 'open: the thumbnail, alive (GIANT SQUID)', (W, t, k, c) => thumbScene(W, t, c, E(k)));
-cut(W_('o1', 'grabbed', 0, -0.3), 'open: the arm round the Kestrel, from the sea', (W, t, k, c) => {
+// ===== the cold open: Haldor's tall tale. Three arms come up over the starboard rail, each grabs one of the crew round
+// the middle and drags them over the rail into the sea. (Each arm crosses the rail where it is clear: between the gun
+// at x 3.0 and the crates at 6.2, or between the guns at -1.2 and 3.0.)
+const TALE = [['captain', 1.75, 2.75, 1.5], ['bosun', 4.35, 2.55, 4.3], ['ruth', 5.3, 2.35, 5.3]];   // who, x, z (by the starboard rail), the arm's x at the rail
+const WAIST = 0.72;
+const bez = (a, b, c, d, u) => [0, 1, 2].map((j) => (1 - u) ** 3 * a[j] + 3 * u * (1 - u) ** 2 * b[j] + 3 * u * u * (1 - u) * c[j] + u ** 3 * d[j]);
+// where the tip of arm i is at t (ship space): hanging over them (risen), down round their middle (t0), then up, back
+// over the rail and down into the water beside the hull (t0 + INWATER)
+function taleTip(t, [, px, pz, ax], t0) {
+  const hi = [ax - 0.2, DECK + 4.3, pz + 0.5], W0 = [px, DECK + WAIST, pz];
+  if (t < t0 + 0.05) { const sw = E(U(t0 - 0.5, t0, t)); return { tip: [lerp(hi[0], W0[0], sw), lerp(hi[1], W0[1], sw), lerp(hi[2], W0[2], sw)], gone: false }; }
+  const u = clamp((t - t0 - 0.05) / (INWATER - 0.05)), q = u * u * (3 - 2 * u);
+  const tip = bez(W0, [px, DECK + 3.4, pz + 0.2], [ax + 0.2, DECK + 3.6, 4.9], [ax + 0.4, WATERLINE - 0.2, 6.6], q);
+  return { tip, gone: u >= 1 };
+}
+function taleArm(S, i, t, who, t0) {
+  const a = S.arms[i], ax = who[3], rise = E(U(B.rise + 0.15 * i, B.rise + 1.1 + 0.15 * i, t));
+  if (rise <= 0) return null;
+  const tw = t0 + INWATER, sink = E(U(tw, tw + 0.35, t));
+  if (sink >= 1) {   // then up again, tall and swaying over the empty deck (still hungry)
+    const up = E(U(tw + 0.3, tw + 1.2, t)); if (up <= 0) return null;
+    a.group.visible = true; a.set(armPts(t + 1.3 * i, { x0: ax, grip: 0, tall: 0.8, wig: 0.9, out: up }), { r0: 0.46, tip: 0.04, hint: [0, -0.3, -1] }); return a;
+  }
+  const { tip, gone } = taleTip(t, who, t0), w = (f, p) => 0.12 * Math.sin(t * f + p + i * 2);
+  const dn = (1 - rise) * 9 + sink * 7;
+  const base = [ax + 1.2, -3.0, 8.6], top = [ax + 0.3 + w(1.3, 0), Math.max(DECK + 3.0, tip[1] + 1.2), lerp(4.6, 6.0, U(t0 + 0.4, tw, t))];
+  const pts = [];
+  for (const u of [0, 0.16, 0.32, 0.47, 0.6, 0.72, 0.82]) {        // the body: base (in the sea) - over the rail - to the tip
+    const p = [0, 1, 2].map((j) => (1 - u) * (1 - u) * base[j] + 2 * u * (1 - u) * top[j] + u * u * tip[j]);
+    pts.push(V(p[0] + w(1.7, u * 3) * u, p[1] - dn * (1 - u * 0.15), p[2]));
+  }
+  // the tip curls round their middle (passing in front of them, toward the camera on the port side)
+  for (const d of [[-0.3, 0.14, 0.2], [-0.12, -0.02, -0.24], [0.24, 0.06, -0.12]]) pts.push(V(tip[0] + d[0], tip[1] + d[1] - dn, tip[2] + d[2]));
+  a.group.visible = true; a.set(pts, { r0: 0.46, tip: 0.04, hint: [0, -0.3, -1], squeeze: 0.3 });
+  return a;
+}
+// the crew in the tale: chatting by the rail, then scared (the arms rise behind them), grabbed (kicking, held round the
+// middle), gone over the rail with a splash
+function taleCrew(S, t) {
+  TALE.forEach((who, i) => {
+    const [id, px, pz] = who, t0 = B.grabs[i], { tip, gone } = taleTip(t, who, t0);
+    taleArm(S, i, t, who, t0);
+    const sp = U(t0 + INWATER, t0 + INWATER + 1.1, t);
+    if (sp > 0 && sp < 1) prop(['splash', 'splash2', 'splash3'][i], who[3] + 0.5, 0, 7.0, { u: sp, s: 3.0 });
+    if (gone) return;
+    const kick = Math.sin(t * 15 + i * 2), up = t >= t0 + 0.05, fear = t > B.rise + 0.5 + 0.2 * i;
+    const o = up ? { ...scared(t, i), legL: [0.5 * kick, -0.5], legR: [-0.5 * kick, -0.4], mouth: 0.9, round: 1, smile: -0.5, mute: true }
+      : fear ? { ...scared(t, i), smile: -0.4, look: [0.2, 0, -0.2][i], mute: true }
+      : { ...rest, smile: 0.5, look: [-0.4, 0.3, 0.4][i], mute: true };
+    put(id, up ? tip[0] : px, up ? tip[2] : pz, o, up ? tip[1] - WAIST : DECK);
+  });
+}
+cut(0, 'open: the tall tale — the squid takes the crew (Crane, Haldor, Ruth)', (W, t, k, c) => {
+  const S = deck(W, t, { beast: SHADOW(U(0.2, B.rise, t) * 0.9) });
+  taleCrew(S, t);
+  cam(S, c, [3.5, DECK + 1.45, lerp(-1.35, -1.0, E(k))], [3.5, DECK + 1.85, 3.0], 50);
+  finish(S, c, V(3.5, 2, 2.5), 10); return GR();
+});
+cut(S_('o2', -0.35), 'open: Finn alone on the deck — it got everybody!', (W, t, k, c) => {
+  const S = deck(W, t, { beast: SHADOW(0.9) });
+  arm(S, 0, t, { x0: 4.3, grip: 0, tall: 0.85, wig: 0.9, r0: 0.5 }); arm(S, 1, t + 1.3, { x0: 1.5, grip: 0, tall: 0.75, wig: 0.8, r0: 0.46 });
+  put('finn', 4.8, 2.0, { ...scared(t), smile: -0.6, brows: 'worried', sweat: 1, shout: true, minRound: 0.75, look: 0.15 });   // a scream, not a grin
+  cu(S, c, C.finn, { d: -2.1, fov: 38, side: 0.3, up: 0.15, dy: -0.15 });
+  finish(S, c, V(4.7, 2, 2.0)); return GR();
+});
+// the truth, that evening: Haldor telling it big, Finn believing every word, Crane not buying any of it
+cut(S_('o2b', -0.25), "open: that's just how Haldor tells it (sunset)", (W, t, k, c) => {
+  const S = deck(W, t, { atmo: A10.sunset, wind: 1, flag: 0.8, roll: 0.5, marks: true, tint: [1.0, 0.86, 0.74] });
+  const g = Math.sin(t * 3.1), big = t > W_('o2b', 'haldor', 0, -0.5);
+  put('bosun', 4.0, 1.7, { view: 'front', armL: arm2(-2.35 - 0.25 * g, 0.45), armR: arm2(2.35 + 0.25 * g, -0.45), brows: 'angry', wide: 1, smile: 0.6, mouth: 0.35 + 0.15 * Math.abs(g), look: 0.4, mute: true });
+  put('finn', 5.2, 2.3, { ...rest, look: -0.5, wide: 1, brows: 'shock', mouth: 0.35, round: 0.8, mute: true });
+  put('captain', 2.25, 1.45, { ...cross('captain'), brows: 'neutral', lid: 0.5, smile: -0.2, look: big ? 0.45 : 0.2, mute: true });
+  cam(S, c, [lerp(3.95, 3.75, E(k)), DECK + 1.35, -1.9], [3.75, DECK + 1.2, 1.9], 44);
+  finish(S, c, V(3.5, 2, 1.8)); return GOLDG({ tint: [1.1, 0.93, 0.78] });
+});
+// but a giant squid really did grab the Kestrel (the real arm, round the ship, from the sea)
+cut(S_('o2c', -0.1), 'open: but a squid really did grab the Kestrel', (W, t, k, c) => {
   const S = deck(W, t, { beast: SHADOW(0.9) }); arm(S, 0, t, { wig: 0.5, sq: 0.5 }); arm(S, 1, t, { x0: TALL, grip: 0, r0: 0.55, tall: 0.92, wig: 0.6 });
   at('finn', scared(t)); at('bosun', scared(t, 1)); at('captain', scared(t, 2)); at('ruth', scared(t, 3));
   camW(c, [lerp(16, 13, E(k)), 1.2, lerp(26, 22, E(k))], [1, 3.2, 0], 42); glowSun(S, c, 0.3);
   finish(S, c, V(2, 2, 3), 14); return GR();
-});
-cut(S_('o2', -0.15), 'open: Finn — something has got the ship!', (W, t, k, c) => {
-  const S = deck(W, t, { beast: SHADOW(0.9) }); arm(S, 0, t, { wig: 0.5, sq: 0.6 });
-  put('finn', 2.0, 1.0, { ...scared(t), shout: true, look: -0.2 });
-  cam(S, c, [3.4, DECK + 0.85, -1.3], [2.1, DECK + 2.0, 2.4], 46);
-  finish(S, c, V(2.5, 2, 1.5)); return GR();
 });
 cut(S_('o3', -0.1), 'open: by the end, a real sea monster in the eye', (W, t, k, c) => {
   const S = deck(W, t, { beast: EYEW() }); eyeAt({ lx: 0, ly: -1, alpha: 1 });
@@ -706,18 +777,10 @@ cut(S_('d22', -0.15), 'd22: would you wave hello, or run? (Finn waves to the eye
 CUTS.sort((a, b) => a.at - b.at);
 export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length - 1 ? CUTS[i + 1].at : DURATION, name: c.name, set: c.set, run: c.run }));
 
-// the thumbnail's words on the living opening: they pop in with the first words and go as the arm takes the ship
-const WORDS = [{ text: 'GIANT', y: 0.245, size: 250, color: '#FFE600', at: 0 }, { text: 'SQUID', y: 0.47, size: 250, color: '#FFE600', at: 0.16 }, { text: 'IT GRABBED THE SHIP.', y: 0.585, size: 84, color: '#ffffff', at: 0.5, track: 3 }];
-export function overlay(t) {
-  if (t > B.wordsOut + 0.5) return [];
-  return WORDS.map((w) => {
-    const u = clamp((t - B.words[0] - w.at) / 0.32), out = clamp((t - B.wordsOut) / 0.4);
-    const back = 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
-    return { block: true, text: w.text, x: 0.035, y: w.y, size: w.size, color: w.color, track: w.track ?? 4, scale: u <= 0 ? 0.01 : 0.6 + 0.4 * back, alpha: Math.min(1, u * 4) * (1 - out) };
-  }).filter((w) => w.alpha > 0.002);
-}
+// no words over the picture (the viewer, Dec 2026: no thumbnail title at the start)
+export function overlay() { return []; }
 
-// thumbnail (thumb.js): the opening frame, still. v: a camera variant
+// thumbnail (thumb.js): the YouTube thumbnail only (the film no longer opens on it). v: a camera variant
 export function thumbShot(W, c, v = 'a') {
   return thumbScene(W, 1.6, c, 0, { push: 0, v });
 }

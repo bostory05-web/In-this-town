@@ -13,9 +13,12 @@ export { T, WT, WHO, DURATION };
 
 // ---------------------------------------------------------------- beats
 const armUp = W_('a20', 'came', 0, -0.2);
+export const INWATER = 1.1;                                           // a grab: from the tip round them to the splash
 export const B = {
-  words: [0.25, 0.75],                                                  // the thumbnail's words pop in on the opening (in, hook line)
-  wordsOut: W_('o1', 'grabbed', 0, -0.7),
+  // the cold open, Haldor's tall tale: the arms come up (rise), then each grabs one of the crew at its time and has them
+  // in the water INWATER s later (Crane, Haldor, Ruth)
+  rise: W_('o1', 'came', 0, -0.15),
+  grabs: [0, 0.45, 0.9].map((d) => W_('o1', 'ate', 0, -0.35 + d)),   // Crane, Haldor, Ruth
   calm: [W_('a3', 'stopped', 0), W_('a3', 'flat', 0, 0.6)],             // the sails fall slack
   cast: S_('a5', 0.5),                                                  // Haldor casts his line
   tight: S_('a13', 0.3),                                                // the line goes tight
@@ -39,6 +42,8 @@ export const B = {
 
 // ---------------------------------------------------------------- sound effects [time, name, gain dB]
 export const SFX = [
+  [B.rise + 0.2, 'splash_big', -8], ...B.grabs.flatMap((t, i) => [[t, 'squelch', -10 - 2 * i], [t + INWATER, 'splash_s', -8 - 2 * i]]),
+  [B.grabs[2] + INWATER + 0.5, 'bubble', -14],
   [B.calm[0] + 0.3, 'sail_luff', -16],
   [W_('a5', 'dropped', 0, 0.2), 'plop', -10],
   [B.tight, 'creak_s', -10], [S_('a13', 1.6), 'creak_s', -12],

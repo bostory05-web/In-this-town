@@ -50,5 +50,21 @@ EOF
     -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ${OUT}_send.mp4; fi
   ls -la ${OUT}_send.mp4
   ffmpeg -v error -i ${OUT}_send.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" || true ;;
-*) echo "usage: $0 chunks [i ...] | finish"; exit 1 ;;
+reopen)
+  # a new cold open only (Dec 2026: the living-thumbnail opener with its big words replaced by Haldor's tall tale).
+  # Everything from the a1 cut on is the same film, only later by a whole number of frames: render the new opening up to
+  # the a1 cut and join the old picture from its a1 cut on. Needs $D/video_before_open.mp4 + $D/timing_before_open.js
+  # (the old picture and its timing); then run finish.
+  read NC OC <<< "$(node -e "Promise.all([import('./film/js/ep10/timing.js'), import('./$D/timing_before_open.js')]).then(([a, b]) => console.log(a.T.a1[0] - 0.4, b.T.a1[0] - 0.4))" 2>/dev/null)"
+  read NN NO <<< "$(python3 -c "
+import math; n, o = $NC, $OC; NN, NO = math.ceil(n * 24 - 1e-6), math.ceil(o * 24 - 1e-6); d = (n - o) * 24
+assert abs(d - round(d)) < 0.02 and NN - NO == round(d), f'the shift is not whole frames: {d:.3f}'
+print(NN, NO)")"
+  echo "a1 cut: new $NC s (frame $NN), old $OC s (frame $NO): later by $((NN - NO)) frames"
+  done_ok $P/open.mp4 || { EP=10 W=1920 H=1080 node render/render.mjs video 24 0 $(python3 -c "print($NN / 24)") parts/open.tmp.mp4 > $P/open.log 2>&1 && mv $P/open.tmp.mp4 $P/open.mp4; }
+  ffmpeg -y -loglevel error -i $P/open.mp4 -i $D/video_before_open.mp4 -filter_complex \
+    "[0:v]setpts=PTS-STARTPTS[a];[1:v]select='gte(n\,$NO)',setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1[v]" -map "[v]" \
+    -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p -r 24 $D/video.mp4
+  echo "video: $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $D/video.mp4) frames, the film is $(python3 -c "print(round($DUR * 24))")" ;;
+*) echo "usage: $0 chunks [i ...] | reopen | finish"; exit 1 ;;
 esac

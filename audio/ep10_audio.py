@@ -74,12 +74,16 @@ def drone(m, t0, t1, gain, notes_=(28, 35, 40), bright=300):  # a low cello hold
 
 def score():
     m, old = Bus(), Bus()      # old: the sepia cutaways, low-passed like an old record at the end
-    # ---- cold open: the thumbnail alive. A low E pulse under the sunny scene, a hit on "grabbed", Finn's shout,
-    # then the promise on glass and celesta
-    drone(m, 0.0, S('o2', 0.2), 0.07)
-    pulse(m, 0.3, W('o1', 'grabbed', 0, -0.1), 0.62, 0.06, seq=(40, 40, 47, 40))
-    m.add(stab(CHORD['Em'][2], 0.5), W('o1', 'grabbed', 0, 0.0), 0.06); m.add(pluck_bass(hz(40), 1.2), W('o1', 'grabbed', 0, 0.0), 0.12)
+    # ---- cold open: Haldor's tall tale (the squid takes the crew). A low E pulse as the arms come up, a hit on "ate",
+    # Finn's shout; a soft womp on the truth ("that's just how Haldor tells it"), warm chords at sunset, a hit on the
+    # real "grab", then the promise on glass and celesta
+    drone(m, 0.0, S('o2b', -0.4), 0.07)
+    pulse(m, 0.3, W('o1', 'ate', 0, -0.1), 0.62, 0.06, seq=(40, 40, 47, 40))
+    m.add(stab(CHORD['Em'][2], 0.5), W('o1', 'ate', 0, 0.0), 0.06); m.add(pluck_bass(hz(40), 1.2), W('o1', 'ate', 0, 0.0), 0.12)
     m.add(stab(CHORD['B7'][2], 0.4), S('o2', -0.05), 0.06)
+    womp(m, S('o2b', -0.3), 0.07)
+    fills(m, S('o2b', 0.3), S('o2c', -0.2), ['G', 'C', 'D', 'G'], 0.04, bright=1000)
+    m.add(stab(CHORD['Em'][2], 0.5), W('o2c', 'grab', 0, 0.0), 0.06); m.add(pluck_bass(hz(40), 1.2), W('o2c', 'grab', 0, 0.0), 0.1)
     fills(m, S('o3', -0.1), S('a1', -0.3), ['Em', 'C', 'Am', 'B7'], 0.05, bright=1100)
     m.add(glass(hz(83), 3.0), W('o3', 'eye', 0, 0.0), 0.04)
     m.add(celesta(hz(76), 2.0), W('o3', 'scares', 0, 0.0), 0.04); m.add(celesta(hz(71), 2.5), W('o3', 'scares', 0, 0.35), 0.035)

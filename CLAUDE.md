@@ -78,8 +78,10 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Format: **"What If..." stories with the Kestrel crew and real, surprising facts** (Ep8 KID CAPTAIN; next: the sea
   freezes overnight). 8-10 minutes, so YouTube can place mid-roll ads, but just as fast: more story, not slower.
 - Retention: Ep6 lost a third of its viewers in the first 10 s (average 0:57 of 4:15, thumbnail CTR 1.4%); Ep7 (9 min)
-  had CTR 6.2% and a 3:02 average. So: open on the thumbnail scene, alive, with the thumbnail's big words for ~5 s while
-  the narrator already speaks (the viewer's idea; never a silent title card); promise the payoff early ("by the end...");
+  had CTR 6.2% and a 3:02 average. So: open straight on the biggest action with the narrator already speaking (Ep10: the
+  squid drags the crew into the sea, as Haldor tells it, then "that's not what really happened"). **No thumbnail
+  picture and no big title words inside the video** (the viewer, Dec 2026: "stop adding thumbnails inside of video";
+  this replaced the old living-thumbnail opener); never a silent title card; promise the payoff early ("by the end...");
   a new question, joke or surprise every 60-90 s; 4 acts of ~2 min, each ending on a cliffhanger (mid-roll spots);
   history in short bites between the action; the twist near the end, then a question for the comments.
 - Thumbnails: bright, big faces with a strong emotion, two big words + one hook line (Ep7's bright crew close-up
