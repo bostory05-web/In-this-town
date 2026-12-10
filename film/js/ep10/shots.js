@@ -594,7 +594,7 @@ cut(S_('d3', -0.15), 'd3: Haldor — is it going to jump on us?', (W, t, k, c) =
   cam(S, c, [PORT[0] - 1.4, DECK + 1.5, PORT[1] + 2.4], [PORT[0] + 2.4, DECK + 1.6, PORT[1] - 3], 46);
   finish(S, c, V(1, 2, -3)); return GR();
 });
-cut(S_('d4', -0.1), 'd4: it was asleep', (W, t, k, c) => {
+cut(S_('d4', -0.1), 'd4: no, the whale was fast asleep', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }); whaleBy(t, { up: 1, shut: true });
   camW(c, [WH.x - 1.0, 1.2, WH.z + 5.5], [WH.x - 1.1, 0.9, WH.z], 34);
   finish(S, c, null); return GR();

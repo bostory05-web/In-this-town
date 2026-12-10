@@ -76,7 +76,7 @@
   {"id": "d1", "who": "narrator", "hold": 1.0, "chapter": "The sleeping giant", "text": "The whale came closer, and closer. And then, right next to the ship, it stopped."},
   {"id": "d2", "who": "narrator", "hold": 0.4, "text": "It pointed its head up at the sky. Its tail sank down. And it just hung there in the water, standing straight up, like a giant log."},
   {"id": "d3", "who": "haldor", "hold": 0.4, "text": "Why is it standing up like that? Is it going to jump on us?"},
-  {"id": "d4", "who": "narrator", "hold": 0.6, "text": "It was asleep."},
+  {"id": "d4", "who": "narrator", "hold": 0.6, "text": "No. The whale was fast asleep."},
   {"id": "d5", "who": "narrator", "hold": 0.3, "text": "This is real. Sperm whales take short naps standing straight up in the water, close to the surface."},
   {"id": "d6", "who": "narrator", "hold": 0.3, "text": "In two thousand and eight, scientists in a boat drifted right into a group of sleeping sperm whales. The whales didn't even wake up."},
   {"id": "d7", "who": "finn", "hold": 0.4, "text": "It's asleep! Psst, squid! This is your chance. Go home!"},
