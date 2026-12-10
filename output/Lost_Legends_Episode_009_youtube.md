@@ -116,6 +116,10 @@ Full story 👉 [paste the link to the full video]
 Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
 #shorts #whatif #frozensea #pirates #animation #cartoon #lostlegends
 ```
+Tags (paste into the Tags box; under 500 characters):
+```
+shorts, what if, frozen sea, walking on a frozen sea, what if the sea froze, can the sea freeze, how thick does ice need to be, ice safety, sea ice, ice skating fail, pirate cartoon, pirate ship, funny cartoon, animated story, cartoon shorts, story time, lost legends
+```
 Pinned comment:
 ```
 Finn went first. Who on the crew would you send out on the ice? 🧊👇
