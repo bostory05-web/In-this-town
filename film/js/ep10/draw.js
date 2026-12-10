@@ -249,7 +249,7 @@ function deep(x, o) {
   x.beginPath(); x.moveTo(270, 460); x.lineTo(270, 0); x.lineWidth = 8; x.strokeStyle = '#888'; x.stroke();
   // the squid sliding in from the dark
   const sx = lerp(2300, 1150, clamp(k * 1.3 + (o.k0 || 0))); x.save(); x.globalAlpha = 0.95; inPic(x, sx, 560, 105, (c) => squid(c, { t, curl: 0.2, lx: -1, color: '#b8404e' }), -1); x.restore();
-  if (o.flash) { const f = clamp(1 - (t - o.flash) * 3); if (f > 0) { x.fillStyle = `rgba(255,255,255,${0.85 * f})`; x.fillRect(0, 0, W0, H0); } }
+  if (o.flash && t >= o.flash) { const f = clamp(1 - (t - o.flash) * 3); if (f > 0) { x.fillStyle = `rgba(255,255,255,${0.85 * f})`; x.fillRect(0, 0, W0, H0); } }   // only from the flash on (before it, the clamp read full white)
   if (o.rec) { x.beginPath(); x.arc(110, 90, 18, 0, TAU); x.fillStyle = Math.floor(t * 2) % 2 ? '#ff3030' : 'rgba(255,48,48,0.3)'; x.fill(); ptext(x, 'REC', 175, 92, 44, { font: 'Anton', weight: 400, align: 'left' }); }
 }
 // the squid as long as a bus
