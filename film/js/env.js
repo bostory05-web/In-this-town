@@ -245,7 +245,7 @@ export function createOcean(U, size = 700, seg = 320) {
             }
           }
           col = mix(col, vec3(0.75,0.8,0.82) * (0.3 + length(uSunColor)*0.4 + uFlash), foam);
-          col += glow * (1.0 - fres*0.5);
+          col += glow * (1.0 - fres*0.5); col = max(col, vec3(0.0));   // a dark shape below (negative glow) never goes below black
           float f = 1.0 - exp(-pow(uFogDensity*dist, 2.0));
           col = mix(col, uFogColor + vec3(0.5,0.6,0.8)*uFlash*0.15, f);
         } else {

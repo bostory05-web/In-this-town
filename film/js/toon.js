@@ -185,6 +185,7 @@ function draw(x, cv, res, L, o, PAD) {
     if (p === 'brick' && layer === 'back') brick(x, a.h);
     if (p === 'saw' && layer === 'back') iceSaw(x, a.h);
     if (p === 'stick' && layer === 'back') stick(x, a.h, a.spec.tip || [a.h[0] + 0.3, 0]);
+    if (p === 'mop' && layer === 'back') mop(x, a.h, a.spec.tip || [a.h[0] + 0.9, a.h[1] + 0.5], t);
     if (p === 'axe' && layer === 'front') axe(x, a.h, a.a);
     if (p === 'coil' && layer === 'front') coil(x, a.h);
     if (layer === 'back') { if (p === 'hammer') hammer(x, a.h, a.a); if (p === 'rod') rod(x, a.h, o.rodA ?? 2.2, o.rodLen ?? 1.35, o.rodLine);
@@ -443,6 +444,11 @@ function iceSaw(x, h) { // a long ice saw, both hands on the cross handle, the b
 function stick(x, h, tip) { // a long testing pole, through the fist down to the tip
   const dx = tip[0] - h[0], dy = tip[1] - h[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
   x.beginPath(); x.moveTo(h[0] - ux * 0.35, h[1] - uy * 0.35); x.lineTo(tip[0], tip[1]); x.lineWidth = 0.04; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.026; x.strokeStyle = '#a8784a'; x.stroke();
+}
+function mop(x, h, tip, t = 0) { // a deck mop: the long handle through the fist, the grey rope head at the far end
+  stick(x, h, tip); const dx = tip[0] - h[0], dy = tip[1] - h[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+  for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.16, cs = Math.cos(a), sn = Math.sin(a), vx = ux * cs - uy * sn, vy = ux * sn + uy * cs, w = 0.02 * Math.sin(t * 7 + i);
+    x.beginPath(); x.moveTo(tip[0], tip[1]); x.quadraticCurveTo(tip[0] + vx * 0.12 - vy * w, tip[1] + vy * 0.12 + vx * w, tip[0] + vx * 0.24, tip[1] + vy * 0.24 - 0.03); x.lineWidth = 0.05; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.032; x.strokeStyle = '#d8d2c4'; x.stroke(); }
 }
 function axe(x, h, a) { // an axe: the handle on past the fist, the head at the end
   const [dx, dy] = [Math.sin(a), -Math.cos(a)], e = [h[0] + dx * 0.5, h[1] + dy * 0.5];
