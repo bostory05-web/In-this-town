@@ -29,7 +29,7 @@ const A10 = {
   calm: { ...A.day, amp: 0.025, cloudCover: 0.12, fogDensity: 0.0009 },
   sail: { ...A.day, amp: 0.05, cloudCover: 0.16 },
   sunset: { ...A.golden, amp: 0.04 },
-  morning: { ...A.day, amp: 0.035, cloudCover: 0.2 },
+  morning: { ...A.day, amp: 0.035, cloudCover: 0.12, fogDensity: 0.0009 },
 };
 const GR = (extra = {}) => G('day', { sat: 1.28, contrast: 1.07, exposure: 1.05, bloom: 0.12, thresh: 1.2, vignette: 0.12, grain: 0, aberr: 0, bars: 0, ...extra });
 const GOLDG = (extra = {}) => GR({ exposure: 1.04, bloom: 0.25, thresh: 1.0, sat: 1.2, vignette: 0.2, ...extra });
@@ -70,6 +70,9 @@ export async function buildWorld() {
   PC.splash = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
   PC.splash2 = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
   PC.drench = add(propCard(2.0, 3.0, 320, (x, o) => drench(x, o)));
+  PC.zzz = add(propCard(2.4, 2.6, 160, (x, o) => { // the sleeping whale's z z z, drifting up
+    for (let i = 0; i < 3; i++) { const u = ((o.t || 0) * 0.35 + i / 3) % 1, a = Math.sin(u * PI); x.save(); x.translate(-0.6 + u * 1.0 + 0.15 * Math.sin(u * 6 + i), 0.2 + u * 2.0); x.scale(0.01, -0.01);
+      x.font = `${40 + 50 * u}px Anton`; x.textAlign = 'center'; x.lineWidth = 9; x.strokeStyle = `rgba(27,23,20,${a})`; x.strokeText('z', 0, 0); x.fillStyle = `rgba(255,255,255,${a})`; x.fillText('z', 0, 0); x.restore(); } }), S.scene);
   PC.fishDeck = add(propCard(1.0, 0.5, 700, (x, o) => { // the gift on the deck: the hook, the line, a big fat fish
     x.beginPath(); x.moveTo(-0.45, 0.05); x.quadraticCurveTo(-0.2, 0.0, -0.05, 0.1); x.lineWidth = 0.008; x.strokeStyle = '#ddd'; x.stroke();
     fishDraw(x, 0.12, 0.12, 1.6, 0.15, Math.sin((o.t || 0) * 9) * (o.flap || 0), '#f0a040'); }));
@@ -136,7 +139,7 @@ function deck(W, t, o = {}) {
   NOW = t; const atmo = o.atmo || A10.calm;
   const S = sea(W, t, atmo, { speed: o.speed ?? 0, roll: o.roll ?? 0.35, wind: o.wind ?? 0.15, flag: o.flag ?? 0.15, sand: 0, heel: o.heel || 0 });
   const U9 = S.U; U9.uAmp.value = atmo.amp;
-  if (o.beast) { const [bx, bz, hd, k, len = 9, wid = 3] = o.beast; U9.uBeast.value.set(bx, bz, hd, k); U9.uBeastSize.value.set(len, wid); U9.uGlowColor.value.setRGB(-0.06, -0.2, -0.26); } else { U9.uBeast.value.set(0, 0, 0, 0); U9.uGlowColor.value.setRGB(0.2, 0.7, 1.6); }
+  if (o.beast) { const [bx, bz, hd, k, len = 9, wid = 3] = o.beast; U9.uBeast.value.set(bx, bz, hd, k); U9.uBeastSize.value.set(len, wid); U9.uGlowColor.value.setRGB(-0.05, -0.16, -0.21); } else { U9.uBeast.value.set(0, 0, 0, 0); U9.uGlowColor.value.setRGB(0.2, 0.7, 1.6); }
   S.arms.forEach((a) => { a.group.visible = false; });
   if (o.arms !== false) { armNow(S, t); armB(S, t); }
   S.marks.visible = o.marks ?? (t >= B.marks);
@@ -180,7 +183,8 @@ function armNow(S, t, o = {}) {
 // the second arm stays up, tall and swaying, its tip over the deck (the picture everybody remembers)
 const armB = (S, t, o = {}) => (t >= B.armUp + 0.4 && t < B.letGo + 2.5 ? arm(S, 1, t, { x0: TALL, grip: 0, r0: 0.55, tall: 0.92, wig: 0.6, out: E(U(B.armUp + 0.4, B.armUp + 2.0, t)) * (1 - E(U(B.letGo + 0.3, B.letGo + 2.3, t))), ...o }) : null);
 // the squid's shadow in the water (world): big and dark under the ship
-const SHADOW = (k) => [AX + 1, 6.5, 1.5, 0.9 * k, 14, 5];
+const SHADOW = (k) => [AX + 1, 6.5, 1.5, 1.3 * k, 14, 5];
+const EYEW = () => SHADOW(0.5);          // shots that look down at the eye: a lighter shadow round it
 function eyeAt(o = {}) { const e = FLAT.eye; e.group.visible = true; e.group.position.set(EYE.x, 0.03, EYE.z + 0.7); e._o = o; return e; }
 
 // ------------------------------------------------------------------ poses
@@ -236,7 +240,7 @@ cut(S_('o2', -0.15), 'open: Finn — something has got the ship!', (W, t, k, c) 
   finish(S, c, V(2.5, 2, 1.5)); return GR();
 });
 cut(S_('o3', -0.1), 'open: by the end, a real sea monster in the eye', (W, t, k, c) => {
-  const S = deck(W, t, { beast: SHADOW(1) }); eyeAt({ lx: 0, ly: -1, alpha: 1 });
+  const S = deck(W, t, { beast: EYEW() }); eyeAt({ lx: 0, ly: -1, alpha: 1 });
   camW(c, [EYE.x - 0.1, lerp(3.4, 2.4, E(k)), EYE.z + 0.15], [EYE.x, 0, EYE.z], 26);
   finish(S, c, null); return GR({ vignette: 0.25 });
 });
@@ -312,8 +316,8 @@ cut(S_('a11', -0.1), 'a11: nothing in the sea is as big as an island', (W, t, k,
 });
 cutP(S_('a12', -0.1), 'a12: for hundreds of years, sailors told stories of giant arms', (W, t, k, c) => { pic(W, 'tales', { t, k }); PICCAM(c, k); return OLD(); });
 cut(W_('a12', 'some', 0, -0.2), 'a12: and some of those stories were true', (W, t, k, c) => {
-  const tr = U(W_('a12', 'some', 0, 0), END('a12', 0.5), t), S = deck(W, t, { wind: 0, beast: [AX + 5, 16 - 7 * tr, 2.2, 0.9 * tr, 9, 3] });
-  camW(c, [AX + 1, lerp(6.0, 5.4, k), lerp(14, 13, k)], [AX + 4, -0.3, 9], 44);
+  const tr = U(W_('a12', 'some', 0, 0), END('a12', 0.5), t), S = deck(W, t, { wind: 0, beast: [AX + 4, lerp(15, 9, tr), 2.2, 1.5 * tr, 10, 3.5] });
+  camW(c, [AX + 1, lerp(6.0, 5.4, k), lerp(16, 15, k)], [AX + 4, -0.3, 10], 44);
   finish(S, c, null); return GR();
 });
 cut(S_('a13', -0.15), 'a13: the fishing line went tight', (W, t, k, c) => {
@@ -359,7 +363,7 @@ cut(S_('a17', -0.15), 'a17: Finn — what fish can bite through that?', (W, t, k
   finish(S, c, V(AX + 1, 2, 2)); return GR();
 });
 cut(S_('a18', -0.1), 'a18: the water under the ship turned dark', (W, t, k, c) => {
-  const d = U(W_('a18', 'water', 0, -0.2), W_('a18', 'dark', 0, 0.6), t), S = deck(W, t, { wind: 0, beast: [AX + 1, 6.0, 1.5, 1.0 * d, 9 + 6 * d, 3.4 + 2.4 * d] });
+  const d = U(W_('a18', 'water', 0, -0.2), W_('a18', 'dark', 0, 0.6), t), S = deck(W, t, { wind: 0, beast: [AX + 1, 6.0, 1.5, 1.6 * d, 9 + 6 * d, 3.4 + 2.4 * d] });
   camW(c, [lerp(16, 14, k), lerp(16, 14, k), lerp(20, 18, k)], [2, 0, 3], 44);
   finish(S, c, V(2, 2, 3), 14); return GR();
 });
@@ -462,18 +466,18 @@ cut(S_('b18', -0.15), 'b18: the crew cheered', (W, t, k, c) => {
   finish(S, c, V(2.5, 2, 1)); return GR();
 });
 cut(S_('b19', -0.1), 'b19: in the clear blue water, something looking back', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0, beast: SHADOW(1) }), a = U(W_('b19', 'something', 0, -0.2), END('b19', 0.3), t);
+  const S = deck(W, t, { wind: 0, beast: EYEW() }), a = U(W_('b19', 'something', 0, -0.2), END('b19', 0.3), t);
   eyeAt({ alpha: a, lid: 1 - a, ly: -1, t });
   camW(c, [EYE.x - 0.4, 3.6, EYE.z - 1.6], [EYE.x, 0, EYE.z + 0.3], lerp(44, 34, E(k)));
   finish(S, c, null); return GR();
 });
 cut(S_('b20', -0.1), 'b20: an eye, as big as a dinner plate', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0, beast: SHADOW(1) }); eyeAt({ ly: -1, lx: 0.2 * Math.sin(t), t });
+  const S = deck(W, t, { wind: 0, beast: EYEW() }); eyeAt({ ly: -1, lx: 0.2 * Math.sin(t), t });
   camW(c, [EYE.x - 0.05, lerp(2.6, 2.1, E(k)), EYE.z + 0.05], [EYE.x, 0, EYE.z], 26);
   finish(S, c, null); return GR({ vignette: 0.22 });
 });
 cut(S_('b21', -0.15), 'b21: Finn — captain, it is looking at me', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0, beast: SHADOW(1) }); eyeAt({ ly: -1, t });
+  const S = deck(W, t, { wind: 0, beast: EYEW() }); eyeAt({ ly: -1, t });
   put('finn', AX + 0.3, 3.35, { view: 'front', armL: { reach: [-0.3, 0.9] }, armR: arm2(0.3, 0.1), brows: 'worried', wide: 1, look: 0.4 });   // turns from the rail to the captain
   cam(S, c, [AX - 0.6, DECK + 1.25, 1.3], [AX + 0.25, DECK + 1.15, 3.4], 36);
   finish(S, c, V(AX, 2, 3)); return GR();
@@ -481,7 +485,7 @@ cut(S_('b21', -0.15), 'b21: Finn — captain, it is looking at me', (W, t, k, c)
 
 // ===== act 3: the eye
 cut(S_('c1', -0.2), 'c1: the biggest eyes of any animal on Earth', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0, beast: SHADOW(1) }); eyeAt({ lx: Math.sin(t * 0.8), ly: -0.6, t });
+  const S = deck(W, t, { wind: 0, beast: EYEW() }); eyeAt({ lx: Math.sin(t * 0.8), ly: -0.6, t });
   camW(c, [EYE.x + lerp(0.6, 0.2, k), lerp(1.6, 1.3, k), EYE.z - 1.0], [EYE.x, 0, EYE.z], 34);
   finish(S, c, null); return GR({ vignette: 0.22 });
 });
@@ -512,7 +516,7 @@ cut(S_('c8', -0.1), 'c8: a tall cloud of mist, something huge and grey came up',
 cut(S_('c9', -0.1), 'c9: a sperm whale, the giant squid\'s worst enemy', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 });
   prop('whale', 22 - 1.5 * (t - S_('c9')), WY + 0.5, -24, { t, swim: 0.15, lx: -1, dir: -1 });
-  camW(c, [lerp(6, 8, k), 1.0, -6], [19, 0.3, -24], 42); glowSun(S, c, 0.2);
+  camW(c, [lerp(11, 12.5, k), 1.2, -10], [19, 0.3, -24], 42); glowSun(S, c, 0.2);
   finish(S, c, null); return GR();
 });
 cut(S_('c10', -0.1), 'c10: the biggest hunter with teeth, almost as long as a pirate ship', (W, t, k, c) => {
@@ -536,9 +540,9 @@ cut(S_('c14', -0.1), 'c14: round scars from squid suckers', (W, t, k, c) => {
   finish(S, c, null); return GR();
 });
 cut(S_('c15', -0.1), 'c15: the whale turned and swam straight toward the Kestrel', (W, t, k, c) => {
-  const u = E(k), S = deck(W, t, { wind: 0, beast: [lerp(30, 22, u), lerp(-34, -22, u), -1.0, 0.6, 12, 3] });
-  prop('whale', lerp(30, 22, u), WY, lerp(-36, -24, u), { t, swim: 0.3, dir: 1 });
-  cam(S, c, [5.0, DECK + 2.2, -2.4], [22, 0.5, -26], 46);
+  const u = E(k), S = deck(W, t, { wind: 0, beast: [lerp(24, 18, u), lerp(-26, -18, u), -1.0, 0.8, 12, 3] });
+  prop('whale', lerp(24, 18, u), WY, lerp(-27, -19, u), { t, swim: 0.3, dir: 1 });
+  cam(S, c, [6.0, DECK + 1.8, -2.6], [18, 0.8, -20], 44);
   finish(S, c, null); return GR();
 });
 cut(S_('c16', -0.15), 'c16: Finn — do whales ever attack ships?', (W, t, k, c) => {
@@ -568,6 +572,7 @@ cut(S_('c19', -0.1), 'c19: the whale coming, the squid hiding, the Kestrel in th
 // ===== act 4: the sleeping giant
 // the whale beside the port side: dist 1 far .. 0 alongside; up 0..1 tips upright
 function whaleBy(t, { dist = 0, up = 0, shut = false, lid = 0, jaw = 0, wide = false } = {}) {
+  if (shut && up > 0.9) prop('zzz', WH.x - 1.2, 4.6, WH.z + 0.5, { t });
   return prop('whale', WH.x + 14 * dist, lerp(WY, -15.9, up), WH.z - 10 * dist, { t, swim: 0.2 * (1 - up), rot: up * PI / 2, dir: -1, shut, lid, jaw, wide });
 }
 cut(S_('d1', -0.2), 'd1: the whale came closer and closer', (W, t, k, c) => {
@@ -597,13 +602,13 @@ cut(S_('d4', -0.1), 'd4: it was asleep', (W, t, k, c) => {
 cutP(S_('d5', -0.1), 'd5: sperm whales nap standing straight up', (W, t, k, c) => { pic(W, 'naps', { t, k: 0, boat: false }); PICCAM(c, k); return PICG(); });
 cutP(S_('d6', -0.1), 'd6: 2008, scientists drift into a group of sleeping whales', (W, t, k, c) => { pic(W, 'naps', { t, k, boat: true }); PICCAM(c, k); return PICG(); });
 cut(S_('d7', -0.15), 'd7: Finn — psst, squid! go home!', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0, beast: SHADOW(1) }); eyeAt({ ly: -1, t });
+  const S = deck(W, t, { wind: 0, beast: EYEW() }); eyeAt({ ly: -1, t });
   put('finn', AX + 0.3, 3.4, { view: 'side', dir: 1, lean: 0.35, armL: { reach: [0.25, 0.95] }, armR: { reach: [0.3, 1.28] }, brows: 'neutral', look: 0.3, eyeY: -0.5 });   // a hand by his mouth, whispering down
   cam(S, c, [AX - 2.0, DECK + 1.35, 2.3], [AX + 0.4, DECK + 1.05, 3.6], 38);
   finish(S, c, V(AX, 2, 3)); return GR();
 });
 cut(S_('d8', -0.1), 'd8: maybe it understood you', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0, beast: SHADOW(1 - E(k)) }); eyeAt({ ly: -1, t, lid: U(0.2, 0.4, k) > 0 && k < 0.45 ? 1 : 0, alpha: 1 - U(0.55, 0.95, k) });   // a blink, then it sinks away
+  const S = deck(W, t, { wind: 0, beast: SHADOW(0.5 * (1 - E(k))) }); eyeAt({ ly: -1, t, lid: U(0.2, 0.4, k) > 0 && k < 0.45 ? 1 : 0, alpha: 1 - U(0.55, 0.95, k) });   // a blink, then it sinks away
   camW(c, [EYE.x - 0.05, 2.4, EYE.z + 0.05], [EYE.x, 0, EYE.z], 28);
   finish(S, c, null); return GR();
 });
@@ -650,7 +655,7 @@ cut(S_('d15', -0.1), 'd15: on the left side of the deck stood Bosun Haldor', (W,
   finish(S, c, V(1, 2, -3)); return GR();
 });
 cut(S_('d16', -0.3), 'd16: Haldor, soaked — it smells like a thousand old fish!', (W, t, k, c) => {
-  const S = deck(W, t, { wind: 0 }), u = U(S_('d16', -0.3), S_('d16', 2.4), t);
+  const S = deck(W, t, { wind: 0 }), u = U(S_('d16', -0.3), END('d16', 0.8), t);
   put('bosun', PORT[0], PORT[1], { ...rest, armR: { reach: [0.05, 1.2] }, armL: arm2(-1.6, 0.5), brows: 'angry', shout: true, look: 0.0, sweat: 1 });   // holding his nose
   prop('drench', PORT[0], DECK, PORT[1] + 0.05, { u, t });
   cu(S, c, C.bosun, { d: 2.2, fov: 36, dy: -0.25 });
@@ -659,8 +664,8 @@ cut(S_('d16', -0.3), 'd16: Haldor, soaked — it smells like a thousand old fish
 cut(S_('d17', -0.1), 'd17: the whale dived, and its tail waved goodbye', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), r = U(S_('d17', 0.2), S_('d17', 1.4), t), s = U(END('d17', -0.6), END('d17', 1.0), t);
   prop('flukes', 5, lerp(-4.6, -0.4, E(r)) - 4.5 * E(s), -9, { t, tilt: 0.12 * Math.sin(t * 3), drip: 1 });
-  put('finn', 2.0, -2.8, { ...wave(t), smile: 0.7, look: -0.6 });
-  cam(S, c, [2.6, DECK + 1.4, 0.6], [5, 1.8, -9], 42);
+  put('finn', 2.3, -3.0, { ...wave(t), smile: 0.7, look: -0.6 });
+  cam(S, c, [3.0, DECK + 1.9, 1.2], [5, 1.8, -9], 44);
   finish(S, c, V(2, 2, -3), 14); return GR();
 });
 cut(S_('d18', -0.1), 'd18: that evening the wind came back', (W, t, k, c) => {
@@ -690,7 +695,7 @@ cut(S_('d20', -0.15), 'd20: Haldor — at least somebody out there likes me', (W
 });
 cutP(S_('d21', -0.1), 'd21: 1930s, the Brunswick said a giant squid attacked her three times', (W, t, k, c) => { pic(W, 'brunswick', { t, k }); PICCAM(c, k); return OLD(); });
 cut(S_('d22', -0.15), 'd22: would you wave hello, or run? (Finn waves to the eye)', (W, t, k, c) => {
-  const S = deck(W, t, { atmo: A10.morning, wind: 0.5, beast: SHADOW(0.8) }); eyeAt({ ly: -1, t, lid: blink(t, 3) });
+  const S = deck(W, t, { atmo: A10.morning, wind: 0.5, beast: EYEW() }); eyeAt({ ly: -1, t, lid: blink(t, 3) });
   const toCam = t > W_('d22', 'comments', 0, -0.8);
   put('finn', AX + 0.3, 3.5, { view: 'front', lean: 0.2, lift: 0.25, armL: { reach: [-0.22, 0.95] }, ...wave(t), smile: 0.85, look: 0, eyeY: toCam ? 0 : -0.7, headY: -0.03, mute: true });
   camW(c, [AX + 0.3, lerp(4.4, 4.8, E(k)), lerp(8.0, 8.6, E(k))], [AX + 0.3, 1.5, 5.0], 58);

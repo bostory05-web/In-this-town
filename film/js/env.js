@@ -188,7 +188,7 @@ export function createOcean(U, size = 700, seg = 320) {
         vec3 V = normalize(cameraPosition - vW);
 
         // --- glow from below (the lights) ---
-        vec3 glow = vec3(0.0);
+        vec3 glow = vec3(0.0); float shade = 0.0;
         for (int i=0;i<6;i++){
           vec4 g = uGlow[i];
           if (g.w <= 0.0) continue;
@@ -202,7 +202,8 @@ export function createOcean(U, size = 700, seg = 320) {
           q = vec2(c*q.x + s*q.y, -s*q.x + c*q.y);
           float body = exp(-pow(q.x/uBeastSize.x, 2.0)*2.0 - pow(q.y/(uBeastSize.y*(1.0 - 0.5*smoothstep(-1.0,1.0,q.x/uBeastSize.x))), 2.0)*2.0);
           float spots = smoothstep(0.6, 0.95, vnoise(q*0.18 + 3.0)) * step(abs(q.y), uBeastSize.y*0.9);
-          glow += uGlowColor * uBeast.w * (body*0.9 + spots*body*1.2);
+          if (uGlowColor.r < 0.0) shade = uBeast.w * (body*0.9 + spots*body*1.2);   // a negative colour: a dark shape below
+          else glow += uGlowColor * uBeast.w * (body*0.9 + spots*body*1.2);
         }
 
         vec3 col;
@@ -245,7 +246,8 @@ export function createOcean(U, size = 700, seg = 320) {
             }
           }
           col = mix(col, vec3(0.75,0.8,0.82) * (0.3 + length(uSunColor)*0.4 + uFlash), foam);
-          col += glow * (1.0 - fres*0.5); col = max(col, vec3(0.0));   // a dark shape below (negative glow) never goes below black
+          col += glow * (1.0 - fres*0.5);
+          col *= 1.0 - clamp(shade, 0.0, 1.0) * vec3(0.78, 0.6, 0.48) * (1.0 - fres*0.6);   // the dark shape: deep navy, not black
           float f = 1.0 - exp(-pow(uFogDensity*dist, 2.0));
           col = mix(col, uFogColor + vec3(0.5,0.6,0.8)*uFlash*0.15, f);
         } else {
