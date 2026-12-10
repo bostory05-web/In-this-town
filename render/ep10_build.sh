@@ -2,6 +2,7 @@
 # Ep10 GIANT SQUID: render the picture in restart-safe chunks, then caption it, put the soundtrack on and make the
 # copy to send (under 400 MB).
 #   render/ep10_build.sh chunks [i ...]   # render chunks (all by default); a chunk already finished is skipped
+#   render/ep10_build.sh reopen           # new cold open only, joined to the old picture (see below)
 #   render/ep10_build.sh finish           # captions + name cards, master, send copy
 # Needs: build/ep10/timeline.json and film/js/ep10/timing.js from the takes (audio/ep10_timing.py), and
 # build/ep10/soundtrack.wav (audio/ep10_audio.py).
@@ -14,7 +15,7 @@ done_ok() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1" >/de
 
 case "$1" in
 chunks)
-  shift; ids="${*:-$(seq 0 $((NCH - 1)))}"
+  shift; ids="${*:-$(seq 0 $((NCH - 1)))}"; rm -f $D/video.reopen
   for i in $ids; do
     f=$P/c$i.mp4
     if done_ok $f; then echo "chunk $i already done"; continue; fi
@@ -24,9 +25,10 @@ chunks)
     else echo "chunk $i FAILED (see $P/c$i.log)"; fi
   done ;;
 finish)
+  if [ -f $D/video.reopen ]; then echo "picture: $D/video.mp4 as reopen joined it"; else
   for i in $(seq 0 $((NCH - 1))); do done_ok $P/c$i.mp4 || { echo "chunk $i missing"; exit 1; }; done
   : > $P/list.txt; for i in $(seq 0 $((NCH - 1))); do echo "file 'c$i.mp4'" >> $P/list.txt; done
-  ffmpeg -y -loglevel error -f concat -safe 0 -i $P/list.txt -c copy $D/video.mp4
+  ffmpeg -y -loglevel error -f concat -safe 0 -i $P/list.txt -c copy $D/video.mp4; fi
   # name cards (top left) from the picture's own list, then the word-by-word captions
   node -e "import('./film/js/ep10/events.js').then(m => console.log(JSON.stringify(m.LABELS)))" > $D/labels_raw.json
   python3 - "$D" <<'EOF'
@@ -64,7 +66,7 @@ print(NN, NO)")"
   done_ok $P/open.mp4 || { EP=10 W=1920 H=1080 node render/render.mjs video 24 0 $(python3 -c "print($NN / 24)") parts/open.tmp.mp4 > $P/open.log 2>&1 && mv $P/open.tmp.mp4 $P/open.mp4; }
   ffmpeg -y -loglevel error -i $P/open.mp4 -i $D/video_before_open.mp4 -filter_complex \
     "[0:v]setpts=PTS-STARTPTS[a];[1:v]select='gte(n\,$NO)',setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1[v]" -map "[v]" \
-    -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p -r 24 $D/video.mp4
+    -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p -r 24 $D/video.mp4 && touch $D/video.reopen   # finish uses it as is
   echo "video: $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $D/video.mp4) frames, the film is $(python3 -c "print(round($DUR * 24))")" ;;
 *) echo "usage: $0 chunks [i ...] | reopen | finish"; exit 1 ;;
 esac
