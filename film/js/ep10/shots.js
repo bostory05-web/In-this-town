@@ -295,7 +295,7 @@ cut(S_('a6', -0.15), 'a6: Haldor — have you ever heard of the Kraken?', (W, t,
   finish(S, c, V(4.5, 2, 2.5)); return GR();
 });
 cutP(S_('a7', -0.1), 'a7: the 1750s, a bishop in Norway writes the Kraken into his book', (W, t, k, c) => { pic(W, 'kraken', { t, k: k * 0.4 }); PICCAM(c, k); return OLD(); });
-cutP(S_('a8', -0.1), 'a8: its back like a group of little islands', (W, t, k, c) => { pic(W, 'kraken', { t, k: 0.4 + 0.6 * k }); PICCAM(c, k, 7.4, 6.6); return OLD(); });
+cutP(S_('a8', -0.1), 'a8: its back like a group of little islands', (W, t, k, c) => { pic(W, 'kraken', { t, k: 0.4 + 0.6 * k }); PICCAM(c, k, 7.4, 7.0); return OLD(); });   // (6.6 cut the title off)
 cut(S_('a9', -0.15), 'a9: Haldor — it reaches up and grabs a whole ship!', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), g = U(W_('a9', 'grabs', 0, -0.1), W_('a9', 'grabs', 0, 0.25), t);
   as('fisher', 'bosun', ...FISH, { view: 'front', armL: arm2(-2.5 + 0.9 * g, 0.4 + 0.6 * g), armR: arm2(2.5 - 0.9 * g, -0.4 - 0.6 * g, { hold: 'rod' }), rodA: 2.6, rodLen: 1.2, brows: 'angry', smile: 0.4, wide: 1, look: -0.3 });
@@ -438,7 +438,7 @@ cutP(S_('b14', -0.1), 'b14: a fake jellyfish with flashing lights as bait', (W, 
 cut(S_('b15', -0.15), 'b15: Crane — fetch the biggest mop we have got', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }); armNow(S, t);
   put('captain', 2.3, 0.4, { ...(t > W_('b15', 'haldor', 0, -0.2) ? point(0.2) : cross('captain')), brows: 'angry', look: 0.5 });
-  cam(S, c, [0.6, DECK + 1.5, -1.5], [3.0, DECK + 1.6, 1.4], 40);
+  cam(S, c, [4.3, DECK + 1.5, -0.9], [2.7, DECK + 1.55, 1.1], 36);   // from forward: the arm is not behind his hat, the mast out of frame
   finish(S, c, V(2.5, 2, 1)); return GR();
 });
 cut(S_('b16', -0.1), 'b16: Haldor pokes the arm with the mop, from very far away', (W, t, k, c) => {
@@ -499,7 +499,7 @@ cut(S_('c4', -0.15), 'c4: Finn — what could it be scared of?', (W, t, k, c) =>
 });
 cutP(S_('c5', -0.1), 'c5: it is pressed flat against the bottom of the ship, hiding', (W, t, k, c) => { pic(W, 'under', { t, k, mode: 'hide', shake: 0.3 }); PICCAM(c, k); return PICG(); });
 cutP(S_('c6', -0.1), 'c6: all of its arms are trembling', (W, t, k, c) => { pic(W, 'under', { t, k, mode: 'hide', shake: 1.0 }); PICCAM(c, k, 7.0, 6.2); return PICG(); });
-cut(S_('c7', -0.15), 'c7: Crane — hiding? hiding from what?', (W, t, k, c) => {
+cut(S_('c7', -0.15), 'c7: Crane — it is hiding; something out there is scaring it', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 });
   put('captain', AX - 0.5, 3.2, { view: 'side', dir: 1, armL: { reach: [0.2, 0.95] }, armR: arm2(1.0, 0.6), brows: 'worried', look: 0.3 });
   put('finn', AX + 0.4, 3.4, lean({ view: 'side', dir: 1, look: 0.3, brows: 'worried' }));

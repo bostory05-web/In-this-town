@@ -59,7 +59,7 @@
   {"id": "c4", "who": "finn", "hold": 0.4, "text": "Its enemy? But it's a giant sea monster. What could it be scared of?"},
   {"id": "c5", "who": "narrator", "hold": 0.5, "text": "Look at it again. It isn't attacking. It's pressed flat against the bottom of the ship, hiding in its shadow."},
   {"id": "c6", "who": "narrator", "hold": 0.3, "text": "And all of its arms are trembling."},
-  {"id": "c7", "who": "crane", "hold": 0.4, "text": "It's hiding? Hiding from what?"},
+  {"id": "c7", "who": "crane", "hold": 0.4, "text": "It's hiding. Something out there is scaring it."},
   {"id": "c8", "who": "narrator", "hold": 0.8, "text": "Then, not far from the ship, a tall cloud of mist shot up out of the sea. And something huge and grey came up to breathe."},
   {"id": "c9", "who": "narrator", "hold": 0.5, "text": "A sperm whale. The giant squid's worst enemy."},
   {"id": "c10", "who": "narrator", "hold": 0.3, "text": "Sperm whales are the biggest hunters with teeth on the whole planet. A big one is almost as long as a pirate ship."},
