@@ -117,7 +117,7 @@ for i, c in enumerate(chunks):
     b = max(b, a + 0.3)
     if i + 1 < len(chunks): b = min(b, chunks[i + 1][0][1])
     text = re.sub(r'(?<!\.)\.(?!\.)|[,;]', '', ' '.join(w for w, _, _ in c).upper()).replace('...', '…')
-    fs = min(200, int(125 * 940 / (FONT.getlength(text) + 2 * len(text))))  # one line, inside the safe width
+    fs = min(200, int(125 * 880 / (FONT.getlength(text) + 2 * len(text))))  # one line, inside the safe width (960 px), with margin: 940 let "I'M ACTUALLY" wrap
     ev.append(f'Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\fs{fs}\\fscx70\\fscy70\\t(0,90,\\fscx108\\fscy108)\\t(90,170,\\fscx100\\fscy100)}}{text}')
 if hook:
     top, _, bottom = hook.partition('|')
