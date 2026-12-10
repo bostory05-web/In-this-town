@@ -86,6 +86,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   history in short bites between the action; the twist near the end, then a question for the comments.
 - Thumbnails: bright, big faces with a strong emotion, two big words + one hook line (Ep7's bright crew close-up
   out-clicked Ep6's dark night).
+  Ep10 (the viewer asked to change the style completely): the monster itself, huge, with big angry eyes, holding the
+  ship in one arm and the crew in the others, and three short words that tell the story (HE ATE / THE CREW, white over
+  yellow; red words get lost on a red monster). Built as its own 3D scene (`thumbBig` in film/js/ep10/shots.js).
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.

@@ -8,12 +8,12 @@
 // drags the crew into the sea and Finn is left alone; then the truth (that's just how Haldor tells it) and the promise.
 import * as THREE from 'three';
 import { clamp, lerp, ease } from '../util.js';
-import { DECK, WATERLINE } from '../ep7/ship.js';
+import { DECK, WATERLINE, QDECK } from '../ep7/ship.js';
 import { A, G, sea, camS, shade, L2W, glowSun } from '../ep7/shots.js';
 import { toon, LOOKS } from '../toon.js';
 import { propCard, splash, fish as fishDraw, INK } from '../toonprops.js';
 import { whale, flukes, spout, eye as eyeDraw, drench, picture } from './draw.js';
-import { buildSquidWorld } from './sets.js';
+import { buildSquidWorld, makeArm, makeSquidHead } from './sets.js';
 import { DURATION as DUR, T, LIP, WHO } from './timing.js';
 import { S_, END, W_, W1, B, INWATER } from './events.js';
 
@@ -785,4 +785,70 @@ export function overlay() { return []; }
 // thumbnail (thumb.js): the YouTube thumbnail only (the film no longer opens on it). v: a camera variant
 export function thumbShot(W, c, v = 'a') {
   return thumbScene(W, 1.6, c, 0, { push: 0, v });
+}
+
+// ===== thumbnail v2 (Dec 2026, the viewer: 'change the style completely: the squid big, grabbing the ship with one arm
+// and the crew with the other; HE ATE THE CREW'). Seen from the port side, out over the water: the squid's head and
+// mantle rising behind the Kestrel, its eyes on the crew; one arm over the deck and round the hull; another up out of
+// the sea close to the camera with Crane, Haldor and Ruth in its curl. Built only here (the film never calls it).
+let BIG = null;
+function bigWorld(S) {
+  if (BIG) return BIG;
+  const sh = S.ship.group, head = makeSquidHead();
+  sh.add(head.group);
+  const arms = Array.from({ length: 9 }, () => makeArm({ N: 120, M: 18, MAXS: 180 }));
+  arms.forEach((a) => { a.group.visible = false; sh.add(a.group); });
+  // the backstay (mainmast top to the stern) would cross the squid's face: leave it out of the thumbnail
+  const m4 = new THREE.Matrix4(), p = V(0, 0, 0), q = new THREE.Quaternion(), sc = V(0, 0, 0), d = V(0, 0, 0);
+  sh.traverse((o) => { if (!o.isInstancedMesh || !(o.geometry instanceof THREE.CylinderGeometry)) return;
+    for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); m4.decompose(p, q, sc); d.set(0, 1, 0).applyQuaternion(q).multiplyScalar(sc.y / 2);
+      const a = p.clone().add(d), b = p.clone().sub(d); if (Math.min(a.x, b.x) < -13 && Math.max(a.y, b.y) > 20) { o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); o.instanceMatrix.needsUpdate = true; } } });
+  BIG = { head, arms }; return BIG;
+}
+export const BIGV = {
+  a: { cam: [-1.5, 6.4, -23], look: [-12.5, 10.2, 3.0], fov: 56, head: [-19.8, 8.8, 11.5], s: 1, tilt: 0.2, yaw: -0.3, crew: [7.2, 3.62, 1.0], look2: [-0.8, 0.15] },
+};
+export function thumbBig(W, c, v = 'a') {
+  const P = BIGV[v] || BIGV.a, t = 1.6;
+  const S = deck(W, t, { arms: false, beast: [P.head[0], P.head[2] - 2, 0, 0.9, 16, 12] }), { head, arms } = bigWorld(S);
+  // the head: behind the stern quarter, facing the camera side and leaning over the ship
+  const hg = head.group; hg.visible = true; hg.position.set(...P.head); hg.rotation.order = 'YXZ'; hg.rotation.set(P.tilt, PI + P.yaw, 0); hg.updateMatrix();
+  head.eyes(P.look2, { lid: 0.1 });
+  const H = (r, phi, y) => V(r * Math.sin(phi), y, r * Math.cos(phi)).applyMatrix4(hg.matrix);   // head space (phi 0: the face) -> ship space
+  // the camera, and the crew placed in front of it (dist, right, up in the camera's frame)
+  const cp = V(...P.cam), lk = V(...P.look), fw = lk.clone().sub(cp).normalize(), rt = fw.clone().cross(V(0, 1, 0)).normalize(), up = rt.clone().cross(fw);
+  const at = (d, r, u) => cp.clone().addScaledVector(fw, d).addScaledVector(rt, r).addScaledVector(up, u);
+  const W0 = at(...P.crew);                                   // the middle of the bundle, at their waists
+  const AK = { hint: [0, -1, 0], sk: 0.62, every: 3 }, Q = QDECK + 0.15;
+  let n = 0; const A = (pts, o) => { const a = arms[n++]; a.group.visible = true; a.set(pts, { ...AK, ...o }); return a; };
+  arms.forEach((a) => { a.group.visible = false; });
+  // the arms come out from under the eyes (the head's bottom, just above the water)
+  // 1: over the quarterdeck (starboard rail, across, port rail) and down round the hull
+  A([H(4.2, 1.2, -4.0), H(6.5, 1.4, -5.0), V(-13.8, Q + 1.6, 5.4), V(-12.6, Q + 1.25, 3.7), V(-12.2, Q + 0.95, 1.2), V(-12.0, Q + 0.95, -1.4), V(-11.9, Q + 1.2, -3.7), V(-11.8, Q - 0.6, -4.9), V(-11.6, 1.2, -5.0), V(-11.3, -0.8, -4.3)], { r0: 1.15, tip: 0.3 });
+  // 2: over the waist of the ship (between the guns at -1.2 and -6.6), down the port side
+  A([H(4.0, 1.6, -4.6), H(7.0, 1.7, -6.5), V(-9.0, 1.5, 7.6), V(-6.4, 3.6, 5.3), V(-4.6, 4.35, 4.0), V(-4.2, 3.9, 1.5), V(-4.0, 3.9, -1.5), V(-3.9, 4.2, -4.1), V(-3.8, 2.6, -5.2), V(-3.6, 0.8, -5.2), V(-3.4, -0.8, -4.6)], { r0: 1.0, tip: 0.26 });
+  // 3-6: the rest of the arms curling out round its base, into the sea and up again
+  for (const [phi, len, rise, curl] of [[-0.55, 7, 2.0, 1], [-1.35, 8, 3.2, -1], [0.55, 6, 1.4, 1], [2.3, 7, 2.6, -1]]) {
+    const pts = [H(4.0, phi, -4.2), H(5.4 + len * 0.25, phi, -4.6), H(5.5 + len * 0.6, phi, -7.0), H(5.5 + len * 0.9, phi, -8.2)];
+    const tipB = H(5.5 + len, phi + 0.15 * curl, -6.5 + rise);
+    pts.push(tipB, H(5.0 + len, phi + 0.35 * curl, -5.2 + rise), H(4.6 + len, phi + 0.3 * curl, -5.8 + rise));
+    A(pts, { r0: 0.9, tip: 0.08, hint: [0, 1, 0] });
+  }
+  // 7-9: three more come round the stern, up out of the sea near the camera, each tip wrapped once round the middle of
+  // one of them (Crane, Haldor, Ruth: kicking, screaming, arms up)
+  const back = fw.clone(), front = fw.clone().negate();
+  [['captain', -1.05, -0.05, 0.15, 0.34, -0.12], ['bosun', 0.0, 0.25, 0.0, 0.5, 0.04], ['ruth', 1.15, -0.05, -0.15, 0.32, 0.16]].forEach(([id, dx, dy, dz, wr, ln], i) => {
+    const Wi = W0.clone().addScaledVector(rt, dx).addScaledVector(up, dy).addScaledVector(fw, dz);
+    const rel = (r, f, y) => Wi.clone().addScaledVector(rt, r).addScaledVector(front, f).add(V(0, y, 0));
+    const exitW = at(P.crew[0] + 1.6 - 0.4 * i, P.crew[1] + 2.6 + 0.5 * i, -7.5);
+    const sway = exitW.clone().lerp(rel(1.6 + 0.2 * i, -0.3, -2.2), 0.5).addScaledVector(rt, [0.9, -0.8, 0.7][i]).addScaledVector(front, 0.5);
+    A([H(4.0, -0.7 - 0.25 * i, -4.4), H(7.0, -0.9 - 0.25 * i, -6.5), V(-20.0 + 1.5 * i, -2.0, -2.0 - 2 * i), exitW, sway,
+      rel(1.6 + 0.2 * i, -0.3, -2.2), rel(1.0, -0.5, 0.9), rel(wr * 0.9, -wr * 0.7, 0.25),      // up behind them, then down round the right side
+      rel(wr * 0.95, wr * 0.25, 0.12), rel(0.05, wr * 0.95, -0.02), rel(-wr * 0.75, wr * 0.7, -0.1), rel(-wr * 0.95, wr * 0.35, 0.12), rel(-wr * 0.8, wr * 0.55, 0.42)],   // the tip curls up in front
+      { r0: 0.62, tip: 0.05, hint: [0, 0, 1], sk: 0.8 });
+    put(id, Wi.x, Wi.z, { mute: true, ...scared(t, i), legL: [0.45 * (i % 2 ? 1 : -1), -0.5], legR: [-0.4 * (i % 2 ? 1 : -1), -0.35], mouth: 1, round: 1, wide: 1, smile: -0.6, brows: 'shock', sweat: i === 1 ? 1 : 0, look: [-0.5, -0.2, 0.3][i], lean: ln }, Wi.y - WAIST);
+  });
+  cam(S, c, P.cam, P.look, P.fov);
+  finish(S, c, V(-12, 4, 2), 24);
+  return GR({ exposure: 1.06, sat: 1.32, contrast: 1.08, vignette: 0.18 });
 }

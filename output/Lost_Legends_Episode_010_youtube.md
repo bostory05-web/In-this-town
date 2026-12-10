@@ -12,6 +12,7 @@ Backups (if CTR is under ~3% after the first 1,000 impressions, swap the title; 
 2. A Giant Squid Grabbed Our Ship. Then Something Worse Came.
 3. What If the Kraken Was Real?
 4. The Sea Monster That Is Scared of Something Bigger
+5. What If a Giant Squid Ate Your Crew?   (matches the new thumbnail and the first line of the video)
 
 ## Description (copy everything in the box)
 ```
@@ -94,10 +95,10 @@ the sneeze. Music: "Still Water", a new gentle waltz for this episode, in E mino
 ## Thumbnail
 `Lost_Legends_Episode_010_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
 
-GIANT SQUID: a real frame from the episode (the video itself has no thumbnail picture or big words: it opens straight
-on the action, the squid dragging the crew into the sea as Haldor tells it). A giant red arm with white suckers rising over the deck, a second one wrapped over the rail; Finn screaming
-with both hands up, Captain Crane pointing. Yellow GIANT SQUID (Anton, #FFE600) top left in clear sky, white hook line
-under it: IT GRABBED THE SHIP.
+HE ATE THE CREW (new style, Dec 2026): the giant squid itself, big, with huge angry eyes, rising behind the Kestrel.
+Its arms are wrapped over the deck and round the hull, and three more hold Crane, Haldor and Ruth up in the air,
+kicking and screaming. Big white HE ATE over yellow THE CREW (Anton, black outline) top left. It matches the video's
+first line ("What if a giant squid… ate your whole crew?").
 
 ## Files
 - `Lost_Legends_Episode_010.mp4` — master, 1920×1080, 24 fps, 8:45
