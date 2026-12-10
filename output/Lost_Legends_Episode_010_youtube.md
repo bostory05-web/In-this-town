@@ -15,7 +15,7 @@ Backups (if CTR is under ~3% after the first 1,000 impressions, swap the title; 
 
 ## Description (copy everything in the box)
 ```
-What if you were sailing on a calm, sunny sea… and a giant arm came up out of the water and grabbed your ship? 🦑🏴‍☠️
+What if a giant squid came up out of the sea… and ate your whole crew? 🦑🏴‍☠️ Okay, that's just how Bosun Haldor tells it. But a giant squid really did grab the Kestrel.
 
 You're Finn, the youngest pirate on the Kestrel. The wind has stopped, Bosun Haldor is fishing and telling Kraken stories, and then something bites straight through his line. The water under the ship turns dark… and an arm as thick as a tree trunk wraps around the rail.
 
@@ -38,25 +38,25 @@ The real science and history behind it:
 If a giant eye looked up at you from the sea, would you wave hello, or would you run? Tell us in the comments 👇
 
 ⏱️ Chapters
-0:00 What if a giant squid grabbed your ship?
-0:19 A calm, sunny sea
-0:54 The Kraken
-1:36 Something bit the line
-1:59 The water turns dark
-2:23 It's real: the giant squid
-3:14 The Alecton and Jules Verne
-3:42 The first photo
-3:56 The mop
-4:19 The eye
-4:35 Why such big eyes?
-5:07 Its worst enemy
-5:55 The whale turns
-6:21 It stopped
-6:40 It was asleep
-7:09 The sneeze
-7:34 The blowhole on the left
-8:00 A present for Haldor
-8:17 Could it really happen?
+0:00 What if a giant squid ate your crew?
+0:25 A calm, sunny sea
+0:59 The Kraken
+1:41 Something bit the line
+2:05 The water turns dark
+2:29 It's real: the giant squid
+3:20 The Alecton and Jules Verne
+3:47 The first photo
+4:02 The mop
+4:24 The eye
+4:41 Why such big eyes?
+5:13 Its worst enemy
+6:01 The whale turns
+6:27 It stopped
+6:46 It was asleep
+7:15 The sneeze
+7:40 The blowhole on the left
+8:06 A present for Haldor
+8:23 Could it really happen?
 
 🔔 Subscribe for a new "What if…" every week
 
@@ -94,11 +94,11 @@ the sneeze. Music: "Still Water", a new gentle waltz for this episode, in E mino
 ## Thumbnail
 `Lost_Legends_Episode_010_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
 
-GIANT SQUID: a real frame from the episode, and the video opens on this exact picture with the narrator already
-talking. A giant red arm with white suckers rising over the deck, a second one wrapped over the rail; Finn screaming
+GIANT SQUID: a real frame from the episode (the video itself has no thumbnail picture or big words: it opens straight
+on the action, the squid dragging the crew into the sea as Haldor tells it). A giant red arm with white suckers rising over the deck, a second one wrapped over the rail; Finn screaming
 with both hands up, Captain Crane pointing. Yellow GIANT SQUID (Anton, #FFE600) top left in clear sky, white hook line
 under it: IT GRABBED THE SHIP.
 
 ## Files
-- `Lost_Legends_Episode_010.mp4` — master, 1920×1080, 24 fps, 8:39
+- `Lost_Legends_Episode_010.mp4` — master, 1920×1080, 24 fps, 8:45
 - `Lost_Legends_Episode_010_send.mp4` — the same video under 400 MB, for sending

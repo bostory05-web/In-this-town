@@ -9,7 +9,7 @@
   {"id": "o2c", "who": "narrator", "hold": 0.35, "text": "But a giant squid really did grab the Kestrel."},
   {"id": "o3", "who": "narrator", "hold": 0.35, "text": "By the end of today, you'll look a real sea monster right in the eye, and find out the one thing in the whole ocean that scares it."},
 
-  {"id": "a1", "who": "narrator", "hold": 0.8, "chapter": "A calm day", "text": "Once again, you're Finn, the youngest pirate on the Kestrel."},
+  {"id": "a1", "who": "narrator", "hold": 0.7977, "chapter": "A calm day", "text": "Once again, you're Finn, the youngest pirate on the Kestrel."},
   {"id": "a2", "who": "narrator", "hold": 0.3, "text": "That morning, the Kestrel was sailing past the Canary Islands, over water more than three kilometres deep."},
   {"id": "a3", "who": "narrator", "hold": 0.3, "text": "Then the wind just stopped. The sails went flat, and the ship sat still in the sun."},
   {"id": "a3b", "who": "narrator", "hold": 0.3, "text": "Sailors hated days like this. With no wind at all, a sailing ship can sit in the same spot for days."},

@@ -236,8 +236,10 @@ const WAIST = 0.72;
 const bez = (a, b, c, d, u) => [0, 1, 2].map((j) => (1 - u) ** 3 * a[j] + 3 * u * (1 - u) ** 2 * b[j] + 3 * u * u * (1 - u) * c[j] + u ** 3 * d[j]);
 // where the tip of arm i is at t (ship space): hanging over them (risen), down round their middle (t0), then up, back
 // over the rail and down into the water beside the hull (t0 + INWATER)
-function taleTip(t, [, px, pz, ax], t0) {
-  const hi = [ax - 0.2, DECK + 4.3, pz + 0.5], W0 = [px, DECK + WAIST, pz];
+function taleTip(t, [, px, pz, ax], t0, i) {
+  // rising, the tip stays out over the sea; once up, it comes in over the rail to hang over them
+  const rin = E(U(B.rise + 0.15 * i + 0.35, B.rise + 1.15 + 0.15 * i, t));
+  const hi = [ax - 0.2, DECK + 4.3, lerp(6.4, pz + 0.5, rin)], W0 = [px, DECK + WAIST, pz];
   if (t < t0 + 0.05) { const sw = E(U(t0 - 0.5, t0, t)); return { tip: [lerp(hi[0], W0[0], sw), lerp(hi[1], W0[1], sw), lerp(hi[2], W0[2], sw)], gone: false }; }
   const u = clamp((t - t0 - 0.05) / (INWATER - 0.05)), q = u * u * (3 - 2 * u);
   const tip = bez(W0, [px, DECK + 3.4, pz + 0.2], [ax + 0.2, DECK + 3.6, 4.9], [ax + 0.4, WATERLINE - 0.2, 6.6], q);
@@ -251,7 +253,7 @@ function taleArm(S, i, t, who, t0) {
     const up = E(U(tw + 0.3, tw + 1.2, t)); if (up <= 0) return null;
     a.group.visible = true; a.set(armPts(t + 1.3 * i, { x0: ax, grip: 0, tall: 0.8, wig: 0.9, out: up }), { r0: 0.46, tip: 0.04, hint: [0, -0.3, -1] }); return a;
   }
-  const { tip, gone } = taleTip(t, who, t0), w = (f, p) => 0.12 * Math.sin(t * f + p + i * 2);
+  const { tip, gone } = taleTip(t, who, t0, i), w = (f, p) => 0.12 * Math.sin(t * f + p + i * 2);
   const dn = (1 - rise) * 9 + sink * 7;
   const base = [ax + 1.2, -3.0, 8.6], top = [ax + 0.3 + w(1.3, 0), Math.max(DECK + 3.0, tip[1] + 1.2), lerp(4.6, 6.0, U(t0 + 0.4, tw, t))];
   const pts = [];
@@ -268,7 +270,7 @@ function taleArm(S, i, t, who, t0) {
 // middle), gone over the rail with a splash
 function taleCrew(S, t) {
   TALE.forEach((who, i) => {
-    const [id, px, pz] = who, t0 = B.grabs[i], { tip, gone } = taleTip(t, who, t0);
+    const [id, px, pz] = who, t0 = B.grabs[i], { tip, gone } = taleTip(t, who, t0, i);
     taleArm(S, i, t, who, t0);
     const sp = U(t0 + INWATER, t0 + INWATER + 1.1, t);
     if (sp > 0 && sp < 1) prop(['splash', 'splash2', 'splash3'][i], who[3] + 0.5, 0, 7.0, { u: sp, s: 3.0 });
