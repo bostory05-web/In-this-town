@@ -33,7 +33,7 @@
   {"id": "a25", "who": "narrator", "hold": 0.5, "text": "That afternoon, Haldor cleaned some fish for dinner, and threw the scraps over the side."},
   {"id": "a26", "who": "narrator", "hold": 0.5, "text": "A minute later, the water around the scraps began to swirl."},
   {"id": "a27", "who": "narrator", "hold": 0.6, "text": "And then, a shadow slid out from under the Kestrel. A long, dark shadow. Longer than the whole ship."},
-  {"id": "a28", "who": "finn", "hold": 0.6, "text": "Haldor... how big did you say megalodon was?"},
+  {"id": "a28", "who": "finn", "hold": 0.6, "text": "Haldor! How big did you say megalodon was?"},
   {"id": "b1", "who": "narrator", "hold": 1.0, "chapter": "The fin", "text": "Right beside the ship, a giant fin rose out of the water. It was almost as tall as you."},
   {"id": "b2", "who": "haldor", "hold": 0.5, "same": "o2", "text": "Megalodon! It's a megalodon! Nobody go near the water!"},
   {"id": "b3", "who": "narrator", "hold": 0.4, "text": "If it really was a megalodon, Haldor had a very good reason to scream."},

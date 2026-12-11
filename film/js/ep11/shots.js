@@ -368,7 +368,7 @@ cut(S_('a27', -0.15), 'a27: a long dark shadow slid out from under the Kestrel, 
   camW(c, [lerp(-8, -6, k), lerp(36, 40, k), lerp(30, 32, k)], [2, 0, 4], 44);
   finish(S, c, V(2, 2, 2), 16); return GR();
 });
-cut(S_('a28', -0.25), 'a28: Finn — Haldor... how big did you say megalodon was?', (W, t, k, c) => {
+cut(S_('a28', -0.25), 'a28: Finn — Haldor! How big did you say megalodon was?', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0, beast: SH(3, 10, Math.atan2(8.5, 3), 1.25, 16, 3.5) });
   put('finn', RAIL.finn[0], RAIL.finn[1], lean({ view: 'front', lean: 0.12, look: 0.6, eyeY: -0.6, brows: 'worried', wide: 1 }));
   put('bosun', RAIL.bosun[0] - 0.4, RAIL.bosun[1] - 1.0, { ...rest, armR: arm2(0.3, 0.1, { hold: 'bucket' }), brows: 'shock', wide: 1, mouth: 0.4, round: 0.9, mute: true, look: -0.4 });
