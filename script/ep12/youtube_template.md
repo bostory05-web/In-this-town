@@ -78,7 +78,9 @@ sly villain waltz in E minor (on a music box for the old history).
 ## Thumbnail
 `Lost_Legends_Episode_012_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
 
-{THUMB}
+DOCTOR DOOM / ATTACKED OUR SHIP (the Ep10 style: the villain himself, huge): Doom big in the hatch of his iron
+submarine right beside the Kestrel, pointing at the crew, who scream at the rail with their arms up. Big white DOCTOR over
+yellow DOOM, a short white hook line under them (Anton, black outline), top left over the sky. It matches the title.
 
 ## Files
 - `Lost_Legends_Episode_012.mp4` — master, 1920×1080, 24 fps, {LENGTH}

@@ -62,7 +62,7 @@ function block(s, x, y, { size = 240, fill = '#fff', align = 'left', glow = null
 }
 const VARIANTS = {};
 const TXT = { w: '#ffffff', y: '#ffe600' };
-for (const v of ['a', 'b', 'c']) {
+for (const v of ['a', 'b', 'c', 'd', 'e']) {
   VARIANTS['bigraw_' + v] = () => ctx.drawImage(get('big' + v).img, 0, 0);
   // two big words top left over a soft dark corner (so they read over the sky and the sails), a short hook line under them
   const corner = () => { const g = ctx.createRadialGradient(360, 260, 40, 360, 260, 820); g.addColorStop(0, 'rgba(0,8,24,0.5)'); g.addColorStop(1, 'rgba(0,8,24,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };

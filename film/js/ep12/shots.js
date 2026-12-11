@@ -814,13 +814,17 @@ export function overlay() { return []; }
 // hatch of his iron monster right beside the Kestrel, pointing at the crew, the crew screaming at the rail behind him.
 export function thumbBig(W, c, v = 'a') {
   const t = 1.3, S = deck(W, t, { wind: 0.5, flag: 0.4 });
-  const P = { a: { cam: [4.6, 2.75, 11.8], look: [1.0, 2.8, 7.0], fov: 44 },
-              b: { cam: [4.3, 1.95, 11.9], look: [1.6, 3.0, 7.0], fov: 46 },
-              c: { cam: [6.0, 2.45, 14.4], look: [1.2, 3.0, 6.5], fov: 44 } }[v] || {};
-  sub(SUBP.x - 0.4, UPY, SUBP.z - 2.5, { open: 1, look: 0.6, wet: 0.25 });
+  const P = { a: { cam: [1.6, 2.95, 11.8], look: [1.6, 2.9, 0], fov: 44 },
+              b: { cam: [1.6, 3.35, 11.8], look: [1.6, 2.65, 0], fov: 44 },
+              c: { cam: [1.75, 3.0, 11.35], look: [1.75, 2.95, 0], fov: 48 },
+              d: { cam: [1.85, 2.55, 11.1], look: [1.85, 3.05, 0], fov: 48 },
+              e: { cam: [1.85, 2.75, 11.0], look: [1.8, 3.0, 0], fov: 50 } }[v] || {};
+  sub(3.0, UPY, 9.5, { open: 1, look: 0.6, wet: 0.25, head: -1 });     // the nose (the painted teeth) to the left, the lid swung right
   camW(c, P.cam, P.look, P.fov); glowSun(S, c, 0.15);
-  doomIn(c, 1, { ...doomPoint(0.2), dir: -1, look: 0.4, mute: true });
-  crewRail(t, (id) => ({ ...scared(t, BK[id]), mouth: 1, round: 1, wide: 1, mute: true, look: 0.4, sweat: 1 }));
+  doomIn(c, 1, { ...doomPoint(0.3), dir: -1, look: -0.5, mute: true });
+  // the crew screaming at the rail (lifted so they show from the waist up over the bulwark)
+  for (const [id, x, z, k] of [['ruth', 0.45, 3.25, 3], ['captain', 1.2, 3.35, 0], ['finn', 2.0, 3.15, 2], ['bosun', 2.8, 3.3, 1]])
+    put(id, x, z, { ...scared(t, k), mouth: 1, round: 1, wide: 1, mute: true, look: 0.5, sweat: 1 }, DECK + 0.45);
   finish(S, c, V(3, 2, 5), 16);
   return GR({ exposure: 1.06, sat: 1.3, contrast: 1.08, vignette: 0.16 });
 }
