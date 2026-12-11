@@ -41,17 +41,17 @@ If you saw a giant fin next to your boat, would you jump in and swim with it, or
 
 ⏱️ Chapters
 0:00 What if a megalodon was still alive?
-0:22 A warm, blue sea
-1:12 Tongue stones
-1:53 Big tooth
-3:18 The fin
-4:11 Megalodon stories
-5:12 Face to face
-5:35 The whale shark
-6:13 Teeth on its eyes
-7:05 Hundreds of them
-7:36 Where did it go?
-8:10 The twist
+0:19 A warm, blue sea
+1:07 Tongue stones
+1:46 Big tooth
+3:09 The fin
+4:01 Megalodon stories
+4:59 Face to face
+5:22 The whale shark
+5:58 Teeth on its eyes
+6:46 Hundreds of them
+7:16 Where did it go?
+7:49 The twist
 
 🔔 Subscribe for a new "What if…" every week
 
@@ -77,7 +77,7 @@ Finn jumped in (well, fell in). Haldor screamed. Would YOU swim with a whale sha
 Narrator: the channel narrator (the human-based voice you picked, "VOICE 1"). Dialogue, 3 speakers, each on screen with
 lip movement when they talk: Finn (kid), Captain Crane (captain), Bosun Haldor (bosun), from the locked cast in
 audio/voices/cast.json. First Mate Ruth doesn't speak. Pauses in the middle of a phrase are closed automatically.
-The voice check: (pending)
+The voice check: ALL CONSISTENT
 
 ## Sound
 Calm and steady: a soft, even water wash under the shots that show the sea (none under the history pictures), a faint
@@ -94,5 +94,5 @@ jaws wide open with rows of teeth and a big angry eye, the crew tiny at the rail
 front of it. Big white STILL over yellow ALIVE? (Anton, black outline) top left. It asks the title's question.
 
 ## Files
-- `Lost_Legends_Episode_011.mp4` — master, 1920×1080, 24 fps, 9:04
+- `Lost_Legends_Episode_011.mp4` — master, 1920×1080, 24 fps, 8:39
 - `Lost_Legends_Episode_011_send.mp4` — the same video under 400 MB, for sending

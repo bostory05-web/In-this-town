@@ -201,7 +201,7 @@ def say(cfg_path, out_dir, ids=None):
            '1814': 'eighteen fourteen', '1915': 'nineteen fifteen', '2022': 'twenty twenty two', '1658': 'sixteen fifty eight', '1795': 'seventeen ninety five', '10': 'ten', '100': 'a hundred', '0': 'zero',
            'centimeters': 'centimetres', 'kilometers': 'kilometres', 'defense': 'defence', 'mom': 'mum',
            '1666': 'sixteen sixty six', '1918': 'nineteen eighteen', '1875': 'eighteen seventy five', '2009': 'two thousand and nine', '2020': 'twenty twenty',
-           '400': 'four hundred', '18': 'eighteen', '000': 'thousand', 'meters': 'metres', 'armor': 'armour'}  # (and the names the recogniser can't spell)
+           '400': 'four hundred', '18': 'eighteen', '000': 'thousand', 'meters': 'metres', 'armor': 'armour', 'holdor': 'haldor'}  # (and the names the recogniser can't spell)
     PRE = {'3.5': 'three and a half', 't. rex': 't rex', 'tyrannosaurus rex': 't rex'}  # what the recogniser writes as digits or names
     def pre(s):
         s = s.lower()
