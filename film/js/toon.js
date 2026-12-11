@@ -82,6 +82,11 @@ export const LOOKS = {
     body: 'coat', coat: '#9a2a26', vest: '#e9dcb8', shirt: '#f1e8d4', trim: '#d9b25a', coatLen: 0.3, hat: 'tricorne', hatColor: '#2a1c14',
     sideHair: '#cfc8bc', box: [2.0, 2.1], line: 0.034,
   },
+  doom: { // the masked villain: a steel mask under a green hood, a long green cape, green tunic and belt, steel arms and legs
+    hip: 0.66, thigh: 0.335, shin: 0.315, neck: 1.22, shoulder: 0.2, hipW: 0.1, upper: 0.3, fore: 0.28, headR: 0.29, hand: 0.058,
+    body: 'tunic', shirt: '#246030', belt: '#5a3a22', buckle: '#b8c0c8', hood: '#1f5a2c', hoodDark: '#143d1e', cape: '#1c5230', capeIn: '#10331d',
+    mask: '#949ea8', maskDark: '#5c6670', glove: '#8a949e', armour: '#7a848e', box: [2.4, 2.25], line: 0.04,
+  },
 };
 
 const dv = (a) => [Math.sin(a), -Math.cos(a)];             // 0 = straight down, + turns toward +x
@@ -176,10 +181,13 @@ function draw(x, cv, res, L, o, PAD) {
     const a = side ? (o.kneel ? lg.a + Math.PI / 2 : 0) : (f[0] < S.hip[0] ? Math.PI : 0); x.rotate(side && o.kneel ? a - Math.PI / 2 - Math.PI / 2 : (side ? 0 : 0));
     x.beginPath(); if (side) x.ellipse(o.kneel ? -0.04 : 0.035, 0.02, 0.07, 0.035, 0, 0, TAU); else x.ellipse((f[0] < S.hip[0] ? -1 : 1) * 0.03, 0.02, 0.06, 0.035, 0, 0, TAU);
     x.fillStyle = near ? '#2e2620' : '#3a3028'; x.fill(); stroke(0.008); x.restore(); };
-  const leg = (s, near = true) => { const g = S.legs[s]; line([g.h, g.k, g.f], L.line, LIMB); shoe(g, near); };
-  const hand = (s) => { const a = S.arms[s]; if (a.spec.point) { const [dx, dy] = dv(a.a); x.save(); x.beginPath(); x.moveTo(a.h[0], a.h[1]); x.lineTo(a.h[0] + dx * 0.1, a.h[1] + dy * 0.1); stroke(0.034, INK); stroke(0.02, SKIN); x.restore(); }
-    circ(a.h, L.hand, SKIN, 0.009); };
-  const arm = (s) => { const a = S.arms[s]; prop(s, 'back'); line([a.s, a.e, a.h], L.line * 0.95, LIMB); hand(s); prop(s, 'front'); };
+  // stick limbs; steel ones (the masked villain) are a grey stroke inside an ink one
+  const limb = (pts, w) => { if (L.armour) { line(pts, w + 0.022, INK); line(pts, w, L.armour); } else line(pts, w, LIMB); };
+  const leg = (s, near = true) => { const g = S.legs[s]; limb([g.h, g.k, g.f], L.line); shoe(g, near); };
+  const HAND = L.glove || SKIN;
+  const hand = (s) => { const a = S.arms[s]; if (a.spec.point) { const [dx, dy] = dv(a.a); x.save(); x.beginPath(); x.moveTo(a.h[0], a.h[1]); x.lineTo(a.h[0] + dx * 0.1, a.h[1] + dy * 0.1); stroke(0.034, INK); stroke(0.02, HAND); x.restore(); }
+    circ(a.h, L.hand, HAND, 0.009); };
+  const arm = (s) => { const a = S.arms[s]; prop(s, 'back'); limb([a.s, a.e, a.h], L.line * 0.95); hand(s); prop(s, 'front'); };
   const prop = (s, layer) => { const a = S.arms[s], p = a.spec.hold; if (!p) return;
     if (p === 'bucket' && layer === 'back') bucket(x, a.h, t + (s === 'L' ? 0 : 1.3));
     if (p === 'brick' && layer === 'back') brick(x, a.h);
@@ -198,6 +206,7 @@ function draw(x, cv, res, L, o, PAD) {
     if (p === 'fiddle') fiddle(x, a.h, [S.head[0] - 0.1, S.head[1] - L.headR * 0.95]);
     if (p === 'bow') bow(x, a.h, o.bowA ?? -1.9); };
 
+  if (L.cape) cape(x, L, o, S, side, t);  // a long cape behind everything
   // back limbs, body, front limbs (side view: far leg and arm are behind the body)
   if (side) { x.globalAlpha = 1; leg('L', false); arm('L'); leg('R'); }
   else { leg('L'); leg('R'); }
@@ -231,6 +240,10 @@ function body(x, L, o, S) {
   } else if (L.body === 'coat' && !side) { // long coat open over a waistcoat, the tails split below the hip
     const w = L.shoulder + 0.025, lo = -L.coatLen;
     path.moveTo(-w, top); path.quadraticCurveTo(0, top + 0.05, w, top); path.lineTo(w + 0.065, lo); path.lineTo(0.035, lo); path.lineTo(0.0, 0.0); path.lineTo(-0.035, lo); path.lineTo(-w - 0.065, lo); path.closePath();
+  } else if (L.body === 'tunic') { // a tunic to mid thigh, flared below the belt
+    const w = L.shoulder + 0.02, lo = -0.27;
+    if (side) { path.moveTo(-0.11, top); path.quadraticCurveTo(0.06, top + 0.03, 0.13, top - 0.05); path.lineTo(0.14, 0.05); path.lineTo(0.19, lo); path.lineTo(-0.18, lo); path.lineTo(-0.13, 0.05); path.closePath(); }
+    else { path.moveTo(-w, top); path.quadraticCurveTo(0, top + 0.05, w, top); path.lineTo(w + 0.03, 0.05); path.lineTo(w + 0.1, lo); path.lineTo(-w - 0.1, lo); path.lineTo(-w - 0.03, 0.05); path.closePath(); }
   } else { // plain shirt / long coat (side)
     const w = L.shoulder + 0.02, lo = L.body === 'coat' ? -L.coatLen : -0.06;
     if (side) { path.moveTo(-0.1, top); path.quadraticCurveTo(0.06, top + 0.03, 0.12, top - 0.05); path.lineTo(0.14, lo); path.lineTo(-0.14, lo); path.closePath(); }
@@ -245,6 +258,13 @@ function body(x, L, o, S) {
   if (L.body === 'belly') { // belt under the belly, a gold buckle
     x.fillStyle = L.belt; x.beginPath(); x.moveTo(-0.6, 0.0); x.quadraticCurveTo(0, -0.06, 0.6, 0.0); x.lineTo(0.6, 0.07); x.quadraticCurveTo(0, 0.01, -0.6, 0.07); x.fill();
     x.fillStyle = L.buckle; const bx = side ? 0.3 : 0; x.fillRect(bx - 0.045, -0.035, 0.09, 0.075); x.strokeStyle = '#8a6a10'; x.lineWidth = 0.012; x.strokeRect(bx - 0.03, -0.022, 0.06, 0.05);
+  }
+  if (L.body === 'tunic') { // a split skirt below a wide belt with a round steel buckle
+    x.strokeStyle = INK; x.lineWidth = 0.01; if (!side) { x.beginPath(); x.moveTo(0, 0.0); x.lineTo(0, -0.3); x.stroke(); }
+    x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(-0.6, top - 0.16, 1.2, 0.04);
+    x.fillStyle = L.belt; x.fillRect(-0.6, -0.025, 1.2, 0.075); x.beginPath(); x.moveTo(-0.6, -0.025); x.lineTo(0.6, -0.025); x.moveTo(-0.6, 0.05); x.lineTo(0.6, 0.05); x.stroke();
+    const bx = side ? 0.1 : 0; x.beginPath(); x.arc(bx, 0.012, 0.05, 0, TAU); x.fillStyle = L.buckle; x.fill(); x.lineWidth = 0.011; x.stroke();
+    x.beginPath(); x.arc(bx, 0.012, 0.027, 0, TAU); x.fillStyle = '#6c7680'; x.fill(); x.stroke();
   }
   if (L.body === 'kid') { // an open blue vest and brown shorts
     x.fillStyle = L.vest; if (side) x.fillRect(-0.2, 0.0, 0.16, top + 0.1); else { x.fillRect(-0.3, 0.0, 0.215, top + 0.1); x.fillRect(0.085, 0.0, 0.3, top + 0.1); }
@@ -272,6 +292,7 @@ function headDraw(x, L, o, S, R, side, t) {
   const c = S.head, look = side ? 0.62 : (o.look || 0), nod = o.nod || 0;
   x.save(); x.translate(c[0], c[1]); x.rotate(-(o.tilt || 0) - (side ? S.lean * 0.25 : 0));
   const lx = look * R * 0.36, ly = nod * R * 0.18;
+  if (L.mask) { maskHead(x, L, o, R, lx, ly, side); x.restore(); return; }
   // back of the hair / hat behind the head
   const head = new Path2D(); head.arc(0, 0, R, 0, TAU);
   if (L.puff) { const p = new Path2D(), n = 15, cy = R * 0.16, rr = R * 1.3; p.moveTo(rr, cy);
@@ -418,6 +439,71 @@ function hair(x, L, o, R, lx, side) {
   }
 }
 
+// the masked villain's head: a green hood (its mantle over the shoulders) round a steel mask with a heavy brow,
+// slit eyes that glint, a nose ridge, rivets, and a grilled mouth slot that opens when he talks (o.mouth)
+function maskHead(x, L, o, R, lx, ly, side) {
+  const DARK = '#15110e', m = Math.min(1, Math.max(0, o.mouth || 0)), lid = o.lid || 0;
+  x.lineJoin = x.lineCap = 'round'; x.lineWidth = 0.012; x.strokeStyle = INK;
+  const mantle = new Path2D();
+  if (side) { mantle.moveTo(-R * 1.05, R * 0.2); mantle.quadraticCurveTo(-R * 1.3, -R * 0.6, -R * 1.25, -R * 1.15); mantle.quadraticCurveTo(-R * 0.3, -R * 1.35, R * 0.55, -R * 1.2); mantle.quadraticCurveTo(R * 0.9, -R * 0.6, R * 0.8, R * 0.2); mantle.closePath(); }
+  else { mantle.moveTo(-R * 1.12, R * 0.1); mantle.quadraticCurveTo(-R * 1.24, -R * 0.55, -R * 1.34, -R * 1.02); mantle.quadraticCurveTo(-R * 0.7, -R * 1.24, 0, -R * 1.32);
+    mantle.quadraticCurveTo(R * 0.7, -R * 1.24, R * 1.34, -R * 1.02); mantle.quadraticCurveTo(R * 1.24, -R * 0.55, R * 1.12, R * 0.1); mantle.closePath(); }
+  x.fillStyle = L.hood; x.fill(mantle); x.save(); x.clip(mantle); x.strokeStyle = L.hoodDark; x.lineWidth = R * 0.05;
+  for (const s of side ? [-1] : [-1, 1]) for (const k of [0.45, 0.85]) { x.beginPath(); x.moveTo(s * R * k, -R * 0.75); x.quadraticCurveTo(s * R * (k + 0.1), -R * 1.0, s * R * (k + 0.05), -R * 1.3); x.stroke(); }
+  x.restore(); x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke(mantle);
+  const hood = new Path2D(); hood.ellipse(side ? -R * 0.08 : 0, R * 0.08, R * 1.13, R * 1.15, 0, 0, TAU);
+  x.fillStyle = L.hood; x.fill(hood); x.save(); x.clip(hood);
+  const g = x.createLinearGradient(-R, 0, R, 0); g.addColorStop(0, 'rgba(255,255,255,0.08)'); g.addColorStop(0.6, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.22)'); x.fillStyle = g; x.fillRect(-1.3 * R, -1.3 * R, 2.6 * R, 2.6 * R);
+  x.strokeStyle = L.hoodDark; x.lineWidth = R * 0.05; x.beginPath(); x.moveTo(-R * 0.2, R * 1.2); x.quadraticCurveTo(-R * 0.05, R * 1.0, R * 0.05, R * 0.95); x.stroke(); x.restore();
+  x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke(hood);
+  const cx = side ? R * 0.5 : lx * 0.55, cy = ly;
+  const open = new Path2D(); if (side) open.ellipse(R * 0.46, -R * 0.02 + cy, R * 0.58, R * 0.98, 0, 0, TAU); else open.ellipse(cx * 0.6, -R * 0.03 + cy, R * 0.88, R * 1.0, 0, 0, TAU);
+  x.fillStyle = L.hoodDark; x.fill(open); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fill(open); x.stroke(open);
+  // the steel mask
+  const mk = new Path2D(); const hw = side ? R * 0.5 : R * 0.72;
+  if (side) { mk.moveTo(R * 0.1, R * 0.62 + cy); mk.quadraticCurveTo(R * 0.6, R * 0.78 + cy, R * 0.98, R * 0.5 + cy); mk.lineTo(R * 1.04, -R * 0.15 + cy); mk.quadraticCurveTo(R * 1.0, -R * 0.75 + cy, R * 0.72, -R * 0.96 + cy); mk.lineTo(R * 0.18, -R * 0.9 + cy); mk.closePath(); }
+  else { mk.moveTo(cx - hw, R * 0.55 + cy); mk.quadraticCurveTo(cx, R * 0.8 + cy, cx + hw, R * 0.55 + cy); mk.lineTo(cx + hw * 1.03, -R * 0.2 + cy); mk.quadraticCurveTo(cx + hw * 0.92, -R * 0.76 + cy, cx + R * 0.3, -R * 0.96 + cy);
+    mk.lineTo(cx - R * 0.3, -R * 0.96 + cy); mk.quadraticCurveTo(cx - hw * 0.92, -R * 0.76 + cy, cx - hw * 1.03, -R * 0.2 + cy); mk.closePath(); }
+  x.fillStyle = L.mask; x.fill(mk); x.save(); x.clip(mk);
+  const sg = x.createLinearGradient(cx - R * 0.8, R * 0.6, cx + R * 0.8, -R * 0.8); sg.addColorStop(0, 'rgba(255,255,255,0.35)'); sg.addColorStop(0.45, 'rgba(255,255,255,0.0)'); sg.addColorStop(1, 'rgba(20,30,50,0.35)');
+  x.fillStyle = sg; x.fillRect(cx - R * 1.2, -R * 1.2 + cy, R * 2.4, R * 2.4);
+  x.fillStyle = 'rgba(255,255,255,0.4)'; x.beginPath(); x.ellipse(cx - R * 0.42, R * 0.4 + cy, R * 0.08, R * 0.22, 0.5, 0, TAU); x.fill(); x.restore();
+  x.lineWidth = 0.013; x.strokeStyle = INK; x.stroke(mk);
+  const eyes = side ? [[R * 0.78, 1]] : [[cx - R * 0.34, -1], [cx + R * 0.34, 1]];
+  for (const [ex, s] of eyes) { // the brow plate slopes down to the nose (always cross), the eye slit under it
+    const inn = side ? -1 : -s, a = side ? R * 0.22 : R * 0.29, b = side ? R * 0.2 : R * 0.28;
+    const bp = new Path2D(); bp.moveTo(ex + inn * a, R * 0.24 + cy); bp.lineTo(ex - inn * b, R * 0.46 + cy); bp.lineTo(ex - inn * b, R * 0.57 + cy); bp.lineTo(ex + inn * a, R * 0.36 + cy); bp.closePath();
+    x.fillStyle = L.maskDark; x.fill(bp); x.lineWidth = 0.009; x.stroke(bp);
+    const sl = new Path2D(); sl.moveTo(ex + inn * a * 0.85, R * 0.16 + cy); sl.lineTo(ex - inn * b * 0.95, R * 0.36 + cy); sl.lineTo(ex - inn * b * 0.85, R * 0.24 + cy); sl.lineTo(ex + inn * a * 0.7, R * 0.07 + cy); sl.closePath();
+    x.fillStyle = DARK; x.fill(sl); x.stroke(sl);
+    if (lid < 0.9) { const gx = ex + (o.eyeX || 0) * R * 0.04 + (side ? R * 0.02 : 0), gy = R * 0.2 + cy;
+      x.save(); x.clip(sl); x.beginPath(); x.ellipse(gx, gy, R * 0.085, R * 0.06 * (1 - lid), 0, 0, TAU); x.fillStyle = '#f4f0e4'; x.fill();
+      x.beginPath(); x.arc(gx + (side ? R * 0.03 : lx * 0.12), gy - R * 0.005, R * 0.04, 0, TAU); x.fillStyle = INK; x.fill(); x.restore(); }
+  }
+  x.lineWidth = 0.009; x.strokeStyle = INK;
+  if (!side) { x.beginPath(); x.moveTo(cx, R * 0.26 + cy); x.lineTo(cx - R * 0.1, -R * 0.3 + cy); x.lineTo(cx + R * 0.1, -R * 0.3 + cy); x.closePath(); x.fillStyle = 'rgba(30,40,60,0.18)'; x.fill(); x.stroke();
+    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * R * 0.6, R * 0.12 + cy); x.quadraticCurveTo(cx + s * R * 0.55, -R * 0.5 + cy, cx + s * R * 0.32, -R * 0.9 + cy); x.stroke(); } }
+  else { x.beginPath(); x.moveTo(R * 0.98, R * 0.1 + cy); x.lineTo(R * 1.12, -R * 0.28 + cy); x.lineTo(R * 1.0, -R * 0.3 + cy); x.stroke(); }
+  // the mouth slot, steel bars across it; it opens a little as he speaks
+  const mw = side ? R * 0.18 : R * 0.25, mxc = side ? R * 0.86 : cx, myc = -R * 0.6 + cy, mh = R * (0.045 + 0.13 * m);
+  x.beginPath(); x.rect(mxc - mw, myc - mh / 2, 2 * mw, mh); x.fillStyle = DARK; x.fill(); x.lineWidth = 0.01; x.stroke();
+  x.strokeStyle = L.mask; x.lineWidth = R * 0.03; for (let i = -2; i <= 2; i++) { if (side && Math.abs(i) > 1) continue; x.beginPath(); x.moveTo(mxc + i * mw * 0.4, myc - mh / 2); x.lineTo(mxc + i * mw * 0.4, myc + mh / 2); x.stroke(); }
+  x.fillStyle = L.maskDark; for (const [px, py] of side ? [[0.3, 0.3], [0.35, -0.45], [0.55, -0.85]] : [[-0.64, 0.05], [0.64, 0.05], [-0.56, -0.55], [0.56, -0.55], [-0.22, -0.86], [0.22, -0.86]]) {
+    x.beginPath(); x.arc((side ? 0 : cx) + px * R, py * R + cy, R * 0.032, 0, TAU); x.fill(); }
+}
+function cape(x, L, o, S, side, t) { // hangs from the shoulders to just above the deck, swaying a little
+  const hx = S.hip[0], top = S.hip[1] + (L.neck - L.hip) - 0.03, lo = 0.08, sw = 0.022 * Math.sin(t * 1.3), n = 6;
+  const p = new Path2D(); let a, b;
+  if (side) { a = hx - 0.52; b = hx + 0.06; p.moveTo(hx + 0.04, top); p.quadraticCurveTo(hx - 0.22, top - 0.25, a + sw, lo); }
+  else { const w0 = L.shoulder + 0.04, w1 = L.shoulder + 0.36; a = hx - w1; b = hx + w1; p.moveTo(hx - w0, top); p.quadraticCurveTo(hx - w1 * 0.92, top * 0.55, a + sw, lo); }
+  for (let i = 1; i <= n; i++) { const x0 = a + (b - a) * (i - 0.5) / n + sw, x1 = a + (b - a) * i / n + sw * (1 - i / n); p.quadraticCurveTo(x0, lo - 0.05, x1, lo + (i === n ? 0 : 0.012)); }
+  if (side) p.quadraticCurveTo(hx + 0.1, top - 0.4, hx + 0.08, top); else { const w0 = L.shoulder + 0.04, w1 = L.shoulder + 0.36; p.quadraticCurveTo(hx + w1 * 0.92, top * 0.55, hx + w0, top); }
+  p.closePath();
+  const g = x.createLinearGradient(a, 0, b, 0); if (side) { g.addColorStop(0, L.cape); g.addColorStop(1, L.capeIn); } else { g.addColorStop(0, L.cape); g.addColorStop(0.3, L.capeIn); g.addColorStop(0.7, L.capeIn); g.addColorStop(1, L.cape); }
+  x.fillStyle = g; x.fill(p); x.save(); x.clip(p); x.strokeStyle = 'rgba(0,0,0,0.25)'; x.lineWidth = 0.014;
+  for (const u of side ? [0.3, 0.6] : [0.12, 0.25, 0.75, 0.88]) { const fx = a + (b - a) * u; x.beginPath(); x.moveTo(fx * 0.6 + hx * 0.4, top - 0.1); x.quadraticCurveTo(fx, top * 0.5, fx + sw, lo + 0.02); x.stroke(); }
+  x.restore(); x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke(p);
+}
 function curls(p, R, a0, a1, n, r0 = 1.07, r1 = 1.24) { // a bumpy (curly) edge along the head from angle a0 to a1
   for (let i = 1; i <= n; i++) { const am = a0 + (a1 - a0) * (i - 0.5) / n, ae = a0 + (a1 - a0) * i / n;
     p.quadraticCurveTo(Math.cos(am) * R * r1, Math.sin(am) * R * r1, Math.cos(ae) * R * r0, Math.sin(ae) * R * r0); }
