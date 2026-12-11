@@ -180,7 +180,8 @@
     "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
    },
    "exaggeration": 0.55,
-   "cfg_weight": 0.5
+   "cfg_weight": 0.5,
+   "f0_hz": 115.6
   }
  },
  "characters": {

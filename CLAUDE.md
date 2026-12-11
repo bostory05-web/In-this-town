@@ -45,6 +45,10 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   striped shirt, red spotted bandana, eye patch), **Finn, 12** (ginger curls, blue vest; the youngest, the viewer's eyes),
   **First Mate Ruth** (curly black hair, brown coat, teal scarf, gold earring). Crew photo: `output/Lost_Legends_Crew_Photo.png`.
 - Toon cards must never share a depth (stagger z) and must stay clear of the deck's masts, cannons, barrels and hatch.
+- **The masked villain, "Doctor Doom"** (the viewer's idea, Dec 2026): toon look `doom` (steel mask with slit eyes and a
+  grilled mouth slot that opens as he talks, green hood and long cape, belted tunic, steel limbs); voice actor `villain`
+  (the viewer picked VOICE 1: LibriTTS-R reader 1188, very deep and cold; locked, ALL CONSISTENT). Photos:
+  `output/Lost_Legends_Villain_Photo.png`, `_With_Crew.png`. He is Marvel's character: the viewer knows the claim risk.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
