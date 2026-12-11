@@ -811,14 +811,16 @@ export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length
 export function overlay() { return []; }
 
 // ------------------------------------------------------------------ the thumbnail (film/js/ep12/thumb.js): Doom huge in the
-// hatch of his iron monster right beside the Kestrel, pointing at the crew, the crew screaming at the rail.
+// hatch of his iron monster right beside the Kestrel, pointing at the crew, the crew screaming at the rail behind him.
 export function thumbBig(W, c, v = 'a') {
   const t = 1.3, S = deck(W, t, { wind: 0.5, flag: 0.4 });
-  const P = { a: { cam: [6.2, 2.3, 15.6], look: [3.0, 3.0, 8.5], fov: 46 }, b: { cam: [7.4, 1.6, 15.0], look: [3.2, 3.4, 8.0], fov: 48 } }[v] || {};
-  sub(SUBP.x - 0.4, UPY, SUBP.z - 2.5, { open: 1, look: 0.6, wet: 0.4 });
+  const P = { a: { cam: [4.6, 2.75, 11.8], look: [1.0, 2.8, 7.0], fov: 44 },
+              b: { cam: [4.3, 1.95, 11.9], look: [1.6, 3.0, 7.0], fov: 46 },
+              c: { cam: [6.0, 2.45, 14.4], look: [1.2, 3.0, 6.5], fov: 44 } }[v] || {};
+  sub(SUBP.x - 0.4, UPY, SUBP.z - 2.5, { open: 1, look: 0.6, wet: 0.25 });
   camW(c, P.cam, P.look, P.fov); glowSun(S, c, 0.15);
-  doomIn(c, 1, { ...doomPoint(0.25), look: -0.5, mouth: 0.6, mute: true });
-  crewRail(t, (id) => ({ ...scared(t, BK[id]), mouth: 1, round: 1, wide: 1, mute: true, look: 0.5, sweat: 1 }));
+  doomIn(c, 1, { ...doomPoint(0.2), dir: -1, look: 0.4, mute: true });
+  crewRail(t, (id) => ({ ...scared(t, BK[id]), mouth: 1, round: 1, wide: 1, mute: true, look: 0.4, sweat: 1 }));
   finish(S, c, V(3, 2, 5), 16);
   return GR({ exposure: 1.06, sat: 1.3, contrast: 1.08, vignette: 0.16 });
 }
