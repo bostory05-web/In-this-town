@@ -13,7 +13,7 @@ import { DECK, WATERLINE } from '../ep7/ship.js';
 import { A, G, sea, camS, shade, L2W, glowSun } from '../ep7/shots.js';
 import { toon, LOOKS } from '../toon.js';
 import { propCard, splash, fish as fishDraw, INK } from '../toonprops.js';
-import { whaleShark, wsFront, wsTop, finCard, tailTip, tooth as toothDraw, school, scraps, bubbles, drips, picture } from './draw.js';
+import { whaleShark, wsFront, wsTop, finCard, tailTip, tooth as toothDraw, school, scraps, bubbles, drips, picture, megaJaws } from './draw.js';
 import { buildSharkWorld, buildUnder, flatCard } from './sets.js';
 import { DURATION as DUR, T, LIP, WHO } from './timing.js';
 import { S_, END, W_, W1, B } from './events.js';
@@ -68,6 +68,7 @@ export async function buildWorld() {
   PC.tail = add(propCard(1.4, 1.3, 260, (x, o) => tailTip(x, o)), S.scene);
   PC.fins = Array.from({ length: 12 }, () => add(propCard(2.0, 1.5, 150, (x, o) => finCard(x, o)), S.scene));
   PC.splash = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
+  PC.mega = add(propCard(14.4, 17.6, 110, (x, o) => { x.save(); x.translate(0, 0.8); megaJaws(x, o); x.restore(); }), S.scene);   // the thumbnail's monster
   PC.splash2 = add(propCard(3.2, 2.4, 200, (x, o) => splash(x, 0, 0.04, o.u, o.s || 2)), S.scene);
   PC.drips = add(propCard(1.0, 1.2, 300, (x, o) => drips(x, o)));
   PC.tooth = add(propCard(0.5, 0.52, 1400, (x, o) => { x.save(); x.translate(0, 0.22); x.scale(0.24, 0.24); x.rotate(o.rot || 0);
@@ -692,3 +693,25 @@ export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length
 
 // no words over the picture (the viewer, Dec 2026: no thumbnail title in the video)
 export function overlay() { return []; }
+
+// ------------------------------------------------------------------ the thumbnail (film/js/ep11/thumb.js): the monster itself,
+// huge, bursting out of the sea beside the Kestrel with its jaws open and an angry eye, Finn screaming in the water in
+// front of it, the crew at the rail. STILL (white) / ALIVE? (yellow) go over the sky, top left.
+export const BIGV = {
+  a: { cam: [-1.0, 1.05, 23.5], look: [4.2, 5.4, 0], fov: 52, shark: [9.5, 9.0], finn: [-2.3, 19.6], beast: [8, 7] },
+  b: { cam: [-9.0, 1.4, 25.0], look: [3.0, 5.8, 0], fov: 50, shark: [8.0, 8.0], finn: [-6.6, 20.6], beast: [7, 6] },
+  c: { cam: [-9.0, 1.25, 25.0], look: [3.0, 6.0, 0], fov: 50, shark: [7.0, 10.5], finn: [-7.3, 22.3], beast: [6, 8] },
+  d: { cam: [-9.0, 1.5, 25.0], look: [3.2, 6.1, 0], fov: 50, shark: [7.6, 9.2], finn: [-6.6, 20.5], beast: [6, 7] },
+};
+export function thumbBig(W, c, v = 'a') {
+  const P = BIGV[v] || BIGV.a, t = 1.3;
+  const S = deck(W, t, { wind: 0.6, flag: 0.5, beast: [P.beast[0], P.beast[1], 0.4 + PI, 1.3, 9, 4] });
+  prop('mega', P.shark[0], -0.8, P.shark[1], { look: [-0.9, -0.45] });
+  show(C.swim, 'finn', P.finn[0], -WYF + 0.06, P.finn[1], { ...swimUp(t, 0), armL: arm2(-2.7, 0.3), armR: arm2(2.7, -0.3), brows: 'shock', wide: 1, mouth: 1, round: 1, smile: -0.5, mute: true, look: 0.6, sweat: 1 });
+  put('bosun', RAIL.bosun[0], RAIL.bosun[1], { ...scared(t), mouth: 1, round: 1, wide: 1, mute: true, look: 0.6, sweat: 1 });
+  put('captain', 3.6, 3.1, { ...scared(t, 1), mouth: 0.9, round: 1, wide: 1, mute: true, look: 0.6 });
+  put('ruth', 2.2, 3.3, { ...scared(t, 2), mouth: 0.8, round: 1, wide: 1, mute: true, look: 0.5 });
+  camW(c, P.cam, P.look, P.fov); glowSun(S, c, 0.15);
+  finish(S, c, V(2, 2, 2), 20);
+  return GR({ exposure: 1.06, sat: 1.3, contrast: 1.08, vignette: 0.16 });
+}

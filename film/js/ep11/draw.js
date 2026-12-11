@@ -578,3 +578,75 @@ function imagine(x, o) {
 const PICS = { map, stones, charm, steno, bigTooth, size, ancient, cartilage, teethRows, world, bite, bones, ghost, challenger, plankton, compare, strainer, tinyTeeth, eyeTeeth, stars, mexico, gone, causes, fossils, people, every, imagine };
 export const PIC_NAMES = Object.keys(PICS);
 export function picture(x, name, o = {}) { x.setTransform(1, 0, 0, 1, 0, 0); x.lineJoin = x.lineCap = 'round'; x.globalAlpha = 1; x.setLineDash([]); PICS[name](x, o); }
+
+// ------------------------------------------------------------------ the thumbnail monster: a megalodon bursting up out
+// of the sea, head up and turned to the left, the jaws wide open (rows of teeth), a big angry eye. Card space: metres,
+// y up, the waterline at y 0, about 13 m wide (x -6.5..6.5) and 16 m tall. o.look: the pupil's offset (-1..1, -1..1)
+export function megaJaws(x, o = {}) {
+  const lw = o.lw ?? 0.13, grey = '#5b6f80', greyD = '#435564', belly = '#f1f3f2', gum = '#9c2d3a', throat = '#3a0d16';
+  const [lx, ly] = o.look || [-0.9, -0.45];
+  // the dorsal fin (behind the back, on the right) and the far pectoral fin
+  path(x, [[2.6, 4.6], [5.2, 6.9, 6.9, 6.2, 6.6, 4.4], [5.0, 4.2, 3.3, 3.2]]); x.fillStyle = greyD; x.fill(); out(x, lw);
+  // the body: belly on the left, back on the right, up to the snout; the mouth is cut out below
+  const body = [[-2.7, -0.3], [-3.3, 3.0, -4.3, 6.2], [-5.6, 8.9],          // the belly and the chin
+    [-5.9, 9.4], [0.3, 10.2],                                                  // the lower jaw, back to the gape's corner
+    [-3.4, 14.6],                                                              // the upper jaw, out to the snout tip
+    [-3.9, 15.4, -2.6, 15.9, -1.2, 15.2],                                       // the snout's round tip
+    [1.0, 14.3, 3.0, 11.6, 3.6, 7.6], [4.1, 4.0, 4.3, 1.8, 4.3, -0.3]];
+  path(x, body); x.fillStyle = grey; x.fill();
+  // the white underside: the chin and the belly (a soft wavy edge)
+  x.save(); path(x, body); x.clip();
+  path(x, [[-7, -1], [-7, 9.6], [-5.9, 9.4], [-2.4, 9.85], [-1.2, 8.2, -1.0, 6.0, -1.6, 4.2], [-2.0, 2.4, -1.4, 0.8, -1.2, -1]]); x.fillStyle = belly; x.fill();
+  // a darker top along the back
+  path(x, [[1.2, 15.5], [2.4, 12.0, 3.0, 8.0, 2.9, -1], [6, -1], [6, 16]]); x.fillStyle = 'rgba(40,55,68,0.35)'; x.fill();
+  x.restore();
+  path(x, body); out(x, lw);
+  // the mouth: wide open, dark red inside, the throat in the middle
+  const mouth = [[-5.75, 9.45], [0.2, 10.25], [-3.35, 14.5], [-4.6, 12.6, -5.75, 9.45]];
+  path(x, mouth); x.fillStyle = gum; x.fill();
+  x.save(); path(x, mouth); x.clip();
+  path(x, [[-1.4, 10.4], [-0.6, 11.8, -1.6, 12.6, -2.4, 11.9], [-2.9, 11.3, -2.4, 10.4, -1.4, 10.4]]); x.fillStyle = throat; x.fill();
+  path(x, [[-5.6, 9.5], [-3.0, 10.6, -1.6, 10.8, 0.0, 10.3], [-1.6, 10.2, -3.6, 9.9, -5.6, 9.5]]); x.fillStyle = '#c24b5a'; x.fill();   // the tongue
+  x.restore();
+  path(x, mouth); out(x, lw * 0.9);
+  // the teeth: big white triangles along both jaws, pointing into the mouth (a second, smaller row behind)
+  const teeth = (a, b, n, len, dir, row = 1) => {
+    for (let i = 0; i < n; i++) {
+      const u0 = (i + 0.08) / n, u1 = (i + 0.92) / n, um = (u0 + u1) / 2;
+      const p0 = [lerp(a[0], b[0], u0), lerp(a[1], b[1], u0)], p1 = [lerp(a[0], b[0], u1), lerp(a[1], b[1], u1)];
+      const L = len * (1 - 0.55 * Math.abs(um - 0.3)) * row;
+      const pm = [lerp(a[0], b[0], um) + dir[0] * L, lerp(a[1], b[1], um) + dir[1] * L];
+      path(x, [p0, pm, p1]); x.fillStyle = row < 1 ? '#e8e2d2' : '#fffdf6'; x.fill(); out(x, lw * 0.55);
+    }
+  };
+  teeth([-3.45, 14.25], [-0.2, 10.45], 7, 1.05, [-0.76, -0.65], 0.72);   // the upper back row, then the front row
+  teeth([-5.45, 9.65], [-0.4, 10.3], 8, 0.85, [0.1, 0.99], 0.72);
+  teeth([-3.55, 14.45], [-0.1, 10.35], 7, 1.1, [-0.76, -0.65]);
+  teeth([-5.7, 9.45], [-0.3, 10.22], 8, 0.9, [0.06, 1.0]);
+  // the nostril, the gills
+  path(x, [[-2.4, 15.0], [-2.0, 15.2, -1.7, 14.95]], false); out(x, lw * 0.8);
+  for (let i = 0; i < 5; i++) { const gx = 0.9 + i * 0.55, gy = 8.4 - i * 0.25; path(x, [[gx, gy], [gx + 0.5, gy - 1.2, gx + 0.25, gy - 2.6]], false); out(x, lw * 0.8); }
+  // the near pectoral fin, out to the left
+  path(x, [[-2.0, 5.6], [-4.0, 5.0, -6.0, 3.6, -6.6, 2.4], [-4.6, 2.9, -3.2, 3.4, -1.8, 4.2]]); x.fillStyle = grey; x.fill(); out(x, lw);
+  // the eye: big and angry, white with a black pupil looking down at the ship, a heavy brow slanting to the snout
+  const ex = 0.35, ey = 12.0, er = 0.95;
+  x.beginPath(); x.arc(ex, ey, er, 0, TAU); x.fillStyle = '#fff6e8'; x.fill();
+  x.save(); x.beginPath(); x.arc(ex, ey, er, 0, TAU); x.clip();
+  x.beginPath(); x.arc(ex, ey, er, 0, TAU); x.lineWidth = er * 0.35; x.strokeStyle = 'rgba(220,60,50,0.45)'; x.stroke();   // red-rimmed
+  x.beginPath(); x.arc(ex + lx * er * 0.36, ey + ly * er * 0.36, er * 0.5, 0, TAU); x.fillStyle = '#111'; x.fill();
+  x.beginPath(); x.arc(ex + lx * er * 0.36 - 0.14, ey + ly * er * 0.36 + 0.16, er * 0.14, 0, TAU); x.fillStyle = '#fff'; x.fill();
+  // the angry lid: grey skin over the top of the eye, its edge slanting down toward the snout
+  path(x, [[ex - er * 1.2, ey + er * 0.12], [ex + er * 1.2, ey + er * 0.95], [ex + er * 1.2, ey + er * 1.3], [ex - er * 1.2, ey + er * 1.3]]);
+  x.fillStyle = greyD; x.fill(); x.restore();
+  x.beginPath(); x.arc(ex, ey, er, 0, TAU); out(x, lw);
+  path(x, [[ex - er * 1.4, ey + er * 0.08], [ex + er * 1.15, ey + er * 0.95]], false); x.lineWidth = lw * 2.2; x.strokeStyle = INK; x.stroke();
+  // the sea bursting round it: white foam and spray at the waterline
+  for (let i = 0; i < 26; i++) {
+    const u = i / 25, px = lerp(-6.2, 6.0, u) + (rnd(i) - 0.5) * 0.6, r = 0.45 + 0.6 * rnd(i + 9), py = 0.15 + 0.5 * rnd(i + 4) * Math.sin(u * Math.PI);
+    x.beginPath(); x.arc(px, py, r, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = lw * 0.6; x.strokeStyle = 'rgba(27,23,20,0.55)'; x.stroke();
+  }
+  for (let i = 0; i < 18; i++) {   // spray flying out to both sides (never over the body)
+    const side = i % 2 ? 1 : -1, d = rnd(i + 41), px = side > 0 ? 4.8 + 2.2 * d : -3.6 - 3.2 * d, py = 0.9 + 4.5 * rnd(i + 30) * (1 - 0.5 * d), r = 0.12 + 0.2 * rnd(i + 52);
+    x.beginPath(); x.ellipse(px, py, r, r * 1.4, 0, 0, TAU); x.fillStyle = '#ffffff'; x.fill(); x.lineWidth = lw * 0.5; x.strokeStyle = 'rgba(27,23,20,0.5)'; x.stroke();
+  }
+}

@@ -38,7 +38,7 @@ export const SFX = [
   [B.throw + 0.3, 'pour', -12], [B.throw + 0.9, 'plop', -14],
   [B.swirl + 0.4, 'bubble', -16],
   [B.shadow + 0.3, 'rumble', -14],
-  [B.fin + 0.2, 'splash_s', -14], [B.fin + 0.8, 'swish', -16],
+  [B.fin + 0.2, 'splash_s', -14],
   [W_('b8', 'bucket', 0, 0.3), 'clank', -12],
   [B.turn + 0.4, 'swish', -14],
   [B.slip, 'squeak', -12], [B.splash, 'splash_big', -6], [B.splash + 0.6, 'bubble', -12],
@@ -48,7 +48,6 @@ export const SFX = [
   [B.more[0], 'swish', -16], [B.more[2] + 0.2, 'swish', -14],
   [B.rope, 'rope', -12], [B.rope + 0.8, 'splash_s', -14],
   [S_('d4', 0.3), 'drips', -12],
-  [B.away + 0.5, 'swish', -20],
 ];
 
 // ---------------------------------------------------------------- name and fact cards (top left) [from, to, text]
