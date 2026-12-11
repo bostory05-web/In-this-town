@@ -91,7 +91,7 @@
   {"id": "d14", "who": "narrator", "hold": 0.3, "text": "And then he started cranking away. Slowly. Very slowly."},
   {"id": "d15", "who": "narrator", "hold": 0.3, "text": "The Turtle's top speed was about three miles an hour. About as fast as you walk."},
   {"id": "d16", "who": "narrator", "hold": 0.3, "text": "Ten minutes later, we could still see him. An hour later, still there. Still cranking."},
-  {"id": "d17", "who": "haldor", "hold": 0.3, "text": "Should we give him a push?"},
+  {"id": "d17", "who": "haldor", "hold": 0.3, "text": "Should we give him a little push?"},
 
   {"id": "d18", "who": "narrator", "hold": 0.8, "chapter": "The true story", "text": "Now here's the strangest part. Almost everything Doom tried that day really happened."},
   {"id": "d19", "who": "narrator", "hold": 0.3, "text": "On a dark night in September 1776, in New York Harbor, a soldier called Ezra Lee climbed inside the real Turtle."},
@@ -102,7 +102,7 @@
   {"id": "d24", "who": "narrator", "hold": 0.4, "text": "George Washington later wrote that the Turtle was an effort of genius."},
   {"id": "d25", "who": "narrator", "hold": 0.3, "text": "It took eighty-eight more years before a submarine sank a warship. That was the Hunley, in 1864. And today, submarines can stay under water for months."},
   {"id": "d26", "who": "narrator", "hold": 0.5, "text": "So, would you climb into a wooden barrel under the sea, with thirty minutes of air and a crank for an engine? Tell us in the comments."},
-  {"id": "d27", "who": "finn", "hold": 0.5, "text": "Haldor, is he still out there?"},
+  {"id": "d27", "who": "finn", "hold": 0.5, "text": "Is he still out there, Haldor?"},
   {"id": "d28", "who": "haldor", "hold": 0.4, "text": "Still cranking."}
  ]
 }

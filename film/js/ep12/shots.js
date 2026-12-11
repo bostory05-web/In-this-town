@@ -757,7 +757,7 @@ cut(S_('d16', -0.15), 'd16: ten minutes later, still there; an hour later, still
   doomIn(c, 1, { ...doomCross, mute: true, look: 0.3 });
   finish(S, c, V(-1, 2, 3), 12); return late ? GOLDG() : GR();
 });
-cut(S_('d17', -0.2), 'd17: Haldor — should we give him a push?', (W, t, k, c) => {
+cut(S_('d17', -0.2), 'd17: Haldor — should we give him a little push?', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0.1, atmo: A12.sunset, tint: [1.0, 0.9, 0.8] });
   rail('bosun', { view: 'front', armR: arm2(2.9, -0.2, { hold: 'oar', tip: [0.5, 2.0] }), armL: { reach: [-0.15, 0.62] }, brows: 'neutral', lid: 0.35, smile: 0.5, look: 0.4 }, -4.4, 0);
   rail('finn', { ...rest, smile: 0.6, look: -0.4, mute: true }, -2.8, 0);
@@ -784,7 +784,7 @@ cut(S_('d26', -0.2), 'd26: would you climb into a barrel under the sea? tell us 
   doomIn(c, 1, { ...doomCross, mute: true });
   finish(S, c, V(3, 2, 3), 12); return GOLDG();
 });
-cut(S_('d27', -0.2), 'd27: Finn — Haldor, is he still out there?', (W, t, k, c) => {
+cut(S_('d27', -0.2), 'd27: Finn — is he still out there, Haldor?', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0.1, atmo: A12.sunset, tint: [1.0, 0.88, 0.76] });
   rail('finn', { view: 'front', armR: arm2(1.6, 0.1, { point: true }), armL: arm2(-0.3, 0.2), brows: 'neutral', look: 0.4 });
   rail('bosun', { view: 'front', armR: arm2(2.9, -0.2, { hold: 'oar', tip: [0.5, 2.0] }), armL: { reach: [-0.15, 0.62] }, lid: 0.3, look: -0.3, mute: true }, -0.2, 0);
