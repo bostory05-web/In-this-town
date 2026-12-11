@@ -79,6 +79,8 @@ try {
       fs.writeFileSync(f, await grab(page, t, 'png'));
       console.log(f);
     }
+  } else if (mode === 'shots') { // the shot list: t0 t1 set name, one a line
+    for (const s of await page.evaluate(() => window.FILM.SHOTS)) console.log(`${s.t0.toFixed(2)}\t${s.t1.toFixed(2)}\t${s.set}\t${s.name}`);
   } else if (mode === 'ref') {
     const dir = path.join(ROOT, 'output', process.env.REFDIR || 'reference'); fs.mkdirSync(dir, { recursive: true });
     await page.goto(page.url().replace(/index\.html.*/, process.env.REFPAGE || 'reference.html'));

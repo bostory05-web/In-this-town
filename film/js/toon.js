@@ -195,6 +195,9 @@ function draw(x, cv, res, L, o, PAD) {
     if (p === 'saw' && layer === 'back') iceSaw(x, a.h);
     if (p === 'stick' && layer === 'back') stick(x, a.h, a.spec.tip || [a.h[0] + 0.3, 0]);
     if (p === 'mop' && layer === 'back') mop(x, a.h, a.spec.tip || [a.h[0] + 0.9, a.h[1] + 0.5], t);
+    if (p === 'oar' && layer === 'back') oar(x, a.h, a.spec.tip || [a.h[0] + 1.2, a.h[1] - 0.6]);
+    if (p === 'crank' && layer === 'back') crank(x, a.h, a.spec.c || [a.h[0] - 0.15, a.h[1]]);
+    if (p === 'lever' && layer === 'back') lever(x, a.h, a.spec.c || [a.h[0], a.h[1] - 0.5]);
     if (p === 'axe' && layer === 'front') axe(x, a.h, a.a);
     if (p === 'coil' && layer === 'front') coil(x, a.h);
     if (layer === 'back') { if (p === 'hammer') hammer(x, a.h, a.a); if (p === 'rod') rod(x, a.h, o.rodA ?? 2.2, o.rodLen ?? 1.35, o.rodLine);
@@ -531,6 +534,24 @@ function iceSaw(x, h) { // a long ice saw, both hands on the cross handle, the b
 function stick(x, h, tip) { // a long testing pole, through the fist down to the tip
   const dx = tip[0] - h[0], dy = tip[1] - h[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
   x.beginPath(); x.moveTo(h[0] - ux * 0.35, h[1] - uy * 0.35); x.lineTo(tip[0], tip[1]); x.lineWidth = 0.04; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.026; x.strokeStyle = '#a8784a'; x.stroke();
+}
+function oar(x, h, tip) { // an oar: the shaft through the fist, the flat blade at the far end
+  const dx = tip[0] - h[0], dy = tip[1] - h[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+  x.beginPath(); x.moveTo(h[0] - ux * 0.3, h[1] - uy * 0.3); x.lineTo(tip[0] - ux * 0.25, tip[1] - uy * 0.25); x.lineWidth = 0.05; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.034; x.strokeStyle = '#c09060'; x.stroke();
+  x.save(); x.translate(tip[0] - ux * 0.12, tip[1] - uy * 0.12); x.rotate(Math.atan2(uy, ux)); x.beginPath(); x.ellipse(0, 0, 0.22, 0.075, 0, 0, Math.PI * 2); x.fillStyle = '#c09060'; x.fill(); x.lineWidth = 0.014; x.strokeStyle = INK; x.stroke(); x.restore();
+}
+function crank(x, h, c) { // a crank: the wheel at c, the arm out to the handle in the fist, the shaft up to the drill
+  const r = Math.hypot(h[0] - c[0], h[1] - c[1]);
+  x.beginPath(); x.rect(c[0] - 0.035, c[1], 0.07, 3); x.fillStyle = '#6a747e'; x.fill(); x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke();
+  x.beginPath(); x.arc(c[0], c[1], r + 0.04, 0, Math.PI * 2); x.lineWidth = 0.05; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.03; x.strokeStyle = '#8a6a2a'; x.stroke();
+  x.beginPath(); x.moveTo(c[0], c[1]); x.lineTo(h[0], h[1]); x.lineWidth = 0.05; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.03; x.strokeStyle = '#9aa4ae'; x.stroke();
+  x.beginPath(); x.arc(c[0], c[1], 0.05, 0, Math.PI * 2); x.fillStyle = '#c9a043'; x.fill(); x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke();
+}
+function lever(x, h, c) { // a big release lever from its base plate at c up through the fist, a red knob on top
+  const dx = h[0] - c[0], dy = h[1] - c[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, e = [h[0] + ux * 0.12, h[1] + uy * 0.12];
+  x.beginPath(); x.rect(c[0] - 0.14, c[1] - 0.06, 0.28, 0.08); x.fillStyle = '#4a545e'; x.fill(); x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke();
+  x.beginPath(); x.moveTo(c[0], c[1]); x.lineTo(e[0], e[1]); x.lineWidth = 0.05; x.strokeStyle = INK; x.stroke(); x.lineWidth = 0.032; x.strokeStyle = '#8a949e'; x.stroke();
+  x.beginPath(); x.arc(e[0], e[1], 0.05, 0, Math.PI * 2); x.fillStyle = '#c0392b'; x.fill(); x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke();
 }
 function mop(x, h, tip, t = 0) { // a deck mop: the long handle through the fist, the grey rope head at the far end
   stick(x, h, tip); const dx = tip[0] - h[0], dy = tip[1] - h[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
