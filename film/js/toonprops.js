@@ -47,6 +47,16 @@ export function scrap(x, cx, cy, s = 1) {
   x.beginPath(); x.moveTo(cx - w * 0.3, cy); x.quadraticCurveTo(cx - w * 0.1, cy + h * 0.25, cx, cy); x.quadraticCurveTo(cx + w * 0.1, cy - h * 0.25, cx + w * 0.3, cy); x.lineWidth = 0.005; x.strokeStyle = '#3a4a7a'; x.stroke();
 }
 
+// a megalodon tooth held up in the fist (Ep11): a grey triangle with saw edges and a dark root, tip up, s tall
+export function sharkTooth(x, cx, cy, s = 0.13, rot = 0) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); const w = s * 0.42, n = 9; x.beginPath(); x.moveTo(-w, 0.02 * s);
+  for (let i = 1; i <= n; i++) { const u = i / n; x.lineTo(-w * (1 - u) + (i % 2 ? 0.01 * s : 0), s * (0.18 + 0.82 * u)); }
+  for (let i = n - 1; i >= 0; i--) { const u = i / n; x.lineTo(w * (1 - u) - (i % 2 ? 0.01 * s : 0), s * (0.18 + 0.82 * u)); }
+  x.lineTo(w, 0.02 * s); x.closePath(); x.fillStyle = '#8a9296'; x.fill(); outline(x, 0.007);
+  x.beginPath(); x.moveTo(-w * 1.05, 0); x.quadraticCurveTo(0, 0.28 * s, w * 1.05, 0); x.quadraticCurveTo(0, -0.08 * s, -w * 1.05, 0); x.fillStyle = '#4a3c30'; x.fill(); outline(x, 0.006);
+  x.beginPath(); x.moveTo(-w * 0.3, 0.35 * s); x.lineTo(-w * 0.08, 0.85 * s); x.lineWidth = 0.006; x.strokeStyle = 'rgba(255,255,255,0.45)'; x.stroke(); x.restore();
+}
+
 // paper held up (the new rules before they're nailed up)
 export function notice(x, cx, cy, w = 0.36, h = 0.46, rot = 0) {
   x.save(); x.translate(cx, cy); x.rotate(rot);

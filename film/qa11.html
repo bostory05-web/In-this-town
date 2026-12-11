@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep11 drawings QA</title>
+<style>html,body{margin:0;background:#888}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script></head>
+<body><canvas id="out" width="1920" height="1080"></canvas>
+<script type="module">
+import * as D from './js/ep11/draw.js';
+for (const [n, u] of [['Pirata', 'fonts/pirata.woff2'], ['Caveat', 'fonts/caveat700.woff2'], ['Anton', 'fonts/anton.woff2'], ['FellSC', 'fonts/fell-sc.woff2'], ['Fell', 'fonts/fell-italic.woff2']]) { const f = new FontFace(n, `url(${u})`); await f.load(); document.fonts.add(f); }
+const x = document.getElementById('out').getContext('2d');
+// draw a picture, or a card drawing (metres, y up) centred on a grey sheet
+window.pic = (name, o) => D.picture(x, name, o);
+window.card = (fn, o, s = 100, oy = 800) => { x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#7fb8c8'; x.fillRect(0, 0, 1920, 1080); x.setTransform(s, 0, 0, -s, 960, oy); x.lineJoin = x.lineCap = 'round'; D[fn](x, o); };
+window.NAMES = D.PIC_NAMES; window.READY = true;
+</script></body></html>

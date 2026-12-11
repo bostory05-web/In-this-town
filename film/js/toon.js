@@ -6,7 +6,7 @@
 //   c.pose({ view: 'side', dir: 1, lean: 0.8, armR: { reach: [0.4, 0.1] }, mouth: 0.5, brows: 'worried' });
 //   c.face(camera)   // once the camera is placed: turn the card to it
 import * as THREE from 'three';
-import { tricorne, hatBowl, scrap, notice, hammer, quill, brush, biscuit, cake, map, rod, fish, plate, ripple, fiddle, bow } from './toonprops.js';
+import { tricorne, hatBowl, scrap, notice, hammer, quill, brush, biscuit, cake, map, rod, fish, plate, ripple, fiddle, bow, sharkTooth } from './toonprops.js';
 
 const INK = '#1b1714', LIMB = '#221c18', SKIN = '#f7f2e9', SKIN_SH = '#d8d0c3';
 const TAU = Math.PI * 2;
@@ -183,6 +183,7 @@ function draw(x, cv, res, L, o, PAD) {
   const prop = (s, layer) => { const a = S.arms[s], p = a.spec.hold; if (!p) return;
     if (p === 'bucket' && layer === 'back') bucket(x, a.h, t + (s === 'L' ? 0 : 1.3));
     if (p === 'brick' && layer === 'back') brick(x, a.h);
+    if (p === 'tooth' && layer === 'back') sharkTooth(x, a.h[0], a.h[1] - 0.015, o.toothS || 0.14, o.toothRot || 0);
     if (p === 'saw' && layer === 'back') iceSaw(x, a.h);
     if (p === 'stick' && layer === 'back') stick(x, a.h, a.spec.tip || [a.h[0] + 0.3, 0]);
     if (p === 'mop' && layer === 'back') mop(x, a.h, a.spec.tip || [a.h[0] + 0.9, a.h[1] + 0.5], t);
