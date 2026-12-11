@@ -1,18 +1,18 @@
 # Lost Legends — Episode 010: GIANT SQUID
 
 ## Title
-**What If a Giant Squid Grabbed Your Ship?**   ← main
+**What If a Giant Squid Ate Your Crew?**   ← main
 
-Why it works: it is the "What if…" format, it names the monster everyone already knows (giant squid, the Kraken),
-and the thumbnail shows exactly that moment. 40 characters, so phones show all of it. The twist (the monster is the
-one that's scared, and what scares it is asleep) stays hidden.
+Why it works: the "What if…" format, the monster everyone knows (giant squid, the Kraken), and the same promise as the
+new thumbnail (HE ATE THE CREW) and the video's first line, so the viewer gets exactly what they clicked for in the
+first 5 seconds. 36 characters, so phones show all of it. The twist (the monster is the one that's scared, and what
+scares it is asleep) stays hidden.
 
 Backups (if CTR is under ~3% after the first 1,000 impressions, swap the title; one change at a time, title OR thumbnail):
-1. What If a Giant Squid Grabbed Your Ship?   ← main
-2. A Giant Squid Grabbed Our Ship. Then Something Worse Came.
-3. What If the Kraken Was Real?
-4. The Sea Monster That Is Scared of Something Bigger
-5. What If a Giant Squid Ate Your Crew?   (matches the new thumbnail and the first line of the video)
+1. What If a Giant Squid Ate Your Crew?   ← main
+2. What If a Giant Squid Grabbed Your Ship?
+3. A Giant Squid Grabbed Our Ship. Then Something Worse Came.
+4. What If the Kraken Was Real?
 
 ## Description (copy everything in the box)
 ```
@@ -70,7 +70,7 @@ This story is fiction, inspired by real science and real events: the Kraken lege
 
 ## Tags (paste into the Tags box; under 500 characters)
 ```
-what if, giant squid, kraken, giant squid attack, sea monster, sperm whale, sperm whale vs giant squid, biggest eyes in the world, alecton, jules verne, twenty thousand leagues under the sea, moby dick, whaleship essex, sleeping sperm whales, sperm whale blowhole, pirate ship, pirate cartoon, animated story, story time, ocean facts, lost legends
+what if, giant squid, kraken, giant squid attack, kraken attack, squid attacks ship, sea monster, sperm whale, sperm whale vs giant squid, biggest eyes in the world, alecton, jules verne, twenty thousand leagues under the sea, moby dick, whaleship essex, sleeping sperm whales, pirate ship, pirate cartoon, animated story, story time, ocean facts, lost legends
 ```
 
 ## Hashtags
