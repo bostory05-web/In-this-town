@@ -470,9 +470,9 @@ function pushAway(x, o) {
 function speed(x, o) {
   const t = o.t || 0, k = clamp(o.k || 0); sky(x, '#bfeaf6', '#e8f8fb', 620); seaBand(x, 620, '#5ac0d8', '#0a4e7a', t);
   x.fillStyle = '#e8d8a8'; x.fillRect(0, 560, W0, 70); x.lineWidth = 5; x.strokeStyle = INK; x.beginPath(); x.moveTo(0, 560); x.lineTo(W0, 560); x.stroke();
-  const px = lerp(300, 1500, k); person(x, px, 600, 200, { coat: '#c0392b', walk: 1, t, dir: 1 });
+  const px = lerp(300, 1500, k); person(x, px, 600, 160, { coat: '#c0392b', walk: 1, t, dir: 1 });
   inPic(x, px - 40, 830, 110, (c) => turtle(c, { t, crank: true }));
-  lab(x, '3 MILES AN HOUR', 960, 160, 100); ptext(x, '= WALKING', 960, 270, 70, { color: '#fff', outline: INK });
+  lab(x, '3 MILES AN HOUR', 960, 120, 96); ptext(x, '= WALKING', 960, 215, 64, { color: '#fff', outline: INK });
 }
 // New York Harbor, September 1776, at night: the warships with their lanterns, the Turtle and Ezra Lee climbing in
 function harbor(x, o) {
