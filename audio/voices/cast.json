@@ -168,6 +168,19 @@
    "cfg_weight": 0.5,
    "f0_hz": 166.2,
    "status": "LEGACY Kokoro-made reference (robotic): rebuild from a human reference and audition 2-3 voices with the viewer before using it again."
+  },
+  "villain": {
+   "type": "a very deep, cold, slow man; the masked villain (Doom)",
+   "ref": {
+    "libritts_r": "1188",
+    "clips": [
+     "1188_133604_000040_000003",
+     "1188_133604_000028_000003"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.55,
+   "cfg_weight": 0.5
   }
  },
  "characters": {
@@ -183,6 +196,8 @@
   "_ep7": "Ep7 Youngest Pirate: Captain Elias Crane = captain; first mate Ruth Okafor = mate; Tom Wick, the ghost ship's boy = young. Finn ('you') has no lines.",
   "haldor": "bosun",
   "finn": "kid",
-  "_crew": "The cartoon crew (Dec 2026, voices picked by the viewer: VOICE 1 each): Captain Crane = captain, Bosun Haldor = bosun, Finn (12) = kid, First Mate Ruth = mate; narrator = narrator. They keep these voices in every episode."
+  "_crew": "The cartoon crew (Dec 2026, voices picked by the viewer: VOICE 1 each): Captain Crane = captain, Bosun Haldor = bosun, Finn (12) = kid, First Mate Ruth = mate; narrator = narrator. They keep these voices in every episode.",
+  "doom": "villain",
+  "_villain": "The masked villain (Doom, steel mask, green hood and cape; toon look 'doom'), Dec 2026: the viewer picked VOICE 1 (reader 1188). He keeps this voice in every episode."
  }
 }

@@ -1,0 +1,6 @@
+{"about": "The masked villain's voice print: the picked audition line plus two more, generated with voicebank.py say, then locked.",
+ "lines": [
+  {"id": "v1", "who": "doom", "text": "Kneel before me, pirates. This ship now belongs to Doom."},
+  {"id": "v2", "who": "doom", "text": "You thought the sea would hide you? Nothing hides from me."},
+  {"id": "v3", "who": "doom", "text": "Your captain is brave. Your ship is fast. And now, both are mine."}
+ ]}
