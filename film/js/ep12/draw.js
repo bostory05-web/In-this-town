@@ -83,15 +83,15 @@ export function doomSub(x, o = {}) {
     const [qx, qy] = M(u0, false), [rx, ry] = M(u1, false), [mx] = M((u0 + u1) / 2, false);
     x.beginPath(); x.moveTo(qx, qy); x.lineTo(mx, (qy + ry) / 2 + 0.18 * (1 - 0.5 * u0)); x.lineTo(rx, ry); x.fill(); out(x, lw * 0.4); }
   // water running off the iron as it comes up
-  if (wet > 0) { x.strokeStyle = `rgba(225,248,255,${0.75 * wet})`; x.lineWidth = 0.05;
-    for (let i = 0; i < 16; i++) { const px = -3.2 + i * 0.43, y0 = 3.4 - 0.5 * Math.abs(px) / 3.6, ph = (t * 1.6 + rnd(i)) % 1; x.beginPath(); x.moveTo(px, y0); x.lineTo(px + 0.03, y0 - 0.4 - 1.4 * ph * wet); x.stroke(); } }
+  if (wet > 0) { x.strokeStyle = `rgba(225,248,255,${0.45 * wet})`; x.lineWidth = 0.03;
+    for (let i = 0; i < 16; i++) { const px = -3.2 + i * 0.43, y0 = 3.4 - 0.5 * Math.abs(px) / 3.6, ph = (t * 1.6 + rnd(i)) % 1; x.beginPath(); x.moveTo(px, y0); x.lineTo(px + 0.02, y0 - 0.2 - 0.7 * ph * wet); x.stroke(); } }
   x.restore();
   hullPath(x); out(x, lw * 1.2);
   // the hatch: a brass collar on top, the glass dome ("the eye") on it; open: the dome swung back on its hinge
   const [hx, hy] = HATCH;
   if (open > 0.02) { x.beginPath(); x.ellipse(hx, hy, 0.55, 0.12, 0, 0, TAU); x.fillStyle = '#0e1410'; x.fill(); }
   x.save(); x.translate(hx - 0.58, hy); x.rotate(open * 1.75); x.translate(-(hx - 0.58), -hy);
-  dome(x, hx, hy, { look, lookY, lw, t, closed: open < 0.02 });
+  dome(x, hx, hy, { look, lookY, lw, t, closed: open < 0.5 });
   x.restore();
   collar(x, hx, hy, lw);
 }
@@ -188,6 +188,9 @@ export function leak(x, o = {}) {
 // a line of bubbles and foam on the sea (flat card, w x 2.4, the head at +x): o.t, o.len 0..1 of the trail shown, o.fade
 export function trail(x, o = {}) {
   const t = o.t || 0, len = clamp(o.len ?? 1), w = o.w || 14, a = 1 - clamp(o.fade || 0);
+  // a soft streak of foam along the line (so it reads from the deck), the bubbles on it
+  const g = x.createLinearGradient(w / 2, 0, w / 2 - w * len, 0); g.addColorStop(0, `rgba(255,255,255,${0.55 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.beginPath(); x.moveTo(w / 2 + 0.3, 0); x.quadraticCurveTo(w / 2, 0.35, w / 2 - w * len, 0.6); x.lineTo(w / 2 - w * len, -0.6); x.quadraticCurveTo(w / 2, -0.35, w / 2 + 0.3, 0); x.fillStyle = g; x.fill();
   for (let i = 0; i < 70; i++) { const u = i / 70; if (u > len) continue; const px = w / 2 - u * w, spread = 0.2 + 0.9 * u, py = (rnd(i) - 0.5) * spread, ph = (t * (0.8 + rnd(i + 4)) + rnd(i + 9)) % 1, r = 0.06 + 0.12 * rnd(i + 2) * (1 - 0.5 * u);
     x.globalAlpha = a * (1 - u * 0.85) * (0.4 + 0.5 * Math.sin(ph * Math.PI)); x.beginPath(); x.arc(px, py, r * 0.6 * (0.6 + 0.6 * ph), 0, TAU); x.fillStyle = 'rgba(255,255,255,0.3)'; x.fill(); x.lineWidth = 0.02; x.strokeStyle = 'rgba(255,255,255,0.85)'; x.stroke(); }
   x.globalAlpha = 1;

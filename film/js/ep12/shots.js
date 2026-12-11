@@ -17,7 +17,7 @@ import { propCard, splash } from '../toonprops.js';
 import { doomSub, rimFront, bomb, rowboat, waterTower, fishRain, leak, trail, bubbles, grawlix, picture, HATCH, BOAT_GW } from './draw.js';
 import { buildDoomSea, buildUnderShip, buildSubInside, buildInside, flatCard } from './sets.js';
 import { DURATION as DUR, T, LIP, WHO } from './timing.js';
-import { S_, END, W_, B } from './events.js';
+import { S_, END, W_, W1, B } from './events.js';
 
 export const DURATION = DUR;
 export const NEAR = { sea: 0.05, pic: 0.05, uw: 0.05, sub: 0.05, in: 0.02 };
@@ -51,7 +51,7 @@ const BK = { captain: 0, bosun: 1, finn: 2, ruth: 3, sailor: 4, sailor2: 5, doom
 // crates at (6.2, 2.6) (6.3, 1.55), the fore hatch x 3.7..4.9. The starboard (+z) rail at z 4.0.
 const RAIL = { captain: [2.0, 3.3], ruth: [1.1, 3.2], finn: [4.4, 3.35], bosun: [5.3, 3.05], sailor: [-0.2, 3.1], sailor2: [3.85, 2.6] };
 const SUBP = { x: 3.4, z: 12.0 };      // Doom's submarine off the starboard side (world)
-const UPY = -1.75, DOWNY = -6.2, PEEKY = -3.62;   // the sub card's foot (world y): surfaced, gone, only the eye showing
+const UPY = -1.3, DOWNY = -6.2, PEEKY = -3.62;   // the sub card's foot (world y): surfaced, gone, only the eye showing
 const WYF = 0.64;                       // the waterline on Finn when he swims
 
 let C = {}, PC = {}, UC = {}, SC = {}, IC = {}, FL = {}, ALL = [], FLATS = [];
@@ -252,7 +252,7 @@ cut(0, 'open: one calm morning in 1776, an iron sea monster came up right next t
 cut(S_('o2', -0.2), 'open: and a man in a steel mask climbed out of it', (W, t, k, c) => {
   const S = deck(W, t), op = E(U(B.open0, B.open0 + 1.0, t)), up = U(B.open0 + 0.6, END('o2', 0.2), t);
   sub(SUBP.x, UPY + 0.03 * Math.sin(t * 1.1), SUBP.z, { open: op, look: 0.6, wet: 0.3 });
-  camDoom(c, [lerp(0.9, 0.7, k), 0.25, lerp(5.0, 4.4, k)], { fov: 36, dy: 0.2 });
+  camDoom(c, [lerp(0.9, 0.7, k), 0.85, lerp(4.6, 4.1, k)], { fov: 34, dy: 0.3 });
   if (op > 0.3) doomIn(c, up, { ...doomRest, mute: true });
   finish(S, c, V(3.4, 1, SUBP.z), 8); return GR();
 });
@@ -331,13 +331,15 @@ cut(S_('a7', -0.15), 'a7: Haldor — it was nice to you; it looked at me funny',
 });
 // the line of bubbles coming at the ship (its head at (x, z), coming along a from far out)
 const TRAILA = Math.atan2(-15, -9);      // from far out (+x, +z) toward the starboard side
-const trailHead = (t) => { const u = E(U(B.bubbles - 1.0, S_('a10', 0.4), t)); return [lerp(SUBP.x + 13, SUBP.x + 2.6, u), lerp(SUBP.z + 20, SUBP.z + 0.8, u)]; };
+const trailHead = (t) => { const u = E(U(B.bubbles - 1.0, S_('a10', 0.4), t)); return [lerp(SUBP.x + 9, SUBP.x + 2.6, u), lerp(SUBP.z + 14, SUBP.z + 0.8, u)]; };
+// the trail laid on the sea behind its head, s times its size
+function trailAt(hx, hz, o, s = 1) { flat(FL.trail, hx - 7 * s * Math.cos(TRAILA), hz - 7 * s * Math.sin(TRAILA), -TRAILA, o); FL.trail.group.scale.setScalar(s); }
 cut(S_('a8', -0.1), 'a8: then you saw it: a line of bubbles coming straight toward the ship', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), [hx, hz] = trailHead(t);
-  flat(FL.trail, hx - 7 * Math.cos(TRAILA), hz - 7 * Math.sin(TRAILA), -TRAILA, { len: U(B.bubbles - 0.5, B.bubbles + 2.5, t) });
+  trailAt(hx, hz, { len: U(B.bubbles - 0.5, B.bubbles + 2.5, t) }, 1.7);
   if (t > B.bubbles - 0.3) sub(hx, PEEKY - 0.25 + 0.04 * Math.sin(t * 2), hz, { look: 0.6, glow: 0.2, drill: 0 });
   put('finn', RAIL.finn[0], RAIL.finn[1], lean({ view: 'side', dir: 1, look: 0.3, brows: 'worried', mute: true }));
-  cam(S, c, [lerp(2.6, 2.9, k), DECK + 2.0, 0.8], [hx - 1.5, 0.3, hz - 1.0], 48);
+  cam(S, c, [lerp(2.6, 2.9, k), DECK + 5.0, 2.2], [hx - 2.0, 0.3, hz - 3.0], 40);
   finish(S, c, V(4.4, 2, 3)); return GR();
 });
 cut(S_('a9', -0.1), 'a9: in the middle of the bubbles, something round and shiny: like a big glass eye', (W, t, k, c) => {
@@ -394,7 +396,7 @@ cut(S_('a19', -0.1), 'a19: right next to the Kestrel the water began to bulge, a
 cut(S_('a20', -0.1), 'a20: rivets, a painted mouth full of teeth, and one glass eye on top', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), u = E(k);
   sub(SUBP.x, UPY + 0.03 * Math.sin(t * 1.1), SUBP.z, { look: 0.4, prop: t * 1.2 });
-  const p = t < W_('a20', 'painted', 0, -0.2) ? [SUBP.x - 1.6, 0.6] : t < W_('a20', 'that', 0, -0.2) ? [SUBP.x + 2.3, 0.05] : [SUBP.x + 0.5, 1.95];
+  const p = t < W_('a20', 'painted', 0, -0.2) ? [SUBP.x - 1.6, 1.0] : t < W_('a20', 'that', 0, -0.2) ? [SUBP.x + 2.3, 0.55] : [SUBP.x + 0.5, 2.4];
   const d = t < W_('a20', 'that', 0, -0.2) ? 4.2 : 3.6;
   camW(c, [p[0] + lerp(-0.4, 0.4, u), p[1] + 0.35, SUBP.z - d], [p[0], p[1], SUBP.z], 34);
   finish(S, c, null); return GR();
@@ -402,7 +404,7 @@ cut(S_('a20', -0.1), 'a20: rivets, a painted mouth full of teeth, and one glass 
 cut(S_('a21', -0.15), 'a21: then, with a long squeak, the top of the eye began to open', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), op = 0.35 * E(U(B.squeak, END('a21', 0.5), t));
   sub(SUBP.x, UPY + 0.03 * Math.sin(t * 1.1), SUBP.z, { open: op, look: 0.6 });
-  camW(c, [SUBP.x + 0.6, 2.3, SUBP.z - lerp(5.2, 4.4, E(k))], [SUBP.x + 0.6, 1.9, SUBP.z], 32);
+  camW(c, [SUBP.x + 0.6, 2.75, SUBP.z - lerp(5.0, 4.2, E(k))], [SUBP.x + 0.6, 2.35, SUBP.z], 32);
   finish(S, c, null); return GR();
 });
 
@@ -527,7 +529,7 @@ cutI(S_('c1', -0.2), 'c1: you ran down the ladder into the dark belly of the shi
 });
 cutI(S_('c2', -0.15), 'c2: down here the scraping was loud; something pushing on the planks', (W, t, k, c) => {
   const I = below(W, t), sc = [S_('c2', 1.2), W_('c2', 'pushing', 0, 0)], sh = shake(t, sc, 0.03);
-  show(IC.finn, 'finn', 3.2, 0, 0.6, { view: 'side', kneel: 1, dir: 1, bob: -0.185, lean: 0.75, legL: [0.22, -1.79], legR: [0.3, -1.87], armL: { reach: [0.5, 0.1] }, armR: { reach: [0.62, 0.12] }, brows: 'worried', eyeY: -0.5, mute: true });
+  show(IC.finn, 'finn', 3.2, 0, 0.6, { view: 'side', kneel: 1, dir: 1, bob: -0.185, lean: 0.4, legL: [0.22, -1.79], legR: [0.3, -1.87], armL: { reach: [0.42, 0.1] }, armR: { reach: [0.55, 0.12] }, tilt: 0.3, brows: 'worried', eyeY: -0.6, mute: true });
   show(IC.bosun, 'bosun', 4.4, 0, -0.4, { ...cross('bosun'), brows: 'worried', sweat: 1, eyeY: -0.8, look: -0.3, mute: true });
   camW(c, [3.75 + sh, 0.8 + sh, 2.3], [3.75, 0.62, 0], 46);
   finish(null, c, null); return ING();
@@ -589,7 +591,7 @@ cut(S_('c12', -0.15), "c12: the ship didn't move; Haldor did", (W, t, k, c) => {
 cut(S_('c13', -0.2), 'c13: Haldor — oi! come back! somebody grab the boat!', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), z = boatZ(t);
   boat(BOAT0.x, z, t, { view: 'front', armL: arm2(-2.5 - 0.1 * Math.sin(t * 8), 0.3), armR: arm2(2.5 + 0.1 * Math.sin(t * 8), -0.3, { hold: 'oar', tip: [1.2, 2.2] }), brows: 'shock', sweat: 1, shout: true, look: -0.3 });
-  cam(S, c, [2.4, DECK + 2.0, 2.4], [BOAT0.x - 0.3, 0.9 - DY, z], 38);
+  camW(c, [BOAT0.x + 0.3, 1.45, z - 3.1], [BOAT0.x, 1.05, z], 36);
   finish(S, c, V(2.2, 1, z), 8); return GR();
 });
 cut(S_('c14', -0.2), "c14: Finn — that's it! push something in the water, it pushes you back!", (W, t, k, c) => {
@@ -610,7 +612,7 @@ cutU(S_('c18', -0.15), 'c18: and then the scraping stopped', (W, t, k, c) => {
 cutS(S_('c19', -0.2), "c19: Doom — if I can't fix it to your ship, I'll just let it go", (W, t, k, c) => {
   const I = subIn(W, t, { glow: 1 }), p = E(U(W_('c19', 'let', 0, -0.4), W_('c19', 'go', 0, 0.2), t)), a = lerp(-0.5, 0.75, p), lc = [0.5, 0.62];
   show(SC.doom, 'doom', 0, 0.35, 0, { view: 'front', armR: { reach: [lc[0] + 0.55 * Math.sin(a), lc[1] + 0.55 * Math.cos(a)], hold: 'lever', c: lc }, armL: { reach: [-0.3, 0.64] }, look: -0.15, shout: true });
-  camW(c, [lerp(0.4, 0.3, k), 1.65, lerp(3.6, 3.2, k)], [0.25, 1.45, 0], 42);
+  camW(c, [lerp(0.4, 0.3, k), 1.62, lerp(2.8, 2.5, k)], [0.25, 1.45, 0], 42);
   finish(null, c, null); return SUBG();
 });
 // the bomb pops up beside the Kestrel
@@ -663,7 +665,7 @@ cut(S_('d5', -0.15), 'd5: you swam to the barrel and pushed; it slid away, and y
   const S = deck(W, t, { wind: 0 }), p = E(U(B.push[0] - 0.4, B.push[0], t)) * (1 - U(B.push[0] + 0.5, B.push[0] + 1.4, t)), bz = bombZ(t), fz = finnZ(t);
   bombAt(finnX + 0.05, bz + 0.45, t);
   finnSwim(finnX, fz, t, pushPose(p, { dir: -1 }));
-  camW(c, [finnX + 3.4, 0.85, (bz + fz) / 2 + 0.2], [finnX, 0.3, (bz + fz) / 2], 38);
+  camW(c, [finnX + 4.6, 0.95, (bz + fz) / 2 + 0.2], [finnX, 0.3, (bz + fz) / 2 + 0.1], 38);
   finish(S, c, V(finnX, 0, fz), 6); return GR();
 });
 cut(S_('d6', -0.15), 'd6: push, push again; every push sent the bomb further out to sea', (W, t, k, c) => {
@@ -696,19 +698,19 @@ cut(S_('d9', -0.3), 'd9: then... boom', (W, t, k, c) => {
   if (t < B.boom) bombAt(TOWER.x, TOWER.z, t);
   if (u > 0) prop('tower', TOWER.x, -0.2, TOWER.z, { u, t });
   crewRail(t, (id) => ({ ...(u > 0 ? scared(t, BK[id]) : lean({ look: 0.2, eyeY: -0.3 })), mute: true }), ['captain', 'ruth', 'finn', 'bosun']);
-  camW(c, [lerp(-6.0, -5.4, k), 4.2, lerp(-9.5, -9.0, k)], [4.5, 6.0, 18], 50);
+  camW(c, [lerp(16.0, 15.4, k), 2.2, 0.5], [7.0, 3.5, TOWER.z], 50);
   const fl = t > B.boom ? Math.exp(-(t - B.boom) * 5) : 0;
   finish(S, c, V(1, 2, 2), 14); return GR({ flash: 0.6 * fl });
 });
 cut(S_('d10', -0.2), 'd10: a tower of water higher than the masts; and then it rained fish', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), u = U(B.boom, B.boom + 7.5, t), rain = t > B.fish - 0.4;
-  if (!rain) { prop('tower', TOWER.x, -0.2, TOWER.z, { u, t }); camW(c, [lerp(-3.5, -3.0, k), 1.6, -13], [3.5, 10, TOWER.z], 56); finish(S, c, V(1, 2, 2), 16); return GR(); }
+  if (!rain) { prop('tower', TOWER.x, -0.2, TOWER.z, { u, t }); camW(c, [lerp(15.0, 14.2, k), 1.4, 5.0], [TOWER.x, 9, TOWER.z], 56); finish(S, c, V(1, 2, 2), 16); return GR(); }
   const r = (t - B.fish + 0.4) / 3.2;
   rail('captain', { view: 'front', armL: arm2(-2.4, 0.3), armR: arm2(2.4, -0.3), brows: 'shock', wide: 1, mouth: 0.5, round: 1, eyeY: 1, mute: true }, 0, -1.2);
-  rail('ruth', { view: 'front', armL: arm2(-0.5, 0.2), armR: arm2(2.4, 0.4, { hold: 'fish' }), smile: 0.8, happyEyes: 1, mute: true }, 0.6, -1.0);
+  rail('ruth', { view: 'front', armL: arm2(-0.5, 0.2), armR: arm2(2.4, 0.4, { hold: 'fish' }), smile: 0.8, happyEyes: 1, mute: true }, -0.2, -1.0);
   rail('sailor', { ...scared(t, 3), eyeY: 1, mute: true }, 0.3, -1.4);
-  for (let i = 0; i < 3; i++) prop('rain', [0.0, 3.4, 1.6][i], DECK + DY - 0.2, [2.0, 1.4, 3.4][i], { u: r - i * 0.12, t });
-  cam(S, c, [1.2, DECK + 1.2, -3.2], [1.3, DECK + 1.7, 2.6], 48);
+  for (let i = 0; i < 3; i++) { const q = PC.rain[i]; q.group.visible = true; q.group.position.set([0.0, 3.4, 1.6][i], DECK + DY - 0.2, [2.0, 1.4, 3.4][i]); q._o = { u: r - i * 0.12, t }; }
+  cam(S, c, [3.2, DECK + 1.3, -2.4], [2.0, DECK + 1.6, 2.6], 48);
   finish(S, c, V(1.3, 2, 2)); return GR();
 });
 // the iron monster comes back up, out of air
@@ -740,8 +742,7 @@ const awayX = (t) => SUB2.x - 0.55 * Math.max(0, t - B.away);
 cut(S_('d14', -0.15), 'd14: he started cranking away, slowly, very slowly', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0 }), x = awayX(t);
   sub(x, UPY + 0.03 * Math.sin(t * 1.1), SUB2.z, { open: 1, prop: t * 6, head: -1 });
-  crewRail(t, (id) => ({ ...cross(id), look: -0.3, smile: 0.3, mute: true }), ['captain', 'ruth']);
-  cam(S, c, [lerp(3.5, 3.0, k), DECK + 1.8, 1.0], [x - 1, 1.2 - DY, SUB2.z], 40);
+  cam(S, c, [lerp(2.9, 2.5, k), DECK + 1.6, 3.2], [x - 1, 1.4 - DY, SUB2.z], 40);
   doomIn(c, 1, { ...doomCross, mute: true, look: 0.3 });
   finish(S, c, V(1, 2, 3), 10); return GR();
 });
@@ -758,9 +759,9 @@ cut(S_('d16', -0.15), 'd16: ten minutes later, still there; an hour later, still
 });
 cut(S_('d17', -0.2), 'd17: Haldor — should we give him a push?', (W, t, k, c) => {
   const S = deck(W, t, { wind: 0.1, atmo: A12.sunset, tint: [1.0, 0.9, 0.8] });
-  rail('bosun', { view: 'front', armR: arm2(2.9, -0.2, { hold: 'oar', tip: [0.5, 2.0] }), armL: { reach: [-0.15, 0.62] }, brows: 'neutral', lid: 0.35, smile: 0.5, look: 0.4 }, -3.4, 0);
-  rail('finn', { ...rest, smile: 0.6, look: -0.4, mute: true }, -1.3, 0);
-  cam(S, c, [1.9, DECK + 1.5, 0.7], [2.45, DECK + 1.2, 3.2], 40);
+  rail('bosun', { view: 'front', armR: arm2(2.9, -0.2, { hold: 'oar', tip: [0.5, 2.0] }), armL: { reach: [-0.15, 0.62] }, brows: 'neutral', lid: 0.35, smile: 0.5, look: 0.4 }, -4.4, 0);
+  rail('finn', { ...rest, smile: 0.6, look: -0.4, mute: true }, -2.8, 0);
+  cam(S, c, [1.0, DECK + 1.5, 0.7], [1.3, DECK + 1.2, 3.2], 40);
   finish(S, c, V(2, 2, 3)); return GOLDG();
 });
 
@@ -771,7 +772,8 @@ cutP(S_('d20', -0.1), 'd20: under HMS Eagle, trying to screw the bomb into its b
 cutP(S_('d21', -0.1), "d21: the drill wouldn't bite: an iron plate? or pushing itself away?", picShot('eagle', (t) => ({ why: t > W_('d21', 'maybe', 1, -0.2) ? 2 : t > W_('d21', 'maybe', 0, -0.2) ? 1 : 0 }), OLD));
 cutP(S_('d22', -0.1), 'd22: at dawn the British rowed out; Lee let the bomb go and cranked away', picShot('dawn', (t, k) => ({ k }), OLD));
 cutP(S_('d23', -0.1), 'd23: the bomb went off in the river; nobody hurt', picShot('eastRiver', (t, k) => ({ k: U(S_('d23'), END('d23'), t) }), OLD));
-cutP(S_('d24', -0.1), 'd24: Washington: an effort of genius', picShot('washington', (t, k) => ({ k: U(W_('d24', 'effort', 0, -0.4), END('d24', 0.5), t) }), OLD));
+cutP(S_('d24', -0.1), 'd24: Washington: an effort of genius', picShot('washington', (t, k) => ({ k: U(S_('d24', 0.4), W1('d24', 'genius', 0, 0.2), t) }), OLD));
+
 cutP(S_('d25', -0.1), 'd25: 88 years later, the Hunley (1864)', picShot('hunley', {}, OLD));
 cutP(W_('d25', 'today', 0, -0.2), 'd25: today submarines stay under for months', picShot('today', (t, k) => ({ k })));
 cut(S_('d26', -0.2), 'd26: would you climb into a barrel under the sea? tell us in the comments', (W, t, k, c) => {
