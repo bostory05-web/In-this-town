@@ -542,7 +542,7 @@ cut(S_('b8', -0.15), 'b8: Haldor — Stop! How many was that?', (W, t, k, c) => 
   qcu(S, c, h, { d: 2.4, side: 0.6, fov: 32, dy: -0.15, up: 0.05 });
   finish(S, c, V(QD.bosun[0], 4, QD.bosun[1])); return GR();
 });
-cut(S_('b9', -0.1), "b9: Finn — Six knots! That's six knots!", (W, t, k, c) => {
+cut(S_('b9', -0.1), 'b9: Finn — Six knots, Bosun! We counted six knots!', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon });
   const f = qd('finn', { armL: { reach: [-0.24, 0.9], hold: reel(0) }, armR: arm2(2.5, -0.3), smile: 0.9, brows: 'shock' });
   qcu(S, c, f, { d: 2.6, side: -0.3, fov: 32, dy: -0.1 });
@@ -648,7 +648,7 @@ cut(S_('b30', -0.15), 'b30: Speed — Okay, okay. But I bet I can climb that mas
   cu(S, c, sp, { d: 2.2, fov: 38, side: -0.3, dy: -0.15, up: late ? -0.2 : 0 });
   finish(S, c, V(F.speed[0], 2, F.speed[1])); return GR();
 });
-cut(S_('b31', -0.15), 'b31: Finn — No way! Nobody climbs faster than me!', (W, t, k, c) => {
+cut(S_('b31', -0.15), "b31: Finn — Faster than me? No way! I'm the best climber on this ship!", (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon }), f = at('finn', F.finn, { ...cross('finn'), smile: 0.7, brows: 'angry', look: 0.5, lid: 0.25 }, 0.4, 0.4);
   cu(S, c, f, { d: 2.0, fov: 36, side: -0.3, dy: -0.15 });
   finish(S, c, V(F.finn[0], 2, F.finn[1])); return GR();

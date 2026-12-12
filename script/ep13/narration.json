@@ -243,7 +243,7 @@
       "id": "b9",
       "who": "finn",
       "hold": 0.3,
-      "text": "Six knots! That's six knots!"
+      "text": "Six knots, Bosun! We counted six knots!"
     },
     {
       "id": "b10",
@@ -375,7 +375,7 @@
       "id": "b31",
       "who": "finn",
       "hold": 0.3,
-      "text": "No way! Nobody climbs faster than me!"
+      "text": "Faster than me? No way! I'm the best climber on this ship!"
     },
     {
       "id": "b32",
