@@ -83,9 +83,9 @@ export const LOOKS = {
     sideHair: '#cfc8bc', box: [2.0, 2.1], line: 0.034,
   },
   speed: { // IShowSpeed's cartoon (an unofficial fan parody): a red #7 football jersey with green trim (his Ronaldo
-    // fandom), black shorts, short black hair with a sharp line-up, brown skin
+    // fandom), black shorts, tall twists on top with short sides, brown skin
     hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.165, hipW: 0.085, upper: 0.28, fore: 0.26, headR: 0.28, hand: 0.045,
-    body: 'jersey', shirt: '#d8262a', trim: '#1f8a3e', number: '7', shorts: '#17130f', crop: '#15100d', skin: '#8f5b3c',
+    body: 'jersey', shirt: '#d8262a', trim: '#1f8a3e', number: '7', shorts: '#17130f', twists: '#17110d', skin: '#8f5b3c',
     box: [1.9, 1.95], line: 0.033,
   },
   doom: { // the masked villain: a steel mask under a green hood, a long green cape, green tunic and belt, steel arms and legs
@@ -408,16 +408,39 @@ function hair(x, L, o, R, lx, side) {
     for (const [cx, cy] of side ? [[-0.35, 0.55], [0.05, 0.8], [-0.7, 0.2]] : [[-0.5, 0.62], [0.0, 0.85], [0.5, 0.62]]) { x.beginPath(); x.arc(cx * R, cy * R, R * 0.12, 0.3, Math.PI * 1.5); x.stroke(); }
     x.restore(); x.lineWidth = 0.011; x.strokeStyle = INK;
   }
-  if (L.crop) { // short hair with a sharp line-up: straight across the brow, square at the temples, close round the back
-    const p = new Path2D(), N = 18;
-    const arc = (a0, a1) => { for (let i = 0; i <= N; i++) { const a = a0 + (a1 - a0) * i / N; p.lineTo(Math.cos(a) * R * 1.02, Math.sin(a) * R * 1.02); } };
-    if (side) { // the line-up at the brow, over the top, close down the back of the head to the nape; a short sideburn by the ear
-      p.moveTo(R * 0.28, R * 0.58); arc(1.12, Math.PI + 0.45); p.lineTo(-R * 0.6, -R * 0.3); p.lineTo(-R * 0.3, R * 0.02); p.lineTo(-R * 0.08, R * 0.06);
-      p.lineTo(-R * 0.06, -R * 0.12); p.lineTo(R * 0.06, -R * 0.12); p.lineTo(R * 0.1, R * 0.46); p.closePath(); }
-    else { // straight across the brow, square corners at the temples, short sideburns that hug the head
-      p.moveTo(R * 0.88, R * 0.1); p.lineTo(R * 0.8, R * 0.52); p.lineTo(-R * 0.8, R * 0.52); p.lineTo(-R * 0.88, R * 0.1); arc(Math.PI - 0.1, 0.1); p.closePath(); }
-    x.fillStyle = L.crop; x.fill(p); x.save(); x.clip(p); x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = R * 0.06; x.beginPath(); x.arc(-R * 0.2, R * 0.2, R * 0.7, 1.2, 1.9); x.stroke(); x.restore();
-    x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
+  if (L.twists) { // a tall, full mass of twists on top (rope-like strands with round ends, sticking up and out, a bit
+    // messy, highest in the middle), short tapered sides that hug the head, a soft line at the brow
+    const rnd = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
+    const cx = side ? -R * 0.16 : 0, cy = R * 0.62, rx = R * (side ? 0.88 : 0.96), ry = R * 0.56, lw = 0.011;
+    const a0 = side ? 1.1 : Math.PI - 0.32, a1 = side ? Math.PI + 0.05 : 0.32, N = side ? 22 : 28;
+    const strands = [];
+    for (let i = 0; i < N; i++) { // three rows: back (short, upright), middle, front (longest, leaning out); drawn back to front
+      const r = i % 3, u = (i + 0.5) / N, a = a0 + (a1 - a0) * u + (rnd(i) - 0.5) * 0.12, j = rnd(i + 31);
+      const k0 = [0.35, 0.55, 0.72][r], sx = cx + Math.cos(a) * rx * k0, sy = cy + Math.sin(a) * ry * k0;
+      const len = R * [0.5, 0.48, 0.42][r] * (0.8 + 0.4 * j) * (0.7 + 0.3 * Math.sin(a));
+      const dir = a + (Math.PI / 2 - a) * [0.6, 0.45, 0.3][r];
+      const ex = sx + Math.cos(dir) * len * 1.25, ey = sy + Math.sin(dir) * len;
+      const w = R * 0.08 * (rnd(i + 5) - 0.5), mx = (sx + ex) / 2 - Math.sin(dir) * w, my = (sy + ey) / 2 + Math.cos(dir) * w;
+      strands.push({ sx, sy, mx, my, ex, ey, r, wT: R * (r === 2 ? 0.15 : 0.17) });
+    }
+    const scalp = new Path2D(); // the short hair over the whole scalp: brow line, temples, sides down to the ears, over the top
+    if (side) { scalp.moveTo(R * 0.36, R * 0.5); for (let i = 0; i <= 20; i++) { const a = 1.0 + (Math.PI + 0.45 - 1.0) * i / 20; scalp.lineTo(Math.cos(a) * R * 1.03, Math.sin(a) * R * 1.03); }
+      scalp.quadraticCurveTo(-R * 0.5, -R * 0.2, -R * 0.3, R * 0.04); scalp.lineTo(-R * 0.1, R * 0.08); scalp.lineTo(-R * 0.1, -R * 0.1); scalp.lineTo(R * 0.0, -R * 0.1); scalp.lineTo(R * 0.06, R * 0.44); scalp.lineTo(R * 0.3, R * 0.5); scalp.closePath(); }
+    else { scalp.moveTo(R * 0.86, R * 0.02); scalp.lineTo(R * 0.79, R * 0.42); scalp.quadraticCurveTo(0, R * 0.52, -R * 0.79, R * 0.42); scalp.lineTo(-R * 0.86, R * 0.02);
+      for (let i = 0; i <= 24; i++) { const a = Math.PI - 0.03 - (Math.PI - 0.06) * i / 24; scalp.lineTo(Math.cos(a) * R * 1.03, Math.sin(a) * R * 1.03); } scalp.closePath(); }
+    const mass = new Path2D(); mass.ellipse(cx, cy + R * 0.12, rx * 0.92, ry * 0.95, 0, 0, TAU);   // the body of hair the strands grow from
+    const pathOf = (t) => { const q = new Path2D(); q.moveTo(t.sx, t.sy); q.quadraticCurveTo(t.mx, t.my, t.ex, t.ey); return q; };
+    const row = (r) => { for (const t of strands) if (t.r === r) { const q = pathOf(t); x.lineWidth = t.wT + 2 * lw; x.strokeStyle = INK; x.stroke(q); x.lineWidth = t.wT; x.strokeStyle = L.twists; x.stroke(q); } };
+    x.lineCap = 'round';
+    row(0);
+    x.fillStyle = L.twists; x.lineWidth = lw; x.strokeStyle = INK; x.fill(mass); x.stroke(mass); x.fill(scalp); x.stroke(scalp); x.fill(mass);
+    row(1); row(2);
+    // the twist: two small slanted ticks on each strand, and a soft shine across the top
+    x.lineWidth = R * 0.022; x.strokeStyle = 'rgba(110,84,64,0.85)';
+    for (const t of strands) for (const v of [0.5, 0.78]) { const px = (1 - v) * (1 - v) * t.sx + 2 * v * (1 - v) * t.mx + v * v * t.ex, py = (1 - v) * (1 - v) * t.sy + 2 * v * (1 - v) * t.my + v * v * t.ey;
+      const dx = t.ex - t.sx, dy = t.ey - t.sy, n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, h = t.wT * 0.3;
+      x.beginPath(); x.moveTo(px - uy * h - ux * h * 0.5, py + ux * h - uy * h * 0.5); x.lineTo(px + uy * h + ux * h * 0.5, py - ux * h + uy * h * 0.5); x.stroke(); }
+    x.lineCap = 'butt'; x.lineWidth = lw; x.strokeStyle = INK;
   }
   if (hatOn === 'bandana') {
     const p = new Path2D(); p.arc(0, 0, R * 1.04, Math.PI * 0.94, Math.PI * 0.06, true); p.quadraticCurveTo(0, R * 0.22, -R * 1.03, R * 0.18); p.closePath();

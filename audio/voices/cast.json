@@ -182,6 +182,22 @@
    "exaggeration": 0.55,
    "cfg_weight": 0.5,
    "f0_hz": 115.6
+  },
+  "streamer": {
+   "type": "a loud, hyped young man; the IShowSpeed fan-parody cartoon (Speed). NOT his real voice",
+   "ref": {
+    "libritts_r": "260",
+    "clips": [
+     "260_123440_000002_000004",
+     "260_123440_000022_000000",
+     "260_123440_000023_000001",
+     "260_123286_000012_000001"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.7,
+   "cfg_weight": 0.4,
+   "f0_hz": 210.2
   }
  },
  "characters": {
@@ -199,6 +215,8 @@
   "finn": "kid",
   "_crew": "The cartoon crew (Dec 2026, voices picked by the viewer: VOICE 1 each): Captain Crane = captain, Bosun Haldor = bosun, Finn (12) = kid, First Mate Ruth = mate; narrator = narrator. They keep these voices in every episode.",
   "doom": "villain",
-  "_villain": "The masked villain (Doom, steel mask, green hood and cape; toon look 'doom'), Dec 2026: the viewer picked VOICE 1 (reader 1188). He keeps this voice in every episode."
+  "_villain": "The masked villain (Doom, steel mask, green hood and cape; toon look 'doom'), Dec 2026: the viewer picked VOICE 1 (reader 1188). He keeps this voice in every episode.",
+  "speed": "streamer",
+  "_speed": "Speed (a cartoon of the streamer IShowSpeed, an unofficial fan parody; toon look 'speed': red number 7 shirt, tall twists), Dec 2026: the viewer picked VOICE 1 (reader 260). He keeps this voice in every episode."
  }
 }

@@ -49,6 +49,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   grilled mouth slot that opens as he talks, green hood and long cape, belted tunic, steel limbs); voice actor `villain`
   (the viewer picked VOICE 1: LibriTTS-R reader 1188, very deep and cold; locked, ALL CONSISTENT). Photos:
   `output/Lost_Legends_Villain_Photo.png`, `_With_Crew.png`. He is Marvel's character: the viewer knows the claim risk.
+- **Speed** (the viewer's idea, Dec 2026): a cartoon of the streamer IShowSpeed, an unofficial fan parody (say so in the
+  description; only his public persona: loud, fast, talks to "chat", barks sometimes, jump-spin celebration). Toon look
+  `speed` (red number 7 shirt with green trim, black shorts, brown skin, tall twists on top with short sides, as in the
+  viewer's reference photo); voice actor `streamer` (the viewer picked VOICE 1: LibriTTS-R reader 260, high and hyped;
+  NOT his real voice; locked, ALL CONSISTENT). Photos: `output/Lost_Legends_Speed_Photo.png`, `_With_Crew.png`.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
