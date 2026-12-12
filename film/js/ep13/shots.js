@@ -587,9 +587,13 @@ cut(S_('b18', -0.15), 'b18: Haldor — Very fast. Now keep it up until tomorrow.
 cutP(S_('b19', -0.15), 'b19: six knots all day and all night: more than 160 miles a day', picShot('oneday', (t, k) => ({ k })));
 cut(S_('b20', -0.15), 'b20: three more lengths of the deck, then he lay down flat', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon }), ly = U(B.lie, B.lie + 0.6, t);
-  if (ly <= 0) { const ph = (t * 0.6) % 2, f = ph < 1 ? ph : 2 - ph, x = lerp(-7.5, 9.0, E(f)); put('speed', x, -1.2, run(t * 12, { dir: ph < 1 ? 1 : -1, lean: 0.35, mouth: 0.6, brows: 'tired', mute: true })); }
+  // up and down the deck, then the last length ends where he drops (no jump to his lying place)
+  const shuttle = (tt) => { const ph = (tt * 0.6) % 2, f = ph < 1 ? ph : 2 - ph; return [lerp(-7.5, 9.0, E(f)), ph < 1 ? 1 : -1]; };
+  const tS = B.lie - 1.0, [xs] = shuttle(tS), fin_ = U(tS, B.lie, t);
+  if (ly <= 0) { const [x, dir] = t < tS ? shuttle(t) : [lerp(xs, F.speed[0], fin_), F.speed[0] > xs ? 1 : -1]; put('speed', x, t < tS ? -1.2 : lerp(-1.2, F.speed[1], fin_), run(t * 12, { dir, lean: 0.35, mouth: 0.6, brows: 'tired', mute: true })); }
   else at('speed', F.speed, { ...lie({ dir: 1, spin: PI / 2 * E(ly), lift: 0.17 * E(ly) }), lid: 0.5, mouth: 0.5, brows: 'tired', mute: true });
-  cam(S, c, [lerp(1, 2, k), DECK + 5.0, 9.0], [3.0, DECK + 0.5, -1.2], 48);
+  const k2 = E(U(B.lie - 1.6, B.lie + 0.5, t)), lv = (a_, b_) => a_.map((v, i) => lerp(v, b_[i], k2));
+  cam(S, c, lv([lerp(1, 2, k), DECK + 5.0, 9.0], [F.speed[0] - 0.6, DECK + 2.6, F.speed[1] + 4.4]), lv([3.0, DECK + 0.5, -1.2], [F.speed[0], DECK + 0.45, F.speed[1]]), lerp(48, 40, k2));
   finish(S, c, V(3, 2, -1), 12); return GR();
 });
 cut(S_('b21', -0.15), "b21: Speed (flat on the deck) — Bro, I need a nap. That's crazy.", (W, t, k, c) => {
