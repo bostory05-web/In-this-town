@@ -812,8 +812,33 @@ export function overlay() { return []; }
 
 // ------------------------------------------------------------------ the thumbnail (film/js/ep12/thumb.js): Doom huge in the
 // hatch of his iron monster right beside the Kestrel, pointing at the crew, the crew screaming at the rail behind him.
+// the second thumbnail (the viewer, after the first one: "wtf is that thumbnail"): the iron monster surging up out of
+// the sea with Doom in its hatch, huge, both steel fists up and his eyes glowing green; the crew screaming at the rail
+// behind him; a low camera on the water so he stands against clear sky. Only the words DOCTOR DOOM go on it.
+export function thumbDoom(W, c, v = 'a') {
+  const t = 1.3, S = deck(W, t, { wind: 0.5, flag: 0.4 });
+  // d: the camera's distance from Doom; up: how far above the hatch rim it sits (low, so he towers over the crew);
+  // the camera tilts up just enough to keep the rim below the frame; cx/lx: the camera and its aim to the left of Doom
+  const P = { a: { d: 2.7, fov: 32, up: 0.3, cx: 0.8, lx: 0.55 }, b: { d: 2.7, fov: 35, up: 0.3, cx: 0.8, lx: 0.65 },
+              c: { d: 3.0, fov: 31, up: 0.35, cx: 0.85, lx: 0.6 }, d: { d: 2.5, fov: 36, up: 0.25, cx: 0.75, lx: 0.6 },
+              e: { d: 2.5, fov: 36, up: 0.25, cx: 0.95, lx: 0.72, big: 1.3 }, f: { d: 2.5, fov: 37, up: 0.25, cx: 1.0, lx: 0.72, big: 1.38 } }[v] || {};
+  const SX = 5.5, SZ = 7.6;                          // past the mainmast's shrouds, so no rope crosses a face
+  sub(SX, UPY, SZ, { open: 1, look: 0.6, wet: 0.4, head: -1, noLid: true, noDrill: true });
+  const hx = SX - HATCH[0], hy = UPY + HATCH[1];
+  const pitch = (P.fov / 2) * PI / 180 - Math.atan(P.up / P.d) + 0.02, cy = hy + P.up;
+  camW(c, [hx - P.cx, cy, SZ + P.d], [hx - P.lx, cy + Math.tan(pitch) * P.d, SZ], P.fov); glowSun(S, c, 0.15);
+  doomIn(c, 1, { armL: [-2.7, 0.45], armR: Object.assign([2.0, 0.15], { point: true }), dir: -1, look: -0.5, mouth: 1, glow: 1, mute: true });
+  PC.rim.group.visible = false;                       // the rim is below the frame
+  for (const g of S.ship.guns || []) g.visible = false;   // a gun muzzle at the bulwark read as a black hole at the frame's foot
+  if (P.big) { const g = C.doom.group; g.scale.setScalar(P.big); g.position.y -= 0.85 * (P.big - 1); }   // a touch closer than he is (the waist stays at the rim)
+  for (const [id, x, z, k] of [['ruth', 1.4, 3.25, 3], ['captain', 2.12, 3.35, 0], ['finn', 2.82, 3.15, 2], ['bosun', 3.55, 3.3, 1]])
+    put(id, x, z, { ...scared(t, k), mouth: 1, round: 1, wide: 1, mute: true, look: 0.5, sweat: 1 }, DECK + 0.45);
+  finish(S, c, V(3.6, 2, 6), 16);
+  return GR({ exposure: 1.08, sat: 1.32, contrast: 1.08, vignette: 0.14 });
+}
 export function thumbBig(W, c, v = 'a') {
   const t = 1.3, S = deck(W, t, { wind: 0.5, flag: 0.4 });
+  for (const g of S.ship.guns || []) g.visible = true;
   const P = { a: { cam: [1.6, 2.95, 11.8], look: [1.6, 2.9, 0], fov: 44 },
               b: { cam: [1.6, 3.35, 11.8], look: [1.6, 2.65, 0], fov: 44 },
               c: { cam: [1.75, 3.0, 11.35], look: [1.75, 2.95, 0], fov: 48 },

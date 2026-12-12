@@ -48,6 +48,7 @@ export function doomSub(x, o = {}) {
   for (let i = 0; i < 3; i++) { const a = pa + i * TAU / 3, c = Math.cos(a), s = Math.sin(a); x.beginPath(); x.ellipse(-0.05, s * 0.36, 0.09 + 0.06 * Math.abs(c), 0.34 * Math.abs(s) + 0.05, 0, 0, TAU); x.fillStyle = c > 0 ? '#b8923a' : '#8a6a2a'; x.fill(); out(x, lw * 0.6); }
   x.beginPath(); x.arc(0, 0, 0.11, 0, TAU); x.fillStyle = SUB.brass; x.fill(); out(x, lw * 0.7); x.restore();
   x.beginPath(); x.rect(-3.9, 1.93, 0.3, 0.14); x.fillStyle = SUB.ironLo; x.fill(); out(x, lw * 0.6);
+  if (!o.noDrill) { // o.noDrill: left off (the thumbnail)
   // the drill on the roof: a housing, the long iron screw (threads turning), its point
   const dx = DRILL[0], spin = o.spin ?? 0, tip = lerp(3.78, DRILL[1], clamp(o.drill ?? 0.3));
   x.beginPath(); x.rect(dx - 0.07, 3.45, 0.14, tip - 3.75); x.fillStyle = '#7a848e'; x.fill(); out(x, lw * 0.8);
@@ -56,6 +57,7 @@ export function doomSub(x, o = {}) {
   x.restore();
   path(x, [[dx - 0.1, tip - 0.32], [dx, tip], [dx + 0.1, tip - 0.32]]); x.fillStyle = '#9aa4ae'; x.fill(); out(x, lw * 0.7);
   x.beginPath(); x.roundRect(dx - 0.28, 3.05, 0.56, 0.42, 0.06); x.fillStyle = SUB.ironLo; x.fill(); out(x, lw);
+  }
   // the hull: iron plates, darker underneath
   hullPath(x); const g = x.createLinearGradient(0, 3.5, 0, 0.5); g.addColorStop(0, SUB.ironHi); g.addColorStop(0.45, SUB.iron); g.addColorStop(1, SUB.ironLo); x.fillStyle = g; x.fill();
   x.save(); hullPath(x); x.clip();
@@ -90,9 +92,10 @@ export function doomSub(x, o = {}) {
   // the hatch: a brass collar on top, the glass dome ("the eye") on it; open: the dome swung back on its hinge
   const [hx, hy] = HATCH;
   if (open > 0.02) { x.beginPath(); x.ellipse(hx, hy, 0.55, 0.12, 0, 0, TAU); x.fillStyle = '#0e1410'; x.fill(); }
-  x.save(); x.translate(hx - 0.58, hy); x.rotate(open * 1.75); x.translate(-(hx - 0.58), -hy);
-  dome(x, hx, hy, { look, lookY, lw, t, closed: open < 0.5 });
-  x.restore();
+  if (!o.noLid) { // o.noLid: the open dome left out (the thumbnail, where it only cluttered the frame)
+    x.save(); x.translate(hx - 0.58, hy); x.rotate(open * 1.75); x.translate(-(hx - 0.58), -hy);
+    dome(x, hx, hy, { look, lookY, lw, t, closed: open < 0.5 });
+    x.restore(); }
   collar(x, hx, hy, lw);
 }
 // the glass dome, like a big glass eyeball: pale shiny glass with a dark green lens in it that turns like a pupil

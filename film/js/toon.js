@@ -479,7 +479,11 @@ function maskHead(x, L, o, R, lx, ly, side) {
     x.fillStyle = L.maskDark; x.fill(bp); x.lineWidth = 0.009; x.stroke(bp);
     const sl = new Path2D(); sl.moveTo(ex + inn * a * 0.85, R * 0.16 + cy); sl.lineTo(ex - inn * b * 0.95, R * 0.36 + cy); sl.lineTo(ex - inn * b * 0.85, R * 0.24 + cy); sl.lineTo(ex + inn * a * 0.7, R * 0.07 + cy); sl.closePath();
     x.fillStyle = DARK; x.fill(sl); x.stroke(sl);
-    if (lid < 0.9) { const gx = ex + (o.eyeX || 0) * R * 0.04 + (side ? R * 0.02 : 0), gy = R * 0.2 + cy;
+    if (o.glow) { // glowing green eyes behind the slits (the thumbnail)
+      x.save(); x.clip(sl); x.shadowColor = 'rgba(110,255,80,1)'; x.shadowBlur = 30 * o.glow; x.fillStyle = '#7dff52'; x.fill(sl);
+      x.shadowBlur = 0; x.fillStyle = '#eaffd8'; x.beginPath(); x.ellipse(ex, R * 0.2 + cy, R * 0.09, R * 0.035, -inn * 0.5, 0, TAU); x.fill(); x.restore();
+      x.save(); x.shadowColor = 'rgba(110,255,80,0.9)'; x.shadowBlur = 45 * o.glow; x.strokeStyle = 'rgba(140,255,100,0.9)'; x.lineWidth = 0.008; x.stroke(sl); x.restore();
+    } else if (lid < 0.9) { const gx = ex + (o.eyeX || 0) * R * 0.04 + (side ? R * 0.02 : 0), gy = R * 0.2 + cy;
       x.save(); x.clip(sl); x.beginPath(); x.ellipse(gx, gy, R * 0.085, R * 0.06 * (1 - lid), 0, 0, TAU); x.fillStyle = '#f4f0e4'; x.fill();
       x.beginPath(); x.arc(gx + (side ? R * 0.03 : lx * 0.12), gy - R * 0.005, R * 0.04, 0, TAU); x.fillStyle = INK; x.fill(); x.restore(); }
   }

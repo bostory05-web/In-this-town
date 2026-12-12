@@ -1,10 +1,11 @@
 // YouTube thumbnail for LOST LEGENDS Ep. 012 DOCTOR DOOM, rendered through the film's own post chain.
 // The viewer's style since Ep10: the villain himself, huge, a few big words. thumbBig in shots.js: Doom in the hatch of his
 // iron submarine (painted teeth, one glass eye) right beside the Kestrel, pointing at the crew screaming at the rail;
-// DOCTOR (white) / DOOM (yellow) and one short white hook line, Anton, top left.
+// DOCTOR (white) / DOOM (yellow) and one short white hook line, Anton, top left (v1).
+// v2 (dmtxt_e, the one in use): thumbDoom, Doom huge with glowing eyes, only DOCTOR DOOM in steel and hood green.
 import * as THREE from 'three';
 import { Post } from '../post.js';
-import { buildWorld, thumbBig } from './shots.js';
+import { buildWorld, thumbBig, thumbDoom } from './shots.js';
 
 const W = 1920, H = 1080;
 for (const [n, u] of [['Luckiest', 'fonts/luckiest.woff2'], ['Bangers', 'fonts/bangers.woff2'], ['Pirata', 'fonts/pirata.woff2'], ['Caveat', 'fonts/caveat700.woff2'], ['Anton', 'fonts/anton.woff2']]) {
@@ -22,7 +23,7 @@ const mk = () => { const c = document.createElement('canvas'); c.width = W; c.he
 
 // render one thumbShot variant through the film's post chain into a canvas
 function shot(v) {
-  const g = thumbBig(world, cam, v.slice(3) || 'a');
+  const g = v.startsWith('dm') ? thumbDoom(world, cam, v.slice(2) || 'a') : thumbBig(world, cam, v.slice(3) || 'a');
   const o = Object.assign({ focus: 30, aperture: 0, tilt: 0, bloom: 0.35, thresh: 1.0, exposure: 1, tint: [1, 1, 1], lift: [0, 0, 0], sat: 1, contrast: 1.05, vignette: 0.3, grain: 0, sepia: 0, fade: 0, flash: 0, aberr: 0.0, set: 'sea' }, g);
   cam.near = 0.05; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   P.uFocus.value = o.focus; P.uAperture.value = o.aperture; P.uTilt.value = o.tilt; P.uBloom.value = o.bloom; P.uBloomThresh.value = o.thresh; P.uExposure.value = o.exposure;
@@ -79,3 +80,27 @@ for (const v of ['a', 'b', 'c', 'd', 'e']) {
   };
 }
 window.THUMB = { variants: Object.keys(VARIANTS), render(n) { ctx.clearRect(0, 0, W, H); VARIANTS[n](); return out.toDataURL('image/png'); }, ready: true };
+
+// the second thumbnail: only DOCTOR DOOM, in his own colours: DOCTOR in polished steel (the mask), DOOM in his hood green
+function metal(s, x, y, { size = 240, stops, glow = null, track = 6 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.font = `${size}px "Anton"`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${track}px`;
+  ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 10;
+  ctx.lineWidth = size * 0.11; ctx.strokeStyle = '#0b1410'; ctx.strokeText(s, 0, 0); ctx.shadowColor = 'transparent';
+  if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 50; ctx.lineWidth = size * 0.035; ctx.strokeStyle = glow; ctx.strokeText(s, 0, 0); ctx.shadowBlur = 0; }
+  const g = ctx.createLinearGradient(0, -size * 0.78, 0, 0); for (const [k, col] of stops) g.addColorStop(k, col);
+  ctx.fillStyle = g; ctx.fillText(s, 0, 0);
+  ctx.lineWidth = size * 0.012; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.strokeText(s, 0, -size * 0.004);
+  const w = ctx.measureText(s).width; ctx.restore(); return w;
+}
+const STEEL = [[0, '#ffffff'], [0.42, '#d6dde3'], [0.5, '#9aa6b0'], [0.62, '#c3ccd4'], [1, '#6e7a86']];
+const GREEN = [[0, '#b6ff8a'], [0.45, '#4fd65a'], [0.55, '#249a3a'], [1, '#14652a']];
+for (const v of ['a', 'b', 'c', 'd', 'e', 'f']) {
+  VARIANTS['dmraw_' + v] = () => ctx.drawImage(get('dm' + v).img, 0, 0);
+  VARIANTS['dmtxt_' + v] = () => {
+    ctx.drawImage(get('dm' + v).img, 0, 0);
+    const g = ctx.createRadialGradient(330, 230, 40, 330, 230, 760); g.addColorStop(0, 'rgba(0,10,6,0.42)'); g.addColorStop(1, 'rgba(0,10,6,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    metal('DOCTOR', 56, 245, { size: 225, stops: STEEL });
+    metal('DOOM', 60, 500, { size: 285, stops: GREEN, glow: 'rgba(120,255,90,0.7)', track: 10 });
+  };
+}

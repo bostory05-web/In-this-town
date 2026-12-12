@@ -82,6 +82,12 @@ DOCTOR DOOM / ATTACKED OUR SHIP (the Ep10 style: the villain himself, huge): Doo
 submarine right beside the Kestrel, pointing at the crew, who scream at the rail with their arms up. Big white DOCTOR over
 yellow DOOM, a short white hook line under them (Anton, black outline), top left over the sky. It matches the title.
 
+DOCTOR DOOM (v2, after the viewer's "wtf is that thumbnail" on v1): only two words, in Doom's own colours, DOCTOR in
+polished steel (his mask) over DOOM in his hood green, top left over the sky. Doom huge on the right, his eyes glowing green
+behind the mask, one steel fist up, the other hand pointing at the crew, who scream at the Kestrel's rail with their arms up
+(faces clear of the rigging). No hatch rim, no lid, no extra hook line: v1's big yellow rim and tiny crew made it unreadable
+on a phone (CTR 1.6%).
+
 ## Files
 - `Lost_Legends_Episode_012.mp4` — master, 1920×1080, 24 fps, {LENGTH}
 - `Lost_Legends_Episode_012_send.mp4` — the same video under 400 MB, for sending
