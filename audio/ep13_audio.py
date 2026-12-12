@@ -191,7 +191,8 @@ def whoosh(dur=0.5):  # a soft swish (his jumps only)
 
 
 def ship_bell():  # one stroke of the ship's bell (bronze: inharmonic partials, a long ring)
-    return bell(740, 2.2, ((1, 1, 1.4), (2.0, 0.5, 2.0), (2.76, 0.35, 2.6), (5.4, 0.2, 4.0), (8.93, 0.08, 6.0))) + thump(400, 0.05) * 0.3
+    x = bell(740, 2.2, ((1, 1, 1.4), (2.0, 0.5, 2.0), (2.76, 0.35, 2.6), (5.4, 0.2, 4.0), (8.93, 0.08, 6.0))); k = thump(400, 0.05) * 0.3
+    x[:len(k)] += k; return x
 
 
 def gull():  # a herring gull's "kee-ow": a rising then falling squeal, rough
@@ -244,7 +245,9 @@ def wind():  # the fog coming in: one soft breath of air
 
 def take(i):  # a voice take as a sound effect (mono)
     import soundfile as sf
-    y, sr = sf.read(os.path.join(BUILD, 'aud', i + '.wav'))
+    f = os.path.join(BUILD, 'aud', i + '.wav')
+    if not os.path.exists(f) and '--estimate' in sys.argv: return np.zeros(int(0.9 * SR))   # test mix before the takes exist
+    y, sr = sf.read(f)
     if y.ndim > 1: y = y.mean(1)
     return y
 

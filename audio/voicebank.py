@@ -209,7 +209,7 @@ def say(cfg_path, out_dir, ids=None):
            '1666': 'sixteen sixty six', '1918': 'nineteen eighteen', '1875': 'eighteen seventy five', '2009': 'two thousand and nine', '2020': 'twenty twenty',
            '400': 'four hundred', '18': 'eighteen', '000': 'thousand', 'meters': 'metres', 'armor': 'armour', 'holdor': 'haldor',
            '1776': 'seventeen seventy six', '1620': 'sixteen twenty', '1775': 'seventeen seventy five', '1687': 'sixteen eighty seven', '1864': 'eighteen sixty four',
-           '88': 'eighty eight', '30': 'thirty', '1747': 'seventeen forty seven', '24': 'twenty four', '28': 'twenty eight', 'drebble': 'drebbel', 'drebel': 'drebbel', 'hundley': 'hunley', 'oy': 'oi', 'harbour': 'harbor'}  # (and the names the recogniser can't spell)
+           '88': 'eighty eight', '30': 'thirty', '1747': 'seventeen forty seven', '24': 'twenty four', '28': 'twenty eight', 'drebble': 'drebbel', 'drebel': 'drebbel', 'hundley': 'hunley', 'oy': 'oi', 'harbour': 'harbor', 'seawater': 'sea water'}  # (and the names the recogniser can't spell)
     PRE = {'3.5': 'three and a half', 't. rex': 't rex', 'tyrannosaurus rex': 't rex', 'james i ': 'james the first ', 'fox fire': 'foxfire', 'tinface': 'tin face', 'ishowspeed': 'i show speed', 'swabbing': 'swabbing'}  # what the recogniser writes as digits or names
     def pre(s):
         s = s.lower()

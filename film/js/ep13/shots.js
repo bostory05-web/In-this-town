@@ -936,3 +936,21 @@ export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length
 
 // no words over the picture (the viewer, Dec 2026: no thumbnail title in the video)
 export function overlay() { return []; }
+
+// ------------------------------------------------------------------ the thumbnail (film/thumb13.html, ep13/thumb.js)
+// Speed huge on the right, shouting with both arms up (his hype face), the sea and the sky behind him so the words go
+// top left in clear sky; behind him Haldor covers his ears and Finn laughs. v: framing variants.
+export function thumbSpeed(W, c, v = 'a') {
+  const t = 1.3, S = deck(W, t, { atmo: A13.sail, wind: 0.5 });
+  for (const g of S.ship.guns || []) g.visible = false;            // a muzzle at the bulwark reads as a black hole
+  // the camera low (the crew's chests), tilted up: the sky fills the top for the words, the crew stays under them
+  const P = { a: { cx: -0.1, lx: -0.85, d: 2.1, up: 0.95, ly: 1.75, fov: 42 }, b: { cx: -0.2, lx: -0.78, d: 2.15, up: 0.85, ly: 1.6, fov: 42 },
+              c: { cx: -0.25, lx: -1.05, d: 2.6, up: 0.95, ly: 1.7, fov: 38 } }[v] || {};
+  const SP = [5.4, -1.2];
+  put('speed', SP[0], SP[1], { armL: [-2.7, 0.3], armR: [2.7, -0.3], shout: 1, smile: 0.9, mouth: 1, brows: 'shock', wide: 1, look: 0.05, mute: true });
+  put('bosun', 4.1, -2.7, { ...scared(t, 1), mouth: 0.9, round: 1, look: 0.4, sweat: 1, mute: true });
+  put('finn', 3.0, -2.9, { armL: [-0.4, 0.6], armR: [0.6, -0.4], happyEyes: 1, smile: 1, mouth: 0.8, look: 0.4, mute: true });
+  cam(S, c, [SP[0] + P.cx, DECK + P.up, SP[1] + P.d], [SP[0] + P.lx, DECK + P.ly, SP[1] - 1.0], P.fov); glowSun(S, c, 0.2);
+  finish(S, c, V(4.5, 2, -1.5), 12);
+  return GR({ exposure: 1.08, sat: 1.32, contrast: 1.08, vignette: 0.12 });
+}
