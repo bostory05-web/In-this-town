@@ -552,14 +552,14 @@
       "id": "d9",
       "who": "narrator",
       "hold": 0.3,
-      "text": "Speed barked to the left."
+      "text": "So Speed turned to the left, and barked into the fog."
     },
     {
       "id": "d10",
       "who": "speed",
       "hold": 0.2,
-      "same": "d3",
-      "text": "Woof! Woof!"
+      "same": "o3",
+      "text": "Woof! Woof! Woof!"
     },
     {
       "id": "d11",
@@ -577,8 +577,8 @@
       "id": "d13",
       "who": "speed",
       "hold": 0.2,
-      "same": "d3",
-      "text": "Woof! Woof!"
+      "same": "o3",
+      "text": "Woof! Woof! Woof!"
     },
     {
       "id": "d14",

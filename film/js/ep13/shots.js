@@ -813,14 +813,14 @@ cut(S_('d7', -0.1), "d7: Finn — It's the cliffs! Speed, bark again! That way!"
 });
 cutP(S_('d8', -0.1), 'd8: 340 metres a second; out and back; every second = about 170 metres', picShot('echo', (t, k) => ({ k: 2, nums: 1 })));
 const PL = [5.4, -2.6];               // Speed at the port rail (barking to the left)
-cut(S_('d9', -0.1), 'd9: Speed barked to the left', (W, t, k, c) => {
+cut(S_('d9', -0.1), 'd9: So Speed turned to the left, and barked into the fog', (W, t, k, c) => {
   const S = duskDeck(W, t);
   at('speed', PL, { ...rest, look: 0, brows: 'angry', mute: true });
   at('finn', F.finn, { ...pointL(0.1), look: -0.6, mute: true, brows: 'angry' }, -0.4, 1.0);
   cam(S, c, [lerp(4.8, 5.0, k), DECK + 1.6, 2.2], [5.0, DECK + 1.2, -2.4], 44);
   finish(S, c, V(5, 2, -2.2)); return DUSKG();
 });
-cut(S_('d10', -0.1), 'd10: Woof! Woof! (to the left)', (W, t, k, c) => {
+cut(S_('d10', -0.1), 'd10: Woof! Woof! Woof! (to the left)', (W, t, k, c) => {
   const S = duskDeck(W, t), sp = at('speed', PL, bark(t));
   const u = ((t - S_('d10')) / 0.55) % 1; if (t > S_('d10') && t < END('d10')) prop('wave', PL[0], DECK + 0.75, PL[1] - 0.5, { u });
   cu(S, c, sp, { d: 2.3, fov: 38, dy: -0.15 });
@@ -833,7 +833,7 @@ cut(S_('d12', -0.1), 'd12: then he barked straight ahead (he runs to the bow)', 
   cam(S, c, [lerp(5.0, 6.0, k), DECK + 2.0, 3.0], [10, DECK + 1.0, -0.8], 46);
   finish(S, c, V(9, 2, 0)); return DUSKG();
 });
-cut(S_('d13', -0.1), 'd13: Woof! Woof! (straight ahead)', (W, t, k, c) => {
+cut(S_('d13', -0.1), 'd13: Woof! Woof! Woof! (straight ahead)', (W, t, k, c) => {
   const S = duskDeck(W, t), sp = at('speed', BOW, bark(t, { view: 'side', dir: 1 }));
   const u = ((t - S_('d13')) / 0.55) % 1; if (t > S_('d13') && t < END('d13')) prop('wave', BOW[0] + 0.55, DECK + 0.75, BOW[1], { u });
   cuA(S, c, sp, -0.9, { d: 2.2, fov: 38, dy: -0.2 });
