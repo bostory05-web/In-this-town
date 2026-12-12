@@ -564,7 +564,7 @@ cut(S_('b13', -0.1), 'b13: he held the end of the rope and ran from the back of 
   cam(S, c, [x * 0.8 - 1, DECK + 4.6, 9.4], [x, DECK + 0.7, -1.2], 44); glowSun(S, c, 0.2);
   finish(S, c, V(x, 2, -1.2), 12); return GR();
 });
-cutP(S_('b14', -0.15), 'b14: thirty metres, four seconds; about fifteen knots, twice the ship', picShot('deckrun', (t, k) => ({ k })));
+cutP(Math.max(S_('b14', -0.15), B.run + 4.15), 'b14: thirty metres, four seconds; about fifteen knots, twice the ship', picShot('deckrun', (t, k) => ({ k })));
 cut(S_('b15', -0.1), 'b15: Speed — Let\'s go! I told you, chat! I told you!', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon }), sp = at('speed', F.speed, hype2(t, { look: 0 }));
   cu(S, c, sp, { d: 2.0, fov: 40, side: -0.2, dy: -0.15 });
@@ -587,13 +587,14 @@ cut(S_('b18', -0.15), 'b18: Haldor — Very fast. Now keep it up until tomorrow.
 cutP(S_('b19', -0.15), 'b19: six knots all day and all night: more than 160 miles a day', picShot('oneday', (t, k) => ({ k })));
 cut(S_('b20', -0.15), 'b20: three more lengths of the deck, then he lay down flat', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon }), ly = U(B.lie, B.lie + 0.6, t);
-  // up and down the deck, then the last length ends where he drops (no jump to his lying place)
-  const shuttle = (tt) => { const ph = (tt * 0.6) % 2, f = ph < 1 ? ph : 2 - ph; return [lerp(-7.5, 9.0, E(f)), ph < 1 ? 1 : -1]; };
-  const tS = B.lie - 1.0, [xs] = shuttle(tS), fin_ = U(tS, B.lie, t);
-  if (ly <= 0) { const [x, dir] = t < tS ? shuttle(t) : [lerp(xs, F.speed[0], fin_), F.speed[0] > xs ? 1 : -1]; put('speed', x, t < tS ? -1.2 : lerp(-1.2, F.speed[1], fin_), run(t * 12, { dir, lean: 0.35, mouth: 0.6, brows: 'tired', mute: true })); }
+  // up and down the deck (a lane at z -1.0: clear of both hatches and in front of the bell frame), counted back from
+  // the moment he drops, so the last length always ends on his mark whatever the line's timing; the camera follows him
+  const Lt = 1.7, xa = -4.6, xb = F.speed[0], s = Math.max(0, B.lie - t), n = Math.floor(s / Lt), f = (s - n * Lt) / Lt;
+  const ef = 0.5 - 0.5 * Math.cos(PI * f), x = n % 2 === 0 ? lerp(xb, xa, ef) : lerp(xa, xb, ef), dir = n % 2 === 0 ? 1 : -1;
+  if (ly <= 0) put('speed', x, lerp(-1.0, F.speed[1], U(xb - 1.6, xb, x)), run(t * 12, { dir, lean: 0.35, mouth: 0.6, brows: 'tired', mute: true }));
   else at('speed', F.speed, { ...lie({ dir: 1, spin: PI / 2 * E(ly), lift: 0.17 * E(ly) }), lid: 0.5, mouth: 0.5, brows: 'tired', mute: true });
-  const k2 = E(U(B.lie - 1.6, B.lie + 0.5, t)), lv = (a_, b_) => a_.map((v, i) => lerp(v, b_[i], k2));
-  cam(S, c, lv([lerp(1, 2, k), DECK + 5.0, 9.0], [F.speed[0] - 0.6, DECK + 2.6, F.speed[1] + 4.4]), lv([3.0, DECK + 0.5, -1.2], [F.speed[0], DECK + 0.45, F.speed[1]]), lerp(48, 40, k2));
+  const k2 = E(U(B.lie - 0.4, B.lie + 0.6, t)), lv = (a_, b_) => a_.map((v, i) => lerp(v, b_[i], k2));
+  cam(S, c, lv([x - 1.1, DECK + 2.4, 2.8], [F.speed[0] - 0.6, DECK + 2.6, F.speed[1] + 4.4]), lv([x, DECK + 0.75, -1.0], [F.speed[0], DECK + 0.45, F.speed[1]]), lerp(46, 40, k2));   // inside the rail, under the shrouds
   finish(S, c, V(3, 2, -1), 12); return GR();
 });
 cut(S_('b21', -0.15), "b21: Speed (flat on the deck) — Bro, I need a nap. That's crazy.", (W, t, k, c) => {
@@ -830,7 +831,7 @@ cutP(END('d10', 0.4), 'd10/d11: two seconds; the cliffs about 340 m away, on the
 cut(S_('d12', -0.1), 'd12: then he barked straight ahead (he runs to the bow)', (W, t, k, c) => {
   const S = duskDeck(W, t), u = U(S_('d12', -0.1), END('d12', 0.1), t), x = lerp(PL[0], BOW[0], E(u));
   put('speed', x, lerp(PL[1], 0, E(u)), u < 1 ? run(t * 14, { dir: 1, mute: true, brows: 'angry' }) : { ...rest, view: 'side', dir: 1, mute: true, brows: 'angry' });
-  cam(S, c, [lerp(5.0, 6.0, k), DECK + 2.0, 3.0], [10, DECK + 1.0, -0.8], 46);
+  cam(S, c, [lerp(2.7, 3.2, k), DECK + 2.2, -3.0], [10, DECK + 0.9, -0.6], 44);   // from the port side: the foremast stays behind his path
   finish(S, c, V(9, 2, 0)); return DUSKG();
 });
 cut(S_('d13', -0.1), 'd13: Woof! Woof! Woof! (straight ahead)', (W, t, k, c) => {
