@@ -87,6 +87,12 @@ def anchor(a):
     return np.load(p) if os.path.exists(p) else embed(os.path.join(VD, 'ref', a + '.wav'))
 
 
+def nonverbal(L):
+    """a bark ("Woof! Woof!") is a sound, not speech: it is held to the actor's voice print like any short line, but a
+    shout's pitch sits above the speaking pitch, so it is left out of the pitch checks (Ep13: Speed barks)"""
+    return bool(L.get('nonverbal') or re.fullmatch(r"(?:\s*woof[!.,]*)+\s*", L.get('text', ''), re.I))
+
+
 def lines_of(cfg_path, ids=None):
     C = json.load(open(cfg_path))
     return [L for L in C['lines'] if L.get('who') and (not ids or L['id'] in ids)]
@@ -110,16 +116,16 @@ def report(cfg_path, d, verbose=True):
     rows, ok = {}, True
     for L in lines_of(cfg_path):
         p = os.path.join(d, L['id'] + '.wav')
-        if os.path.exists(p): rows.setdefault(actor(L['who']), []).append((L['id'], p))
+        if os.path.exists(p): rows.setdefault(actor(L['who']), []).append((L['id'], p, nonverbal(L)))
     out = {}
     for who, takes in rows.items():
-        E = np.array([embed(p) for _, p in takes]); F = [f0(p, home_pitch(who)) for _, p in takes]
+        E = np.array([embed(p) for _, p, _ in takes]); F = [f0(p, home_pitch(who)) for _, p, _ in takes]
         A = anchor(who); sim_a = E @ A
         # take against take: only lines long enough for a steady voice print (a 1 s "Welcome aboard." is too short to
         # compare with another single take; it is held to the actor's print instead)
-        short = np.array([sf.info(p).duration < D['short_line_s'] for _, p in takes])
+        short = np.array([sf.info(p).duration < D['short_line_s'] or nv for _, p, nv in takes])
         El = E[~short]; pair = (El @ El.T)[np.triu_indices(len(El), 1)] if len(El) > 1 else np.array([1.0])
-        fs = [x for x in F if np.isfinite(x)]
+        fs = [x for x, (_, _, nv) in zip(F, takes) if np.isfinite(x) and not nv]  # barks: no pitch check
         spread = st(max(fs), min(fs)) if len(fs) > 1 else 0.0
         lock_f0 = CAST['actors'][who].get('f0_hz')
         dev = max(abs(st(x, lock_f0)) for x in fs) if lock_f0 and fs else None
@@ -128,7 +134,7 @@ def report(cfg_path, d, verbose=True):
         fail = pair.min() < D['pair_min_similarity'] or spread > 2 * D['max_f0_dev_semitones'] or (sim_a < thr).any() or \
             (dev is not None and dev > D['max_f0_dev_semitones'])
         ok &= not fail
-        out[who] = {'lines': [t for t, _ in takes], 'pair_min': round(float(pair.min()), 3), 'pair_mean': round(float(pair.mean()), 3),
+        out[who] = {'lines': [t for t, _, _ in takes], 'pair_min': round(float(pair.min()), 3), 'pair_mean': round(float(pair.mean()), 3),
                     'to_print_min': round(float(sim_a.min()), 3), 'f0': [round(x, 1) for x in F], 'f0_spread_st': round(float(spread), 2),
                     'verdict': 'FAIL' if fail else 'ok'}
         if verbose:
@@ -224,7 +230,7 @@ def say(cfg_path, out_dir, ids=None):
         A = anchor(who); lock_f0 = C.get('f0_hz'); best = None; t0 = time.time(); k = 0; tried = []
         # the character's other lines already in this episode (full-length ones): a new take must sound like them too
         others = [embed(os.path.join(out_dir, O['id'] + '.wav')) for O in lines_of(cfg_path)
-                  if O['id'] != L['id'] and actor(O['who']) == who and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
+                  if O['id'] != L['id'] and actor(O['who']) == who and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
                   and sf.info(os.path.join(out_dir, O['id'] + '.wav')).duration >= D['short_line_s']]
         while k < D['max_candidates'] and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
             m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + 31 * k + sum(map(ord, L['id'])))
@@ -239,8 +245,8 @@ def say(cfg_path, out_dir, ids=None):
             y, gaps = close_gaps(y, SR, L['text'], [w for s in seg for w in (s.words or [])], norm)  # no stumbles mid-phrase
             if gaps: sf.write(p, y, SR)
             e = embed(p); wer = float(jiwer.wer(norm(L['text']), norm(hyp) or 'x')); sim = float(e @ A); fz = f0(p, home_pitch(who))
-            dev = float(abs(st(fz, lock_f0))) if lock_f0 and np.isfinite(fz) else 0.0
-            short = len(y) / SR < D['short_line_s']
+            dev = float(abs(st(fz, lock_f0))) if lock_f0 and np.isfinite(fz) and not nonverbal(L) else 0.0
+            short = len(y) / SR < D['short_line_s'] or nonverbal(L)
             thr = D['short_min_similarity'] if short else D['min_similarity']
             pmin = float(min(o @ e for o in others)) if others and not short else 1.0
             good = bool(wer <= D['max_wer'] and sim >= thr and dev <= D['max_f0_dev_semitones'] and pmin >= D['pair_min_similarity'])

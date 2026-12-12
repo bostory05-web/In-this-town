@@ -195,6 +195,7 @@ function draw(x, cv, res, L, o, PAD) {
     circ(a.h, L.hand, HAND, 0.009); };
   const arm = (s) => { const a = S.arms[s]; prop(s, 'back'); limb([a.s, a.e, a.h], L.line * 0.95); hand(s); prop(s, 'front'); };
   const prop = (s, layer) => { const a = S.arms[s], p = a.spec.hold; if (!p) return;
+    if (typeof p === 'function') { p(x, a.h, a.a, layer, t, s); return; }   // an episode's own held thing: draw(x, hand, forearm angle, layer, t, side)
     if (p === 'bucket' && layer === 'back') bucket(x, a.h, t + (s === 'L' ? 0 : 1.3));
     if (p === 'brick' && layer === 'back') brick(x, a.h);
     if (p === 'tooth' && layer === 'back') sharkTooth(x, a.h[0], a.h[1] - 0.015, o.toothS || 0.14, o.toothRot || 0);
