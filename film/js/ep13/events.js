@@ -3,7 +3,7 @@
 // (node -e "import('./film/js/ep13/events.js').then(m => console.log(JSON.stringify({SFX: m.SFX, LABELS: m.LABELS})))").
 // Sound: calm. No wave beds, few swooshes; real sounds where you see them (the landing thump, the bucket, the bell, the
 // gull, the reel, the lead's splash, the breakers in the fog, the barks and their echoes, the wheel).
-// 'bark' is Speed's own "Woof! Woof!" take (d3), 'echo' the same take far away (quieter, darker, a little later).
+// 'bark' is Speed's own "Woof! Woof! Woof!" take (d3, the cold open's o3 take), 'echo' the same take far away (quieter, darker, a little later).
 import { T, WT, WHO, DURATION } from './timing.js';
 
 export const S_ = (id, o = 0) => T[id][0] + o;

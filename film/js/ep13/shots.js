@@ -454,7 +454,7 @@ cut(S_('a23', -0.1), 'a23: the seagull dropped the biscuit and flew away as fast
   cam(S, c, [lerp(3.4, 3.2, k), DECK + 1.3, 1.6], [7.0, DECK + 2.0, -4.0], 44);
   finish(S, c, V(5, 2, -3)); return GR();
 });
-cut(S_('a24', -0.1), 'a24: Finn — Did he just ... bark?', (W, t, k, c) => {
+cut(S_('a24', -0.1), 'a24: Finn — Wait. Did he just bark? Like a dog?', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.sail }), f = at('finn', F.finn, { brows: 'shock', wide: 1, armL: [-0.2, 0.3], armR: [0.25, -0.3], look: 0.5 });
   cu(S, c, f, { d: 2.0, fov: 36, side: -0.3, dy: -0.12 });
   finish(S, c, V(F.finn[0], 2, F.finn[1])); return GR();
@@ -542,7 +542,7 @@ cut(S_('b8', -0.15), 'b8: Haldor — Stop! How many was that?', (W, t, k, c) => 
   qcu(S, c, h, { d: 2.4, side: 0.6, fov: 32, dy: -0.15, up: 0.05 });
   finish(S, c, V(QD.bosun[0], 4, QD.bosun[1])); return GR();
 });
-cut(S_('b9', -0.1), 'b9: Finn — Six! Six knots!', (W, t, k, c) => {
+cut(S_('b9', -0.1), "b9: Finn — Six knots! That's six knots!", (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon });
   const f = qd('finn', { armL: { reach: [-0.24, 0.9], hold: reel(0) }, armR: arm2(2.5, -0.3), smile: 0.9, brows: 'shock' });
   qcu(S, c, f, { d: 2.6, side: -0.3, fov: 32, dy: -0.1 });
@@ -648,7 +648,7 @@ cut(S_('b30', -0.15), 'b30: Speed — Okay, okay. But I bet I can climb that mas
   cu(S, c, sp, { d: 2.2, fov: 38, side: -0.3, dy: -0.15, up: late ? -0.2 : 0 });
   finish(S, c, V(F.speed[0], 2, F.speed[1])); return GR();
 });
-cut(S_('b31', -0.15), 'b31: Finn — Nobody climbs faster than me.', (W, t, k, c) => {
+cut(S_('b31', -0.15), 'b31: Finn — No way! Nobody climbs faster than me!', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A13.noon }), f = at('finn', F.finn, { ...cross('finn'), smile: 0.7, brows: 'angry', look: 0.5, lid: 0.25 }, 0.4, 0.4);
   cu(S, c, f, { d: 2.0, fov: 36, side: -0.3, dy: -0.15 });
   finish(S, c, V(F.finn[0], 2, F.finn[1])); return GR();
@@ -731,7 +731,7 @@ cut(S_('c8', -0.15), 'c8: Haldor threw a lead weight on a long rope, far ahead o
 });
 cutP(S_('c9', -0.1), 'c9: the rope was marked in fathoms; one fathom, a man\'s arms stretched out', picShot('fathom', (t, k) => ({ k: 0, find: 0 })));
 cutP(S_('c10', -0.1), 'c10: the hollow bottom filled with tallow brought up the sea floor', picShot('fathom', (t, k) => ({ k: 1, find: 0 })));
-cut(S_('c11', -0.15), 'c11: Haldor — By the mark, five!', (W, t, k, c) => {
+cut(S_('c11', -0.15), 'c11: Haldor — By the mark, five! Keep her going!', (W, t, k, c) => {
   const S = fogDeck(W, t), h = at('bosun', FB, { armR: { reach: [0.3, 1.05] }, armL: { reach: [-0.05, 0.9] }, look: 0.6, brows: 'angry', shout: 1 });
   rope(L2W(S, V(FB[0] + 0.2, DECK + 1.0, FB[1] + 0.2)), V(15, -0.38, 4.4));
   cuA(S, c, h, -PI / 2 + 0.5, { d: 2.3, fov: 38, dy: -0.12 });
@@ -786,7 +786,7 @@ cut(S_('d2', -0.1), 'd2: everybody was quiet; everybody except Speed', (W, t, k,
   cam(S, c, [lerp(2.6, 3.0, k), DECK + 2.0, 1.8], [9.0, DECK + 1.2, -0.4], 46);
   finish(S, c, V(7, 2, -0.5)); return DUSKG();
 });
-cut(S_('d3', -0.1), 'd3: Speed barks into the fog — Woof! Woof!', (W, t, k, c) => {
+cut(S_('d3', -0.1), 'd3: Speed barks into the fog — Woof! Woof! Woof!', (W, t, k, c) => {
   const S = duskDeck(W, t), sp = at('speed', BOW, bark(t, { view: 'side', dir: 1 }));
   const u = ((t - S_('d3')) / 0.55) % 1; if (t > S_('d3')) prop('wave', BOW[0] + 0.55, DECK + 0.75, BOW[1], { u });
   cuA(S, c, sp, -1.0, { d: 2.3, fov: 38, dy: -0.2 });
@@ -799,7 +799,7 @@ cut(S_('d4', -0.1), 'd4: and two seconds later, out of the fog ... (the echo)', 
   cam(S, c, [lerp(2.4, 2.6, k), DECK + 2.0, 2.6], [7.0, DECK + 1.2, -1.2], 52);
   finish(S, c, V(6, 2, -1)); return DUSKG();
 });
-cut(S_('d5', -0.1), "d5: Haldor — There's another one of him out there?", (W, t, k, c) => {
+cut(S_('d5', -0.1), "d5: Haldor — Oh no. There's another one of him out there.", (W, t, k, c) => {
   const S = duskDeck(W, t), h = at('bosun', F.bosun, { ...scared(t, 1), look: -0.8, mouth: undefined, lid: 0 });
   cu(S, c, h, { d: 2.2, fov: 36, side: -0.2, dy: -0.12 });
   finish(S, c, V(F.bosun[0], 2, F.bosun[1])); return DUSKG();
@@ -840,7 +840,7 @@ cut(S_('d13', -0.1), 'd13: Woof! Woof! (straight ahead)', (W, t, k, c) => {
   finish(S, c, V(11, 2, 0)); return DUSKG();
 });
 cutP(END('d13', 0.3), 'd14: one second; rocks 170 metres ahead, right in front of the ship', picShot('echomap', (t, k) => ({ step: 2, k: U(S_('d13'), B.echo3 + 0.6, t) })));
-cut(S_('d15', -0.1), 'd15: Finn — Rocks ahead! Turn right! Turn right!', (W, t, k, c) => {
+cut(S_('d15', -0.1), 'd15: Finn — Captain, rocks dead ahead! Turn right, now!', (W, t, k, c) => {
   const S = duskDeck(W, t), late = t > W_('d15', 'turn', 0, -0.2);
   const f = at('finn', F.finn, late ? { ...point(0.1), armL: [-0.3, 0.2], look: 0.7, brows: 'shock', shout: 1 } : { ...scared(t, 2), mouth: undefined, look: -0.5 }, 0.4, 0.6);
   cu(S, c, f, { d: 2.0, fov: 38, side: -0.2, dy: -0.12 });

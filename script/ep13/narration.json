@@ -243,7 +243,7 @@
       "id": "b9",
       "who": "finn",
       "hold": 0.3,
-      "text": "Six! Six knots!"
+      "text": "Six knots! That's six knots!"
     },
     {
       "id": "b10",
@@ -375,7 +375,7 @@
       "id": "b31",
       "who": "finn",
       "hold": 0.3,
-      "text": "Nobody climbs faster than me."
+      "text": "No way! Nobody climbs faster than me!"
     },
     {
       "id": "b32",
@@ -460,7 +460,7 @@
       "id": "c11",
       "who": "haldor",
       "hold": 0.4,
-      "text": "By the mark, five!"
+      "text": "By the mark, five! Keep her going!"
     },
     {
       "id": "c12",
@@ -515,7 +515,8 @@
       "id": "d3",
       "who": "speed",
       "hold": 0.3,
-      "text": "Woof! Woof!"
+      "text": "Woof! Woof! Woof!",
+      "same": "o3"
     },
     {
       "id": "d4",
@@ -527,7 +528,7 @@
       "id": "d5",
       "who": "haldor",
       "hold": 2.2,
-      "text": "There's another one of him out there?"
+      "text": "Oh no. There's another one of him out there."
     },
     {
       "id": "d6",
@@ -589,7 +590,7 @@
       "id": "d15",
       "who": "finn",
       "hold": 0.2,
-      "text": "Rocks ahead! Turn right! Turn right!"
+      "text": "Captain, there are rocks dead ahead! Turn right, now!"
     },
     {
       "id": "d16",

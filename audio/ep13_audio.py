@@ -6,7 +6,7 @@ ambience follows the shot list (build/ep13/shots.txt, written by `EP=13 node ren
 
 Voices (LOCKED, audio/voices/cast.json): the narrator, Speed (actor `streamer`, a fan-parody voice, NOT his real voice),
 Bosun Haldor and Finn are the voicebank takes, trimmed and levelled by ep13_timing.py (build/ep13/aud), dry and close.
-The barks heard without a line (the bark to the right) are Speed's own d3 take; the echoes are the same take far off:
+The barks heard without a line (the bark to the right) are Speed's own d3 take (the cold open's o3 bark); the echoes are the same take far off:
 quieter, darker, a beat later (an effect on the bark, not a voice with a room on it).
 
 The sound is CALM (Dec 2026): one soft, even wash under the sea shots, nothing that rolls or moves left and right, two
