@@ -78,10 +78,6 @@ sly villain waltz in E minor (on a music box for the old history).
 ## Thumbnail
 `Lost_Legends_Episode_012_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
 
-DOCTOR DOOM / ATTACKED OUR SHIP (the Ep10 style: the villain himself, huge): Doom big in the hatch of his iron
-submarine right beside the Kestrel, pointing at the crew, who scream at the rail with their arms up. Big white DOCTOR over
-yellow DOOM, a short white hook line under them (Anton, black outline), top left over the sky. It matches the title.
-
 DOCTOR DOOM (v2, after the viewer's "wtf is that thumbnail" on v1): only two words, in Doom's own colours, DOCTOR in
 polished steel (his mask) over DOOM in his hood green, top left over the sky. Doom huge on the right, his eyes glowing green
 behind the mask, one steel fist up, the other hand pointing at the crew, who scream at the Kestrel's rail with their arms up
