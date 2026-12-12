@@ -336,7 +336,7 @@ function map1776(x, o) {
   path(x, [[960, 440], [1180, 400], [1240, 420], [1000, 470]]); x.fill(); x.stroke();   // Long Island
   x.beginPath(); x.arc(930, 455, 16, 0, TAU); x.fillStyle = '#c0392b'; x.fill(); x.lineWidth = 5; x.stroke();
   ptext(x, 'NEW YORK', 760, 400, 70, { color: '#2a4a1a', font: 'FellSC', weight: 400 }); ptext(x, 'NORTH AMERICA', 360, 300, 84, { color: '#3a5a1e', font: 'FellSC', weight: 400 });
-  ptext(x, 'ATLANTIC OCEAN', 1450, 820, 76, { color: '#fff', font: 'FellSC', weight: 400, outline: '#1e6a8a' }); ptext(x, '1776', 1640, 190, 110, { color: '#fff', font: 'Pirata', weight: 400, outline: INK });
+  ptext(x, 'ATLANTIC OCEAN', 1500, 990, 70, { color: '#fff', font: 'FellSC', weight: 400, outline: '#1e6a8a' }); ptext(x, '1776', 1640, 190, 110, { color: '#fff', font: 'Pirata', weight: 400, outline: INK });
   x.save(); x.setLineDash([22, 18]); x.strokeStyle = '#c0392b'; x.lineWidth = 9; x.beginPath(); const P = (u) => [lerp(1000, 1080, u), lerp(1040, 560, u) + 40 * Math.sin(u * 3)]; x.moveTo(...P(0)); for (let i = 1; i <= 60 * k; i++) x.lineTo(...P(i / 60)); x.stroke(); x.restore();
   const [sx, sy] = P(k); x.save(); x.translate(sx, sy); x.rotate(0.03 * Math.sin(t * 2)); warship(x, 0, 0, 2.2, { hull: '#5a3a22' }); x.restore();
 }

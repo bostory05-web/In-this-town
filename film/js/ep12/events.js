@@ -70,16 +70,11 @@ export const SFX = [
 ];
 
 // ---------------------------------------------------------------- name and fact cards (top left) [from, to, text]
+// only where the picture has no title of its own (a card on top of a picture's title reads as a mess)
 export const LABELS = [
   [S_('a1', 0.3), S_('a1', 3.0), 'FINN, 12'],
   [W_('a2', 'new', 0, -0.3), END('a2', 0.3), 'NEAR NEW YORK · 1776'],
   [S_('a5', 0.1), S_('a5', 2.6), 'BOSUN HALDOR'],
-  [W_('a15', 'cornelis', 0, -0.2), END('a16', 0.3), 'CORNELIS DREBBEL · LONDON · c.1620'],
-  [W_('a17', 'david', 0, -0.2), END('a17', 0.3), 'DAVID BUSHNELL · 1775'],
   [S_('b3', 0.1), END('b3', 0.3), 'DOCTOR DOOM'],
-  [W_('c15', 'isaac', 0, -0.2), END('c15', 0.3), 'ISAAC NEWTON · 1687'],
-  [W_('d15', 'three', 0, -0.2), END('d15', 0.3), 'TOP SPEED: 3 MPH'],
-  [W_('d19', 'ezra', 0, -0.2), END('d19', 0.3), 'SERGEANT EZRA LEE'],
-  [W_('d20', 'hms', 0, -0.2), END('d20', 0.3), 'HMS EAGLE'],
   [W_('d24', 'george', 0, -0.2), END('d24', 0.3), 'GEORGE WASHINGTON'],
 ];
