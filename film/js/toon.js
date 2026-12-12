@@ -82,6 +82,12 @@ export const LOOKS = {
     body: 'coat', coat: '#9a2a26', vest: '#e9dcb8', shirt: '#f1e8d4', trim: '#d9b25a', coatLen: 0.3, hat: 'tricorne', hatColor: '#2a1c14',
     sideHair: '#cfc8bc', box: [2.0, 2.1], line: 0.034,
   },
+  speed: { // IShowSpeed's cartoon (an unofficial fan parody): a red #7 football jersey with green trim (his Ronaldo
+    // fandom), black shorts, short black hair with a sharp line-up, brown skin
+    hip: 0.6, thigh: 0.31, shin: 0.29, neck: 1.1, shoulder: 0.165, hipW: 0.085, upper: 0.28, fore: 0.26, headR: 0.28, hand: 0.045,
+    body: 'jersey', shirt: '#d8262a', trim: '#1f8a3e', number: '7', shorts: '#17130f', crop: '#15100d', skin: '#8f5b3c',
+    box: [1.9, 1.95], line: 0.033,
+  },
   doom: { // the masked villain: a steel mask under a green hood, a long green cape, green tunic and belt, steel arms and legs
     hip: 0.66, thigh: 0.335, shin: 0.315, neck: 1.22, shoulder: 0.2, hipW: 0.1, upper: 0.3, fore: 0.28, headR: 0.29, hand: 0.058,
     body: 'tunic', shirt: '#246030', belt: '#5a3a22', buckle: '#b8c0c8', hood: '#1f5a2c', hoodDark: '#143d1e', cape: '#1c5230', capeIn: '#10331d',
@@ -184,7 +190,7 @@ function draw(x, cv, res, L, o, PAD) {
   // stick limbs; steel ones (the masked villain) are a grey stroke inside an ink one
   const limb = (pts, w) => { if (L.armour) { line(pts, w + 0.022, INK); line(pts, w, L.armour); } else line(pts, w, LIMB); };
   const leg = (s, near = true) => { const g = S.legs[s]; limb([g.h, g.k, g.f], L.line); shoe(g, near); };
-  const HAND = L.glove || SKIN;
+  const HAND = L.glove || L.skin || SKIN;
   const hand = (s) => { const a = S.arms[s]; if (a.spec.point) { const [dx, dy] = dv(a.a); x.save(); x.beginPath(); x.moveTo(a.h[0], a.h[1]); x.lineTo(a.h[0] + dx * 0.1, a.h[1] + dy * 0.1); stroke(0.034, INK); stroke(0.02, HAND); x.restore(); }
     circ(a.h, L.hand, HAND, 0.009); };
   const arm = (s) => { const a = S.arms[s]; prop(s, 'back'); limb([a.s, a.e, a.h], L.line * 0.95); hand(s); prop(s, 'front'); };
@@ -255,6 +261,9 @@ function body(x, L, o, S) {
   if (L.body === 'kid') { // brown shorts under the shirt
     const sp = new Path2D(); const w = side ? 0.13 : 0.17; sp.moveTo(-w, 0.02); sp.lineTo(w, 0.02); sp.lineTo(w + 0.01, -0.13); sp.lineTo(side ? -w : 0.015, -0.13); if (!side) { sp.lineTo(0, -0.07); sp.lineTo(-0.015, -0.13); } sp.lineTo(-w - 0.01, -0.13); sp.closePath();
     x.fillStyle = L.shorts; x.fill(sp); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(sp); }
+  if (L.shorts && L.body !== 'kid') { // shorts under a shirt (the jersey)
+    const sp = new Path2D(); const w = side ? 0.15 : L.shoulder + 0.05; sp.moveTo(-w, 0.0); sp.lineTo(w, 0.0); sp.lineTo(w + 0.02, -0.2); sp.lineTo(side ? -w : 0.02, -0.2); if (!side) { sp.lineTo(0, -0.11); sp.lineTo(-0.02, -0.2); } sp.lineTo(-w - 0.02, -0.2); sp.closePath();
+    x.fillStyle = L.shorts; x.fill(sp); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(sp); }
   x.fillStyle = L.body === 'coat' ? L.coat : L.shirt; x.fill(path);
   x.save(); x.clip(path);
   if (L.stripe) { x.fillStyle = L.stripe; for (let y = -0.04; y < top; y += 0.1) x.fillRect(-0.6, y, 1.2, 0.045); }
@@ -279,6 +288,15 @@ function body(x, L, o, S) {
     x.fillStyle = L.trim; for (let y = 0.05; y < top - 0.1; y += 0.085) { x.beginPath(); x.arc(0, y, 0.014, 0, TAU); x.fill(); }
     x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(-0.6, -0.01, 1.2, 0.03); }
   else if (L.body === 'coat') { x.fillStyle = L.trim; x.fillRect(-0.012, -0.3, 0.024, top + 0.3); }
+  if (L.body === 'jersey') { // a football shirt: a green V collar, green side panels, the number on the chest
+    x.fillStyle = L.trim; const w = L.shoulder + 0.02;
+    if (!side) { x.beginPath(); x.moveTo(-0.085, top + 0.03); x.lineTo(0.085, top + 0.03); x.lineTo(0, top - 0.1); x.closePath(); x.fill();
+      x.fillStyle = L.shirt; x.beginPath(); x.moveTo(-0.05, top + 0.03); x.lineTo(0.05, top + 0.03); x.lineTo(0, top - 0.06); x.closePath(); x.fill();
+      x.fillStyle = L.trim; x.fillRect(-w - 0.06, -0.1, 0.07, top + 0.2); x.fillRect(w - 0.01, -0.1, 0.07, top + 0.2);
+      if (L.number) { const cy = top * 0.5, k = 0.95; const seven = [[-0.075, 0.13], [0.08, 0.13], [0.08, 0.09], [-0.005, -0.12], [-0.06, -0.12], [0.022, 0.085], [-0.075, 0.085]];
+        x.beginPath(); seven.forEach(([a, b], i) => (i ? x.lineTo : x.moveTo).call(x, a * k, cy + b * k)); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 0.008; x.strokeStyle = INK; x.stroke(); } }
+    else { x.fillRect(-0.03, -0.1, 0.06, top + 0.2); }
+  }
   // soft shade on the far side
   const g = x.createLinearGradient(-0.4, 0, 0.45, 0); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.55, 'rgba(0,0,0,0.0)'); g.addColorStop(1, 'rgba(20,10,40,0.22)');
   x.fillStyle = g; x.fillRect(-0.6, -0.3, 1.2, top + 0.4);
@@ -302,7 +320,7 @@ function headDraw(x, L, o, S, R, side, t) {
     for (let i = 1; i <= n; i++) { const am = TAU * (i - 0.5) / n, ae = TAU * i / n; p.quadraticCurveTo(Math.cos(am) * rr * 1.14, cy + Math.sin(am) * rr * 1.1, Math.cos(ae) * rr, cy + Math.sin(ae) * rr); }
     x.fillStyle = L.puff; x.fill(p); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
     x.save(); x.clip(p); x.strokeStyle = L.puffDark; x.lineWidth = R * 0.04; for (const [a, b] of [[-0.9, 0.9], [0.95, 0.8], [-0.4, 1.25], [0.45, 1.2], [-1.15, 0.2], [1.15, 0.25]]) { x.beginPath(); x.arc(a * R, b * R, R * 0.13, 0.4, Math.PI * 1.6); x.stroke(); } x.restore(); }
-  x.fillStyle = SKIN; x.fill(head);
+  x.fillStyle = L.skin || SKIN; x.fill(head);
   x.save(); x.clip(head);
   const g = x.createRadialGradient(-R * 0.35, R * 0.4, R * 0.2, 0, 0, R * 1.05); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.75, 'rgba(0,0,0,0.0)'); g.addColorStop(1, 'rgba(60,40,70,0.22)');
   x.fillStyle = g; x.fillRect(-R, -R, 2 * R, 2 * R);
@@ -389,6 +407,17 @@ function hair(x, L, o, R, lx, side) {
     x.save(); x.clip(p); x.lineWidth = R * 0.035; x.strokeStyle = L.hairDark;
     for (const [cx, cy] of side ? [[-0.35, 0.55], [0.05, 0.8], [-0.7, 0.2]] : [[-0.5, 0.62], [0.0, 0.85], [0.5, 0.62]]) { x.beginPath(); x.arc(cx * R, cy * R, R * 0.12, 0.3, Math.PI * 1.5); x.stroke(); }
     x.restore(); x.lineWidth = 0.011; x.strokeStyle = INK;
+  }
+  if (L.crop) { // short hair with a sharp line-up: straight across the brow, square at the temples, close round the back
+    const p = new Path2D(), N = 18;
+    const arc = (a0, a1) => { for (let i = 0; i <= N; i++) { const a = a0 + (a1 - a0) * i / N; p.lineTo(Math.cos(a) * R * 1.02, Math.sin(a) * R * 1.02); } };
+    if (side) { // the line-up at the brow, over the top, close down the back of the head to the nape; a short sideburn by the ear
+      p.moveTo(R * 0.28, R * 0.58); arc(1.12, Math.PI + 0.45); p.lineTo(-R * 0.6, -R * 0.3); p.lineTo(-R * 0.3, R * 0.02); p.lineTo(-R * 0.08, R * 0.06);
+      p.lineTo(-R * 0.06, -R * 0.12); p.lineTo(R * 0.06, -R * 0.12); p.lineTo(R * 0.1, R * 0.46); p.closePath(); }
+    else { // straight across the brow, square corners at the temples, short sideburns that hug the head
+      p.moveTo(R * 0.88, R * 0.1); p.lineTo(R * 0.8, R * 0.52); p.lineTo(-R * 0.8, R * 0.52); p.lineTo(-R * 0.88, R * 0.1); arc(Math.PI - 0.1, 0.1); p.closePath(); }
+    x.fillStyle = L.crop; x.fill(p); x.save(); x.clip(p); x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = R * 0.06; x.beginPath(); x.arc(-R * 0.2, R * 0.2, R * 0.7, 1.2, 1.9); x.stroke(); x.restore();
+    x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
   }
   if (hatOn === 'bandana') {
     const p = new Path2D(); p.arc(0, 0, R * 1.04, Math.PI * 0.94, Math.PI * 0.06, true); p.quadraticCurveTo(0, R * 0.22, -R * 1.03, R * 0.18); p.closePath();

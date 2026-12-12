@@ -1,0 +1,686 @@
+{
+  "title": "What If IShowSpeed Joined Our Pirate Crew?",
+  "about": "Ep13 SPEED ABOARD. A 'what if' story in the cartoon style, with the Kestrel crew, a cartoon of the streamer IShowSpeed (the viewer's idea; an unofficial fan parody: not his real voice, a LibriTTS-R voice actor; only his public persona: loud, fast, talks to 'chat', barks, a red number 7 shirt, his jump-spin celebration) and real facts about speed and sound at sea. The narrator talks to you; you are Finn. Speakers (locked voices, audio/voices/cast.json): narrator, speed (streamer), haldor (bosun), finn (kid). Captain Crane and Ruth are on screen but never speak. hold = seconds before the line. same = reuse that line's take (a callback, word for word). Cold open on the action with the narrator already speaking (no thumbnail picture or big words in the video): fog, Speed barking from the top of the mast; then the promise. Four acts of about two minutes, each ending on a cliffhanger (how do you race a ship?; halfway up the mast you both see something; breakers somewhere close in the fog; the twist: echo navigation is real). Real facts: decks were swabbed with sea water every morning, which also kept the planks swollen and tight; ship's time by a half-hour sandglass and the bell, eight bells = four hours, the end of a watch; the head (the toilet at the bow, downwind); the chip log: a weighted wooden quadrant on a line with knots about every 14 m (47 ft 3 in) and a 28-second glass, the origin of 'knots', still used by ships and planes; 1 knot = 1 nautical mile an hour (1.15 mph), 6 knots is about 7 mph; 30 m in 4 s is about 15 knots; Usain Bolt's top speed about 44.7 km/h (24 knots, Berlin 2009); a ship at 6 knots covers about 144 nautical miles (more than 160 miles) a day; scurvy (bleeding gums, lost teeth) killed more sailors than storms and battles; James Lind's 1747 trial of six cures on twelve sailors (the two given oranges and lemons recovered fastest); advection fog (warm wet air over cold water); the Grand Banks off Newfoundland, where the warm Gulf Stream meets the cold Labrador Current, among the foggiest places on earth; the sounding lead and line marked in fathoms (about the span of a man's outstretched arms, 6 ft), the hollow base armed with tallow to bring up the sea floor ('by the mark, five'); sound travels about 340 m a second, so each second of echo is about 170 m to the cliff; in the foggy inside passages of Alaska and British Columbia, mariners depended on whistle echoes off the shore (the shortest possible blast worked best; US Naval Institute Proceedings, 1930); bats and dolphins (echolocation) and today's echo sounders and sonar do the same.",
+  "tail": 3.0,
+  "lines": [
+    {
+      "id": "o1",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "What if the loudest, fastest streamer in the world joined your pirate crew for one day..."
+    },
+    {
+      "id": "o2",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "and that night, in thick fog, one bark was all that stood between your ship and the rocks?"
+    },
+    {
+      "id": "o3",
+      "who": "speed",
+      "hold": 0.4,
+      "text": "Woof! Woof! Woof!"
+    },
+    {
+      "id": "o4",
+      "who": "narrator",
+      "hold": 0.4,
+      "text": "That's IShowSpeed. Well, a cartoon of him. And by the end, you'll know how a bark can see through fog."
+    },
+    {
+      "id": "a1",
+      "who": "narrator",
+      "hold": 0.8,
+      "chapter": "The new crewman",
+      "text": "Once again, you're Finn, the youngest pirate on the Kestrel."
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "That morning, as the Kestrel was leaving the harbour, somebody came running down the dock. Fast. Really fast."
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "He jumped the gap, and landed on the deck like he'd done it a hundred times."
+    },
+    {
+      "id": "a4",
+      "who": "speed",
+      "hold": 0.4,
+      "text": "Yo, chat! I'm on a real pirate ship! Let's go!"
+    },
+    {
+      "id": "a5",
+      "who": "haldor",
+      "hold": 0.4,
+      "text": "Who's Chat? Who is he talking to?"
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "You looked around. There was nobody called Chat. Speed talked to Chat all day, and nobody ever found out who Chat was."
+    },
+    {
+      "id": "a7",
+      "who": "narrator",
+      "hold": 0.4,
+      "text": "Captain Crane looked at the red shirt with the big number seven. Then he nodded. On a ship, that nod meant one thing. You can stay, if you work."
+    },
+    {
+      "id": "a9",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Right, new boy. Grab a bucket. You're swabbing the deck."
+    },
+    {
+      "id": "a10",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Sailors washed the deck with sea water every morning. Wet planks swell up and press tight together, so the deck doesn't leak."
+    },
+    {
+      "id": "a11",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Most sailors took an hour to swab the deck. Speed took about fifteen seconds."
+    },
+    {
+      "id": "a12",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "He ran up and down with the bucket, throwing water everywhere... and Haldor stepped right into it."
+    },
+    {
+      "id": "a13",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Whoa! Who made the deck so slippery?"
+    },
+    {
+      "id": "a14",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Bro, I'm the fastest sailor on this ship!"
+    },
+    {
+      "id": "a15",
+      "who": "narrator",
+      "hold": 0.5,
+      "text": "Haldor had been on watch all night, so he lay down on a coil of rope for a nap. Then Speed found the ship's bell."
+    },
+    {
+      "id": "a16",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "There was no clock on a ship. Time was kept with a half-hour sandglass, and every time it was turned, somebody rang the bell. Eight bells meant four hours. Time for the next watch to take over."
+    },
+    {
+      "id": "a18",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Speed rang eight bells. Then eight more. Then eight more."
+    },
+    {
+      "id": "a19",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Is it my watch? Whose watch is it? What time is it?"
+    },
+    {
+      "id": "a20",
+      "who": "speed",
+      "hold": 0.2,
+      "text": "It's party time, bro!"
+    },
+    {
+      "id": "a21",
+      "who": "narrator",
+      "hold": 0.5,
+      "text": "Then a seagull landed on the rail, looked at the biscuit in Speed's hand... and took it."
+    },
+    {
+      "id": "a22",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Hey! That's my biscuit! Woof! Woof! Woof!"
+    },
+    {
+      "id": "a23",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "The seagull dropped the biscuit and flew away as fast as it could."
+    },
+    {
+      "id": "a24",
+      "who": "finn",
+      "hold": 0.4,
+      "text": "Did he just... bark?"
+    },
+    {
+      "id": "a25",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "He did. Nobody on the Kestrel had ever heard a man bark before. It would not be the last time."
+    },
+    {
+      "id": "a26",
+      "who": "speed",
+      "hold": 0.5,
+      "text": "This ship is so slow, bro. I'm faster than this whole ship!"
+    },
+    {
+      "id": "a27",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Faster than the Kestrel? Then prove it."
+    },
+    {
+      "id": "a28",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "And the loser would clean the head."
+    },
+    {
+      "id": "a29",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "The head is the ship's toilet. A seat at the very front, with a hole straight down to the sea. At the front, because the wind usually blows from behind, and takes the smell away. Usually."
+    },
+    {
+      "id": "a30",
+      "who": "narrator",
+      "hold": 0.4,
+      "text": "But how do you race a ship, when you can't even tell how fast a ship is going?"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "hold": 0.8,
+      "chapter": "Knots",
+      "text": "Back then, there was no speedometer and no GPS. So sailors used this."
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "A flat piece of wood, shaped like a slice of pie, tied to a long rope on a reel. And every fourteen metres along the rope, there's a knot."
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "You throw the wood off the back of the ship. It stays put in the water, and the rope runs out as the ship sails away."
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "At the same moment, someone turns a little sandglass. Twenty-eight seconds."
+    },
+    {
+      "id": "b6",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Glass is turned! Count the knots!"
+    },
+    {
+      "id": "b7",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "The reel spins, and the knots fly out over the back of the ship. You count them."
+    },
+    {
+      "id": "b8",
+      "who": "haldor",
+      "hold": 0.6,
+      "text": "Stop! How many was that?"
+    },
+    {
+      "id": "b9",
+      "who": "finn",
+      "hold": 0.3,
+      "text": "Six! Six knots!"
+    },
+    {
+      "id": "b10",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Six knots. That's where the word comes from. Ships and planes still measure their speed in knots today."
+    },
+    {
+      "id": "b11",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "One knot is a little faster than a mile an hour. So the Kestrel was doing about seven miles an hour. Jogging speed."
+    },
+    {
+      "id": "b12",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Seven? Bro, that's nothing. I'm way faster than that. Watch!"
+    },
+    {
+      "id": "b13",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "So you measured Speed the same way. He held the end of the rope, and ran from the back of the ship to the front."
+    },
+    {
+      "id": "b14",
+      "who": "narrator",
+      "hold": 0.6,
+      "text": "Thirty metres. Four seconds. That's about fifteen knots. More than twice as fast as the ship."
+    },
+    {
+      "id": "b15",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Let's go! I told you, chat! I told you!"
+    },
+    {
+      "id": "b16",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "And he did his famous celebration. A jump, a spin, and a landing with his arms out wide."
+    },
+    {
+      "id": "b17",
+      "who": "narrator",
+      "hold": 0.5,
+      "text": "Here's a real fact. The fastest human ever measured, Usain Bolt, hit about twenty-four knots for a moment. Faster than most sailing ships ever went."
+    },
+    {
+      "id": "b18",
+      "who": "haldor",
+      "hold": 0.4,
+      "text": "Very fast. Now keep it up until tomorrow."
+    },
+    {
+      "id": "b19",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "And that was the catch. The Kestrel could do six knots all day and all night, without getting tired. More than a hundred and sixty miles a day."
+    },
+    {
+      "id": "b20",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Speed ran three more lengths of the deck, and then lay down flat."
+    },
+    {
+      "id": "b21",
+      "who": "speed",
+      "hold": 0.4,
+      "text": "Bro, I need a nap. That's crazy."
+    },
+    {
+      "id": "b22",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "So who won? Over one deck, Speed. Over one day, the ship. They argued about it until lunch."
+    },
+    {
+      "id": "b23",
+      "who": "narrator",
+      "hold": 0.6,
+      "text": "And lunch on the Kestrel came with a cup of lime juice."
+    },
+    {
+      "id": "b24",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Lemonade? Let's go!"
+    },
+    {
+      "id": "b25",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "It was not lemonade."
+    },
+    {
+      "id": "b26",
+      "who": "speed",
+      "hold": 0.4,
+      "text": "Ugh! That's so sour! Woof! Woof!"
+    },
+    {
+      "id": "b27",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Sailors drank it because of scurvy. With no fresh food on long voyages, their gums bled and their teeth fell out."
+    },
+    {
+      "id": "b28",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "In 1747, a ship's doctor named James Lind tested six cures on twelve sick sailors. The two who got oranges and lemons got better, fast."
+    },
+    {
+      "id": "b29",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Drink it all, new boy. Every drop."
+    },
+    {
+      "id": "b30",
+      "who": "speed",
+      "hold": 0.4,
+      "text": "Okay, okay. But I bet I can climb that mast faster than anybody here."
+    },
+    {
+      "id": "b31",
+      "who": "finn",
+      "hold": 0.3,
+      "text": "Nobody climbs faster than me."
+    },
+    {
+      "id": "b32",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "That was true. You were the fastest climber on the Kestrel."
+    },
+    {
+      "id": "b33",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "On your marks... get set... go!"
+    },
+    {
+      "id": "b34",
+      "who": "narrator",
+      "hold": 1.0,
+      "text": "And halfway up the mast, you both saw something that made you stop climbing."
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "hold": 0.8,
+      "chapter": "The fog",
+      "text": "Out on the sea, a white wall was rolling toward the ship."
+    },
+    {
+      "id": "c2",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Yo, what is that? Is that smoke?"
+    },
+    {
+      "id": "c3",
+      "who": "finn",
+      "hold": 0.3,
+      "text": "It's fog. And it's coming fast."
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Fog is a cloud that sits on the sea. It forms when warm, wet air moves over cold water."
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "Off Newfoundland, where a warm current meets a cold one, there's fog on more than a hundred days a year."
+    },
+    {
+      "id": "c6",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "You reached the top first. But a minute later, you couldn't even see the deck below you."
+    },
+    {
+      "id": "c7",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Somewhere close, there was land. And where there's land, there are rocks."
+    },
+    {
+      "id": "c8",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "So Haldor did what sailors had done for thousands of years. He threw a lead weight on a long rope, far ahead of the ship."
+    },
+    {
+      "id": "c9",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "The rope was marked in fathoms. One fathom is about as long as a man's arms, stretched out wide."
+    },
+    {
+      "id": "c10",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "And here's the clever part. The bottom of the lead was hollow, and filled with sticky tallow, like candle wax. It brought up a bit of the sea floor. Sand, or mud, or shells. Old captains could tell where they were just by looking at it."
+    },
+    {
+      "id": "c11",
+      "who": "haldor",
+      "hold": 0.4,
+      "text": "By the mark, five!"
+    },
+    {
+      "id": "c12",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "Five fathoms. About nine metres of water. He threw it again."
+    },
+    {
+      "id": "c13",
+      "who": "haldor",
+      "hold": 0.5,
+      "text": "By the mark, three! It's getting shallow!"
+    },
+    {
+      "id": "c14",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Three fathoms. The sea floor was coming up fast. And on the tallow, there was no sand any more. Only black chips of rock."
+    },
+    {
+      "id": "c15",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Chat, this is not good. This is not good, bro."
+    },
+    {
+      "id": "c16",
+      "who": "narrator",
+      "hold": 0.8,
+      "text": "Then you heard it. Waves, crashing on rocks. Somewhere very close."
+    },
+    {
+      "id": "c17",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "But where? Ahead? To the left? To the right? In the fog, nobody could tell."
+    },
+    {
+      "id": "d1",
+      "who": "haldor",
+      "hold": 0.8,
+      "chapter": "The bark",
+      "text": "Everybody quiet! Listen!"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Everybody was quiet. Everybody, except Speed."
+    },
+    {
+      "id": "d3",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Woof! Woof!"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "And two seconds later, out of the fog..."
+    },
+    {
+      "id": "d5",
+      "who": "haldor",
+      "hold": 2.2,
+      "text": "There's another one of him out there?"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "But you knew what it was. An echo. The bark had hit something hard, out in the fog, and bounced back."
+    },
+    {
+      "id": "d7",
+      "who": "finn",
+      "hold": 0.3,
+      "text": "It's the cliffs! Speed, bark again! That way!"
+    },
+    {
+      "id": "d8",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Sound travels about three hundred and forty metres a second. The bark goes out to the cliff, and comes back. So every second you wait for the echo means the rocks are about a hundred and seventy metres away."
+    },
+    {
+      "id": "d9",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Speed barked to the left."
+    },
+    {
+      "id": "d10",
+      "who": "speed",
+      "hold": 0.2,
+      "same": "d3",
+      "text": "Woof! Woof!"
+    },
+    {
+      "id": "d11",
+      "who": "narrator",
+      "hold": 2.2,
+      "text": "Two seconds. The cliffs were about three hundred and forty metres away, on the left."
+    },
+    {
+      "id": "d12",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Then he barked straight ahead."
+    },
+    {
+      "id": "d13",
+      "who": "speed",
+      "hold": 0.2,
+      "same": "d3",
+      "text": "Woof! Woof!"
+    },
+    {
+      "id": "d14",
+      "who": "narrator",
+      "hold": 1.2,
+      "text": "One second. Rocks, a hundred and seventy metres ahead. Right in front of the ship."
+    },
+    {
+      "id": "d15",
+      "who": "finn",
+      "hold": 0.2,
+      "text": "Rocks ahead! Turn right! Turn right!"
+    },
+    {
+      "id": "d16",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Captain Crane spun the wheel. The Kestrel turned, slowly, slowly..."
+    },
+    {
+      "id": "d17",
+      "who": "narrator",
+      "hold": 0.5,
+      "text": "Speed barked to the right. And this time, nothing came back. Only open sea."
+    },
+    {
+      "id": "d18",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "The Kestrel sailed out into open water. The echoes came back later, and later, and then not at all."
+    },
+    {
+      "id": "d19",
+      "who": "narrator",
+      "hold": 0.6,
+      "text": "And when the fog lifted, there they were. Black rocks, right where the Kestrel would have been."
+    },
+    {
+      "id": "d20",
+      "who": "haldor",
+      "hold": 0.5,
+      "text": "That bark of yours... just saved my ship."
+    },
+    {
+      "id": "d21",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Chat, did you see that? I saved the whole ship! Let's go!"
+    },
+    {
+      "id": "d22",
+      "who": "haldor",
+      "hold": 0.3,
+      "text": "Who is Chat?"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "hold": 0.8,
+      "chapter": "The true part",
+      "text": "Now here's the twist. Speed's barking wasn't just luck."
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Real sailors did exactly this. In the foggy channels of Alaska and Canada, captains blew a short blast on the ship's whistle, and listened for the echo off the cliffs. The sooner it came back, the closer the rocks."
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "hold": 0.2,
+      "text": "And the shortest, sharpest sound worked best. A short, loud blast. Like a bark."
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "hold": 0.3,
+      "text": "Bats do the same thing to fly in the dark. Dolphins do it under water. And modern ships do it with sonar."
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "hold": 0.5,
+      "text": "The next morning, back in the harbour, Speed jumped onto the dock, and ran off as fast as he had come."
+    },
+    {
+      "id": "e6",
+      "who": "speed",
+      "hold": 0.3,
+      "text": "Bye, chat! Bye, pirates! Woof! Woof!"
+    },
+    {
+      "id": "e7",
+      "who": "narrator",
+      "hold": 0.4,
+      "text": "Haldor never found out who Chat was. But he tied up the bell rope, just in case."
+    },
+    {
+      "id": "e8",
+      "who": "narrator",
+      "hold": 0.5,
+      "text": "So, if Speed joined your crew, what job would you give him? Tell us in the comments."
+    }
+  ]
+}

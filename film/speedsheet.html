@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Speed cast sheet</title>
+<style>html,body{margin:0;background:#8fd0f4}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script></head>
+<body><canvas id="out" width="2400" height="760"></canvas><script type="module">
+import { toon } from './js/toon.js';
+const out = document.getElementById('out'), g = out.getContext('2d');
+g.fillStyle = '#8fd0f4'; g.fillRect(0, 0, 2400, 760); g.fillStyle = '#c99a62'; g.fillRect(0, 690, 2400, 70);
+const P = [
+  ['speed', { t: 0.3 }],
+  ['speed', { t: 1, mouth: 0.75, smile: 0.9, brows: 'shock', armL: [-2.7, 0.3], armR: [2.7, -0.3] }],
+  ['speed', { t: 2, mouth: 1, shout: 1, brows: 'angry', armL: { reach: [-0.3, 0.62] }, armR: { reach: [0.3, 0.62] } }],
+  ['speed', { view: 'side', t: 0.5, mouth: 0.4 }],
+  ['finn', { smile: 0.6 }],
+  ['captain', {}],
+];
+let px = 10;
+for (const [id, o] of P) { const c = toon(id, 300); c.pose(o); const w = c.canvas.width, h = c.canvas.height; g.drawImage(c.canvas, px, 700 - h); px += w - 60; }
+window.DONE = window.READY = true;
+</script></body></html>
