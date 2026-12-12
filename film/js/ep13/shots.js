@@ -155,6 +155,9 @@ function finish(S, cam, at_, r = 8) {
     else { const o = c._o || {}; c.pose({ t: NOW, ...o }); c.tint(...(o.tint || TINT)); c.mat.opacity = o.opacity ?? 1; }
     c.face(cam);
     const sq = c._o && c._o.squeeze; c.card.scale.x = sq == null ? 1 : Math.max(0.08, sq);     // the spin: the card turns edge-on and back
+    // a jump: the whole card goes up (a big 'lift' inside the drawing would cut the hair off at the card's top edge);
+    // the shadow stays on the deck
+    const rise = (c._o && c._o.rise) || 0; c.group.position.y += rise; if (c.shadow) c.shadow.position.y = 0.02 - rise;
   }
   if (at_ && S && S.sun) shade(S, at_, r);
 }
@@ -214,7 +217,7 @@ function run(ph, o = {}) { const s = Math.sin(ph), c = Math.cos(ph); return { vi
 function celeb(u, o = {}) {
   if (u < 0.25) { const k = u / 0.25; return { bob: -0.1 * k, armL: [-0.4 * k, 0.6 * k], armR: [0.4 * k, -0.6 * k], legL: [0.1, -0.5 * k], legR: [-0.1, -0.5 * k], smile: 0.8, brows: 'angry', ...o }; }
   if (u < 0.95) { const k = (u - 0.25) / 0.7, ph = PI * k, sq = Math.abs(Math.cos(ph));
-    return { lift: 0.75 * Math.sin(PI * k), squeeze: sq, view: sq < 0.35 ? 'side' : 'front', dir: 1, armL: [-1.4, 0.3], armR: [1.4, -0.3], legL: [0.15, -0.6], legR: [-0.15, -0.6], smile: 0.9, mouth: 0.5, round: 0.8, brows: 'shock', ...o }; }
+    return { rise: 0.75 * Math.sin(PI * k), squeeze: sq, view: sq < 0.35 ? 'side' : 'front', dir: 1, armL: [-1.4, 0.3], armR: [1.4, -0.3], legL: [0.15, -0.6], legR: [-0.15, -0.6], smile: 0.9, mouth: 0.5, round: 0.8, brows: 'shock', ...o }; }
   const k = clamp((u - 0.95) / 0.2);
   return { bob: -0.09 * (1 - 0.5 * k), armL: [-1.15, 0.0], armR: [1.15, 0.0], legL: [0.32, -0.25], legR: [-0.32, -0.25], smile: 0.9, mouth: 0.7, round: 0.9, brows: 'shock', happyEyes: 0, ...o };
 }
@@ -430,8 +433,10 @@ cut(S_('a21', -0.3), 'a21: a seagull landed on the rail, looked at the biscuit .
   const S = deck(W, t, { atmo: A13.sail }), took = t > B.grab;
   at('speed', GS, { armR: took ? [0.4, -0.2] : { reach: [0.22, 1.02], hold: 'biscuit' }, armL: [-0.2, 0.1], look: took ? 0.5 : (t > W_('a21', 'looked', 0, -0.2) ? 0.5 : 0), smile: took ? -0.2 : 0.6, brows: took ? 'shock' : 'neutral', mute: true });
   const g = U(B.gull, B.gull + 0.7, t), gx = GS[0] + 0.85;
-  if (!took) gullAt(lerp(gx + 2.5, gx, E(g)), DECK + 1.02 + 1.5 * (1 - E(g)), -3.75, { sit: g >= 1, dir: -1 });
-  else { const f = U(B.grab, B.grab + 1.2, t); gullAt(lerp(GS[0] + 0.3, GS[0] + 2.4, f), DECK + 1.3 + 0.8 * f, -3.6, { biscuit: true, dir: 1 }); }
+  const sw = U(B.grab - 0.35, B.grab, t);        // the swoop from the rail to the biscuit in Speed's hand
+  if (!took && sw <= 0) gullAt(lerp(gx + 2.5, gx, E(g)), DECK + 1.02 + 1.5 * (1 - E(g)), -3.75, { sit: g >= 1, dir: -1 });
+  else if (!took) gullAt(lerp(gx, GS[0] + 0.32, E(sw)), lerp(DECK + 1.02, DECK + 0.78, E(sw)) + 0.18 * Math.sin(PI * sw), lerp(-3.75, -2.6, E(sw)), { dir: -1 });
+  else { const f = U(B.grab, B.grab + 1.2, t); gullAt(lerp(GS[0] + 0.32, GS[0] + 2.4, f), DECK + 0.78 + 1.3 * f, lerp(-2.6, -3.6, f), { biscuit: true, dir: 1 }); }
   cam(S, c, [lerp(5.4, 5.5, k), DECK + 1.5, 0.6], [5.4, DECK + 1.3, -3.0], 40);
   finish(S, c, V(5, 2, -3)); return GR();
 });

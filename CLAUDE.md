@@ -28,6 +28,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   - Voices are dry and close: no room reverb, no panning (the viewer disliked the "place" sound). A ghost line may
     get a short, soft tail only.
   - Reference clips are in `audio/voices/ref/` (re-make with `voicebank.py refs`); voice prints in `audio/voices/anchor/`.
+  - A bark-only line ("Woof! Woof!", Speed in Ep13) is nonverbal (`voicebank.nonverbal`): still held to the actor's
+    voice print, but left out of the pitch checks and of the take-against-take comparison (a shout sits ~3 semitones
+    above the speaking pitch, and a 2 s bark made every later line fail). Mixed lines ("Hey! ... Woof!") are speech.
 - If the viewer asks for a voice change, change it in `cast.json` (one place), never per line.
 - **Character voices must sound human, not robotic.** The viewer found old Donald (Ep6, `elder` actor) robotic.
   Cause: every dialogue actor was a Chatterbox clone of a *Kokoro-made* reference clip, so it inherited TTS flatness
