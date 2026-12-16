@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep15 pictures</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script></head>
+<body><canvas id="out" width="2400" height="1000"></canvas><script type="module">
+import { picture, PIC_NAMES } from './js/ep15/draw.js';
+for (const [n, u] of [['Pirata', 'fonts/pirata.woff2'], ['Caveat', 'fonts/caveat700.woff2'], ['Anton', 'fonts/anton.woff2'], ['FellSC', 'fonts/fell-sc.woff2'], ['Fell', 'fonts/fell-italic.woff2']]) { const f = new FontFace(n, `url(${u})`); await f.load(); document.fonts.add(f); }
+const q = new URLSearchParams(location.search), KS = (q.get('ks') || '0.3,0.95').split(',').map(Number), NS = q.get('names') ? q.get('names').split(',') : PIC_NAMES;
+const out = document.getElementById('out'), cols = 4, tiles = []; for (const n of NS) for (const k of KS) tiles.push([n, k]);
+out.height = Math.ceil(tiles.length / cols) * 337; const g = out.getContext('2d'), c = document.createElement('canvas'); c.width = 1920; c.height = 1080; const x = c.getContext('2d');
+tiles.forEach(([n, k], i) => { try { picture(x, n, { t: 1.3, k, d: 3 }); } catch (e) { console.log('ERR in', n, e.message); } g.drawImage(c, (i % cols) * 600, Math.floor(i / cols) * 337, 600, 337); });
+window.DONE = true;
+</script></body></html>
