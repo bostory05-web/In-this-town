@@ -553,7 +553,7 @@ cut(S_('b11', -0.15), 'b11: Haldor — Lost it in a fight. The crew paid me a hu
 });
 cutP(S_('b12', -0.1), 'b12-13: pirate articles: paid if you got hurt; 1678: 600 / 500 / 100 pieces of eight', picShot('articles', (t, k) => ({ k: k * 1.05 })));
 cutP(S_('b14', -0.1), 'b14: a piece of eight: a Spanish silver dollar, cut into eight bits', picShot('eight', (t, k) => ({ k: k * 1.1 })));
-cut(S_('b15', -0.1), "b15: MrBeast — So pirates had insurance? That's actually amazing!", (W, t, k, c) => {
+cut(S_('b15', -0.1), "b15: MrBeast — Pirates had insurance? That's actually amazing!", (W, t, k, c) => {
   const S = deck(W, t); chest(S, ...CH); glint(...CH);
   const b = at('beast', SP.beast, host2(t, { brows: 'shock', smile: 0.95 }));
   cuB(S, c, b);
