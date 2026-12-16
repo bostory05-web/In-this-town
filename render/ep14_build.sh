@@ -36,7 +36,10 @@ def ts(t): t = max(0, t); return f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t
 ev = [f"Dialogue: 1,{ts(a)},{ts(b)},Lab,,0,0,0,,{{\\fad(120,160)}}{name}" for a, b, name in json.load(open(f'{D}/labels_raw.json'))]
 json.dump(ev, open(f'{D}/labels.json', 'w'))
 EOF
-  python3 render/captions.py $D/timeline.json $D/captions.ass 1920 1080 --extra $D/labels.json > $D/captions.log
+  # two pictures have text where the captions go: the pirate articles list (captions bottom left, under the list)
+  # and Blackbeard at Charleston (the medicine box; captions top centre, in the sky under the title)
+  python3 render/captions.py $D/timeline.json $D/captions.ass 1920 1080 --extra $D/labels.json \
+    --place 200.6:218.7:1:90:70 --place 450.4:464.2:8:0:195 > $D/captions.log
   OUT=output/Lost_Legends_Episode_014
   ffmpeg -y -loglevel error -i $D/video.mp4 -i $D/soundtrack.wav -map 0:v -map 1:a -vf "ass=$D/captions.ass" \
     -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -r 24 -c:a aac -b:a 320k -ar 48000 \
