@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Curious Cartoons — channel art</title></head>
+<body style="margin:0;background:#111"><canvas id="c"></canvas>
+<script type="module">
+// YouTube channel art for Curious Cartoons, starring Mr. Doddle and Muffin.
+//   banner: 2560x1440 (the part every device shows is the centre 1546x423)   avatar: 800x800 (shown as a circle)
+//   node cartoon/render.mjs page channel_art.html output/cartoon/channel
+import { drawDoddle, pose, EXPR, toTorso, headPos } from './js/characters/doddle.js';
+import { drawMuffin } from './js/characters/muffin.js';
+import { frameBegin, INK } from './js/core/ink.js';
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+const SHOW_SAFE = new URLSearchParams(location.search).has('safe');
+
+function rays(cx, cy, R, n, a, b, rot = 0) {
+  ctx.fillStyle = a; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = b;
+  for (let i = 0; i < n; i += 2) {
+    const a0 = rot + (i / n) * Math.PI * 2, a1 = rot + ((i + 1) / n) * Math.PI * 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R); ctx.lineTo(cx + Math.cos(a1) * R, cy + Math.sin(a1) * R); ctx.closePath(); ctx.fill();
+  }
+}
+function radial(cx, cy, r0, r1, stops) {
+  const g = ctx.createRadialGradient(cx, cy, r0, cx, cy, r1);
+  stops.forEach(([o, col]) => g.addColorStop(o, col)); ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+}
+function word(text, x, y, size, fill, { rot = 0, stroke = INK, sw = 0.16, align = 'left', shadow = true } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.font = `${size}px Lucky`; ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  if (shadow) { ctx.fillStyle = 'rgba(25,10,40,0.45)'; ctx.lineWidth = size * sw; ctx.strokeStyle = 'rgba(25,10,40,0.45)'; ctx.strokeText(text, size * 0.05, size * 0.07); ctx.fillText(text, size * 0.05, size * 0.07); }
+  ctx.lineWidth = size * sw; ctx.strokeStyle = stroke; ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = fill; ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+function pill(cx, cy, w, h, text) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.04);
+  const r = h / 2, path = () => { ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); };
+  ctx.fillStyle = 'rgba(25,10,40,0.45)'; ctx.translate(6, 9); path(); ctx.fill(); ctx.translate(-6, -9);
+  path(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, r - 14); ctx.fillStyle = '#e8202a'; ctx.fill();
+  ctx.beginPath(); ctx.roundRect(-w / 2 + 30, -h / 2 + 22, w - 60, (h - 28) * 0.32, 20); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
+  ctx.restore();
+  word(text, cx, cy + h * 0.2, h * 0.52, '#fff', { rot: -0.04, align: 'center', sw: 0.12, shadow: false });
+}
+
+function banner() {
+  c.width = 2560; c.height = 1440;
+  const cx = 1280, cy = 760;
+  rays(cx, cy, 2600, 36, '#6d3fa8', '#8452c2', 0.03);
+  radial(cx, cy, 60, 900, [[0, 'rgba(255,190,90,0.95)'], [0.35, 'rgba(255,150,80,0.55)'], [1, 'rgba(255,120,80,0)']]);
+  radial(cx, cy, 700, 1700, [[0, 'rgba(30,10,60,0)'], [1, 'rgba(30,10,60,0.55)']]);
+
+  // Mr. Doddle in the middle, cheering, his face fully inside the part every screen shows (y 508-931)
+  const s = 1.4;
+  const base = { x: 1280, y: 0, s, turn: 0.06, head: { tilt: 0.05, turn: 0.1 },
+    face: { ...EXPR.happy, eye: 1.12, lookX: 0.25, lookY: 0.05, browL: 0.7, browR: 0.6, blush: 1 }, cap: { swing: 0.15 } };
+  base.y = 745 - headPos(pose(base)).y;
+  const B = pose(base);
+  const P = pose(base, {
+    armR: { to: toTorso(B, 1560, 690), hand: 'open', bend: -1 },
+    armL: { to: toTorso(B, 1000, 690), hand: 'open', bend: 1 },
+  });
+  frameBegin(0.3);
+  drawDoddle(ctx, P, 0.3);
+
+  // Muffin, unimpressed as always, under the subscribe button
+  drawMuffin(ctx, { x: 1850, y: 925, s: 1.0, mode: 'loaf', eyes: 0.45, look: -0.6, tail: 0.2 }, 0.3);
+
+  word('NEW CARTOON', 535, 640, 80, '#FFE600', { rot: -0.05 });
+  word('EVERY DAY!', 560, 740, 88, '#FFE600', { rot: -0.05 });
+  word('CURIOUS CARTOONS', 545, 850, 56, '#ffffff', { rot: -0.05, sw: 0.18 });
+  pill(1835, 640, 380, 124, 'SUBSCRIBE');
+
+  if (SHOW_SAFE) { ctx.strokeStyle = '#0f0'; ctx.lineWidth = 4; ctx.strokeRect(507, 508, 1546, 423); }
+}
+
+function avatar() {
+  c.width = 800; c.height = 800;
+  rays(400, 380, 900, 28, '#1f6fd0', '#3a95ee', 0.05);
+  radial(400, 430, 30, 420, [[0, 'rgba(210,240,255,0.95)'], [0.5, 'rgba(140,200,255,0.4)'], [1, 'rgba(100,180,255,0)']]);
+  radial(400, 400, 300, 580, [[0, 'rgba(10,20,60,0)'], [1, 'rgba(10,20,60,0.5)']]);
+  const s = 1.75;
+  const base = { x: 400, y: 0, s, turn: 0.05, head: { tilt: 0.05, turn: 0.08 },
+    face: { ...EXPR.happy, eye: 1.15, lookX: 0.1, lookY: 0.05, browL: 0.7, browR: 0.6, blush: 1 }, armL: { a: 0.2, b: -0.2 }, armR: { a: 0.2, b: -0.2 } };
+  base.y = 455 - headPos(pose(base)).y;
+  frameBegin(0.3);
+  drawDoddle(ctx, pose(base), 0.3);
+  if (SHOW_SAFE) { ctx.strokeStyle = '#0f0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(400, 400, 400, 0, Math.PI * 2); ctx.stroke(); }
+}
+
+const P = { banner, avatar };
+try {
+  const buf = await (await fetch('./fonts/luckiest.woff2')).arrayBuffer();
+  const f = new FontFace('Lucky', buf); await f.load(); document.fonts.add(f);
+  window.SHEET = { ready: true, names: Object.keys(P), render: (n) => { ctx.setTransform(1, 0, 0, 1, 0, 0); P[n](); return c.toDataURL('image/png'); } };
+} catch (e) { window.SHEET = { error: String(e) }; }
+</script></body></html>
