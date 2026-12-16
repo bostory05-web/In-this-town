@@ -14,7 +14,7 @@ import { DECK, QDECK, QX, WATERLINE } from '../ep7/ship.js';
 import { A, G, sea, camS, shade, glowSun } from '../ep7/shots.js';
 import { toon, LOOKS } from '../toon.js';
 import { propCard, map as mapDraw } from '../toonprops.js';
-import { chicken, telescope, coinHeld, rain, squallCloud, sparkles, thump, slide, picture } from './draw.js';
+import { chicken, telescope, coinHeld, pillowHeld, pillow, rain, squallCloud, sparkles, thump, slide, picture } from './draw.js';
 import { buildBeastSea, BOAT } from './sets.js';
 import { DURATION as DUR, T, LIP, WHO } from './timing.js';
 import { S_, END, W_, B } from './events.js';
@@ -97,6 +97,7 @@ export async function buildWorld() {
   PC.rain = add(propCard(12, 8, 90, (x, o) => rain(x, { ...o, w: 12, h: 8 })), S.scene);
   PC.rain2 = add(propCard(30, 16, 40, (x, o) => rain(x, { ...o, w: 30, h: 16, n: 260 })), S.scene);
   PC.cloud = add(propCard(320, 80, 4, (x, o) => squallCloud(x, { ...o, w: 320, h: 80 })), S.scene);
+  PC.pillow = add(propCard(0.9, 0.4, 300, (x, o) => pillow(x, o)));
   // the tackle's rope (from the yardarm down to the chest)
   ROPE = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 6).translate(0, 0.5, 0).rotateX(PI / 2), new THREE.MeshStandardMaterial({ color: 0xb8a37a, roughness: 0.9 }));
   ROPE.visible = false; S.scene.add(ROPE);
@@ -188,7 +189,9 @@ function deck(W, t, o = {}) {
   return S;
 }
 const squall = (W, t, o = {}) => deck(W, t, { atmo: A14.squall, wind: 1, flag: 0.9, roll: 1.2, tint: TSQ, shut: true, ...o });   // the lid shut against the rain
-const night = (W, t, o = {}) => deck(W, t, { atmo: A.night, wind: 0.35, flag: 0.2, roll: 0.25, tint: TNIGHT, lamp: 1, shut: true, ...o });
+// MrBeast's pillow stays on the deck by Finn's feet from the moment he puts it down, all night
+const PILW = [3.72, 2.72];
+const night = (W, t, o = {}) => { const S = deck(W, t, { atmo: A.night, wind: 0.35, flag: 0.2, roll: 0.25, tint: TNIGHT, lamp: 1, shut: true, ...o }); if (t > B.pillow) prop('pillow', PILW[0], DECK + 0.005, PILW[1]); return S; };
 const golden = (W, t, o = {}) => deck(W, t, { atmo: A14.gold, wind: 0.5, flag: 0.3, tint: TGOLD, ...o });
 // rain over the frame: a near sheet and a far one, hung in front of the camera
 function rainOn(S, c, a = 0.7) {
@@ -225,7 +228,7 @@ const sliding = (t, dir, o = {}) => ({ view: 'side', dir, lean: -0.22, bob: -0.0
 const shiver = (t) => ({ armL: { reach: [0.12, LOOKS.finn.neck - 0.32], bend: 1 }, headY: 0.006 * Math.sin(t * 38), tilt: 0.01 * Math.sin(t * 31) });
 // held things
 const MAPH = (x, h, a, layer) => { if (layer !== 'back') return; mapDraw(x, h[0] + 0.02, h[1] + 0.16, 0.42, 0.12); };
-const CHICK = chicken(), SCOPE = telescope(), COIN = coinHeld();
+const CHICK = chicken(), SCOPE = telescope(), COIN = coinHeld(), PILLOW = pillowHeld(0.33);
 
 // ------------------------------------------------------------------ the shots
 const CUTS = [];
@@ -566,6 +569,25 @@ cut(S_('b16', -0.1), 'b16: some did, hundreds of years before most workers (the 
   WIDE(S, c, k, 4.4, 2.4, 44); glowSun(S, c, 0.2);
   finish(S, c, V(CH[0], 2, CH[1])); return GR();
 });
+// six hours later: everybody tired but MrBeast; Haldor's arm asleep; nobody steering, so the Kestrel goes round in circles
+cut(S_('b16b', -0.1), 'b16b: by the afternoon, six hours of holding on (from the bow: everybody tired, MrBeast still fresh)', (W, t, k, c) => {
+  const S = deck(W, t); chest(S, ...CH); glint(...CH);
+  ring(t, { o: { bosun: { brows: 'worried', lid: 0.4, look: 0 }, captain: { brows: 'worried', lid: 0.35 }, finn: { brows: 'worried', lid: 0.5, headY: -0.02 }, ruth: { brows: 'worried', lid: 0.35 } } });
+  at('beast', SP.beast, { ...hips('beast'), smile: 0.85, brows: 'neutral', look: 0.2, mute: true });
+  cam(S, c, [lerp(1.8, 2.0, k), DECK + 1.4, 4.0], [2.6, DECK + 1.0, 0.0], 46); glowSun(S, c, 0.2);   // low, from the aft side: them worn out, him fresh
+  finish(S, c, V(CH[0], 2, CH[1])); return GR();
+});
+cut(W_('b16b', "haldor's", 0, -0.15), "b16b: Haldor's arm had gone to sleep (he rubs it with his free hand)", (W, t, k, c) => {
+  const S = deck(W, t); chest(S, ...CH);
+  const h = at('bosun', SP.bosun, { ...HANDS.bosun, armL: { reach: [0.34 + 0.04 * Math.sin(t * 10), 1.02 + 0.05 * Math.sin(t * 10)] }, brows: 'worried', smile: 0.05, mouth: 0.2, round: 0.7, look: 0.3, mute: true });
+  cuA(S, c, h, 0.25, { d: 2.2, fov: 36, dy: -0.25 });
+  finish(S, c, V(SP.bosun[0], 2, SP.bosun[1])); return GR();
+});
+cut(W_('b16b', 'with', 0, -0.15), 'b16b: nobody at the wheel: the Kestrel sailing in big, slow circles (the wheel hard over, the sky turning)', (W, t, k, c) => {
+  const S = deck(W, t, { wind: 0.8, heading: 0.35 * k }); if (WHEEL) WHEEL.rotation.z = 0.9 + 0.6 * k;
+  cam(S, c, [lerp(-8.0, -8.3, k), QDECK + 1.8, -1.5], [-11.2, QDECK + 1.0, 0.0], 40); glowSun(S, c, 0.2);
+  finish(S, c, V(-11, 4, 0)); return GR();
+});
 cut(S_('b17', -0.2), 'b17: and then the sky went dark (everybody looks up)', (W, t, k, c) => {
   const u = U(B.dark - 0.3, B.dark + 1.6, t), S = deck(W, t, { atmo: mixA(A14.day, A14.squall, E(u)), tint: [lerp(1, TSQ[0], u), lerp(1, TSQ[1], u), lerp(1, TSQ[2], u)], wind: lerp(0.7, 1, u) });
   chest(S, ...CH); const up = u > 0.1 ? 0.6 : 0;
@@ -629,6 +651,12 @@ cut(S_('c7', -0.1), 'c7: Ruth let go too, and ran up the rigging to tie down the
   else { const fa = S.ship.shroud(1, 0.05 + 0.3 * E(u), 0.5); put('ruth', fa.x, fa.z + 0.18, climb(t, 0, { mute: true, brows: 'angry', look: 0.3 }), fa.y - 1.1);
     cam(S, c, [lerp(-1.6, -1.3, k), lerp(DECK + 1.9, DECK + 3.2, E(u)), 7.6], [fa.x, fa.y - 0.2, fa.z], 40); }
   rainOn(S, c, 0.5);
+  finish(S, c, V(0.6, 3, 3)); return SQG();
+});
+cut(S_('c7b', -0.1), 'c7b: reefing: Ruth up at the sail, rolling it up and tying it down', (W, t, k, c) => {
+  const S = squall(W, t, { heel: 0.08 }), fa = S.ship.shroud(1, 0.35, 0.5), s = Math.sin(t * 6);
+  put('ruth', fa.x, fa.z + 0.18, { armL: { reach: [0.22 + 0.05 * s, 1.0 + 0.05 * s] }, armR: { reach: [0.44 - 0.04 * s, 1.08 - 0.05 * s] }, legL: [-0.1, -0.5], legR: [0.1, -0.75], brows: 'angry', look: 0.3, headY: 0.03, mute: true }, fa.y - 1.1);
+  cam(S, c, [fa.x + lerp(-1.0, -0.8, k), fa.y - 0.4, fa.z + 3.3], [fa.x, fa.y + 0.55, fa.z], 42); rainOn(S, c, 0.5);
   finish(S, c, V(0.6, 3, 3)); return SQG();
 });
 cut(S_('c8', -0.1), "c8: MrBeast — Two pirates are out! Only two left! It's Haldor and Finn!", (W, t, k, c) => {
@@ -702,6 +730,20 @@ cut(S_('d1', -0.4), 'd1: late; the stars out; you and Haldor still standing at t
   cam(S, c, [lerp(1.8, 2.2, k), DECK + 1.8, -0.7], [2.0, DECK + 0.9, 3.0], 46);
   finish(S, c, V(RS[0], 2, RS[1])); return NG();
 });
+// MrBeast's plan: a big soft pillow, put down on the deck right next to you
+cut(S_('d1b', -0.1), 'd1b: MrBeast had a plan: a big, soft pillow (he puts it down)', (W, t, k, c) => {
+  const S = night(W, t); chest(S, ...RS, { open: 0 });
+  const u = E(U(W_('d1b', 'put', 0, 0), W_('d1b', 'deck', 0, 0.2), t)), y = 1.02 - 0.42 * u;
+  const b = at('beast', RP.beast, { armL: { reach: [-0.33, y], hold: PILLOW }, armR: { reach: [0.33, y + 0.03 * Math.abs(Math.sin(t * 6)) * (1 - u)] }, lean: 0.12 * u, smile: 0.8, brows: 'neutral', look: -0.4, mute: true });
+  cuA(S, c, b, PI + 0.3, { d: 2.6, fov: 40, dy: -0.45 });
+  finish(S, c, V(RP.beast[0], 2, RP.beast[1])); return NG();
+});
+cut(B.pillow, 'd1b: right next to you, just in case you wanted a little nap (Finn looks down at it, eyes heavy)', (W, t, k, c) => {
+  const S = night(W, t); chest(S, ...RS, { open: 0 });
+  at('finn', RP.finn, { ...RHANDS.finn, armL: [-0.3, 0.2], lid: 0.55 + 0.3 * Math.max(0, Math.sin(t * 1.4)), look: -0.5, headY: -0.03, brows: 'neutral', smile: 0.15, mute: true });
+  cam(S, c, [lerp(3.25, 3.4, k), DECK + 1.45, 0.9], [3.35, DECK + 0.78, 2.8], 42);
+  finish(S, c, V(RS[0], 2, RS[1])); return NG();
+});
 cut(S_('d2', -0.1), "d2: MrBeast — Haldor, I'll give you a ship. A brand new ship, all yours, if you let go.", (W, t, k, c) => {
   const S = night(W, t, { merchant: { dx: 6, dz: 46, h: 0.4 } }); chest(S, ...RS, { open: 0 });
   const pt = t > W_('d2', 'ship', 0, -0.2);
@@ -763,7 +805,7 @@ cut(S_('d10', -0.1), "d10: MrBeast — Wait, you're giving it all away? That's t
   cuA(S, c, b, PI + 0.25, { d: 2.4, fov: 38, dy: -0.12 });
   finish(S, c, V(RP.beast[0], 2, RP.beast[1])); return NG();
 });
-cutP(S_('d11', -0.1), 'd11-13: the real pirate code: shares (sailor 1, bosun 1.5, captain 2); merchant ships vs pirate ships', picShot('shares', (t, k) => ({ k })));
+cutP(S_('d11', -0.1), "d11-13: the real pirate code: shares (sailor 1, bosun 1.5, captain 2); Bartholomew Roberts' rules; merchant ships vs pirate ships", picShot('shares', (t, k) => ({ k, roberts: t > S_('d12b', -0.1) })));
 // the next morning: the share-out
 cut(S_('d14', -0.1), 'd14: MrBeast — Then let\'s do it the pirate way! Captain, you get two shares! (the next morning)', (W, t, k, c) => {
   const S = deck(W, t, { atmo: A14.morn }); chest(S, ...CH); glint(...CH);
@@ -795,7 +837,7 @@ cut(S_('e1', -0.4), 'e1: pirates were thieves; on their own ships, strangely fai
   camW(c, [lerp(22, 19, k), 4.5, lerp(-24, -21, k)], [0, 3.5, 0], 44); glowSun(S, c, 0.4);
   finish(S, c, null); return GOLDG();
 });
-cutP(S_('e2', -0.1), 'e2: Blackbeard at Charleston, 1718: he asked for a chest of medicine', picShot('charleston', (t, k) => ({ k: k * 1.1 })));
+cutP(S_('e2', -0.1), 'e2: Blackbeard at Charleston, 1718: he asked for a chest of medicine; he got it, and let the hostages go', picShot('charleston', (t, k) => ({ k: k * 1.1, free: U(S_('e2b', -0.1), END('e2b'), t) })));
 cut(S_('e3', -0.1), "e3: sometimes the best treasure isn't gold at all (Finn and Haldor at the rail)", (W, t, k, c) => {
   const S = golden(W, t);
   at('finn', [5.4, -3.0], { ...rest, smile: 0.6, look: 0.2, mute: true }); at('bosun', [6.3, -2.85], { ...cross('bosun'), smile: 0.5, look: -0.4, mute: true });

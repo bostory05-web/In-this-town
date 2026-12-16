@@ -132,6 +132,7 @@ def score():
     waltz(old, S('b12', -0.1), S('b15', -0.3), 0.5, 0.035, **G, inst=music_box, oct_=12, chord_inst=None, pad=0.5, button=True, start_bar=4)
     tada(m, W('b15', 'amazing', 0, 0.2), 0.045, chord='C')
     warm(m, S('b16', -0.1), BT['dark'] - 0.2, 0.03)
+    question(m, E('b16b', 0.05), 0.03)                  # ... sailing in big, slow circles (huh?)
     hit(m, BT['dark'] + 0.2, 'Dm', 0.05, 26); drone(m, BT['dark'] + 0.2, S('b19', 0.0), 0.07)
     pulse(m, BT['squall'], E('b19', -0.2), 0.45, 0.05, seq=D_PULSE)
     rise(m, S('b19', 0.0), E('b19', 0.1), 0.05, ch=(50, 57, 62, 65)); cliff(m, E('b19', 0.15), 0.06, 'A7')
@@ -146,6 +147,7 @@ def score():
     waltz(old, S('c4', -0.1), S('c6', -0.2), 0.55, 0.03, mel=SQ, chords=SQ_CH, inst=music_box, oct_=12, chord_inst=None, pad=0.5, button=True)
     rise(m, S('c6', 0.0), E('c6', 0.1), 0.045, ch=(50, 57, 62, 69), bright=1100)
     notes(m, BT['ruth'] + 0.3, [(62, 1), (65, 1), (69, 1), (74, 1), (77, 1), (81, 1)], 0.16, xylo, 0.028)
+    drone(m, S('c7b', -0.1), S('c8', 0.0), 0.04)          # reefing, up in the rain
     hit(m, W('c8', 'two', 1, 0.0), 'Dm', 0.045, 26)
     pulse(m, S('c9', -0.1), BT['slide'], 0.45, 0.05, seq=D_PULSE)
     m.add(strings([hz(38), hz(45), hz(50), hz(53)], max(0.6, BT['stop'] - BT['slide']), att=0.8, rel=0.2, bright=800, trem=6), BT['slide'], 0.055)
@@ -162,6 +164,7 @@ def score():
     # on the accordion)
     drone(m, BT['night'], S('d2', 0.0), 0.05, notes_=(36, 43))
     waltz(m, BT['night'] + 0.2, S('d2', -0.2), 0.6, 0.026, **G, inst=music_box, oct_=12, chord_inst=None, pad=0.6, button=False, bright=900)
+    m.add(celesta(hz(84), 2.5), W('d1b', 'nap', 0, 0.05), 0.03); m.add(celesta(hz(79), 2.5), W('d1b', 'nap', 0, 0.4), 0.03)   # a little nap (twinkle)
     m.add(glass(hz(81), 3.0), W('d2', 'ship', 0, 0.0), 0.03)
     waltz(m, S('d3', -0.1), S('d5', -0.2), 0.6, 0.022, **G, inst=music_box, oct_=12, chord_inst=None, pad=0.6, button=False, bright=900, start_bar=4)
     warm(m, S('d5', 0.0), E('d5', 0.4), 0.035, ch=(41, 53, 60, 65, 69), bright=1100)

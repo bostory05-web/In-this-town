@@ -1,6 +1,6 @@
 {
  "title": "What If MrBeast Challenged Our Pirate Crew?",
- "about": "Ep14 MRBEAST CHEST. A 'what if' story in the cartoon style, with the Kestrel crew, a cartoon of MrBeast (the viewer's idea; an unofficial fan parody: not his real voice, a LibriTTS-R voice actor; only his public persona: big money challenges, 'last to take your hand off', countdowns, giving things away; a plain light-blue hoodie, no logo) and real facts about pirate gold and the pirate code. The narrator talks to you; you are Finn. Speakers (locked voices, audio/voices/cast.json): narrator, mrbeast, haldor (bosun), finn (kid). Captain Crane and Ruth are on screen but never speak. hold = seconds before the line. Cold open on the challenge with the narrator already speaking (no thumbnail picture or big words in the video), then the promise. Four acts of about two minutes, each ending on a cliffhanger (somebody still has to sail the ship; a squall coming with all sails up; his biggest offer yet; the twist: Finn shares it by the pirate code). Real facts: gold is about 19 times heavier than water, so a chest this size full of gold coins would weigh about two tonnes, more than a car; a block and tackle (a rope through pulleys) multiplies a pull, and ships moved guns and cargo with them; pirates almost never buried treasure (they spent it); the one famous case is Captain Kidd, 1699, Gardiners Island near New York, dug up and used as evidence at his trial; the treasure map with an X was made famous by Treasure Island (1883); ship's biscuit (hardtack) was knocked on the table to shake out weevils; pirate articles: Exquemelin (1678) lists the injury pay of Henry Morgan's buccaneers: 600 pieces of eight for a right arm, 500 for a left arm, 100 for an eye or a finger; a piece of eight = the Spanish silver dollar of 8 reales, cut into pieces ('bits') for change; a squall: a sudden strong wind that passes in minutes, and too much sail can lay a ship over; pirate crews elected their captain and could depose him: in 1718 Charles Vane's crew voted him out for refusing to attack a French warship and left him with a small sloop; shares (Bartholomew Roberts' articles, 1721): captain and quartermaster two shares, master, bosun and gunner one and a half, everyone else one; in May 1718 Blackbeard blockaded Charleston, took hostages, and asked for a chest of medicine.",
+ "about": "Ep14 MRBEAST CHEST. A 'what if' story in the cartoon style, with the Kestrel crew, a cartoon of MrBeast (the viewer's idea; an unofficial fan parody: not his real voice, a LibriTTS-R voice actor; only his public persona: big money challenges, 'last to take your hand off', countdowns, giving things away; a plain light-blue hoodie, no logo) and real facts about pirate gold and the pirate code. The narrator talks to you; you are Finn. Speakers (locked voices, audio/voices/cast.json): narrator, mrbeast, haldor (bosun), finn (kid). Captain Crane and Ruth are on screen but never speak. hold = seconds before the line. Cold open on the challenge with the narrator already speaking (no thumbnail picture or big words in the video), then the promise. Four acts of about two minutes, each ending on a cliffhanger (somebody still has to sail the ship; a squall coming with all sails up; his biggest offer yet; the twist: Finn shares it by the pirate code). Real facts: gold is about 19 times heavier than water, so a chest this size full of gold coins would weigh about two tonnes, more than a car; a block and tackle (a rope through pulleys) multiplies a pull, and ships moved guns and cargo with them; pirates almost never buried treasure (they spent it); the one famous case is Captain Kidd, 1699, Gardiners Island near New York, dug up and used as evidence at his trial; the treasure map with an X was made famous by Treasure Island (1883); ship's biscuit (hardtack) was knocked on the table to shake out weevils; pirate articles: Exquemelin (1678) lists the injury pay of Henry Morgan's buccaneers: 600 pieces of eight for a right arm, 500 for a left arm, 100 for an eye or a finger; a piece of eight = the Spanish silver dollar of 8 reales, cut into pieces ('bits') for change; a squall: a sudden strong wind that passes in minutes, and too much sail can lay a ship over; pirate crews elected their captain and could depose him: in 1718 Charles Vane's crew voted him out for refusing to attack a French warship and left him with a small sloop; shares (Bartholomew Roberts' articles, 1721): captain and quartermaster two shares, master, bosun and gunner one and a half, everyone else one; in May 1718 Blackbeard blockaded Charleston, took hostages, and asked for a chest of medicine; he got it and released the hostages. Also: reefing = rolling up part of a sail and tying it down so the wind has less to push on; Roberts took hundreds of ships (over 400).",
  "tail": 3.0,
  "lines": [
   {
@@ -246,6 +246,12 @@
    "text": "Some did. Hundreds of years before most workers had anything like it."
   },
   {
+   "id": "b16b",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "By the afternoon, you'd all been holding on for six hours. Haldor's arm had gone to sleep. And with nobody at the wheel, the Kestrel was sailing in big, slow circles."
+  },
+  {
    "id": "b17",
    "who": "narrator",
    "hold": 0.5,
@@ -307,6 +313,12 @@
    "text": "Ruth let go too, and ran up the rigging to tie down the sails."
   },
   {
+   "id": "c7b",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Sailors call that reefing. You roll up part of the sail and tie it down with short ropes, so the wind has less to push on."
+  },
+  {
    "id": "c8",
    "who": "mrbeast",
    "hold": 0.4,
@@ -360,6 +372,12 @@
    "hold": 0.8,
    "chapter": "The last hand",
    "text": "It was late. The stars were out. You and Haldor were still standing at the chest, and you were very, very tired."
+  },
+  {
+   "id": "d1b",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "MrBeast had a plan. He put a big, soft pillow down on the deck, right next to you. Just in case you wanted a little nap."
   },
   {
    "id": "d2",
@@ -428,6 +446,12 @@
    "text": "One share for each sailor. A share and a half for the bosun. And two shares for the captain. Only two."
   },
   {
+   "id": "d12b",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Those are real numbers, from the rules of Bartholomew Roberts, a pirate captain who took hundreds of ships."
+  },
+  {
    "id": "d13",
    "who": "narrator",
    "hold": 0.3,
@@ -457,6 +481,12 @@
    "who": "narrator",
    "hold": 0.3,
    "text": "And when Blackbeard trapped the whole port of Charleston in 1718, with his ships and his hostages, he didn't ask for gold. He asked for a chest of medicine."
+  },
+  {
+   "id": "e2b",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He got it, too. And he let the hostages go."
   },
   {
    "id": "e3",

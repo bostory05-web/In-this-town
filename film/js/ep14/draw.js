@@ -124,6 +124,23 @@ export const telescope = () => (x, h, a, layer) => { if (layer !== 'back') retur
 export const coinHeld = () => (x, h, a, layer) => { if (layer !== 'back') return;
   x.beginPath(); x.arc(h[0], h[1] + 0.06, 0.04, 0, TAU); x.fillStyle = '#f4c232'; x.fill(); x.lineWidth = 0.008; x.strokeStyle = INK; x.stroke();
   x.beginPath(); x.arc(h[0], h[1] + 0.06, 0.028, 0, TAU); x.strokeStyle = '#c8901a'; x.stroke(); };
+// a big soft pillow, w x h, origin at its bottom middle: puffy sides, corner tufts, a soft crease
+function pillowShape(x, w, h) {
+  const a = w / 2, r = 0.06 * w;
+  x.beginPath(); x.moveTo(-a + r, 0); x.quadraticCurveTo(0, h * 0.1, a - r, 0);
+  x.quadraticCurveTo(a + r * 0.9, h * 0.5, a - r, h); x.quadraticCurveTo(0, h * 0.9, -a + r, h);
+  x.quadraticCurveTo(-a - r * 0.9, h * 0.5, -a + r, 0); x.closePath();
+  const g = x.createRadialGradient(-a * 0.2, h * 0.65, h * 0.1, 0, h * 0.5, a * 1.05); g.addColorStop(0, '#d8ecff'); g.addColorStop(0.55, '#a9cdf2'); g.addColorStop(1, '#6f97c8'); x.fillStyle = g; x.fill();
+  x.lineWidth = 0.014; x.strokeStyle = INK; x.stroke();
+  for (const [sx, sy] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) { const px = sx * (a - r), py = sy * h; x.beginPath(); x.moveTo(px, py); x.lineTo(px + sx * r * 0.9, py + (sy ? 1 : -1) * r * 0.6); x.lineWidth = 0.012; x.stroke(); }
+  for (const sx of [-1, 1]) { x.beginPath(); x.moveTo(sx * (a - r * 1.5), h * 0.12); x.quadraticCurveTo(sx * (a - r * 2.6), h * 0.5, sx * (a - r * 1.5), h * 0.88); x.lineWidth = 0.01; x.strokeStyle = 'rgba(40,70,120,0.45)'; x.stroke(); }
+  x.beginPath(); x.arc(0, h * 0.5, 0.018, 0, TAU); x.fillStyle = '#4f78ad'; x.fill();
+  x.beginPath(); x.ellipse(-a * 0.35, h * 0.74, a * 0.22, h * 0.08, -0.1, 0, TAU); x.fillStyle = 'rgba(255,255,255,0.8)'; x.fill();
+}
+// the pillow held out in both hands (hung on the left hand, dx to the middle between the hands; drawn under both hands)
+export const pillowHeld = (dx = 0.3) => (x, h, a, layer) => { if (layer !== 'back') return; x.save(); x.translate(h[0] + dx, h[1] - 0.16); pillowShape(x, 0.66, 0.42); x.restore(); };
+// the pillow lying on the deck, seen side on (prop card)
+export function pillow(x, o = {}) { pillowShape(x, o.w || 0.7, o.h || 0.3); }
 // a ship's biscuit, knocked on a table (shaking the weevils out)
 export const biscuit = () => (x, h, a, layer) => { if (layer !== 'back') return;
   x.save(); x.translate(h[0], h[1] + 0.03); x.beginPath(); x.roundRect(-0.06, -0.05, 0.12, 0.1, 0.02); x.fillStyle = '#e0c088'; x.fill(); x.lineWidth = 0.008; x.strokeStyle = INK; x.stroke();
@@ -272,7 +289,7 @@ function vane(x, o) {
 }
 // shares: one for a sailor, one and a half for the bosun, two for the captain
 function shares(x, o) {
-  const t = o.t || 0, k = clamp(o.k || 0); parchment(x); paper(x, 'THE PIRATE CODE: SHARES');
+  const t = o.t || 0, k = clamp(o.k || 0); parchment(x); paper(x, o.roberts ? "BARTHOLOMEW ROBERTS' RULES" : 'THE PIRATE CODE: SHARES');
   const C = [['SAILOR', 1, '#3a7a4a', null], ['SAILOR', 1, '#6a5a3a', null], ['BOSUN', 1.5, '#3a5a8a', '#c0392b'], ['CAPTAIN', 2, '#2a3a7a', 'tricorne'], ['SAILOR', 1, '#8a3a2a', null]];
   C.forEach(([n, s, col, hat], i) => { const px = 260 + i * 350; person(x, px, 900, 150, { coat: col, hat, t: t + i });
     const coins = Math.round(s * 4), vis = Math.floor(clamp(k * 1.3) * coins + 0.001); for (let j = 0; j < vis; j++) { x.beginPath(); x.ellipse(px, 560 - j * 26, 70, 18, 0, 0, TAU); x.fillStyle = '#f4c232'; x.fill(); out(x, 4); }
@@ -287,6 +304,12 @@ function charleston(x, o) {
   if (k > 0.35) { x.fillStyle = 'rgba(255,255,255,0.9)'; x.beginPath(); x.roundRect(480, 700, 960, 330, 30); x.fill(); out(x, 5);
     chestPic(x, 620, 990, 200, { open: 0, gold: false });
     x.fillStyle = '#c0392b'; x.fillRect(605, 870, 30, 70); x.fillRect(585, 890, 70, 30); ptext(x, 'A CHEST OF MEDICINE', 1110, 865, 56, { color: '#7a2a10', font: 'FellSC', weight: 400 }); }
+  if (o.free) { // he got it, and let the hostages go: a little boat rowing them back to the town
+    const u = clamp(o.free), bx = lerp(840, 700, u), by = 600 + 4 * Math.sin(t * 2);
+    x.beginPath(); x.moveTo(bx - 95, by - 30); x.lineTo(bx + 95, by - 30); x.lineTo(bx + 70, by + 8); x.lineTo(bx - 75, by + 8); x.closePath(); x.fillStyle = '#8a5a32'; x.fill(); out(x, 4);
+    for (let i = 0; i < 3; i++) person(x, bx - 55 + i * 55, by - 30, 42, { coat: ['#3a5a8a', '#8a3a2a', '#3a7a4a'][i], t: t + i, arms: i === 1 ? 'up' : 'down' });
+    ptext(x, 'HOSTAGES SET FREE', 1110, 975, 50, { color: '#2a6a3a', font: 'FellSC', weight: 400 });
+  }
   ptext(x, 'BLACKBEARD · 1718', 960, 110, 92, { color: '#fff', outline: INK });
 }
 const PICS = { weight, tackle, kidd, tisland, biscuit: biscuitPic, articles, eight, vane, shares, charleston };

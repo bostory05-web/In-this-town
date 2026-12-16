@@ -34,6 +34,7 @@ export const B = {
   stop: W_('c12', 'stopped', 0, -0.1),                // ... and stops at the rail
   calm: S_('c13', 0.0),                               // the squall is gone
   night: S_('d1', -0.6),
+  pillow: W_('d1b', 'right', 0, -0.15),                // MrBeast's pillow is on the deck, next to you
   letgo: W_('d6', 'let', 0, -0.1),                    // Haldor lets go
   win: S_('d7', 0.0),
   share: W_('d15', 'shared', 0, -0.2),                // the gold shared out, coin by coin
@@ -47,6 +48,7 @@ export const SFX = [
   [B.open, 'lid', -12], [B.open + 0.35, 'coins', -16],
   [B.hands + 0.6, 'thump', -16],
   [B.growl, 'growl', -10],
+  [W_('b16b', 'with', 0, 0.2), 'creak', -20],           // the wheel turning on its own
   [B.squall - 0.6, 'gust', -16],
   [B.slide, 'scrape', -14], [B.stop, 'thump', -10],
   [B.share, 'coins', -16], [B.share + 1.2, 'coins', -18], [B.share + 2.4, 'coins', -18],
