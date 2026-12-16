@@ -198,6 +198,21 @@
    "exaggeration": 0.7,
    "cfg_weight": 0.4,
    "f0_hz": 210.2
+  },
+  "host": {
+   "type": "a bright, upbeat, excited young man; the MrBeast fan-parody cartoon. NOT his real voice",
+   "ref": {
+    "libritts_r": "2902",
+    "clips": [
+     "2902_9008_000061_000000",
+     "2902_9008_000008_000002",
+     "2902_9006_000019_000000"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.7,
+   "cfg_weight": 0.4,
+   "f0_hz": 160.0
   }
  },
  "characters": {
@@ -217,6 +232,8 @@
   "doom": "villain",
   "_villain": "The masked villain (Doom, steel mask, green hood and cape; toon look 'doom'), Dec 2026: the viewer picked VOICE 1 (reader 1188). He keeps this voice in every episode.",
   "speed": "streamer",
-  "_speed": "Speed (a cartoon of the streamer IShowSpeed, an unofficial fan parody; toon look 'speed': red number 7 shirt, tall twists), Dec 2026: the viewer picked VOICE 1 (reader 260). He keeps this voice in every episode."
+  "_speed": "Speed (a cartoon of the streamer IShowSpeed, an unofficial fan parody; toon look 'speed': red number 7 shirt, tall twists), Dec 2026: the viewer picked VOICE 1 (reader 260). He keeps this voice in every episode.",
+  "mrbeast": "host",
+  "_mrbeast": "MrBeast (a cartoon of the YouTuber, an unofficial fan parody; toon look 'beast': light-blue hoodie, swept-up brown hair, short beard), Dec 2026: VOICE 1 (reader 2902). He keeps this voice in every episode."
  }
 }

@@ -138,11 +138,21 @@ export function rain(x, o = {}) {
 }
 // the squall's cloud: a dark grey bank, its bottom ragged with rain hanging under it
 export function squallCloud(x, o = {}) {
-  const t = o.t || 0, w = o.w || 120, h = o.h || 30;
-  x.beginPath(); x.moveTo(-w / 2, h * 0.35); for (let i = 0; i <= 24; i++) { const u = i / 24; x.lineTo((u - 0.5) * w, h * (0.78 + 0.16 * Math.sin(u * 11 + 1) + 0.06 * Math.sin(u * 29 + t * 0.3))); } x.lineTo(w / 2, h * 0.35);
-  for (let i = 24; i >= 0; i--) { const u = i / 24; x.lineTo((u - 0.5) * w, h * (0.3 + 0.05 * Math.sin(u * 17 + t * 0.5))); } x.closePath();
-  const g = x.createLinearGradient(0, h, 0, h * 0.3); g.addColorStop(0, '#5a6470'); g.addColorStop(1, '#2c333c'); x.fillStyle = g; x.fill();
-  const r = x.createLinearGradient(0, h * 0.35, 0, 0); r.addColorStop(0, 'rgba(60,70,82,0.75)'); r.addColorStop(1, 'rgba(60,70,82,0)'); x.fillStyle = r; x.fillRect(-w / 2, 0, w, h * 0.36);
+  const t = o.t || 0, w = o.w || 120, h = o.h || 30, base = h * 0.3;
+  // rain curtains hanging from the cloud's flat base down to the sea (soft grey streaks, darker where the rain is heavy)
+  for (let i = 0; i < 14; i++) { const cx = (rnd(i + 40) - 0.5) * w * 0.95, cw = w * (0.03 + 0.04 * rnd(i + 50)), sk = (rnd(i + 60) - 0.5) * w * 0.03;
+    const g = x.createLinearGradient(0, base, 0, 0); g.addColorStop(0, 'rgba(70,80,92,0.3)'); g.addColorStop(1, 'rgba(70,80,92,0.03)'); x.fillStyle = g;
+    for (let j = 1; j <= 3; j++) { const ww = cw * (1.6 - 0.4 * j); // three layers, narrower and denser inside: soft edges, no hard pillars
+      x.beginPath(); x.moveTo(cx - ww, base); x.lineTo(cx + ww, base); x.lineTo(cx + ww + sk, 0); x.lineTo(cx - ww + sk, 0); x.closePath(); x.fill(); } }
+  // one dark storm cloud: a flat dark base, a wall of billows above it and two tall towers, all one silhouette filled with
+  // the same vertical gradient (darkest at the base, lighter and softer at the top), wider than any shot so no end shows
+  const g = x.createLinearGradient(0, base, 0, h); g.addColorStop(0, 'rgba(30,36,44,1)'); g.addColorStop(0.45, 'rgba(52,60,70,0.98)'); g.addColorStop(1, 'rgba(96,104,114,0.7)');
+  x.fillStyle = g; x.beginPath(); x.rect(-w / 2, base, w, h * 0.2);
+  const bump = (cx, cy, r) => { x.moveTo(cx + r, cy); x.arc(cx, cy, r, 0, Math.PI * 2); };
+  for (let i = 0; i < 120; i++) { const u = (i + rnd(i + 70)) / 120, cx = (u - 0.5) * w, r = h * (0.07 + 0.08 * rnd(i + 90));
+    const tower = Math.exp(-(((u - 0.38) / 0.07) ** 2)) * 0.32 + Math.exp(-(((u - 0.7) / 0.05) ** 2)) * 0.2;
+    bump(cx, base + h * (0.2 + 0.1 * rnd(i + 110) + tower * rnd(i + 130)) + 0.2 * Math.sin(t * 0.2 + i), r * (1 + tower)); }
+  x.fill();
 }
 // sparkles: little four-point stars twinkling over the gold
 export function sparkles(x, o = {}) {

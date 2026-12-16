@@ -57,6 +57,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   `speed` (red number 7 shirt with green trim, black shorts, brown skin, tall twists on top with short sides, as in the
   viewer's reference photo); voice actor `streamer` (the viewer picked VOICE 1: LibriTTS-R reader 260, high and hyped;
   NOT his real voice; locked, ALL CONSISTENT). Photos: `output/Lost_Legends_Speed_Photo.png`, `_With_Crew.png`.
+- **MrBeast** (the viewer's idea, Dec 2026): a cartoon of the YouTuber, an unofficial fan parody (say so in the
+  description; only his public persona: big giveaways, challenges with a "last one to let go wins" rule, generous).
+  Toon look `beast` (light-blue hoodie with a kangaroo pocket and white drawstrings, swept-up brown quiff, short beard
+  `beardK 0.3`), his prop is a chest of gold (`film/js/ep14/props.js`); voice actor `host` (VOICE 1: LibriTTS-R reader
+  2902, bright and upbeat; NOT his real voice). Photos: `output/Lost_Legends_MrBeast_Photo.png`, `_With_Crew.png`.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
