@@ -18,7 +18,7 @@ Backups (if CTR is under ~3% after the first 1,000 impressions, swap the title; 
 ```
 What if the biggest YouTuber in the world rowed up to your pirate ship with a chest full of gold… and said the last pirate with a hand on it keeps ALL of it? 🏴‍☠️💰
 
-You're Finn, the youngest pirate on the Kestrel. Four pirates put a hand on the chest. Then MrBeast starts making offers: a whole roast chicken, the best telescope in the world, a brand new ship… and then a squall hits, with all the sails up.
+You're Finn, the youngest pirate on the Kestrel. Four pirates put a hand on the chest. Then MrBeast starts making offers: a whole roast chicken, the best telescope in the world, a big soft pillow, a brand new ship… and then a squall hits, with all the sails up.
 
 By the end you'll know what real pirates did with their gold. It's not what you think. 🪙
 
@@ -31,26 +31,27 @@ The real history behind it:
 • Pirate crews wrote their own rules, called articles, and some paid you if you were hurt. One famous list (1678): 600 pieces of eight for a right arm, 500 for a left arm, 100 for an eye or a finger.
 • A piece of eight was a big Spanish silver dollar. It could be cut into pieces to pay for small things.
 • A squall is a sudden, hard wind that comes and goes fast. Too much sail in a squall can push a ship over on her side.
+• Sailors "reef" a sail before a squall hits: they roll up part of it and tie it down with short ropes, so the wind has less to push on.
 • Pirate crews voted for their captain, and could vote him out. In 1718 Captain Charles Vane's crew did exactly that after he wouldn't attack a French warship, and left him with a small boat.
-• Loot was split by shares, written down before the voyage: one share for each sailor, a share and a half for the bosun, two for the captain. On a merchant ship the owners took the money and sailors got small wages.
-• When Blackbeard trapped the port of Charleston in 1718, with his ships and his hostages, he didn't ask for gold. He asked for a chest of medicine.
+• Loot was split by shares, written down before the voyage: one share for each sailor, a share and a half for the bosun, two for the captain. Those are the real numbers in the rules of Bartholomew Roberts, a pirate captain who took hundreds of ships. On a merchant ship the owners took the money and sailors got small wages.
+• When Blackbeard trapped the port of Charleston in 1718, with his ships and his hostages, he didn't ask for gold. He asked for a chest of medicine. He got it, and let the hostages go.
 
 Would you have kept all the gold, or shared it with the crew? Tell us in the comments 👇
 
 ⏱️ Chapters
 0:00 What if MrBeast challenged our pirate crew?
-X:XX The chest
-X:XX The offers
-X:XX The squall
-X:XX The last hand
-X:XX The true part
+0:19 The chest
+2:29 The offers
+4:05 The squall
+5:48 The last hand
+7:23 The true part
 
 🔔 Subscribe for a new "What if…" every week
 
 This is an unofficial fan parody. MrBeast in this video is a cartoon of the YouTuber's public persona; it is not made, voiced or endorsed by MrBeast, and the voice is NOT his real voice (it's a voice actor built from public-domain audiobook recordings).
 Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
 Music: original, written for this episode.
-The story is fiction, inspired by real history: gold's weight, the block and tackle, Captain Kidd's treasure (1699), pirate articles and pieces of eight, Charles Vane voted out (1718), pirate shares, and Blackbeard at Charleston (1718).
+The story is fiction, inspired by real history: gold's weight, the block and tackle, Captain Kidd's treasure (1699), pirate articles and pieces of eight, reefing in a squall, Charles Vane voted out (1718), Bartholomew Roberts' shares, and Blackbeard at Charleston (1718).
 
 #WhatIf #MrBeast #Pirates #Animation #History #Cartoon #Treasure #LostLegends
 ```
@@ -70,7 +71,7 @@ Haldor turned down a whole roast chicken 🍗 and a brand new ship 🚢 Would yo
 Narrator: the channel narrator (the human-based voice you picked, "VOICE 1"). Dialogue, 3 speakers, each on screen with
 lip movement when they talk: MrBeast (host, the bright, upbeat VOICE 1; NOT his real voice), Finn (kid) and
 Bosun Haldor (bosun), from the locked cast in audio/voices/cast.json. Captain Crane and First Mate Ruth don't speak.
-Pauses in the middle of a phrase are closed automatically. The voice check: VOICE_CHECK
+Pauses in the middle of a phrase are closed automatically. The voice check: ALL CONSISTENT (narrator 55 lines, MrBeast 18, Haldor 7, Finn 3; voicebank report, Dec 2026).
 
 ## Sound
 Calm and steady: a soft, even water wash under the shots that show the sea (none under the history pictures), a faint
@@ -88,5 +89,5 @@ in clear sky. MrBeast big on the right, arms wide, behind the open chest of shin
 laughing on the left, on the Kestrel's sunny deck. Faces clear of the rigging; no gun muzzles at the rail.
 
 ## Files
-- `Lost_Legends_Episode_014.mp4` — master, 1920×1080, 24 fps, LENGTH
+- `Lost_Legends_Episode_014.mp4` — master, 1920×1080, 24 fps, 7:58
 - `Lost_Legends_Episode_014_send.mp4` — the same video under 400 MB, for sending
