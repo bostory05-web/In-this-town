@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Mr. Doddle — background plates</title></head>
+<body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Empty background plates (no characters) for every set and light state, framed as in the episode.
+import { camera, tinted, vignette } from './js/core/film.js';
+import { frameBegin } from './js/core/ink.js';
+import { lightTint } from './js/sets/sky.js';
+import * as BR from './js/sets/bedroom.js';
+import * as EX from './js/sets/exterior.js';
+import * as RF from './js/sets/rooftop.js';
+import { drawPail } from './js/props/props.js';
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+const night = { night: 1, dark: 0, dawn: 0 }, dark = { night: 1, dark: 1, dawn: 0 }, dawn = { night: 0, dark: 0, dawn: 1 };
+const room = (st, cam) => () => { tinted(ctx, lightTint(st.L), (k) => camera(k, cam, () => { BR.base(k, st, 0); BR.quilt(k, st, 0); })); camera(ctx, cam, () => BR.lights(ctx, st, 0)); };
+const out = (S, st, cam, extra) => () => {
+  const L = lightTint(st.L);
+  camera(ctx, cam, () => S.sky(ctx, st, 0));
+  tinted(ctx, L, (k) => camera(k, cam, () => S.far(k, st, 0)));
+  camera(ctx, cam, () => S.farLights(ctx, st, 0));
+  tinted(ctx, L, (k) => camera(k, cam, () => { S.near(k, st, 0); extra && extra(k); }));
+  camera(ctx, cam, () => S.lights(ctx, st, 0));
+};
+const P = {
+  bedroom_night: room({ L: night, beam: { x: 1000, y: 1240, a: 1, w: 330, h: 270 } }, { x: 980, y: 1440, z: 1.12 }),
+  bedroom_window_night: room({ L: night }, { x: 420, y: 1340, z: 1.2 }),
+  bedroom_dark_pail: room({ L: dark, moon: false, pail: true, leak: 0.8 }, { x: 1100, y: 1430, z: 1.1 }),
+  bedroom_sunrise: room({ L: dawn, moon: false, pail: true, beam: { x: 1000, y: 1240, a: 0.7, w: 400, h: 340, sun: 1 } }, { x: 980, y: 1440, z: 1.12 }),
+  cottage_night: out(EX, { L: night }, { x: 700, y: 1380, z: 1.0 }),
+  cottage_moon_gone: out(EX, { L: dark, dormerOpen: 1 }, { x: 700, y: 1380, z: 1.0 }),
+  rooftop_night: out(RF, { L: night }, { x: 690, y: 1360, z: 1.3 }, (k) => drawPail(k, RF.PAIL.x, RF.PAIL.y, RF.PAIL.s, { water: false })),
+  rooftop_dawn: out(RF, { L: dawn, sunRise: 0.5 }, { x: 690, y: 1330, z: 1.0 }, (k) => drawPail(k, RF.PAIL.x, RF.PAIL.y, RF.PAIL.s, { lid: 1 })),
+};
+window.SHEET = { ready: true, names: Object.keys(P), render: (n) => { frameBegin(0); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.__base = ctx.getTransform(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1080, 1920); P[n](); vignette(ctx, 0.3); return c.toDataURL('image/png'); } };
+</script></body></html>

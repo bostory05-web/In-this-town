@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Mr. Doddle — model sheet</title>
+<style>body{margin:0;background:#222}canvas{display:block;max-width:100%}</style></head>
+<body><canvas id="c" width="2400" height="1500"></canvas>
+<script type="module">
+import { drawDoddle, pose, EXPR } from './js/characters/doddle.js';
+import { drawMuffin } from './js/characters/muffin.js';
+import { frameBegin } from './js/core/ink.js';
+try {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  frameBegin(0);
+  ctx.fillStyle = '#f4efe2'; ctx.fillRect(0, 0, c.width, c.height);
+  // turnaround row
+  const turns = [-1, -0.5, 0, 0.5, 1];
+  turns.forEach((tn, i) => drawDoddle(ctx, pose({ x: 260 + i * 330, y: 700, s: 1, turn: tn * 0.6, head: { turn: tn }, armR: i === 2 ? { a: 2.5, b: 0.4, hand: 'open' } : {} }), 0));
+  // expressions row (heads only, via close crops)
+  const ex = ['calm', 'shock', 'annoyed', 'determined', 'sad', 'idea', 'happy', 'blow', 'sleep', 'worry'];
+  ex.forEach((k, i) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(20 + i * 238, 760, 228, 330); ctx.clip();
+    drawDoddle(ctx, pose({ x: 134 + i * 238, y: 1250, s: 0.8, face: { ...EXPR[k], tash: k === 'blow' ? 1 : 0 } }), 0.2);
+    ctx.restore();
+  });
+  // action poses
+  drawDoddle(ctx, pose({ x: 1950, y: 700, s: 1, turn: 0.4, head: { turn: 0.6, tilt: -0.1 }, face: EXPR.determined,
+    armL: { a: 2.7, b: 0.2, hand: 'fist' }, armR: { a: 2.6, b: 0.3, hand: 'fist' }, feet: { L: [-50, 0], R: [60, 0], liftR: 20 } }), 0);
+  ctx.fillStyle = '#2a2024'; ctx.font = 'bold 44px system-ui, sans-serif'; ctx.fillText('MR. DODDLE — turnaround, expressions, action', 30, 60);
+  ctx.font = 'bold 26px system-ui, sans-serif';
+  ex.forEach((k, i) => ctx.fillText(k, 40 + i * 238, 1110));
+  ctx.font = 'bold 44px system-ui, sans-serif'; ctx.fillText('MUFFIN — curl · sit · paw tap · loaf · walk', 30, 1170);
+  drawMuffin(ctx, { x: 300, y: 1440, s: 1, mode: 'curl' }, 0);
+  drawMuffin(ctx, { x: 700, y: 1440, s: 1, mode: 'sit' }, 0);
+  drawMuffin(ctx, { x: 1050, y: 1440, s: 1, mode: 'sit', paw: 1, look: 0.6 }, 0);
+  drawMuffin(ctx, { x: 1450, y: 1440, s: 1, mode: 'loaf' }, 0);
+  drawMuffin(ctx, { x: 1850, y: 1440, s: 1, mode: 'walk', phase: 0.3 }, 0);
+  window.SHEET = { ready: true, png: () => c.toDataURL('image/png') };
+} catch (e) { window.SHEET = { error: String(e.stack || e) }; console.error(e.stack || e); }
+</script></body></html>
