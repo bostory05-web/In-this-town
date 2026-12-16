@@ -514,7 +514,7 @@ cut(W_('b5', 'then', 0, -0.1), 'b5: then he ran straight up the rigging, faster 
   cam(S, c, [q.x - 2.6, q.y - 0.5, q.z - 1.9], [q.x, q.y + 0.1, q.z - 0.1], 44); glowSun(S, c, 0.3);
   finish(S, c, V(q.x, 4, q.z)); return GR();
 });
-cut(S_('b6', -0.15), 'b6: Haldor — Come down here, you little thief!', (W, t, k, c) => {
+cut(S_('b6', -0.15), "b6: Haldor — Come down here, you little thief! I'm not climbing up there!", (W, t, k, c) => {
   const S = deck(W, t), q = SHR(S, 0.0);
   const b = put('bosun', q.x - 0.3, q.z - 1.0, (g) => ({ armL: arm2(-2.6, 0.2), armR: arm2(2.3 + 0.25 * Math.sin(t * 9) * g, 0.3), brows: 'angry', look: 0.4, eyeY: 0.8, shout: true }));
   cuA(S, c, b, PI + 0.45, { d: 2.1, fov: 38, up: -0.4, dy: 0.12 }); glowSun(S, c, 0.2);
@@ -663,7 +663,7 @@ cut(S_('c6', -0.1), 'c6: a big wave crashed over the side; when it was gone, so 
   cam(S, c, [-0.15, DECK + 1.35, lerp(-0.6, -0.9, E(k))], [PCAT[0], DECK + 0.95, -3.6], 40);
   rainOn(S, c); finish(S, c, V(PCAT[0], 2, -3)); return STG();
 });
-cut(S_('c7', -0.15), "c7: Finn — The cat! The cat's in the water!", (W, t, k, c) => {
+cut(S_('c7', -0.15), "c7: Finn — Captain, look! The cat fell in! He's in the water!", (W, t, k, c) => {
   const S = storm(W, t);
   const f = put('finn', 0.55, -3.25, (g) => ({ armL: { reach: [-0.3, 1.0] }, armR: arm2(1.25, 0.4, { point: true }), brows: 'shock', shout: true, look: 0.6, eyeY: -0.6 }));
   cuA(S, c, f, -0.9, { d: 2.0, fov: 38, dy: -0.2 });
