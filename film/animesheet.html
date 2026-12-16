@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Anime look test</title>
+<style>html,body{margin:0;background:#111}canvas{display:block}</style></head>
+<body><canvas id="out" width="2400" height="1200"></canvas><script type="module">
+import { drawBust } from './js/anime/anime.js';
+const g = document.getElementById('out').getContext('2d');
+const panels = [
+  ['kaito', 'KAITO', 'the hero', ['#0d1530', '#24305e', '#3b2c5e'], { brows: 'calm' }],
+  ['daichi', 'DAICHI', 'his best friend', ['#f6b25a', '#f07c4a', '#a23f52'], { mouth: 0.6, smile: 0.8 }],
+  ['boss', 'MR. SAEKI', 'the boss', ['#1a0c0c', '#3d1414', '#160808'], { }],
+];
+panels.forEach(([id, name, role, bg, o], i) => {
+  const x0 = i * 800; g.save(); g.beginPath(); g.rect(x0, 0, 800, 1200); g.clip();
+  const gr = g.createLinearGradient(0, 0, 0, 1200); bg.forEach((c, k) => gr.addColorStop(k / (bg.length - 1), c)); g.fillStyle = gr; g.fillRect(x0, 0, 800, 1200);
+  if (id === 'kaito') { // rain and a neon glow
+    g.fillStyle = 'rgba(255,60,140,0.22)'; g.beginPath(); g.arc(x0 + 620, 260, 220, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(190,210,255,0.35)'; g.lineWidth = 2; for (let k = 0; k < 140; k++) { const rx = x0 + (k * 97) % 800, ry = (k * 211) % 1200; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx - 8, ry + 46); g.stroke(); }
+  }
+  if (id === 'daichi') { // sunset and speed lines
+    g.fillStyle = 'rgba(255,240,180,0.7)'; g.beginPath(); g.arc(x0 + 400, 520, 260, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; for (let k = 0; k < 60; k++) { const a = k / 60 * Math.PI * 2; g.beginPath(); g.moveTo(x0 + 400 + Math.cos(a) * 330, 520 + Math.sin(a) * 330); g.lineTo(x0 + 400 + Math.cos(a) * 900, 520 + Math.sin(a) * 900); g.stroke(); }
+  }
+  if (id === 'boss') { // a lamp glow
+    const lg = g.createRadialGradient(x0 + 200, 160, 10, x0 + 200, 160, 600); lg.addColorStop(0, 'rgba(255,200,120,0.45)'); lg.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = lg; g.fillRect(x0, 0, 800, 1200);
+  }
+  drawBust(g, id, { x: x0 + 400, y: 520, s: 330, ...o });
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(x0, 1060, 800, 140);
+  g.fillStyle = '#ffffff'; g.font = 'bold 64px sans-serif'; g.textAlign = 'center'; g.fillText(name, x0 + 400, 1132);
+  g.fillStyle = '#ffd24a'; g.font = '34px sans-serif'; g.fillText(role, x0 + 400, 1180);
+  g.restore();
+});
+window.DONE = true;
+</script></body></html>
