@@ -573,8 +573,8 @@ cut(S_('b16', -0.1), 'b16: some did, hundreds of years before most workers (the 
 cut(S_('b16b', -0.1), 'b16b: by the afternoon, six hours of holding on (from the bow: everybody tired, MrBeast still fresh)', (W, t, k, c) => {
   const S = deck(W, t); chest(S, ...CH); glint(...CH);
   ring(t, { o: { bosun: { brows: 'worried', lid: 0.4, look: 0 }, captain: { brows: 'worried', lid: 0.35 }, finn: { brows: 'worried', lid: 0.5, headY: -0.02 }, ruth: { brows: 'worried', lid: 0.35 } } });
-  at('beast', SP.beast, { ...hips('beast'), smile: 0.85, brows: 'neutral', look: 0.2, mute: true });
-  cam(S, c, [lerp(1.8, 2.0, k), DECK + 1.4, 4.0], [2.6, DECK + 1.0, 0.0], 46); glowSun(S, c, 0.2);   // low, from the aft side: them worn out, him fresh
+  put('beast', lerp(4.75, 4.05, k), -1.25, walk(t * 7, { dir: -1, smile: 0.85, brows: 'neutral', mute: true }));   // MrBeast, not tired at all, pacing past them
+  cam(S, c, [lerp(5.6, 5.4, k), DECK + 3.3, 4.3], [2.5, DECK + 0.7, 0.1], 40); glowSun(S, c, 0.2);   // high, from the bow quarter: them worn out, him fresh
   finish(S, c, V(CH[0], 2, CH[1])); return GR();
 });
 cut(W_('b16b', "haldor's", 0, -0.15), "b16b: Haldor's arm had gone to sleep (he rubs it with his free hand)", (W, t, k, c) => {
