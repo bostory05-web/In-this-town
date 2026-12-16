@@ -660,7 +660,7 @@ cut(S_('c11', -0.15), "c11: Finn — I'm not letting go. Not for a chicken, and 
   cu(S, c, f, { d: 1.8, fov: 36, side: -0.25, dy: -0.12 }); rainOn(S, c, 0.45);
   finish(S, c, V(x, 2, z)); return SQG();
 });
-// the slide, seen from the bow (screen right is -z): the chest and the two of them go right to left
+// the slide, seen from the bow (screen right is -z): the chest and the two of them go right to left, up to the rail
 cut(S_('c12', -0.15), 'c12: the chest slid across the wet deck with you and Haldor behind it, right up to the rail', (W, t, k, c) => {
   const S = squall(W, t, { heel: 0.15 }), s = lerp(0.3, 1, E(U(S_('c12', -0.15), B.stop, t)));
   const x = lerp(CH[0], RS[0], s), z = lerp(CH[1], RS[1], s), go = t < B.stop;
@@ -669,7 +669,7 @@ cut(S_('c12', -0.15), 'c12: the chest slid across the wet deck with you and Hald
   put('finn', x + 0.34, z - 0.62, go ? sliding(t + 0.4, -1) : { ...sliding(t, -1), lean: 0, bob: 0, legL: [0.2, -0.1], legR: [-0.1, -0.1], wide: 0, brows: 'worried', mouth: 0.2 }, DECK);
   if (go) prop('slide', x, DECK, z - 0.6, { t });
   else prop('thump', x, DECK, z - 0.4, { u: U(B.stop, B.stop + 0.4, t) });
-  cam(S, c, [6.6, DECK + 1.9, lerp(0.8, 1.6, E(s))], [2.0, DECK + 0.55, lerp(1.2, 2.4, E(s))], 46); rainOn(S, c, 0.6);
+  cam(S, c, [6.4, DECK + 1.8, lerp(1.6, 1.8, k)], [2.0, DECK + 0.6, 2.0], 48); rainOn(S, c, 0.6); // still: the chest crosses the frame to the rail
   finish(S, c, V(x, 2, z)); return SQG();
 });
 cut(S_('c13', -0.15), 'c13: then the squall was gone, as fast as it came; sunshine again', (W, t, k, c) => {
