@@ -79,7 +79,7 @@ const RHANDS = { bosun: { armL: { reach: [-0.42, 0.72] } }, finn: { armR: { reac
 const RAIL = { ruth: [0.25, 3.25], finn: [1.05, 3.38], bosun: [1.85, 3.1], captain: [-1.9, 3.3] };     // watching the boat come in
 const WHEEL_AT = [-11.7, 0.0];
 
-let C = {}, PC = {}, ALL = [], WORLD = null, ROPE = null, WHEEL = null;
+let C = {}, PC = {}, ALL = [], WORLD = null, ROPE = null, ROPES = [], WHEEL = null;
 let NOW = 0, TINT = [1, 1, 1], SHUT = false;
 
 export async function buildWorld() {
@@ -100,6 +100,8 @@ export async function buildWorld() {
   // the tackle's rope (from the yardarm down to the chest)
   ROPE = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 6).translate(0, 0.5, 0).rotateX(PI / 2), new THREE.MeshStandardMaterial({ color: 0xb8a37a, roughness: 0.9 }));
   ROPE.visible = false; S.scene.add(ROPE);
+  // the tackle's hauling part (block to Haldor's hands, on to Finn's, and the tail on the deck)
+  ROPES = [0, 1, 2].map(() => { const r = ROPE.clone(); r.visible = false; S.scene.add(r); return r; });
   // the wheel (its spokes turn on their own when nobody steers)
   for (const g of S.ship.guns) if (Math.abs(g.position.x - 3.0) < 0.1 && g.position.z > 0) { g.visible = false; g.userData.off = true; }
   sh.traverse((o) => { if (!WHEEL && o.isGroup && Math.abs(o.position.x - (QX - 2.0)) < 0.01 && Math.abs(o.position.y - (QDECK + 1.05)) < 0.01) WHEEL = o; });
@@ -155,7 +157,7 @@ function cuA(S, c2, c, ang, { d = 1.8, up = 0, fov = 34, dy = -0.08, tid = c._ti
 }
 const camW = (c, p, l, fov = 40) => { c.position.set(...p); c.up.set(0, 1, 0); c.lookAt(...l); c.fov = fov; c.updateProjectionMatrix(); };
 const L2W = (S, v) => S.ship.group.localToWorld(v.clone());
-function rope(a, b) { ROPE.visible = true; ROPE.position.copy(a); ROPE.lookAt(b); ROPE.scale.set(1, 1, a.distanceTo(b)); }
+function rope(a, b, R = ROPE) { R.visible = true; R.position.copy(a); R.lookAt(b); R.scale.set(1, 1, a.distanceTo(b)); }
 
 // the chest on the deck (ship space): position, turn, lid (0 shut, 1 open, 1.3 laid back), tilt while it slides
 function chest(S, x, z, { ry = 0, open = SHUT ? 0 : 2.05, y = DECK, tilt = 0 } = {}) {
@@ -180,7 +182,7 @@ function deck(W, t, o = {}) {
   S.U.uAmp.value = atmo.amp;
   for (const b of S.ship.qBarrels || []) b.visible = false;
   for (const c of ALL) { c.group.visible = false; c._o = {}; c.group.scale.setScalar(1); c.card && (c.card.scale.x = 1); }
-  S.boat.group.visible = false; S.chest.group.visible = false; S.spill.visible = false; ROPE.visible = false;
+  S.boat.group.visible = false; S.chest.group.visible = false; S.spill.visible = false; ROPE.visible = false; for (const r of ROPES) r.visible = false;
   if (WHEEL) WHEEL.rotation.z = 0;
   TINT = o.tint || [1, 1, 1]; SHUT = !!o.shut;
   return S;
@@ -367,8 +369,18 @@ cut(S_('a9', -0.1), 'a9: up it came, over the rail, and down onto the deck', (W,
   chest(S, x, z, { y, open: 0, tilt: 0.04 * Math.sin(t * 2) * (u < 1 ? 1 : 0) });
   if (u < 1) rope(L2W(S, V(x, DECK + 10, z)), L2W(S, V(x, y + 0.75, z)));
   const l = U(B.land, B.land + 0.4, t); if (t > B.land) prop('thump', CH[0], DECK, CH[1] + 0.45, { u: l });
-  at('finn', [1.3, 2.0], { ...(l > 0 ? cheer(t, 2) : { ...rest, brows: 'shock', wide: 1 }), look: 0.3, mute: true });
-  at('ruth', [3.9, 1.8], { ...(l > 0 ? { ...cross('ruth'), smile: 0.5 } : worried), look: -0.4, mute: true });
+  // Haldor and Finn haul on the tackle's fall, hand over hand, leaning back (side view, facing the hoist); Ruth guides
+  const HB = [1.75, 1.1], FN = [0.85, 1.4], s = Math.sin(t * 7), hh = [0.45, 0.95], fh = [0.36, 0.72];
+  if (u < 1) {
+    at('bosun', HB, { ...strain(t), view: 'side', dir: -1, lean: -0.16, armR: { reach: [hh[0] + 0.05 * s, hh[1] + 0.1 * s] }, armL: { reach: [hh[0] - 0.05 * s, hh[1] - 0.1 * s] }, mute: true });
+    at('finn', FN, { ...strain(t + 0.3), view: 'side', dir: -1, lean: -0.14, armR: { reach: [fh[0] - 0.04 * s, fh[1] - 0.08 * s] }, armL: { reach: [fh[0] + 0.04 * s, fh[1] + 0.08 * s] }, mute: true });
+    const H = L2W(S, V(HB[0] + hh[0], DECK + hh[1], HB[1])), F = L2W(S, V(FN[0] + fh[0], DECK + fh[1], FN[1]));
+    rope(L2W(S, V(x, DECK + 10, z)), H, ROPES[0]); rope(H, F, ROPES[1]); rope(F, L2W(S, V(FN[0] - 0.5, DECK + 0.02, FN[1] + 0.2)), ROPES[2]);
+  } else {
+    at('bosun', HB, { ...HANDS.bosun, armL: [-0.4, 0.3], smile: 0.8, look: 0.5, mute: true });
+    at('finn', FN, { ...cheer(t, 2), look: 0.5, mute: true });
+  }
+  at('ruth', [3.9, 1.8], { ...(l > 0 ? { ...cross('ruth'), smile: 0.5 } : { ...worried, armR: arm2(2.2, 0.3, { point: true }) }), look: -0.4, mute: true });
   cam(S, c, [lerp(3.2, 3.4, k), DECK + 1.8, -2.4], [2.4, DECK + 1.5, 3.0], 52); glowSun(S, c, 0.2);
   finish(S, c, V(2.4, 2, 2)); return GR();
 });
