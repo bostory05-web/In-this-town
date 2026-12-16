@@ -894,7 +894,7 @@ cut(S_('e6', -0.15), 'e6: what would you name the ship\'s cat? Tell us in the co
   at('finn', [2.25, 1.15], { ...holdCat('finn', { s: 0.5, fur: KITF[0], mood: null, lid: 0, pupil: 1 }), smile: 0.9, look: 0, mute: true });
   at('bosun', [3.3, 0.55], { ...wave_(t, 1), smile: 0.8, look: -0.2, mute: true });
   at('captain', [1.35, 0.5], { ...wave_(t, 2), hatOff: true, smile: 0.4, look: 0.2, mute: true });
-  at('ruth', [2.75, -0.35], { ...wave_(t, 3), smile: 0.8, mute: true });
+  at('ruth', [1.8, -0.5], { ...wave_(t, 3), smile: 0.8, mute: true });
   kat(2.85, 1.6, { pose: 'sit', lid: 0.3, smile: 0.6, tail: 'up' });
   cam(S, c, [lerp(2.0, 2.15, k), DECK + 1.45, 3.45], [2.3, DECK + 1.0, 0.5], 52); glowSun(S, c, 0.4);
   finish(S, c, V(2.6, 2, 0.8)); return GOLDG();
