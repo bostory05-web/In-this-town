@@ -37,7 +37,12 @@ The real history behind it:
 What would you name the ship's cat? Tell us in the comments 👇
 
 ⏱️ Chapters
-{CHAPTERS}
+0:00 Something is eating the food
+0:22 The ghost
+2:24 The stowaway
+4:44 The storm
+6:15 The port
+7:34 The true part
 
 🔔 Subscribe for a new "What if…" every week
 
@@ -64,7 +69,9 @@ Narrator: the channel narrator (the human-based voice you picked, "VOICE 1"). Di
 lip movement when they talk: Captain Crane (captain), Bosun Haldor (bosun) and Finn (kid), from the locked cast in
 audio/voices/cast.json. First Mate Ruth doesn't speak, and the cat never talks: its meows, purr and hiss and the kittens'
 mews are sound effects. Pauses in the middle of a phrase are closed automatically.
-{VOICECHECK}
+Voice check (audio/voicebank.py report): ALL CONSISTENT. Narrator 56 lines, Captain Crane 8, Bosun Haldor 9, Finn 5.
+Two shouted lines were reworded so they stay in the characters' normal voices (Haldor: "Come down here, you little
+thief! I'm not climbing up there!"; Finn: "Captain, look! The cat fell in! He's in the water!").
 
 ## Sound
 Calm and steady: a low, still room below deck, a soft even water wash under the shots that show the sea (none under the
@@ -83,5 +90,5 @@ calico cat big on the right, up on a barrel in Captain Crane's tricorne with a s
 arm up and mouth wide open beside it, on the Kestrel's sunny quarterdeck with the sea behind.
 
 ## Files
-- `Lost_Legends_Episode_015.mp4` — master, 1920×1080, 24 fps, {LENGTH}
+- `Lost_Legends_Episode_015.mp4` — master, 1920×1080, 24 fps, 8:33
 - `Lost_Legends_Episode_015_send.mp4` — the same video under 400 MB, for sending
