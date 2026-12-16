@@ -1,0 +1,66 @@
+{
+ "title": "The Second Envelope",
+ "about": "Standalone anime short (Dec 2026). Mostly silent, told with faces, action and music; no narrator. Speakers (locked voices): kaito (hero), saeki (boss), daichi (buddy).",
+ "lines": [
+  {
+   "id": "d1",
+   "who": "daichi",
+   "text": "Took you long enough."
+  },
+  {
+   "id": "d2",
+   "who": "daichi",
+   "text": "We promised, remember?"
+  },
+  {
+   "id": "b1",
+   "who": "saeki",
+   "text": "Family is everything, Kaito."
+  },
+  {
+   "id": "d3",
+   "who": "daichi",
+   "text": "Hey, you look terrible! Come on, sit down, the ramen's getting cold."
+  },
+  {
+   "id": "b2",
+   "who": "saeki",
+   "text": "That's why it has to be you."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "text": "I didn't come here to talk, Daichi. I came here because he sent me."
+  },
+  {
+   "id": "d4",
+   "who": "daichi",
+   "text": "I was never selling you out, Kaito. I was getting us out."
+  },
+  {
+   "id": "d5",
+   "who": "daichi",
+   "text": "Two tickets. Dawn. You and me."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "text": "Run."
+  },
+  {
+   "id": "b3",
+   "who": "saeki",
+   "text": "Loyalty is a very expensive thing."
+  },
+  {
+   "id": "b4",
+   "who": "saeki",
+   "text": "Such a shame. You two were my favourites."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "text": "Together, then."
+  }
+ ]
+}

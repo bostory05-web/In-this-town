@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Second Envelope</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;max-width:100vw;max-height:100vh;margin:auto}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+// THE SECOND ENVELOPE: the film engine. renderAt(t) draws one frame: set, actors (tinted to the time of day), foreground, effects.
+import { SHOTS, DURATION, CUES, SFX, MUSIC, AMB } from './js/epse/shots.js';
+import { LINES } from './js/epse/timing.js';
+import { SETS, TOD, W, drawChar, S, clamp, focusLines, TAU } from './js/epse/kit.js';
+import { drawCat } from './js/anime/chars.js';
+import { rain, petals } from './js/anime/sets.js';
+const q = new URLSearchParams(location.search), PW = +(q.get('w') || 1920), PH = +(q.get('h') || 1080), K = PW / W.w;
+const c = document.getElementById('c'); c.width = PW; c.height = PH; const g = c.getContext('2d');
+const A = document.createElement('canvas'); A.width = PW; A.height = PH; const ga = A.getContext('2d');
+const SEED = { kaito: 0.3, daichi: 1.9, boss: 2.6, guard: 0.9, target: 1.4, detective: 2.2, kaitoKid: 0.7, daichiKid: 1.6 };
+let iShot = 0;
+function shotAt(t) { if (!(SHOTS[iShot].t0 <= t && t < SHOTS[iShot].t1)) { iShot = SHOTS.findIndex((s) => t < s.t1); if (iShot < 0) iShot = SHOTS.length - 1; } return SHOTS[iShot]; }
+function mouthFor(s, id, lt) { const ln = (s.lines || []).find(([k]) => k === id); if (!ln || !LINES[id]) return 0; const k = Math.floor((lt - ln[1]) * 24) + 1; return k >= 0 ? LINES[id].m[k] || 0 : 0; }
+function drawActors(acts, s, cam, lt, t, T) {
+  if (!acts.length) return;
+  ga.setTransform(1, 0, 0, 1, 0, 0); ga.clearRect(0, 0, PW, PH); ga.setTransform(K, 0, 0, K, 0, 0);
+  let n = 0;
+  for (const a of acts) {
+    if (a.fn) { a.fn(ga, cam, lt); continue; }
+    if (a.cat) { const ct = a.cat; drawCat(ga, { ...ct, x: W.w / 2 + (ct.x - cam.x) * cam.z, y: W.h / 2 + ((ct.y || 0) - cam.y) * cam.z, s: (ct.s || 40) * cam.z }); continue; }
+    const P = { ...(a.pose || {}) }; n++;
+    if (P.talk) P.mouth = Math.max(P.mouth || 0, mouthFor(s, P.talk, lt));
+    if (P.blink === undefined && P.eyes !== 'closed') { const ph = (t + (SEED[a.id] || 0) * 1.7 + n * 0.9) % 3.9; P.blink = ph < 0.05 ? 0.6 : ph < 0.1 ? 1 : ph < 0.14 ? 0.5 : 0; }
+    drawChar(ga, a.id, { ...P, x: W.w / 2 + (a.x - cam.x) * cam.z, y: W.h / 2 + ((a.y || 0) - cam.y) * cam.z, s: S * cam.z });
+  }
+  if (T && T.tint && s.set !== 'mood') { ga.setTransform(1, 0, 0, 1, 0, 0); ga.globalCompositeOperation = 'source-atop'; ga.fillStyle = T.tint[0]; ga.fillRect(0, 0, PW, PH); ga.globalCompositeOperation = 'source-over'; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(A, 0, 0); g.setTransform(K, 0, 0, K, 0, 0);
+}
+function renderAt(t) {
+  t = clamp(t, 0, DURATION - 1e-4); const s = shotAt(t), lt = t - s.t0, u = lt / s.dur;
+  const cam = s.cam ? s.cam(lt, u) : { x: 0, y: -300, z: 1 };
+  const T = s.tod ? TOD[s.tod] : null;
+  g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W.w, W.h);
+  SETS[s.set](g, cam, { tod: s.tod, t, ...(s.so || {}) });
+  if (s.bg2) s.bg2(g, cam, lt);
+  const acts = s.actors ? s.actors(lt, u) : [];
+  drawActors(acts.filter((a) => !a.front), s, cam, lt, t, T);
+  for (const f of s.fg || []) SETS[f](g, cam, { tod: s.tod, t, ...(s.fgOpts || {}) });
+  drawActors(acts.filter((a) => a.front), s, cam, lt, t, T);
+  if (s.over) { g.save(); s.over(g, cam, lt); g.restore(); }
+  const fx = s.fx || {};
+  if (fx.rain) rain(g, t, fx.rain);
+  if (fx.petals) petals(g, t, Math.round(40 * fx.petals));
+  if (fx.focus) focusLines(g, t, fx.focus);
+  if (fx.sepia) { g.globalCompositeOperation = 'color'; g.fillStyle = 'rgba(176,136,80,0.75)'; g.fillRect(0, 0, W.w, W.h); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,235,200,0.12)'; g.fillRect(0, 0, W.w, W.h); }
+  // a soft vignette
+  const vg = g.createRadialGradient(W.w / 2, W.h / 2, 500, W.w / 2, W.h / 2, 1150); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.28)'); g.fillStyle = vg; g.fillRect(0, 0, W.w, W.h);
+  let blk = 0, wht = 0;
+  if (s.fadeIn) blk = Math.max(blk, 1 - clamp(lt / s.fadeIn));
+  if (s.fadeOut) blk = Math.max(blk, clamp((lt - (s.dur - s.fadeOut)) / s.fadeOut));
+  if (s.flashIn) wht = 1 - clamp(lt / s.flashIn);
+  if (blk) { g.fillStyle = `rgba(0,0,0,${blk})`; g.fillRect(0, 0, W.w, W.h); }
+  if (wht) { g.fillStyle = `rgba(255,255,255,${wht})`; g.fillRect(0, 0, W.w, W.h); }
+  if (q.get('qa')) { g.fillStyle = '#ff0'; g.font = '28px monospace'; g.fillText(`${t.toFixed(2)} ${s.name}`, 20, 40); }
+  return s.name;
+}
+window.FILM = { ready: true, renderAt, DURATION, SHOTS: SHOTS.map(({ t0, t1, set, name }) => ({ t0, t1, set, name })), CUES, SFX, MUSIC, AMB };
+if (!q.get('render')) { const t0 = performance.now(), st = +(q.get('t') || 0); const loop = () => { renderAt(st + (performance.now() - t0) / 1000); requestAnimationFrame(loop); }; if (q.get('play')) loop(); else renderAt(st); }
+</script></body></html>

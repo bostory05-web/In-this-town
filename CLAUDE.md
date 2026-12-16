@@ -63,6 +63,19 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   `beardK 0.3`), his prop is a chest of gold (`film/js/ep14/props.js`); voice actor `host` (VOICE 1: LibriTTS-R reader
   2902, bright and upbeat; NOT his real voice). Photos: `output/Lost_Legends_MrBeast_Photo.png`, `_With_Crew.png`.
 
+## Anime short: "The Second Envelope" (Dec 2026, its own series, not the Kestrel crew)
+- Story (`script/epse/story.md`): Kaito is told by Saeki, the gang boss, to kill his best friend Daichi; nearly
+  wordless, like a silent comedy-drama, 8 min, 16:9. Set in our own hidden mountain village **Kazamori** (inspired by
+  ninja-anime villages, nothing copied: no real village names, symbols, headbands or carved faces).
+- Look: flat cel-shaded 2D anime drawn on Canvas 2D (`film/js/anime/chars.js` characters, `sets.js` backgrounds,
+  `film/js/epse/` kit + shot list, page `film/epse.html`, `EP=se`). Kaito: messy black hair, black jacket. Daichi
+  (the viewer asked for better hair): big swept-up orange mane, green jacket, orange scarf. Saeki: grey slicked hair,
+  light suit, red tie. Palm scars: Kaito left, Daichi right.
+- Voices (the viewer picked, locked, ALL CONSISTENT): Kaito = `hero` (LibriTTS-R 2086), Saeki = `boss` (7729),
+  Daichi = `buddy` (6555). No narrator.
+- Arms in chars.js: `{reach: [dx, dy]}` is from the shoulder in character units, +y down (hands in front of the body
+  have dy > 0); the elbow bends outward.
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>sets</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="out" width="1920" height="1080"></canvas><script type="module">
+import { SETS } from './js/anime/sets.js';
+import { drawChar } from './js/anime/chars.js';
+const g = document.getElementById('out').getContext('2d'), q = new URLSearchParams(location.search);
+const s = q.get('s'), tod = q.get('tod') || 'day', cam = { x: +(q.get('x') || 0), y: +(q.get('y') || -300), z: +(q.get('z') || 1) };
+SETS[s](g, cam, { tod, t: 3 });
+if (q.get('c')) { const z = cam.z; drawChar(g, q.get('c'), { x: 960 + (+(q.get('cx') || 0) - cam.x) * z, y: 540 + (0 - cam.y) * z, s: 58 * z }); }
+if (s === 'ramen') SETS.ramenFront(g, cam, { tod });
+if (s === 'office') SETS.table(g, cam, { t: 3 });
+window.DONE = true;
+</script></body></html>

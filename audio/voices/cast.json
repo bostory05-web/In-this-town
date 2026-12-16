@@ -213,6 +213,50 @@
    "exaggeration": 0.7,
    "cfg_weight": 0.4,
    "f0_hz": 160.0
+  },
+  "hero": {
+   "type": "a quiet young man, plain and quick; anime hero (Kaito)",
+   "ref": {
+    "libritts_r": "2086",
+    "clips": [
+     "2086_149220_000018_000002",
+     "2086_149220_000007_000004"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45,
+   "f0_hz": 124.9
+  },
+  "boss": {
+   "type": "a low, measured, cold older man; crime boss (Mr. Saeki)",
+   "ref": {
+    "libritts_r": "7729",
+    "clips": [
+     "7729_102255_000002_000003",
+     "7729_102255_000012_000008",
+     "7729_102255_000012_000006",
+     "7729_102255_000003_000002"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5,
+   "f0_hz": 103.5
+  },
+  "buddy": {
+   "type": "a warm, light, cheerful young man; best friends (Daichi)",
+   "ref": {
+    "libritts_r": "6555",
+    "clips": [
+     "6555_397_000016_000002",
+     "6555_397_000014_000001"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.7,
+   "cfg_weight": 0.4,
+   "f0_hz": 163.2
   }
  },
  "characters": {
@@ -234,6 +278,10 @@
   "speed": "streamer",
   "_speed": "Speed (a cartoon of the streamer IShowSpeed, an unofficial fan parody; toon look 'speed': red number 7 shirt, tall twists), Dec 2026: the viewer picked VOICE 1 (reader 260). He keeps this voice in every episode.",
   "mrbeast": "host",
-  "_mrbeast": "MrBeast (a cartoon of the YouTuber, an unofficial fan parody; toon look 'beast': light-blue hoodie, swept-up brown hair, short beard), Dec 2026: VOICE 1 (reader 2902). He keeps this voice in every episode."
+  "_mrbeast": "MrBeast (a cartoon of the YouTuber, an unofficial fan parody; toon look 'beast': light-blue hoodie, swept-up brown hair, short beard), Dec 2026: VOICE 1 (reader 2902). He keeps this voice in every episode.",
+  "kaito": "hero",
+  "saeki": "boss",
+  "daichi": "buddy",
+  "_second_envelope": "The anime short The Second Envelope (Dec 2026, voices picked by the viewer): Kaito = hero (VOICE 1, reader 2086), Mr. Saeki the boss = boss (VOICE 2, reader 7729), Daichi = buddy (VOICE 1, reader 6555). No narrator."
  }
 }

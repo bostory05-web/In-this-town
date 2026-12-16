@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Second Envelope: thumbnail</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas><script type="module">
+// Thumbnail: Kaito's face in shock (big), the photo with the red seal (his best friend, smiling), anime focus lines,
+// two big yellow words + one white hook line (Anton), as the channel's thumbnails.
+import { SETS, drawChar, photoCard, focusLines, W } from './js/epse/kit.js';
+import { rain } from './js/anime/sets.js';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const font = new FontFace('Anton', 'url(fonts/anton.woff2)');
+await font.load(); document.fonts.add(font);
+function words(g, s, x, y, size, fill, stroke = 14) {
+  g.font = `${size}px Anton`; g.lineJoin = 'round'; g.textBaseline = 'alphabetic';
+  g.lineWidth = stroke; g.strokeStyle = '#000'; g.strokeText(s, x, y); g.fillStyle = fill; g.fillText(s, x, y);
+}
+function render(v) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W.w, W.h);
+  SETS.mood(g, null, { t: 1, c: ['#3a0610', '#e0442a'], bokeh: 0, lines: 0 });
+  focusLines(g, 2, 1.3, 'rgba(255,235,200,0.55)');
+  rain(g, 3, 0.35, { col: 'rgba(255,255,255,0.25)' });
+  // Kaito, huge, eyes wide
+  g.save(); const s = 245; drawChar(g, 'kaito', { x: 1390, y: 540 + 8.6 * s + 40, s, eyes: 'wide', brows: 'shock', mouth: 0.55, sweat: 1, gloom: 1, turn: -0.15, look: -0.5, shadow: false }); g.restore();
+  // the photo with the red seal
+  photoCard(g, 560, 735, 560, 'daichi', -0.09, { bg: ['#9fd0ee', '#ffe6b0'], pose: { eyes: 'happy', smile: 1, mouth: 0.5 }, mark: true });
+  // a soft dark band behind the words for contrast
+  const gr = g.createLinearGradient(0, 0, 0, 380); gr.addColorStop(0, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W.w, 380);
+  words(g, v === 'b' ? 'KILL HIM?' : 'BEST FRIEND', 60, 215, 210, '#FFE600', 18);
+  words(g, v === 'b' ? 'HIS BEST FRIEND IS THE TARGET' : 'WAS HIS NEXT TARGET', 66, 318, 84, '#ffffff', 12);
+  return c.toDataURL('image/png');
+}
+window.THUMB = { ready: true, variants: ['a', 'b'], render };
+render(new URLSearchParams(location.search).get('v') || 'a'); window.DONE = true;
+</script></body></html>

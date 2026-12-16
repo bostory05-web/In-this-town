@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Second Envelope cast sheet</title>
+<style>html,body{margin:0;background:#888}canvas{display:block}</style></head>
+<body><canvas id="out" width="2400" height="1350"></canvas><script type="module">
+import { drawChar, drawCat, walk } from './js/anime/chars.js';
+const g = document.getElementById('out').getContext('2d');
+const q = new URLSearchParams(location.search), which = q.get('v') || 'cast';
+const gr = g.createLinearGradient(0, 0, 0, 1350); gr.addColorStop(0, '#9fd0ee'); gr.addColorStop(1, '#f3e6c8'); g.fillStyle = gr; g.fillRect(0, 0, 2400, 1350);
+g.fillStyle = '#d8c39a'; g.fillRect(0, 1180, 2400, 170);
+if (which === 'cast') {
+  const row = [['kaito', {}], ['daichi', { mouth: 0.5, smile: 0.8 }], ['boss', {}], ['guard', {}], ['target', {}], ['detective', {}], ['kaitoKid', {}], ['daichiKid', { eyes: 'happy', smile: 0.8, mouth: 0.4 }]];
+  row.forEach(([id, o], i) => drawChar(g, id, { x: 150 + i * 300, y: 1200, s: 105, ...o }));
+} else if (which === 'poses') {
+  drawChar(g, 'kaito', { x: 200, y: 1200, s: 105, view: 'side', dir: 1, ...walk(0.5) });
+  drawChar(g, 'daichi', { x: 500, y: 1200, s: 105, view: 'side', dir: -1, ...walk(0.2, 1), mouth: 0.6 });
+  drawChar(g, 'kaito', { x: 820, y: 1200, s: 105, armR: { reach: [-0.6, -1.6] }, hold: { R: { kind: 'envelope', rot: 0 } }, turn: 0.4, brows: 'worried' });
+  drawChar(g, 'daichi', { x: 1120, y: 1200, s: 105, armR: { a: 2.6, b: 0.3 }, showPalm: 'R', eyes: 'happy', smile: 0.9, mouth: 0.5 });
+  drawChar(g, 'boss', { x: 1430, y: 1200, s: 105, view: 'side', dir: -1, sit: true, armR: { a: 1.2, b: 0.6 }, hold: { R: 'teacup' } });
+  drawChar(g, 'kaito', { x: 1750, y: 1200, s: 105, view: 'side', dir: 1, armR: { a: 1.5, b: 0.0 }, hold: { R: { kind: 'blade', rot: 0 } }, brows: 'angry', eyes: 'narrow' });
+  drawCat(g, { x: 2000, y: 1200, s: 45, pose: 'walk', ph: 0.3 }); drawCat(g, { x: 2250, y: 1200, s: 45, pose: 'sit', fish: true });
+} else if (which === 'faces') {
+  const f = [['kaito', {}], ['kaito', { eyes: 'wide', brows: 'shock', gloom: 1 }], ['kaito', { turn: 0.6, brows: 'sad', tears: 1 }], ['daichi', { mouth: 0.7, smile: 0.9 }], ['daichi', { turn: -0.5, eyes: 'happy', smile: 1, mouth: 0.4 }], ['boss', { brows: 'cold', smile: 0.3 }]];
+  f.forEach(([id, o], i) => { g.save(); drawChar(g, id, { x: 200 + i * 400, y: 2600, s: 230, ...o }); g.restore(); });
+  [['kaito', {}], ['daichi', { mouth: 0.4 }], ['boss', {}]].forEach(([id, o], i) => drawChar(g, id, { x: 400 + i * 800, y: 3050, s: 300, view: 'side', dir: 1, ...o }));
+}
+window.DONE = true;
+</script></body></html>
