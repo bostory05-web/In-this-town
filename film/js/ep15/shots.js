@@ -911,13 +911,37 @@ export function overlay() { return []; }
 // the cat at the wheel in Captain Crane's hat, Crane behind, shocked; clear sky top left for the words
 export function thumbCat(W, c, v = 'a') {
   const t = 1.3, S = deck(W, t, { wind: 0.6 });
+  // the cat sits on the quarterdeck just aft of the wheel in Crane's tricorne; Crane, hatless, gapes at it from behind.
+  // The camera is low on the starboard side, looking across to port: the wheel to the right, open sky over the stern
+  // rail on the left for the words (the stern lantern's post is hidden for the thumbnail only).
   const P = {
-    a: { cam: [-9.4, 1.0, 1.9], at: [-11.4, 0.85, 0.0], fov: 40 },
-    b: { cam: [-9.6, 0.9, 1.6], at: [-11.3, 1.0, 0.0], fov: 38 },
+    a: { cam: [-10.2, 0.55, 2.9], at: [-12.0, 0.8, 0.0], fov: 36, cat: [-11.55, 0.95], cap: [-12.35, -0.45] },
+    b: { cam: [-10.0, 0.5, 2.6], at: [-12.1, 0.85, 0.0], fov: 40, cat: [-11.5, 0.85], cap: [-12.4, -0.35] },
+    c: { cam: [-10.6, 0.45, 2.5], at: [-11.7, 0.8, 0.0], fov: 38, cat: [-11.6, 1.0], cap: [-12.35, -0.5] },
+    d: { cam: [-10.4, 0.6, 3.1], at: [-12.2, 0.85, -0.1], fov: 34, cat: [-11.5, 1.05], cap: [-12.4, -0.6] },
+    // close: the cat big on the right, Crane further back
+    e: { cam: [-10.5, 0.5, 2.6], at: [-12.3, 0.85, 0.9], fov: 38, cat: [-11.3, 1.45], cap: [-12.5, -0.35], lid: 0.35 },
+    f: { cam: [-10.5, 0.5, 2.6], at: [-12.3, 0.85, 0.9], fov: 38, cat: [-11.3, 1.45], cap: [-12.5, -0.35], lid: 0, pupil: 1 },
+    g: { cam: [-10.4, 0.45, 2.75], at: [-12.5, 0.8, 1.3], fov: 36, cat: [-11.2, 1.6], cap: [-12.6, -0.1], lid: 0.35 },
+    h: { cam: [-10.6, 0.55, 2.5], at: [-12.2, 0.9, 0.6], fov: 42, cat: [-11.4, 1.3], cap: [-12.45, -0.45], lid: 0.35 },
+    // the cat up on a barrel (its head level with Crane's chest), big on the right; Crane gaping behind it
+    i: { cam: [-11.2, 1.1, 2.7], at: [-12.85, 1.1, 0.3], fov: 38, cat: [-12.0, 1.0], cap: [-11.8, -1.1], lid: 0.35, up: 0.82 },
+    j: { cam: [-11.2, 1.1, 2.7], at: [-12.85, 1.1, 0.3], fov: 38, cat: [-12.0, 1.0], cap: [-11.8, -1.1], lid: 0, pupil: 1, up: 0.82 },
+    k: { cam: [-11.25, 1.05, 2.75], at: [-12.9, 1.1, 0.35], fov: 38, cat: [-12.05, 1.0], cap: [-11.95, -1.2], lid: 0.35, up: 0.82 },
+    l: { cam: [-11.4, 1.15, 2.35], at: [-12.95, 1.1, 0.2], fov: 38, cat: [-12.0, 1.0], cap: [-12.0, -0.95], lid: 0.35, up: 0.82 },
+    m: { cam: [-11.4, 1.15, 2.35], at: [-12.95, 1.1, 0.2], fov: 38, cat: [-12.0, 1.0], cap: [-12.0, -0.95], lid: 0, pupil: 1, up: 0.82 },
+    n: { cam: [-11.45, 1.2, 2.3], at: [-13.0, 1.15, 0.15], fov: 40, cat: [-12.0, 1.0], cap: [-12.1, -0.85], lid: 0.35, up: 0.82 },
+    o: { cam: [-11.45, 1.2, 2.3], at: [-13.0, 1.15, 0.15], fov: 40, cat: [-12.0, 1.0], cap: [-12.3, -0.8], lid: 0.35, up: 0.82, tail: 'wrap' },
+    p: { cam: [-11.45, 1.2, 2.3], at: [-13.05, 1.15, 0.15], fov: 40, cat: [-12.0, 1.0], cap: [-12.35, -0.75], lid: 0, pupil: 1, up: 0.82, tail: 'wrap' },
+    q: { cam: [-11.45, 1.2, 2.3], at: [-12.95, 1.15, 0.15], fov: 40, cat: [-12.0, 1.0], cap: [-11.95, -0.95], lid: 0.35, up: 0.82, tail: 'wrap' },
+    r: { cam: [-11.5, 1.2, 2.35], at: [-12.95, 1.15, 0.1], fov: 41, cat: [-12.05, 1.0], cap: [-11.9, -1.0], lid: 0.35, up: 0.82, tail: 'wrap' },
   }[v] || {};
-  kat(-11.15, 0.35, { pose: 'sit', s: 1.25, lid: 0, smile: 0.6, pupil: 0.6, tail: 'up', hat: true }, QDECK + 0.62);
-  put('captain', -12.1, -0.6, { hatOff: true, armL: arm2(-2.6, 0.2), armR: arm2(2.6, -0.2), brows: 'shock', wide: 1, mouth: 0.9, round: 1, look: 0.4, mute: true }, QDECK);
+  const bq = S.ship.qBarrels && S.ship.qBarrels[0];
+  if (P.up && bq) { bq.visible = true; bq.position.set(P.cat[0], QDECK + 0.41, P.cat[1]); }
+  for (const o of S.ship.group.children) if (o.position.x < -12.6 && o.position.x > -13.5 && Math.abs(o.position.z) < 0.2 && o.position.y > QDECK + 0.5) o.visible = false;
+  kat(P.cat[0], P.cat[1], { pose: 'sit', s: 1.0, lid: P.lid ?? 0, smile: 0.8, pupil: P.pupil ?? 0.6, tail: P.tail || 'up', hat: true }, QDECK + (P.up || 0));
+  put('captain', P.cap[0], P.cap[1], { hatOff: true, armL: arm2(-2.6, 0.2), armR: arm2(2.6, -0.2), brows: 'shock', wide: 1, mouth: 0.9, round: 1, look: 0.5, mute: true }, QDECK);
   cam(S, c, [P.cam[0], QDECK + P.cam[1], P.cam[2]], [P.at[0], QDECK + P.at[1], P.at[2]], P.fov); glowSun(S, c, 0.2);
-  finish(S, c, V(-11, 4, 0), 10);
+  finish(S, c, V(-10.4, 4, 0.2), 10);
   return GR({ exposure: 1.08, sat: 1.32, contrast: 1.08, vignette: 0.12 });
 }
