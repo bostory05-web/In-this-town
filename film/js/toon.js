@@ -88,6 +88,12 @@ export const LOOKS = {
     body: 'jersey', shirt: '#d8262a', trim: '#1f8a3e', number: '7', shorts: '#17130f', twists: '#17110d', skin: '#8f5b3c',
     box: [1.9, 1.95], line: 0.033,
   },
+  beast: { // MrBeast's cartoon (an unofficial fan parody): a plain light-blue hoodie (no logo), short brown hair swept up at
+    // the front, a short brown beard close to the jaw, a big grin
+    hip: 0.62, thigh: 0.32, shin: 0.3, neck: 1.14, shoulder: 0.175, hipW: 0.09, upper: 0.29, fore: 0.27, headR: 0.28, hand: 0.046,
+    body: 'hoodie', shirt: '#4ea9ea', trim: '#3a8fd0', quiff: '#6e4626', quiffDark: '#4f3119', beard: '#6e4626', beardK: 0.3,
+    box: [1.95, 2.1], line: 0.034,
+  },
   doom: { // the masked villain: a steel mask under a green hood, a long green cape, green tunic and belt, steel arms and legs
     hip: 0.66, thigh: 0.335, shin: 0.315, neck: 1.22, shoulder: 0.2, hipW: 0.1, upper: 0.3, fore: 0.28, headR: 0.29, hand: 0.058,
     body: 'tunic', shirt: '#246030', belt: '#5a3a22', buckle: '#b8c0c8', hood: '#1f5a2c', hoodDark: '#143d1e', cape: '#1c5230', capeIn: '#10331d',
@@ -255,7 +261,7 @@ function body(x, L, o, S) {
     if (side) { path.moveTo(-0.11, top); path.quadraticCurveTo(0.06, top + 0.03, 0.13, top - 0.05); path.lineTo(0.14, 0.05); path.lineTo(0.19, lo); path.lineTo(-0.18, lo); path.lineTo(-0.13, 0.05); path.closePath(); }
     else { path.moveTo(-w, top); path.quadraticCurveTo(0, top + 0.05, w, top); path.lineTo(w + 0.03, 0.05); path.lineTo(w + 0.1, lo); path.lineTo(-w - 0.1, lo); path.lineTo(-w - 0.03, 0.05); path.closePath(); }
   } else { // plain shirt / long coat (side)
-    const w = L.shoulder + 0.02, lo = L.body === 'coat' ? -L.coatLen : -0.06;
+    const w = L.shoulder + 0.02, lo = L.body === 'coat' ? -L.coatLen : L.body === 'hoodie' ? -0.11 : -0.06;
     if (side) { path.moveTo(-0.1, top); path.quadraticCurveTo(0.06, top + 0.03, 0.12, top - 0.05); path.lineTo(0.14, lo); path.lineTo(-0.14, lo); path.closePath(); }
     else { path.moveTo(-w, top); path.quadraticCurveTo(0, top + 0.05, w, top); path.lineTo(w + 0.05, lo); path.lineTo(-w - 0.05, lo); path.closePath(); }
   }
@@ -298,11 +304,25 @@ function body(x, L, o, S) {
         x.beginPath(); seven.forEach(([a, b], i) => (i ? x.lineTo : x.moveTo).call(x, a * k, cy + b * k)); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 0.008; x.strokeStyle = INK; x.stroke(); } }
     else { x.fillRect(-0.03, -0.1, 0.06, top + 0.2); }
   }
+  if (L.body === 'hoodie') { // a ribbed hem, a front pocket, two drawstrings (the hood itself is drawn round the neck below)
+    x.fillStyle = L.trim; x.fillRect(-0.6, -0.11, 1.2, 0.04);
+    x.strokeStyle = INK; x.lineWidth = 0.009;
+    if (!side) { const pk = new Path2D(); pk.moveTo(-0.115, 0.13); pk.lineTo(0.115, 0.13); pk.lineTo(0.15, -0.055); pk.lineTo(-0.15, -0.055); pk.closePath();
+      x.fillStyle = L.trim; x.fill(pk); x.stroke(pk);
+      x.beginPath(); x.moveTo(-0.115, 0.13); x.lineTo(-0.15, -0.055); x.moveTo(0.115, 0.13); x.lineTo(0.15, -0.055); x.stroke();
+      for (const sg of [-1, 1]) { x.beginPath(); x.moveTo(sg * 0.045, top - 0.02); x.lineTo(sg * 0.05, top - 0.17); x.lineWidth = 0.008; x.strokeStyle = '#f4f6f8'; x.stroke();
+        x.beginPath(); x.arc(sg * 0.05, top - 0.175, 0.011, 0, TAU); x.fillStyle = '#f4f6f8'; x.fill(); x.lineWidth = 0.005; x.strokeStyle = INK; x.stroke(); } }
+    else { x.fillStyle = L.trim; x.fillRect(0.02, -0.055, 0.1, 0.17); x.strokeRect(0.02, -0.055, 0.1, 0.17); }
+  }
   // soft shade on the far side
   const g = x.createLinearGradient(-0.4, 0, 0.45, 0); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.55, 'rgba(0,0,0,0.0)'); g.addColorStop(1, 'rgba(20,10,40,0.22)');
   x.fillStyle = g; x.fillRect(-0.6, -0.3, 1.2, top + 0.4);
   x.restore();
   x.lineWidth = 0.012; x.strokeStyle = INK; x.stroke(path);
+  if (L.body === 'hoodie') { // the hood lying round the back of the neck: a soft roll, its opening a darker band
+    const hp = new Path2D(); if (side) hp.ellipse(-0.06, top - 0.02, 0.07, 0.05, 0.2, 0, TAU); else hp.ellipse(0, top - 0.01, L.shoulder * 0.82, 0.058, 0, 0, TAU);
+    x.fillStyle = L.shirt; x.fill(hp); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(hp);
+    if (!side) { x.beginPath(); x.ellipse(0, top + 0.0, L.shoulder * 0.55, 0.03, 0, 0, TAU); x.fillStyle = L.trim; x.fill(); x.lineWidth = 0.008; x.stroke(); } }
   if (L.scarf) { // a neckerchief knotted at the throat
     x.fillStyle = L.scarf; x.beginPath(); x.ellipse(0, top - 0.005, L.shoulder * 0.75, 0.035, 0, 0, TAU); x.fill(); x.lineWidth = 0.01; x.stroke();
     x.beginPath(); x.moveTo(-0.02, top - 0.02); x.lineTo(-0.05, top - 0.13); x.lineTo(0.0, top - 0.1); x.lineTo(0.045, top - 0.14); x.lineTo(0.025, top - 0.02); x.closePath(); x.fill(); x.stroke(); }
@@ -365,14 +385,18 @@ function face(x, L, o, R, lx, ly, side, t) {
   if (L.patch && !side) { const ex = eyes[0][0]; x.beginPath(); x.moveTo(ex - R * 0.16, by + R * 0.05 - bk * R * 0.02); x.lineTo(ex + R * 0.16, by + bk * R * 0.18); x.lineWidth = R * 0.07; x.strokeStyle = INK; x.stroke(); }
   // mouth (a full beard first, the mouth on it, the moustache over it)
   const m = Math.min(1, Math.max(0, o.mouth || 0)), mx = side ? R * 0.55 : lx, my = -R * 0.42 + ly, sm = o.smile || 0, rd = o.round || 0;
-  if (L.beard && !side) { const b = new Path2D(); b.moveTo(-R * 0.97, R * 0.05); b.quadraticCurveTo(-R * 0.75, -R * 0.12 + ly, -R * 0.42 + lx * 0.5, -R * 0.22 + ly);
-    b.quadraticCurveTo(lx, -R * 0.12 + ly, R * 0.42 + lx * 0.5, -R * 0.22 + ly); b.quadraticCurveTo(R * 0.75, -R * 0.12 + ly, R * 0.97, R * 0.05);
-    const n = 7; for (let i = 1; i <= n; i++) { const a0 = -0.05 - (Math.PI - 0.1) * (i - 1) / n, am = -0.05 - (Math.PI - 0.1) * (i - 0.5) / n, ae = -0.05 - (Math.PI - 0.1) * i / n;
-      b.quadraticCurveTo(Math.cos(am) * R * 1.18 + lx * 0.3, Math.sin(am) * R * 1.32, Math.cos(ae) * R * 0.99 + lx * 0.3, Math.sin(ae) * R * 1.12); }
-    b.closePath(); x.fillStyle = L.beard; x.fill(b); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(b); }
+  if (L.beard && !side) { const bk = L.beardK ?? 1, dn = (1 - bk) * 0.3, b = new Path2D(); // beardK < 1: a short beard, lower on the cheeks, close to the jaw
+    b.moveTo(-R * 0.97 * (1 - dn * 0.15), R * (0.05 - dn)); b.quadraticCurveTo(-R * 0.75, R * (-0.12 - dn * 1.1) + ly, -R * 0.42 + lx * 0.5, R * (-0.22 - dn * 0.45) + ly);
+    b.quadraticCurveTo(lx, R * (-0.12 - dn * 0.6) + ly, R * 0.42 + lx * 0.5, R * (-0.22 - dn * 0.45) + ly); b.quadraticCurveTo(R * 0.75, R * (-0.12 - dn * 1.1) + ly, R * 0.97 * (1 - dn * 0.15), R * (0.05 - dn));
+    const n = 7;
+    for (let i = 1; i <= n; i++) { const am = -0.05 - (Math.PI - 0.1) * (i - 0.5) / n, ae = -0.05 - (Math.PI - 0.1) * i / n;
+      b.quadraticCurveTo(Math.cos(am) * R * (1 + 0.18 * bk) + lx * 0.3, Math.sin(am) * R * (1 + 0.32 * bk), Math.cos(ae) * R * 0.99 + lx * 0.3, Math.sin(ae) * R * (1 + 0.12 * bk)); }
+    b.closePath(); x.save(); if (bk < 1) { const cl = new Path2D(); cl.ellipse(0, -R * 0.05, R * 1.0, R * 1.13, 0, 0, TAU); x.clip(cl); } // a short beard stays on the face when he looks aside
+    x.fillStyle = L.beard; x.fill(b); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(b); x.restore(); }
   if (L.beard && side) { // side view: the beard along the jaw from the ear to under the nose, round the chin
+    const bk = L.beardK ?? 1, J = (v) => v < -0.8 ? -0.8 + (v + 0.8) * (0.5 + 0.5 * bk) : v; // a short beard keeps close to the jaw
     const b = new Path2D(); b.moveTo(-R * 0.18, R * 0.08); b.quadraticCurveTo(R * 0.15, -R * 0.12, R * 0.42, -R * 0.26 + ly); b.lineTo(R * 0.97, -R * 0.3 + ly);
-    b.quadraticCurveTo(R * 1.08, -R * 0.75, R * 0.82, -R * 1.0); b.quadraticCurveTo(R * 0.62, -R * 1.22, R * 0.3, -R * 1.16); b.quadraticCurveTo(R * 0.0, -R * 1.2, -R * 0.28, -R * 0.85);
+    b.quadraticCurveTo(R * 1.08, -R * 0.75, R * 0.82, R * J(-1.0)); b.quadraticCurveTo(R * 0.62, R * J(-1.22), R * 0.3, R * J(-1.16)); b.quadraticCurveTo(R * 0.0, R * J(-1.2), -R * 0.28, R * J(-0.85));
     b.quadraticCurveTo(-R * 0.48, -R * 0.4, -R * 0.18, R * 0.08); b.closePath(); x.fillStyle = L.beard; x.fill(b); x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(b); }
   if (m < 0.06) {
     const w = R * (o.mouthW || 0.17); x.beginPath(); x.moveTo(mx - w, my + sm * R * 0.04); x.quadraticCurveTo(mx, my - sm * R * 0.14, mx + w, my + sm * R * 0.04); x.lineWidth = R * 0.05; x.strokeStyle = INK; x.stroke();
@@ -442,6 +466,20 @@ function hair(x, L, o, R, lx, side) {
       const dx = t.ex - t.sx, dy = t.ey - t.sy, n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, h = t.wT * 0.3;
       x.beginPath(); x.moveTo(px - uy * h - ux * h * 0.5, py + ux * h - uy * h * 0.5); x.lineTo(px + uy * h + ux * h * 0.5, py - ux * h + uy * h * 0.5); x.stroke(); }
     x.lineCap = 'butt'; x.lineWidth = lw; x.strokeStyle = INK;
+  }
+  if (L.quiff) { // short hair over the whole scalp, the front swept up and back in a soft wave, short sides to the ears
+    const p = new Path2D(), hx = lx * 0.4;
+    if (side) { p.moveTo(R * 0.6, R * 0.72); p.quadraticCurveTo(R * 0.86, R * 1.04, R * 0.56, R * 1.33); p.quadraticCurveTo(R * 0.05, R * 1.44, -R * 0.48, R * 1.08);
+      p.quadraticCurveTo(-R * 1.06, R * 0.66, -R * 1.02, R * 0.08); p.quadraticCurveTo(-R * 0.96, -R * 0.22, -R * 0.7, -R * 0.26); p.lineTo(-R * 0.45, -R * 0.02);
+      p.quadraticCurveTo(-R * 0.3, R * 0.24, -R * 0.12, R * 0.16); p.lineTo(-R * 0.02, R * 0.5); p.quadraticCurveTo(R * 0.3, R * 0.68, R * 0.6, R * 0.72); p.closePath(); }
+    else { p.moveTo(-R * 0.985, R * 0.18); p.quadraticCurveTo(-R * 1.06, R * 0.82, -R * 0.62, R * 1.1); p.quadraticCurveTo(-R * 0.35, R * 1.5, R * 0.1, R * 1.46);
+      p.quadraticCurveTo(R * 0.62, R * 1.5, R * 0.8, R * 1.0); p.quadraticCurveTo(R * 1.05, R * 0.66, R * 0.985, R * 0.18); p.lineTo(R * 0.88, R * 0.5);
+      p.quadraticCurveTo(R * 0.66, R * 0.8, hx + R * 0.26, R * 0.8); p.quadraticCurveTo(hx + R * 0.02, R * 0.7, hx - R * 0.24, R * 0.82); p.quadraticCurveTo(-R * 0.7, R * 0.8, -R * 0.88, R * 0.5); p.closePath(); }
+    x.fillStyle = L.quiff; x.fill(p); x.save(); x.clip(p); x.lineCap = 'round'; x.strokeStyle = L.quiffDark; x.lineWidth = R * 0.045;
+    for (const [a, b, c, d, e, f] of side ? [[0.5, 0.85, 0.55, 1.15, 0.15, 1.32], [0.2, 0.72, 0.15, 1.05, -0.35, 1.12], [-0.3, 0.55, -0.55, 0.75, -0.85, 0.55]]
+      : [[-0.28, 0.84, -0.22, 1.12, 0.08, 1.36], [0.24, 0.82, 0.38, 1.08, 0.6, 1.2], [-0.68, 0.72, -0.72, 0.98, -0.5, 1.2]]) {
+      x.beginPath(); x.moveTo(a * R, b * R); x.quadraticCurveTo(c * R, d * R, e * R, f * R); x.stroke(); }
+    x.restore(); x.lineCap = 'butt'; x.lineWidth = 0.011; x.strokeStyle = INK; x.stroke(p);
   }
   if (hatOn === 'bandana') {
     const p = new Path2D(); p.arc(0, 0, R * 1.04, Math.PI * 0.94, Math.PI * 0.06, true); p.quadraticCurveTo(0, R * 0.22, -R * 1.03, R * 0.18); p.closePath();

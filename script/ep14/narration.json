@@ -1,0 +1,480 @@
+{
+ "title": "What If MrBeast Challenged Our Pirate Crew?",
+ "about": "Ep14 MRBEAST CHEST. A 'what if' story in the cartoon style, with the Kestrel crew, a cartoon of MrBeast (the viewer's idea; an unofficial fan parody: not his real voice, a LibriTTS-R voice actor; only his public persona: big money challenges, 'last to take your hand off', countdowns, giving things away; a plain light-blue hoodie, no logo) and real facts about pirate gold and the pirate code. The narrator talks to you; you are Finn. Speakers (locked voices, audio/voices/cast.json): narrator, mrbeast, haldor (bosun), finn (kid). Captain Crane and Ruth are on screen but never speak. hold = seconds before the line. Cold open on the challenge with the narrator already speaking (no thumbnail picture or big words in the video), then the promise. Four acts of about two minutes, each ending on a cliffhanger (somebody still has to sail the ship; a squall coming with all sails up; his biggest offer yet; the twist: Finn shares it by the pirate code). Real facts: gold is about 19 times heavier than water, so a chest this size full of gold coins would weigh about two tonnes, more than a car; a block and tackle (a rope through pulleys) multiplies a pull, and ships moved guns and cargo with them; pirates almost never buried treasure (they spent it); the one famous case is Captain Kidd, 1699, Gardiners Island near New York, dug up and used as evidence at his trial; the treasure map with an X was made famous by Treasure Island (1883); ship's biscuit (hardtack) was knocked on the table to shake out weevils; pirate articles: Exquemelin (1678) lists the injury pay of Henry Morgan's buccaneers: 600 pieces of eight for a right arm, 500 for a left arm, 100 for an eye or a finger; a piece of eight = the Spanish silver dollar of 8 reales, cut into pieces ('bits') for change; a squall: a sudden strong wind that passes in minutes, and too much sail can lay a ship over; pirate crews elected their captain and could depose him: in 1718 Charles Vane's crew voted him out for refusing to attack a French warship and left him with a small sloop; shares (Bartholomew Roberts' articles, 1721): captain and quartermaster two shares, master, bosun and gunner one and a half, everyone else one; in May 1718 Blackbeard blockaded Charleston, took hostages, and asked for a chest of medicine.",
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "What if the biggest YouTuber in the world climbed aboard your pirate ship, with a chest full of gold, and said this?"
+  },
+  {
+   "id": "o2",
+   "who": "mrbeast",
+   "hold": 0.3,
+   "text": "The last pirate with a hand on this chest keeps all of the gold!"
+  },
+  {
+   "id": "o3",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "That's MrBeast. Well, a cartoon of him. And by the end, you'll find out what real pirates did with their gold. It's not what you think."
+  },
+  {
+   "id": "a1",
+   "who": "narrator",
+   "hold": 0.8,
+   "chapter": "The chest",
+   "text": "Once again, you're Finn, the youngest pirate on the Kestrel."
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It was a quiet, sunny morning, when a little rowing boat came out of nowhere and bumped against the ship."
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "In it, there was a man in a bright blue hoodie, and a very large wooden chest. How that boat didn't sink, nobody knows."
+  },
+  {
+   "id": "a4",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Hi, pirates! Can you help me get this up there? It's really heavy!"
+  },
+  {
+   "id": "a5",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Heavy? It's only a box. I'll lift it with one hand."
+  },
+  {
+   "id": "a6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He could not lift it with one hand. He could not lift it with two hands. The whole crew together could not lift it."
+  },
+  {
+   "id": "a7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Because here's the thing about gold. It's heavy. Nineteen times heavier than water. A chest this size, full of gold coins, would weigh about two tonnes. That's more than a car."
+  },
+  {
+   "id": "a8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "So you did what sailors did with heavy cargo. You rigged a block and tackle: one rope, running through a set of pulleys. With enough pulleys, a few pirates can lift a cannon."
+  },
+  {
+   "id": "a9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Up it came, over the rail, and down onto the deck."
+  },
+  {
+   "id": "a10",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Okay! Is everybody ready? Three, two, one!"
+  },
+  {
+   "id": "a11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He opened the lid. Gold. Coins and coins of gold, and gold bars on top, shining in the sun."
+  },
+  {
+   "id": "a12",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Where did you get all that gold?"
+  },
+  {
+   "id": "a13",
+   "who": "mrbeast",
+   "hold": 0.3,
+   "text": "I followed a treasure map! X marked the spot, so I just started digging!"
+  },
+  {
+   "id": "a14",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "There's no such thing. Real pirates never bury their gold. We spend it."
+  },
+  {
+   "id": "a15",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Haldor was right. Pirates almost never buried their treasure. They spent it, fast, in the next port."
+  },
+  {
+   "id": "a16",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "There's only one famous case. Captain Kidd, in 1699, buried some gold and silver on an island near New York. It was dug up, and used as evidence at his trial."
+  },
+  {
+   "id": "a17",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And the treasure map with the big X? That was made famous by a book, Treasure Island, in 1883."
+  },
+  {
+   "id": "a18",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Well, it's on your ship now. So here's the challenge."
+  },
+  {
+   "id": "a19",
+   "who": "mrbeast",
+   "hold": 0.3,
+   "text": "Everybody puts one hand on the chest. The last pirate with a hand on it keeps all of the gold!"
+  },
+  {
+   "id": "a20",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Captain Crane looked at Haldor. Haldor looked at Ruth. Ruth looked at you. And four hands came down on the chest, all at once."
+  },
+  {
+   "id": "a21",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "There was just one problem. Somebody still had to sail the ship."
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "hold": 0.8,
+   "chapter": "The deals",
+   "text": "For the first hour, nobody moved. Then MrBeast started making offers."
+  },
+  {
+   "id": "b2",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Haldor! I'll give you a whole roast chicken, right now, if you take your hand off."
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Haldor's stomach made a noise like a cannon."
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Because on a ship, a roast chicken was a dream. Sailors lived on salt beef and ship's biscuit, a cracker so hard, you had to knock it on the table first."
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "To shake out the weevils. Little beetles that lived inside it."
+  },
+  {
+   "id": "b6",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "No chicken for me. I've eaten worse things than biscuits. I'm staying right here."
+  },
+  {
+   "id": "b7",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Okay, Finn! The best telescope in the whole world, if you let go!"
+  },
+  {
+   "id": "b8",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "No thank you. I'm keeping my hand right here on the chest."
+  },
+  {
+   "id": "b9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then MrBeast pointed at Haldor's eye patch."
+  },
+  {
+   "id": "b10",
+   "who": "mrbeast",
+   "hold": 0.3,
+   "text": "Wait, what happened to your eye?"
+  },
+  {
+   "id": "b11",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Lost it in a fight. The crew paid me a hundred pieces of eight for it."
+  },
+  {
+   "id": "b12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "That sounds like a joke. It isn't. Pirate crews wrote down their own rules, called articles. And some of them paid you if you got hurt."
+  },
+  {
+   "id": "b13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "One famous list, from 1678: six hundred pieces of eight for a right arm. Five hundred for a left arm. And one hundred for an eye, or a finger."
+  },
+  {
+   "id": "b14",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "A piece of eight was a big silver coin, a Spanish dollar. You could cut it into eight pieces, to pay for small things."
+  },
+  {
+   "id": "b15",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "So pirates had insurance? That's actually amazing!"
+  },
+  {
+   "id": "b16",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Some did. Hundreds of years before most workers had anything like it."
+  },
+  {
+   "id": "b17",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And then the sky went dark."
+  },
+  {
+   "id": "b18",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "A squall. A sudden, hard wind, coming fast across the water, straight at the Kestrel, with all her sails up."
+  },
+  {
+   "id": "b19",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And four pirates who were not allowed to let go of a chest."
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "hold": 0.8,
+   "chapter": "The squall",
+   "text": "Too much sail in a squall can push a ship right over on her side. Somebody had to take in the sails. Now."
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Captain Crane looked at the chest. Then he looked at the sails. And he took his hand off."
+  },
+  {
+   "id": "c3",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "The captain is out! He just walked away from all that gold!"
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "On a pirate ship, that mattered. Pirate crews voted for their captain. And they could vote him out."
+  },
+  {
+   "id": "c5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "In 1718, the crew of Captain Charles Vane did exactly that. He wouldn't attack a French warship, so they voted him out, and left him with a little boat."
+  },
+  {
+   "id": "c6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "So a captain who saves the ship keeps his job. Crane took the wheel."
+  },
+  {
+   "id": "c7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Ruth let go too, and ran up the rigging to tie down the sails."
+  },
+  {
+   "id": "c8",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Two pirates are out! Only two left! It's Haldor and Finn!"
+  },
+  {
+   "id": "c9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The rain came down. The ship leaned over. And the chest began to slide."
+  },
+  {
+   "id": "c10",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Hold on tight, lad! Don't you let go, whatever happens!"
+  },
+  {
+   "id": "c11",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "I'm not letting go. Not for a chicken, and not for a storm."
+  },
+  {
+   "id": "c12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The chest slid across the wet deck, with you and Haldor sliding behind it, both still holding on. Right up to the rail. And there it stopped."
+  },
+  {
+   "id": "c13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then the squall was gone, as fast as it came. Squalls are like that. Ten minutes of fury, then sunshine again."
+  },
+  {
+   "id": "c14",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "That was insane! You two are still in! Okay. Now I'm making it harder."
+  },
+  {
+   "id": "c15",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And that night, he made his biggest offer yet."
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.8,
+   "chapter": "The last hand",
+   "text": "It was late. The stars were out. You and Haldor were still standing at the chest, and you were very, very tired."
+  },
+  {
+   "id": "d2",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Haldor, I'll give you a ship. A brand new ship, all yours, if you let go."
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "A ship of his own. Haldor had wanted one his whole life."
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He looked at the gold. Then he looked at you. You were shivering, and your eyes kept closing."
+  },
+  {
+   "id": "d5",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Keep your ship. But I'll take my hand off. The lad has earned it."
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And he let go."
+  },
+  {
+   "id": "d7",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Finn wins! Finn, all of this gold is yours! What are you going to do with it?"
+  },
+  {
+   "id": "d8",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And here's the twist. You didn't keep it."
+  },
+  {
+   "id": "d9",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "It goes to the whole crew. That's the pirate code. Everybody gets a share."
+  },
+  {
+   "id": "d10",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Wait, you're giving it all away? That's the best thing I've ever seen!"
+  },
+  {
+   "id": "d11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "That was the real pirate code. Most pirate crews split everything by shares, and wrote it down before the voyage."
+  },
+  {
+   "id": "d12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "One share for each sailor. A share and a half for the bosun. And two shares for the captain. Only two."
+  },
+  {
+   "id": "d13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "On a merchant ship, the owners took the money, and sailors got small wages. On a pirate ship, everybody voted, and everybody got a share."
+  },
+  {
+   "id": "d14",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "Then let's do it the pirate way! Captain, you get two shares!"
+  },
+  {
+   "id": "d15",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "So the gold was shared out, coin by coin, the pirate way. And the crew found out what MrBeast already knew. Gold is more fun when you give it away."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 0.8,
+   "chapter": "The true part",
+   "text": "Pirates were thieves, and some of them were cruel. But on their own ships, they could be strangely fair."
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And when Blackbeard trapped the whole port of Charleston in 1718, with his ships and his hostages, he didn't ask for gold. He asked for a chest of medicine."
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Because sometimes, the best treasure isn't gold at all."
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "So what would you have done? Kept all the gold, or shared it with the crew? Tell me in the comments."
+  },
+  {
+   "id": "e5",
+   "who": "mrbeast",
+   "hold": 0.4,
+   "text": "And I'll see you next time, pirates!"
+  }
+ ]
+}

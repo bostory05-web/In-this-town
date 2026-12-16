@@ -209,8 +209,10 @@ def say(cfg_path, out_dir, ids=None):
            '1666': 'sixteen sixty six', '1918': 'nineteen eighteen', '1875': 'eighteen seventy five', '2009': 'two thousand and nine', '2020': 'twenty twenty',
            '400': 'four hundred', '18': 'eighteen', '000': 'thousand', 'meters': 'metres', 'armor': 'armour', 'holdor': 'haldor',
            '1776': 'seventeen seventy six', '1620': 'sixteen twenty', '1775': 'seventeen seventy five', '1687': 'sixteen eighty seven', '1864': 'eighteen sixty four',
-           '88': 'eighty eight', '30': 'thirty', '1747': 'seventeen forty seven', '24': 'twenty four', '28': 'twenty eight', 'drebble': 'drebbel', 'drebel': 'drebbel', 'hundley': 'hunley', 'oy': 'oi', 'harbour': 'harbor', 'seawater': 'sea water', '340': 'three hundred and forty', '170': 'a hundred and seventy'}  # (and the names the recogniser can't spell)
-    PRE = {'3.5': 'three and a half', 't. rex': 't rex', 'tyrannosaurus rex': 't rex', 'james i ': 'james the first ', 'fox fire': 'foxfire', 'tinface': 'tin face', 'ishowspeed': 'i show speed', 'swabbing': 'swabbing'}  # what the recogniser writes as digits or names
+           '88': 'eighty eight', '30': 'thirty', '1747': 'seventeen forty seven', '24': 'twenty four', '28': 'twenty eight', 'drebble': 'drebbel', 'drebel': 'drebbel', 'hundley': 'hunley', 'oy': 'oi', 'harbour': 'harbor', 'seawater': 'sea water', '340': 'three hundred and forty', '170': 'a hundred and seventy',
+           '1699': 'sixteen ninety nine', '1678': 'sixteen seventy eight', '1883': 'eighteen eighty three', '1721': 'seventeen twenty one', '600': 'six hundred', '500': 'five hundred', '19': 'nineteen', '8': 'eight',
+           'tons': 'tonnes', 'kid': 'kidd', 'vain': 'vane', 'vein': 'vane', 'halder': 'haldor', 'youtubers': 'youtuber'}  # (and the names the recogniser can't spell)
+    PRE = {'3.5': 'three and a half', 't. rex': 't rex', 'tyrannosaurus rex': 't rex', 'james i ': 'james the first ', 'fox fire': 'foxfire', 'tinface': 'tin face', 'ishowspeed': 'i show speed', 'swabbing': 'swabbing', 'mr. beast': 'mrbeast', 'mr beast': 'mrbeast', 'one hundred': 'a hundred'}  # what the recogniser writes as digits or names
     def pre(s):
         s = s.lower()
         for k, v in PRE.items(): s = s.replace(k, v)
@@ -230,7 +232,7 @@ def say(cfg_path, out_dir, ids=None):
         A = anchor(who); lock_f0 = C.get('f0_hz'); best = None; t0 = time.time(); k = 0; tried = []
         # the character's other lines already in this episode (full-length ones): a new take must sound like them too
         others = [embed(os.path.join(out_dir, O['id'] + '.wav')) for O in lines_of(cfg_path)
-                  if O['id'] != L['id'] and actor(O['who']) == who and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
+                  if O['id'] != L['id'] and CAST['characters'].get(O['who'], O['who']) == who and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
                   and sf.info(os.path.join(out_dir, O['id'] + '.wav')).duration >= D['short_line_s']]
         while k < D['max_candidates'] and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
             m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + 31 * k + sum(map(ord, L['id'])))

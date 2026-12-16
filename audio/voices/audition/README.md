@@ -21,3 +21,17 @@ NOT his real voice: two human-based Chatterbox clones of LibriTTS-R readers (CC 
   lower and quicker, about 155 Hz (take 1, 0.89; take 0 scored higher but its bark came out as "Oof").
 
 Made with audio/speed_voices.py; clips: output/Lost_Legends_Speed_Voice1.mp4 / Voice2.mp4 (talking close-ups, EP=speed).
+
+# MrBeast (fan-parody cartoon) voice auditions (Dec 2026)
+
+NOT his real voice: two human-based Chatterbox clones of LibriTTS-R readers (CC BY 4.0), same line for both:
+"I filled this whole chest with gold! The last pirate with a hand on it wins all of it!" Exaggeration 0.7, cfg_weight 0.4,
+no pitch shifting, dry. References: each reader's liveliest clips (widest pitch range, fastest), ~13-17 s.
+
+- VOICE 1: reader 2902 (clips 2902_9008_000061_000000, 2902_9008_000008_000002, 2902_9006_000019_000000), bright and
+  upbeat, about 160 Hz on the take (take 1, voice-print similarity to its reference 0.93; to the cast at most 0.81, bosun).
+- VOICE 2: reader 8455 (clips 8455_210777_000050_000001, 8455_210777_000014_000000), a little lower and rounder, about
+  152 Hz (take 1, 0.93; to the cast at most 0.74).
+- Not used: reader 7976 (its print sat closest to Ruth and Finn, 0.82/0.81).
+
+Made with audio/beast_voices.py; clips: output/Lost_Legends_MrBeast_Voice1.mp4 / Voice2.mp4 (talking close-ups, EP=beast).
