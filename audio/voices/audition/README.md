@@ -35,3 +35,22 @@ no pitch shifting, dry. References: each reader's liveliest clips (widest pitch 
 - Not used: reader 7976 (its print sat closest to Ruth and Finn, 0.82/0.81).
 
 Made with audio/beast_voices.py; clips: output/Lost_Legends_MrBeast_Voice1.mp4 / Voice2.mp4 (talking close-ups, EP=beast).
+
+# "The Second Envelope" (anime short) voice auditions (Dec 2026)
+
+Two human-based Chatterbox clones per role (LibriTTS-R readers, CC BY 4.0, all male per the parler-tts LibriTTS-R
+metadata), ~11 s of each reader's liveliest clips as the reference, no pitch shifting, dry. Same line for both voices of
+a role; the take with the right words closest to its reference was kept (all 4 takes of every voice had WER 0).
+Settings (fixed per actor): Kaito exaggeration 0.55 / cfg 0.45, the Boss 0.45 / 0.5, Daichi 0.7 / 0.4.
+
+- KAITO (the hero): "I didn't come here to talk, Daichi. I came here because he sent me."
+  VOICE 1: reader 2086 (~144 Hz, quick, plain). VOICE 2: reader 174 (~150 Hz, a little brighter, more animated).
+- THE BOSS (Mr. Saeki): "Family is everything, Kaito. That's why it has to be you."
+  VOICE 1: reader 1535 (~108 Hz, slow storyteller). VOICE 2: reader 7729 (~106 Hz, low and measured).
+- DAICHI (the best friend): "Hey, you look terrible! Come on, sit down, the ramen's getting cold."
+  VOICE 1: reader 6555 (~170 Hz, warm, light). VOICE 2: reader 4226 (~205 Hz on this excited line, quick and bright).
+
+Takes compared with each other: at most 0.81 (Kaito VOICE 2 vs Daichi VOICE 1; avoid picking that pair), the rest
+0.66-0.74. Reference clip ids: see audio/brothers_voices.py picks (scratch brothers_picks.json) and the *_ref.wav files.
+Made with audio/brothers_voices.py; reel: output/Second_Envelope_Voice_Auditions.mp4 (audio/brothers_reel.py,
+render/anime_reel.cjs).
