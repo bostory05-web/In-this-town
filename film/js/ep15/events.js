@@ -69,6 +69,20 @@ export const SFX = [
   [S_('e6', 1.2), 'meow', -16],
 ];
 
+// ---------------------------------------------------------------- captions moved off the pictures' own words
+// [from, to, ASS numpad position, margin left, margin bottom/top] for the captions that start in [from, to)
+// (render/captions.py --place; the default is bottom centre, 215 px up)
+export const PLACES = [
+  [S_('a3', -0.1), W_('a3', 'whole', 0, -0.3), 2, 0, 40],      // the food store: under the morning cards
+  [S_('a7', -0.1), S_('a8', -0.1), 8, 0, 170],                  // food for months / no shops: top, in the sky
+  [S_('b9', -0.1), S_('b10', -0.15), 8, 0, 170],                // the film strip (labels under it): top, under the title
+  [S_('b15', -0.1), W_('b15', 'one', 0, -0.2), 8, 0, 170],      // a ship's worst enemy: above the three cards
+  [S_('b16', -0.1), S_('b17', -0.1), 8, 0, 170],                // ship's cats: above the ships (their labels sit low)
+  [S_('c1', -0.1), S_('c2', -0.1), 2, 0, 60],                   // the old saying: under "get ready for a storm"
+  [S_('d13', -0.1), S_('d14', -0.15), 1, 120, 215],             // calico: bottom left, beside "almost always a girl"
+  [S_('e3', -0.1), S_('e4', -0.1), 8, 0, 170],                  // extra toes / why sailors loved them: top
+];
+
 // ---------------------------------------------------------------- name cards (top left) [from, to, text]
 // only where the picture has no title of its own
 export const LABELS = [
