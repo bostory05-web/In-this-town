@@ -435,7 +435,7 @@ function gulf(x, o) {
     for (let j = 0; j < 9; j++) { const f = ((t * 0.12 + j / 9) % 1), seg = f * (P.length - 1), i = Math.floor(seg), w = seg - i, a = P[i], b = P[Math.min(i + 1, P.length - 1)], px = lerp(a[0], b[0], w), py = lerp(a[1], b[1], w); const ang = Math.atan2(b[1] - a[1], b[0] - a[0]); arrow(x, px - Math.cos(ang) * 40, py - Math.sin(ang) * 40, px + Math.cos(ang) * 40, py + Math.sin(ang) * 40, '#ffe0a0', 12); } x.restore();
     lab(x, 'THE GULF STREAM', 1180, 230, 76, u); lab(x, 'FASTER THAN YOU CAN WALK', 1180, 320, 54, pop(k, 0.55, 0.1)); }
   const I = [['SUDDEN STORMS', 0.0], ['ROGUE WAVES', 0.12]];
-  I.forEach(([n, s], i) => { const a = pop(k, s, 0.08) * (1 - 0.6 * u); if (a <= 0) return; card(x, 1350 + i * 0 , 600 + i * 230, 620, 180, `rgba(255,250,240,${0.9 * a})`); ptext(x, n, 1350, 600 + i * 230, 64, { color: INK, font: 'Anton', weight: 400, alpha: a }); });
+  I.forEach(([n, s], i) => { const a = pop(k, s, 0.08) * (1 - 0.25 * u); if (a <= 0) return; card(x, 1500, 600 + i * 230, 620, 180, `rgba(255,250,240,${0.95 * a})`); ptext(x, n, 1500, 600 + i * 230, 64, { color: INK, font: 'Anton', weight: 400, alpha: a }); });
 }
 // a compass points to the magnetic north pole, not the real one; sailors had to correct for the difference
 function magnetic(x, o) {
@@ -472,7 +472,7 @@ const LOGLINES = ['Fog. Compass gone mad.', 'Tonight a pirate ship passed us', '
 function logpage(x, o) {
   const t = o.t || 0, k = clamp(o.k || 0), z = E2(o.z || 0), dark = o.dark ?? 0;
   x.save(); x.fillStyle = '#0a0806'; x.fillRect(0, 0, W0, H0);
-  const sc = lerp(1, 2.3, z); x.translate(960, 540); x.scale(sc, sc); x.translate(-960 + lerp(0, 330, z), -540 + lerp(0, 330, z));
+  const sc = lerp(1, 2.0, z); x.translate(960, 540); x.scale(sc, sc); x.translate(-960 + lerp(0, 120, z), -540 + lerp(0, 290, z));  // the push-in ends on the whole date and the first line
   // the page: old, yellow, a stain, the ruled lines
   x.save(); x.translate(960, 560); x.rotate(-0.015); x.beginPath(); x.roundRect(-640, -520, 1280, 1040, 10); const g = x.createRadialGradient(0, 0, 200, 0, 0, 900); g.addColorStop(0, '#efe2bc'); g.addColorStop(1, '#c8b080'); x.fillStyle = g; x.fill();
   x.beginPath(); x.ellipse(420, 300, 150, 110, 0.4, 0, TAU); x.fillStyle = 'rgba(120,80,30,0.15)'; x.fill();

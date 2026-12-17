@@ -707,7 +707,7 @@ cutI(W_('c6', 'Plates', 0, -0.2), 'c6: plates, cups, bread; half a meal still on
   camW(c, [lerp(40.9, 40.6, E(k)), 1.55, lerp(-0.2, -0.3, E(k))], [39.4, I.TOP, -0.3], 46);
   finish(null, c, null); lampAt(I, V(41.0, 1.5, 0.4), 3.5); finish(null, c, null); return ING();
 });
-cutI(S_('c7', -0.15), 'c7: Finn — Where did they all go?', (W, t, k, c) => {
+cutI(S_('c7', -0.15), 'c7: Finn — They\'re gone, Captain. Every single one of them is gone.', (W, t, k, c) => {
   const I = below(W, t, 'ghost');
   const f = inn('finn', GC.finn, (g) => ({ armL: { reach: [-0.15, 0.5] }, armR: { reach: [0.2, 0.5] }, brows: 'worried', look: -0.3, eyeY: -0.2 }));
   cuI(c, f, { d: 1.3, fov: 34, ang: 1.1, dy: -0.1 });
