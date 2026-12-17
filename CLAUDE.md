@@ -106,6 +106,13 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   Ep10 (the viewer asked to change the style completely): the monster itself, huge, with big angry eyes, holding the
   ship in one arm and the crew in the others, and three short words that tell the story (HE ATE / THE CREW, white over
   yellow; red words get lost on a red monster). Built as its own 3D scene (`thumbBig` in film/js/ep10/shots.js).
+  **Ep15: the viewer asked for another style again** ("these thumbnails aren't giving me anything"): Ep11-14 all used
+  one formula (yellow Anton words top left over the 3D deck, small characters) and looked alike in the feed. New POSTER
+  style, drawn flat in 2D from the toon and cat drawings (`film/js/ep15/poster.js`, page `film/poster15.html`, render
+  with `THUMBPAGE=poster15.html ... render.mjs thumb`): a bold two-tone ray burst background, ONE huge face (the subject
+  fills half the frame), white sticker outlines with a drop shadow, the reacting character in a comic speech bubble
+  (Luckiest Guy font, 1-2 words, the ?! in red), a fat red arrow at the thing to look at. Make 3 different ideas
+  (mystery / the title / the twist) for YouTube's Test & Compare. Ep15 main: GHOST?! (glowing eyes in the dark).
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.

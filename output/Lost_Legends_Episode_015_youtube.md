@@ -4,9 +4,9 @@
 **What If a Cat Took Over Our Pirate Ship?**   ← main
 
 Why it works: the "What if…" format the channel is building, a cat (one of the most-clicked animals on YouTube) and a
-pirate ship in one line (41 characters, so phones show all of it). It is the same promise as the thumbnail (CAT CAPTAIN:
-the cat up on a barrel in the captain's hat, Crane gasping) and the video's first seconds (glowing eyes in the dark food
-store, Haldor yelling "It's a ghost!"). The twist (the cat is a she, with five kittens in Crane's hat) stays hidden.
+pirate ship in one line (41 characters, so phones show all of it). It is the same promise as the thumbnail (two glowing
+green eyes in the dark, Haldor yelling "GHOST?!") and the video's first seconds (the same eyes in the dark food store,
+Haldor yelling "It's a ghost!"). The twist (the cat is a she, with five kittens in Crane's hat) stays hidden.
 
 Backups (if CTR is under ~3% after the first 1,000 impressions, swap the title; one change at a time, title OR thumbnail):
 1. What If a Cat Took Over Our Pirate Ship?   ← main
@@ -82,12 +82,23 @@ sacks, the splash by the rope, a cross wet hiss, five kittens mewing. Music: "Sh
 day (on the accordion when the cat joins the crew), "Prowl", a tiptoe tune in E minor for the night in the food store,
 and "Gale" on low strings for the storm. The history pictures get the same tunes on a music box, like an old record.
 
-## Thumbnail
-`Lost_Legends_Episode_015_thumbnail_1280.jpg` (upload this one: 1280×720, under 2 MB; the PNG is the full-size master).
+## Thumbnail — new POSTER style (no more yellow words over the 3D deck)
+Upload `Lost_Legends_Episode_015_thumbnail_1280.jpg` (1280×720, under 2 MB; the PNG is the full-size master).
 
-CAT CAPTAIN / IT TOOK OUR SHIP: two big words in bright yellow over one short white line, top left in clear sky. The
-calico cat big on the right, up on a barrel in Captain Crane's tricorne with a smug half-closed look; Crane, hatless,
-arm up and mouth wide open beside it, on the Kestrel's sunny quarterdeck with the sea behind.
+**GHOST?!** (main): two huge glowing green eyes in a black cat shape filling the right half, on a dark purple ray
+burst; Haldor big on the left with a white sticker outline, lantern in hand, yelling in a comic speech bubble
+"GHOST?!"; a fat red arrow at the eyes. One simple mystery picture, like the video's first seconds.
+
+Two more in the same style, made for YouTube's **Test & Compare** (YouTube Studio > the video > Thumbnail > Test &
+Compare: upload up to 3, it shows each to part of the audience and keeps the one with the most watch time):
+- `_thumbnail_B_my_ship_1280.jpg` — **MY SHIP?!**: the calico huge in Crane's tricorne with a smug look, on a bright
+  yellow burst; Crane, hatless, arms up, gasping.
+- `_thumbnail_C_my_hat_1280.jpg` — **MY HAT?!**: Crane's tricorne full of kittens on a blue burst, Crane gasping, a
+  red arrow at the kittens (shows the twist; use it only in the test).
+- `_thumbnail_D_meowtiny_1280.jpg` — the B picture with the pun **MEOWTINY!** instead of the bubble (a spare).
+
+Test: GHOST?! + MY SHIP?! + MY HAT?!. Each one shows something different (the mystery, the cat in charge, the
+twist), so the result tells us which kind of picture the audience clicks.
 
 ## Files
 - `Lost_Legends_Episode_015.mp4` — master, 1920×1080, 24 fps, 8:33
