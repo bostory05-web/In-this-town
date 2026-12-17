@@ -43,7 +43,12 @@ The real history behind it:
 So what do you think: did the Triangle send the Kestrel back in time, or is somebody on board playing a very good trick? Tell us in the comments 👇
 
 ⏱️ Chapters
-{{CHAPTERS}}
+0:00 The compass is spinning
+0:30 The shortcut through the Triangle
+3:02 The storm and the blue fire
+5:39 The ghost ship
+8:03 Lost in the fog
+9:42 The true story (and the last page)
 
 🔔 Subscribe: next time on Lost Legends, the Mary Celeste.
 
@@ -83,7 +88,7 @@ NO NORTH?! (the giant spinning compass, Captain Crane gasping; `..._thumbnail_D_
 Narrator: the channel narrator (the human-based voice you picked, "VOICE 1"). Dialogue, 3 speakers, each on screen with
 lip movement when they talk: Captain Crane (captain), Bosun Haldor (bosun) and Finn (kid), from the locked cast in
 audio/voices/cast.json. First Mate Ruth doesn't speak. Pauses in the middle of a phrase are closed automatically.
-Voice check (audio/voicebank.py report): {{REPORT}}
+Voice check (audio/voicebank.py report): ALL CONSISTENT (narrator 63 lines, Haldor 11, Captain Crane 9, Finn 6; every line held to its actor's voice print and pitch)
 
 ## Sound
 Scary but calm: one steady rain hiss and an even wind under the storm (no gusting rhythm, no left-right movement), one
