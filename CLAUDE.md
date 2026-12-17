@@ -113,6 +113,19 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   fills half the frame), white sticker outlines with a drop shadow, the reacting character in a comic speech bubble
   (Luckiest Guy font, 1-2 words, the ?! in red), a fat red arrow at the thing to look at. Make 3 different ideas
   (mystery / the title / the twist) for YouTube's Test & Compare. Ep15 main: GHOST?! (glowing eyes in the dark).
+  Ep16 (`film/js/ep16/poster.js`, `poster16.html`): GHOST SHIP?! (main), NO NORTH?!, THAT'S ME?!.
+- **The three fixes (Dec 2026, from Ep16; the viewer: "do the 3 things holding the channel back")**:
+  1. *Animation that looks cheap* (flat unlit cards): at night the toon cards now take real light
+     (`film/js/ep16/light.js`, `litCard` + `setLight`: ambient, up to 4 world-space point lights such as a lantern in a
+     hand, and a coloured rim on the card's edge from the storm or the blue fire; `setLight(null)` keeps the plain day
+     look), lightning that lights the sky, the sea and the cards, steady rain cards, camera shake on the thunder and a
+     slight handheld drift in the storm, squash-and-stretch on scares (`jolt`), faster cuts and push-ins on the scares.
+  2. *No channel promise*: every episode's cold open ends with the narrator saying **"This is Lost Legends. Every legend
+     has a true story."**, and the last act is always "the true story" (what really happens, with sources' facts).
+  3. *Small ideas*: pick big, searchable legends (Bermuda Triangle, Mary Celeste, Flying Dutchman, Atlantis...) and put
+     the legend's name in the title; the crew lives the legend, then the true story explains it.
+- Ep16 "We Sailed Into the Bermuda Triangle" (12 min) is the template for the scary look: the night storm, fog, the
+  ghost ship (builders.js `buildShip`, grey and torn), the ghost cabin by moonlight, Finn's hammock by candle.
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
