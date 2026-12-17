@@ -79,6 +79,9 @@ export const PLACES = [
   [S_('b15', -0.1), W_('b15', 'one', 0, -0.2), 8, 0, 170],      // a ship's worst enemy: above the three cards
   [S_('b16', -0.1), S_('b17', -0.1), 8, 0, 170],                // ship's cats: above the ships (their labels sit low)
   [S_('c1', -0.1), S_('c2', -0.1), 2, 0, 60],                   // the old saying: under "get ready for a storm"
+  [S_('c11', -0.1), S_('c12', -0.1), 1, 120, 60],               // Trim in the sea: bottom left, over the water, clear of the cat
+  [W_('c12', 'today', 0, -0.25), S_('c13', -0.1), 4, 120, 0],   // Trim's statue: left, beside it (not on the TRIM plaque)
+  [W_('d12', 'that', 0, -0.25), S_('d13', -0.1), 8, 0, 300],    // eating for six: above the row of kittens
   [S_('d13', -0.1), S_('d14', -0.15), 1, 120, 215],             // calico: bottom left, beside "almost always a girl"
   [S_('e3', -0.1), S_('e4', -0.1), 8, 0, 170],                  // extra toes / why sailors loved them: top
 ];
