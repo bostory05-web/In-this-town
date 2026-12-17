@@ -20,7 +20,7 @@ import { propCard } from '../toonprops.js';
 import { rain, squallCloud } from '../ep14/draw.js';
 import { lanternHeld } from '../ep15/draw.js';
 import { compassFace, rogue, bermuda, fogBank, dinner, clock, logbookOpen, bookHeld, candleHeld, picture } from './draw.js';
-import { buildBermudaSea, buildBermudaInside, flatCard, CABIN, LADDER } from './sets.js';
+import { buildBermudaSea, buildBermudaInside, flatCard, CABIN, LADDER, POLARIS } from './sets.js';
 import { litCard, setLight } from './light.js';
 import { DURATION as DUR, T, LIP, WHO } from './timing.js';
 import { S_, END, W_, B, flashAt, strikeAt } from './events.js';
@@ -88,9 +88,9 @@ const WHEEL_AT = [-11.7, 0.0], BINN = [-10.3, 0.0], QD = { captain: [-10.75, 1.0
 const GHOST = { x: 3.0, z: -15.5, h: 0.1 };
 const GS = { captain: [-6.5, 0.7], finn: [-6.0, -0.35], bosun: [-7.2, -1.0] };
 // the ghost cabin (berth space; the Ep7 cabin at x 40): the table x 38.85..40.15, z -1..1; the door at +x
-const GC = { captain: [41.35, 0.75], bosun: [41.75, -0.7], finn: [40.75, 1.45] };
+const GC = { captain: [41.35, 0.75], bosun: [41.75, -0.7], finn: [40.9, 0.95] };
 // the berth deck: your hammock (slot 1) and Haldor's (slot 3)
-const HAM = { finn: [-5.2, 1.75], bosun: [-4.05, 1.75] };
+const HAM = { finn: [-5.06, 1.7], bosun: [-3.91, 1.7] };   // just in front of the hammock's rim (x -5.2 and -4.05), so its edge never crosses a face
 
 let C = {}, GC_ = {}, IC = {}, PC = {}, FL = {}, ALL = [], WORLD = null;
 let NOW = 0, TINT = [1, 1, 1], BINNM = null;
@@ -99,6 +99,8 @@ export async function buildWorld() {
   for (const [n, u] of [['Pirata', 'fonts/pirata.woff2'], ['Caveat', 'fonts/caveat700.woff2'], ['Anton', 'fonts/anton.woff2'], ['FellSC', 'fonts/fell-sc.woff2'], ['Fell', 'fonts/fell-italic.woff2']]) { const f = new FontFace(n, `url(${u})`); await f.load(); document.fonts.add(f); }
   const S = buildBermudaSea(), sh = S.ship.group, I = buildBermudaInside(), gh = S.ghost;
   gh.group.position.set(GHOST.x, -1.0, GHOST.z); gh.group.rotation.y = GHOST.h;
+  S.merchant.group.traverse((o) => { if (o.isMesh) o.material.side = THREE.DoubleSide; });   // her hull is single-sided (seen from afar in Ep7)
+  for (const i of [1, 3]) I.hammocks[i].piv.traverse((o) => { if (o.isMesh && o.geometry.type === 'CylinderGeometry' && o.geometry.parameters.radiusTop < 0.02) o.visible = false; });   // no ropes across the faces
   const add = (c, parent = sh) => { c.group.visible = false; parent.add(c.group); ALL.push(c); return c; };
   const crew = (id, parent, look = id) => { const c = add(toon(look, 500, id === 'bosun' ? { box: [2.4, 2.4] } : {}), parent); litCard(c.card); return c; };
   for (const id of ['captain', 'bosun', 'finn', 'ruth']) C[id] = crew(id, sh);
@@ -208,8 +210,8 @@ const picShot = (name, o = {}, g = PICG, z = [7.8, 7.4]) => (W, t, k, c) => { LI
 // one frame on the sea. o: atmo, wind, heel, roll, tint, lamp (the stern lantern), stars (0..1), cover (stars gone)
 function deck(W, t, o = {}) {
   NOW = t; const atmo = o.atmo || A16.day;
-  const S = sea(W, t, atmo, { speed: o.speed ?? 0, roll: o.roll ?? 0.3, wind: o.wind ?? 0.7, flag: o.flag ?? 0.4, sand: 0, heel: o.heel || 0, heading: o.heading || 0, lamp: o.lamp || 0 });
-  S.U.uAmp.value = atmo.amp; S.U.uFoam.value = atmo.foam || 0;
+  const S = sea(W, t, atmo, { speed: o.speed ?? 0, roll: o.roll ?? 0.3, wind: o.wind ?? 0.7, flag: o.flag ?? 0.4, sand: 0, heel: o.heel || 0, heading: o.heading || 0, lamp: o.lamp || 0, merchant: o.merchant || null });
+  S.ship.group.visible = true; S.U.uAmp.value = atmo.amp; S.U.uFoam.value = atmo.foam || 0;
   for (const b of S.ship.qBarrels || []) b.visible = false;
   for (const c of ALL) { c.group.visible = false; c._o = {}; c.group.scale.setScalar(1); }
   S.starM.opacity = o.stars || 0; S.starU.uCover.value = o.cover || 0; S.polaris.visible = !!o.polaris; S.polaris.material.opacity = o.polaris || 0;
@@ -268,6 +270,9 @@ function below(W, t, mode = 'ghost', o = {}) {
   I.lanterns.forEach((l) => l.set(0)); I.shaft.intensity = 0; I.shaftGlow.material.opacity = 0; I.lamp.intensity = 0; I.winSun.intensity = 0; I.cabFill.intensity = 0; I.dust.material.opacity = 0;
   I.skyM.color.setRGB(0.05, 0.07, 0.14); I.hemiB.intensity = 0.1; I.moon.intensity = 0; TINT = [1, 1, 1]; LAMPS = [];
   I.hammocks.forEach((h) => { h.g.visible = mode === 'berth'; });
+  // in a hammock the card is clipped at the rim (clipY), so it never needs the canvas in front of it: the canvas's top edge would cut across the face
+  for (const c of Object.values(IC)) { c.card.material.depthTest = mode !== 'berth'; c.card.renderOrder = mode === 'berth' ? 10 : 0; }
+  I.hammocks[3].piv.traverse((o) => { if (o.isMesh && (o.geometry.type === 'CapsuleGeometry' || o.geometry.type === 'SphereGeometry')) o.visible = false; });
   FL.dinner.group.visible = mode === 'ghost'; FL.book.group.visible = mode === 'ghost' && o.book !== false;
   if (mode === 'ghost') { I.moon.intensity = 2.2; I.outsideM.color.setRGB(0.1, 0.13, 0.2); I.dust.material.opacity = 0.03; I.dust.material.color.setRGB(0.6, 0.7, 1.0); LIGHT = LT.cabin; I.hemiB.intensity = 0.15;
     prop('clock', CABIN.x - 0.6, 1.05, 2.4, { dark: 0.15 }); }
@@ -416,7 +421,7 @@ cut(S_('a13', -0.3), 'a13: on the second day the sea turned gold (the Kestrel in
 });
 cut(W_('a13', 'field', 0, -0.2), 'a13: a field of floating seaweed, as far as you could see (low over the weed)', (W, t, k, c) => {
   const S = day(W, t, { weed: true });
-  camW(c, [lerp(4, 7, E(k)), 0.9, 9], [12, 0.2, 30], 50); glowSun(S, c, 0.3);
+  camW(c, [lerp(4, 6, E(k)), 2.6, 9], [9, -0.6, 20], 50);
   finish(S, c, null); return GR({ sat: 1.32 });
 });
 cut(S_('a14', -0.15), "a14: Haldor — Sea monster hair! That's sea monster hair! Nobody touch it!", (W, t, k, c) => {
@@ -473,8 +478,8 @@ cut(S_('a19', -0.15), "a19: Finn — Captain! Captain, come quick! It's the comp
 });
 cut(S_('a20', -0.3), 'a20: far out in the dark, across the water, a little light floating, going up and down', (W, t, k, c) => {
   const S = nightD(W, t);
-  S.candle.visible = true; S.candle.position.set(110, 0.6 + 0.35 * Math.sin(t * 2.1), 160); S.candle.scale.setScalar(3.2 * (0.9 + 0.1 * Math.sin(t * 9)));
-  cam(S, c, [lerp(5.2, 5.3, k), DECK + 1.6, 3.6], [lerp(40, 70, 0), lerp(DECK + 0.4, DECK + 0.3, k), 60], lerp(40, 22, E(k)));
+  S.candle.visible = true; S.candle.position.set(45, 0.5 + 0.3 * Math.sin(t * 2.1), 70); S.candle.scale.setScalar(4.5 * (0.9 + 0.1 * Math.sin(t * 9)));
+  cam(S, c, [lerp(5.2, 5.3, k), DECK + 1.6, 3.6], [45, 1.2, 70], lerp(34, 16, E(k)));
   finish(S, c, null); return NG({ bloom: 0.7 });
 });
 
@@ -511,8 +516,8 @@ cut(S_('b4', -0.15), 'b4: when you looked up, the stars were going out, one by o
 });
 cut(W_('b4', 'black', 0, -0.2), 'b4: a black wall of cloud rolling across the sky, faster than any ship', (W, t, k, c) => {
   const u = U(W_('b4', 'black', 0, -0.2), END('b4', 0.5), t), S = nightD(W, t, { cover: 0.9, roll: 0.8 });
-  prop('cloud', lerp(-330, -230, u), -4, lerp(-160, -150, u), { t, raw: true, tint: [0.25, 0.27, 0.34] });
-  camW(c, [lerp(16, 14, k), 4.0, 22], [-60, 25, -60], 52);
+  prop('cloud', lerp(-190, -120, u), -6, lerp(-120, -95, u), { t, raw: true, tint: [0.16, 0.17, 0.22] });
+  camW(c, [lerp(16, 14, k), 4.0, 22], [-60, 22, -60], 52);
   finish(S, c, null); return NG({ exposure: 1.25 });
 });
 cut(B.hit, 'b5: the storm hit all at once (rain like stones; the ship heels hard)', (W, t, k, c) => {
@@ -582,9 +587,9 @@ cut(S_('b14', -0.15), "b14: Finn — It's just the storm, Haldor. It's just the 
   rainOn(S, c); finish(S, c, null); return SG({ flash: 0.12 * S._flash });
 });
 cut(S_('b15', -0.3), 'b15: the biggest wave you had ever seen rose up out of the dark, taller than the mast', (W, t, k, c) => {
-  const S = stormD(W, t), u = U(B.wave, END('b15', 0.5), t); elmoOn(S, t, 0.7);
-  prop('wall', 6, lerp(-6, -2, u), -62, { u, t, raw: true, flash: S._flash, tint: [1 + S._flash, 1 + S._flash, 1 + S._flash] });
-  camW(c, [lerp(-24, -26, k), 3.5, 30], [8, 14, -40], 54); shake(c, t, 1.2);
+  const S = stormD(W, t), u = U(B.wave, B.wave + 2.6, t); elmoOn(S, t, 0.7);
+  prop('wall', 6, lerp(-8, -2, u), -50, { u, t, raw: true, flash: S._flash, tint: [1 + S._flash, 1 + S._flash, 1 + S._flash] });
+  camW(c, [lerp(-16, -18, k), 2.6, 22], [6, 13, -40], 58); shake(c, t, 1.2);
   rainOn(S, c, 0.8); finish(S, c, null); return SG({ flash: 0.12 * S._flash });
 });
 cut(W_('b15', 'Taller', 0, -0.2), 'b15: taller than the mast (the crew look up at it)', (W, t, k, c) => {
@@ -592,7 +597,7 @@ cut(W_('b15', 'Taller', 0, -0.2), 'b15: taller than the mast (the crew look up a
   prop('wall', 2, -2, -40, { u: 1, t, raw: true, flash: S._flash, tint: [1 + S._flash, 1 + S._flash, 1 + S._flash] });
   for (const [id, P, d] of [['captain', [1.4, -0.3], 0], ['finn', [2.2, 0.15], 1], ['bosun', [3.1, -0.15], 2], ['ruth', [0.6, 0.35], 3]])
     put(id, ...P, { ...scared(t, d), look: -0.2, eyeY: 0.9, mute: true, squash: jolt(W_('b15', 'Taller', 0, 0.1) + 0.05 * d, t, 0.6) });
-  cam(S, c, [2.0, DECK + 0.5, 4.6], [2.0, DECK + 3.2, -3], 60); shake(c, t, 1.0);
+  cam(S, c, [2.0, DECK + 0.5, 3.3], [2.0, DECK + 3.2, -3], 62); shake(c, t, 1.0);
   rainOn(S, c); finish(S, c, null); return SG({ flash: 0.12 * S._flash });
 });
 cutP(S_('b16', -0.1), "b16-b17: giant waves were sailors' stories, until 1995: a platform in the North Sea measured one",
@@ -637,7 +642,7 @@ cut(S_('b21', -0.15), 'b21: a ship with torn sails (looking up at them)', (W, t,
 });
 cut(W_('b21', 'No', 0, -0.15), 'b21: no lights, no sound (her dark lanterns, her black windows)', (W, t, k, c) => {
   const S = fogD(W, t, { ghost: true }); ghostOn(S, t, { z: -18 });
-  camW(c, [lerp(-6, -7, k), 3.0, -9], [-12, 4.0, -18], 40);
+  const g = S.ghost; camG(S, c, [lerp(-25, -24, k), g.deckY + 0.6, 7.5], [-14.5, g.deckY + 2.2, 0], 40);
   finish(S, c, null); return FG();
 });
 cut(W_('b21', 'nobody', 0, -0.25), 'b21: and nobody at the wheel', (W, t, k, c) => {
@@ -650,7 +655,7 @@ cut(W_('b21', 'nobody', 0, -0.25), 'b21: and nobody at the wheel', (W, t, k, c) 
 cut(S_('c1', -0.5), 'c1: Crane called out across the water; nobody answered', (W, t, k, c) => {
   const S = fogD(W, t, { ghost: true }); ghostOn(S, t, { z: -18 });
   const cr = at('captain', PORT.captain, { ...callOut('captain'), look: -0.2, brows: 'worried', mute: true });
-  cuA(S, c, cr, 2.6, { d: 3.2, fov: 40, dy: -0.4, up: 0.3 });
+  cuA(S, c, cr, 2.6, { d: 2.4, fov: 40, dy: -0.25, up: 0.2 });
   finish(S, c, null); return FG();
 });
 cut(W_('c1', 'Just', 0, -0.2), 'c1: just the creak of her ropes in the fog (her rigging)', (W, t, k, c) => {
@@ -681,7 +686,7 @@ cut(S_('c5', -0.5), 'c5: her deck was wet and empty; ropes lay loose everywhere 
   gst('captain', GS.captain, { ...LAMPMID('captain'), armL: [-0.2, 0.2], look: -0.5, brows: 'worried', mute: true });
   gst('finn', GS.finn, { ...rest, look: -0.6, brows: 'worried', mute: true });
   gst('bosun', GS.bosun, { ...LAMPLOW, armL: arm2(-0.5, 0.4), look: -0.3, brows: 'worried', sweat: 1, mute: true });
-  camG(S, c, [lerp(-1.5, -2.2, E(k)), g.deckY + 2.0, 3.4], [-6.6, g.deckY + 1.0, -0.2], 50);
+  camG(S, c, [lerp(-3.4, -3.8, E(k)), g.deckY + 1.7, 2.4], [-6.6, g.deckY + 1.0, -0.1], 50);
   finish(S, c, null); lamp(lampHand(GC_.captain, 'mid')); lamp(lampHand(GC_.bosun, 'low')); finish(S, c, null); return FG();
 });
 cut(B.wheel - 0.3, 'c5: and the wheel was turning, a little left, a little right, all by itself', (W, t, k, c) => {
@@ -694,7 +699,7 @@ cutI(S_('c6', -0.3), "c6: below, in the captain's cabin, the table was set for d
   const cr = inn('captain', GC.captain, { ...LAMPMID('captain'), armL: [-0.2, 0.2], look: -0.6, eyeY: -0.4, brows: 'worried', mute: true });
   inn('bosun', GC.bosun, { ...LAMPLOW, armL: arm2(-0.5, 0.4), look: -0.6, sweat: 1, brows: 'worried', mute: true });
   inn('finn', GC.finn, { ...rest, look: -0.7, eyeY: -0.5, mute: true });
-  camW(c, [lerp(43.0, 42.6, E(k)), 1.7, 2.0], [39.6, 0.8, -0.2], 52);
+  camW(c, [lerp(37.95, 38.15, E(k)), 1.65, -1.75], [41.0, 1.0, 0.5], 54);
   finish(null, c, null); lampAt(I, lampHand(cr, 'mid'), 4); finish(null, c, null); return ING();
 });
 cutI(W_('c6', 'Plates', 0, -0.2), 'c6: plates, cups, bread; half a meal still on the plates', (W, t, k, c) => {
@@ -705,8 +710,8 @@ cutI(W_('c6', 'Plates', 0, -0.2), 'c6: plates, cups, bread; half a meal still on
 cutI(S_('c7', -0.15), 'c7: Finn — Where did they all go?', (W, t, k, c) => {
   const I = below(W, t, 'ghost');
   const f = inn('finn', GC.finn, (g) => ({ armL: { reach: [-0.15, 0.5] }, armR: { reach: [0.2, 0.5] }, brows: 'worried', look: -0.3, eyeY: -0.2 }));
-  cuI(c, f, { d: 1.5, fov: 34, ang: 0.6, dy: -0.1 });
-  finish(null, c, null); lampAt(I, V(41.3, 1.3, 1.0), 3.5); finish(null, c, null); return ING();
+  cuI(c, f, { d: 1.3, fov: 34, ang: 1.1, dy: -0.1 });
+  finish(null, c, null); lampAt(I, V(41.6, 1.3, 0.4), 3.5); finish(null, c, null); return ING();
 });
 cutI(S_('c8', -0.15), 'c8: the clock on the wall had stopped, at nine minutes past three', (W, t, k, c) => {
   const I = below(W, t, 'ghost');
@@ -728,7 +733,7 @@ cutI(B.grab - 0.1, 'c9: and before you could read a word, Haldor grabbed your ar
   const I = below(W, t, 'ghost', { book: false });
   inn('finn', [40.45, 1.1], { armL: { reach: [-0.08, 0.58] }, armR: { reach: [0.1, 0.58], hold: bookHeld(0) }, brows: 'shock', wide: 1, look: 0.6, mute: true, squash: jolt(B.grab, t, 0.7) });
   const b = inn('bosun', [41.05, 0.75], { ...LAMPLOW, armL: { reach: [-0.42, 0.75] }, brows: 'worried', wide: 1, sweat: 1, look: -0.6, mute: true });
-  camW(c, [41.1, 1.35, 3.0], [40.75, 1.0, 0.9], 46);
+  camW(c, [41.9, 1.35, 1.95], [40.75, 1.0, 0.9], 50);
   finish(null, c, null); lampAt(I, lampHand(b, 'low'), 4); finish(null, c, null); return ING();
 });
 cutI(S_('c10', -0.15), "c10: Haldor — Don't read it, Finn! Never read a ghost's diary! Put it in your pocket, and let's go!", (W, t, k, c) => {
@@ -759,7 +764,7 @@ cutI(B.bell - 0.15, 'c15: then a bell rang, once, down in the dark under your fe
   inn('captain', GC.captain, { ...LAMPMID('captain'), armL: [-0.2, 0.2], look: -0.2, eyeY: -0.9, brows: 'shock', wide: 1, mute: true });
   inn('bosun', GC.bosun, { ...LAMPLOW, armL: arm2(-2.4, 0.3), look: -0.2, eyeY: -0.9, sweat: 1, brows: 'shock', wide: 1, mouth: 0.5, round: 1, mute: true, squash: jolt(B.bell, t, 0.8) });
   inn('finn', GC.finn, { ...rest, look: -0.2, eyeY: -0.9, wide: 1, brows: 'shock', mute: true });
-  camW(c, [lerp(43.0, 42.8, E(k)), 0.7, 0.5], [41.2, 1.2, 0.5], 56);
+  camW(c, [40.3, lerp(0.6, 0.5, E(k)), 2.05], [41.5, 1.25, 0.0], 62);
   finish(null, c, null); lampAt(I, lampHand(IC.captain, 'mid'), 4); finish(null, c, null); return ING({ vignette: 0.65 });
 });
 cutI(S_('c16', -0.15), "c16: Haldor — Nope. No. I'm done. Back to the Kestrel! Now!", (W, t, k, c) => {
@@ -781,7 +786,7 @@ cut(B.slide - 0.2, 'c17: the ghost ship slid away into the fog, without a sound,
   at('captain', PORT.captain, { ...LAMPMID('captain'), armL: [-0.2, 0.1], look: -0.4, brows: 'worried', mute: true });
   at('finn', PORT.finn, { ...rest, armR: { reach: [0.15, 0.5], hold: bookHeld(0) }, look: -0.4, mute: true });
   at('bosun', PORT.bosun, { ...LAMPLOW, armL: [-0.3, 0.2], look: -0.4, brows: 'worried', sweat: 1, mute: true });
-  cam(S, c, [lerp(9.5, 9.0, k), DECK + 1.6, 1.0], [-6, 4, -24], 44);
+  cam(S, c, [lerp(6.4, 6.1, k), DECK + 1.8, 0.8], [-1, 3.5, -24], 44);
   finish(S, c, null); lamp(lampHand(C.captain, 'mid')); finish(S, c, null); return FG();
 });
 
@@ -813,7 +818,7 @@ cut(S_('d4', -0.3), 'd4: then you remembered something the captain taught you, o
   const S = nightD(W, t, { polaris: 1 });
   const cr = at('captain', STBD.captain, { ...point(0.9), armL: [-0.2, 0.1], smile: 0.5, look: 0.6, eyeY: 0.9, mute: true });
   at('finn', STBD.finn, { ...rest, look: 0.6, eyeY: 0.9, smile: 0.4, mute: true, squash: -0.04 });
-  cam(S, c, [lerp(1.6, 1.3, k), DECK + 1.0, 1.5], [5.6, DECK + 3.6, 6.5], 50);
+  cam(S, c, [lerp(2.3, 2.1, k), DECK + 0.7, 0.9], [4.7, DECK + 2.4, 4.4], 58);
   finish(S, c, null); return NG({ sepia: 0.25, tint: [1.05, 0.98, 0.9], vignette: 0.6, bloom: 0.6 });
 });
 cutP(S_('d5', -0.1), 'd5: one star hardly moves; all the others turn round it: the North Star, almost above the North Pole', picShot('polarisPic', (t) => ({ k: U(S_('d5', 0), END('d5', -0.3), t) })));
@@ -825,7 +830,7 @@ cut(S_('d6', -0.3), 'd6: but the fog was too thick; you waited, and waited (Finn
 });
 cut(B.tear - 0.2, 'd6: and then, just for a moment, the fog tore open above the mast: the stars, and the North Star', (W, t, k, c) => {
   const u = E(U(B.tear, B.tear + 2.2, t)), S = deck(W, t, { atmo: mixA(A16.fog, A16.night, u), wind: 0.1, flag: 0.05, roll: 0.15, lamp: 1, stars: u, polaris: u, light: LT.fog });
-  cam(S, c, [MAINX + 3.5, DECK + 1.2, 4.2], [MAINX + 6, DECK + 22, 18], 64);
+  const p = S.ship.group.localToWorld(V(MAINX + 3.2, DECK + 1.0, 3.2)); camW(c, [p.x, p.y, p.z], [p.x + POLARIS.x * 100 - 14, p.y + POLARIS.y * 100 + 6, p.z + POLARIS.z * 100], 66);
   finish(S, c, null); return mixG(FG(), NG(), u);
 });
 const mixG = (a, b, u) => { const o = {}; for (const k of Object.keys(a)) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => lerp(v, b[k][i], u)) : typeof a[k] === 'number' ? lerp(a[k], b[k] ?? a[k], u) : a[k]; return o; };
@@ -854,8 +859,8 @@ cut(W_('d9', 'As', 0, -0.1) < B.swing - 0.4 ? W_('d9', 'As', 0, -0.1) : S_('d9',
 });
 cut(S_('d10', -0.4), 'd10: you sailed all night by that one star; when the sun came up, there it was', (W, t, k, c) => {
   const S = dawnD(W, t);
-  prop('bermuda', 300, -1, 180, { raw: true, haze: 0.3 });
-  camW(c, [lerp(-30, -27, k), 4.5, -14], [60, 3, 60], 46); glowSun(S, c, 0.5);
+  prop('bermuda', 220, -1, 150, { raw: true, haze: 0.3 });
+  camW(c, [lerp(-30, -27, k), 4.5, -14], [100, 5, 76], 46); glowSun(S, c, 0.5);
   finish(S, c, null); return DAWNG();
 });
 cut(W_('d10', 'Bermuda', 0, -0.2), 'd10: Bermuda: green hills, a lighthouse, and beaches that are actually pink', (W, t, k, c) => {
@@ -863,7 +868,7 @@ cut(W_('d10', 'Bermuda', 0, -0.2), 'd10: Bermuda: green hills, a lighthouse, and
   prop('bermuda', 220, -1, 150, { raw: true, haze: 0.12, beam: 0.5 });
   at('finn', STBD.finn, { ...rest, look: 0.5, smile: 0.7, mute: true });
   at('captain', STBD.captain, { ...hips('captain'), look: 0.5, smile: 0.5, mute: true });
-  cam(S, c, [lerp(0.6, 0.9, k), DECK + 1.6, -0.6], [40, 4, 60], 34); glowSun(S, c, 0.4);
+  cam(S, c, [lerp(2.7, 2.9, k), DECK + 1.5, 0.2], [40, 2, 60], 40); glowSun(S, c, 0.4);
   finish(S, c, null); return DAWNG();
 });
 cutP(S_('d11', -0.1), "d11: that's real: Bermuda's sand is full of tiny red shells, so the beaches really are pink", picShot('pinksand', (t) => ({ k: U(S_('d11', 0), END('d11', -0.3), t) })));
@@ -906,24 +911,24 @@ cut(S_('e7', -0.2), 'e7: storms, waves, currents and a lot of very good stories;
 });
 cutI(S_('e8', -0.4), 'e8: that night, in your hammock, you took the logbook out of your pocket, and opened it to the last page', (W, t, k, c) => {
   const I = below(W, t, 'berth'), op = U(B.open, B.open + 0.6, t);
-  const f = inn('finn', [HAM.finn[0], HAM.finn[1] - 0.05], { armL: { reach: [-0.22, 0.6], hold: candleHeld(1) }, armR: { reach: [0.12, 0.6], hold: bookHeld(op > 0.5 ? 1 : 0) }, look: 0.1, eyeY: -0.7, clipY: 0.52, mute: true }, 0.5);
-  camW(c, [lerp(-3.1, -3.5, E(k)), 1.6, 2.1], [-5.2, 1.25, 1.7], 46);
+  const f = inn('finn', HAM.finn, { armL: { reach: [-0.22, 0.6], hold: candleHeld(1) }, armR: { reach: [0.12, 0.6], hold: bookHeld(op > 0.5 ? 1 : 0) }, look: 0.1, eyeY: -0.7, clipY: 0.52, mute: true }, 0.5);
+  camW(c, [-4.62, 1.9, lerp(0.35, 0.55, E(k))], [-5.2, 1.35, 1.75], 50);
   finish(null, c, null); lampAt(I, handW(f, -0.22, 0.78), 3); finish(null, c, null); return ING({ exposure: 1.5 });
 });
 cutP(S_('e9', -0.2), 'e9: the last page: Fog. Compass gone mad. Tonight a pirate ship passed us in the dark ...', picShot('logpage', (t) => ({ k: U(W_('e9', 'Fog', 0, -0.1), END('e9', -0.3), t) }), (o) => PICG({ vignette: 0.4 }), [7.6, 7.3]));
 cutI(S_('e10', -0.15), "e10: Finn — That's me. That's us. But how?", (W, t, k, c) => {
   const I = below(W, t, 'berth');
-  const f = inn('finn', [HAM.finn[0], HAM.finn[1] - 0.05], (g) => ({ armL: { reach: [-0.22, 0.6], hold: candleHeld(1) }, armR: { reach: [0.12, 0.6], hold: bookHeld(1) }, brows: 'shock', wide: 1, look: 0.2, clipY: 0.52 }), 0.5);
-  cuI(c, f, { d: lerp(1.5, 1.25, E(k)), fov: 34, ang: 1.25, dy: -0.12 });
+  const f = inn('finn', HAM.finn, (g) => ({ armL: { reach: [-0.22, 0.6], hold: candleHeld(1) }, armR: { reach: [0.12, 0.6], hold: bookHeld(1) }, brows: 'shock', wide: 1, look: 0.2, clipY: 0.52 }), 0.5);
+  camW(c, [-4.75, 1.72, lerp(1.0, 1.1, E(k))], [-5.2, 1.5, 1.72], 40);
   finish(null, c, null); lampAt(I, handW(f, -0.22, 0.78), 3); finish(null, c, null); return ING({ exposure: 1.5 });
 });
 cutP(S_('e11', -0.15), 'e11: the date at the top of the page: written a hundred years ago', picShot('logpage', (t) => ({ k: 1, z: U(B.date, B.date + 1.6, t) }), (o) => PICG({ vignette: 0.45 }), [7.4, 7.3]));
 cutI(S_('e12', -0.15), 'e12: Haldor — I told you! I told you it was the Triangle! (sitting up in his hammock)', (W, t, k, c) => {
   const I = below(W, t, 'berth');
-  const b = inn('bosun', [HAM.bosun[0], HAM.bosun[1] - 0.05], (g) => ({ armL: arm2(-1.4 - 0.4 * g, 0.4), armR: arm2(1.4 + 0.3 * g, -0.4), brows: 'worried', wide: 1, sweat: 1, look: -0.6, clipY: 0.7, shout: true }), 0.25);
-  inn('finn', [HAM.finn[0], HAM.finn[1] - 0.05], { armL: { reach: [-0.22, 0.6], hold: candleHeld(1) }, armR: { reach: [0.12, 0.6], hold: bookHeld(1) }, look: 0.6, clipY: 0.52, mute: true }, 0.5);
-  camW(c, [-2.4, 1.55, 2.6], [-4.4, 1.35, 1.6], 46);
-  finish(null, c, null); lampAt(I, handW(IC.finn, -0.22, 0.78), 3.4); finish(null, c, null); return ING({ exposure: 1.5 });
+  const b = inn('bosun', HAM.bosun, (g) => ({ armL: arm2(-1.4 - 0.4 * g, 0.4), armR: arm2(1.4 + 0.3 * g, -0.4), brows: 'worried', wide: 1, sweat: 1, look: -0.6, clipY: 0.7, shout: true }), 0.25);
+  inn('finn', HAM.finn, { armL: { reach: [-0.22, 0.6], hold: candleHeld(1) }, armR: { reach: [0.12, 0.6], hold: bookHeld(1) }, look: 0.6, clipY: 0.52, mute: true }, 0.5);
+  camW(c, [-3.55, 1.85, 0.3], [-4.4, 1.4, 1.7], 56);
+  finish(null, c, null); lampAt(I, handW(IC.finn, -0.22, 0.78), 3.4); lamp(V(-3.9, 1.7, 1.0), [0.9, 0.62, 0.35], 2.2); finish(null, c, null); return ING({ exposure: 1.5 });
 });
 cut(S_('e13', -0.3), 'e13: did the Triangle send the Kestrel back in time, or is it a trick? (the Kestrel at night under the North Star)', (W, t, k, c) => {
   const S = clear(W, t);
@@ -931,10 +936,10 @@ cut(S_('e13', -0.3), 'e13: did the Triangle send the Kestrel back in time, or is
   finish(S, c, null); return NG();
 });
 cut(S_('e14', -0.3), 'e14: next time: a ship found sailing all by herself, with no one on board', (W, t, k, c) => {
-  const S = deck(W, t, { atmo: { ...A16.fog, fog: [0.62, 0.66, 0.7], fogDensity: 0.012, zenith: [0.4, 0.45, 0.52], horizon: [0.62, 0.66, 0.7], sunColor: [1.2, 1.15, 1.05], light: [1.0, 1.0, 1.0], lightIntensity: 1.6, hemi: 1.0, sky: [0.6, 0.65, 0.72] }, merchant: null });
-  S.ship.group.visible = false; const m = S.merchant; m.group.visible = true; m.group.position.set(0, -0.35 + 0.08 * Math.sin(t * 0.7), 0); m.group.rotation.set(0.02 * Math.sin(t * 0.6), 0.4, 0, 'YXZ'); m.group.updateMatrixWorld(true);
-  camW(c, [lerp(-26, -22, k), 2.5, 16], [0, 4, 0], 40);
-  finish(S, c, null); S.ship.group.visible = true; S.ship.group.visible = false; return FG({ exposure: 1.0, sat: 0.6 });
+  const S = deck(W, t, { atmo: { ...A16.fog, fog: [0.62, 0.66, 0.7], fogDensity: 0.012, zenith: [0.4, 0.45, 0.52], horizon: [0.62, 0.66, 0.7], sunColor: [1.2, 1.15, 1.05], light: [1.0, 1.0, 1.0], lightIntensity: 1.6, hemi: 1.0, sky: [0.6, 0.65, 0.72] }, merchant: { dx: 0, dz: 0, h: 0.4 } });
+  S.ship.group.visible = false;
+  cam(S, c, [lerp(-9, -7, k), 3.0, 21], [0, 3.5, 0], 42);
+  finish(S, c, null); return FG({ exposure: 1.0, sat: 0.6 });
 });
 
 // ------------------------------------------------------------------ the edit
