@@ -431,4 +431,326 @@ def sfx_iris(rng):
     return np.sin(phase(glide(900, 220, n))) * env(n, 0.01, 0.1, 0.7, 0.3) * 0.4
 
 
+# ------------------------------------------------------------------ Episode 2: the flock, the night, the roof
+VOW = {'aa': (730, 1090, 2440), 'eh': (530, 1840, 2480), 'oo': (300, 870, 2240), 'uh': (640, 1190, 2390), 'ee': (270, 2290, 3010), 'mm': (250, 900, 2200)}
+
+
+def voice(rng, d, f0, vowel='aa', breath=0.25, trem=0.0, tdepth=0.45, a=0.03, r=0.12, bright=1.0):
+    """A voiced cartoon sound: saw source along the pitch curve f0 (array or fn(u)), through vowel formants."""
+    t = t_(d); n = len(t); u = np.linspace(0, 1, n)
+    fr = f0(u) if callable(f0) else np.full(n, f0)
+    src = saw(phase(fr)) * 0.7 + rng.normal(0, breath, n)
+    F = VOW[vowel] if isinstance(vowel, str) else vowel
+    y = sum(bp(src, f * 0.85, f * 1.15, 2) * g for f, g in zip(F, (1.0, 0.55 * bright, 0.22 * bright)))
+    if trem: y *= (1 - tdepth) + tdepth * np.sin(2 * np.pi * trem * t)
+    return y * env(n, a, 0.1, 0.85, r)
+
+
+def bleat(rng, d, f0, f1, trem=24, vowel='eh', vib=0.03):
+    return voice(rng, d, lambda u: (f0 + (f1 - f0) * u) * (1 + vib * np.sin(2 * np.pi * 6 * u * d)), vowel, 0.15, trem, 0.55, 0.04, d * 0.35)
+
+
+def sfx_baa(rng): return bleat(rng, 0.8, 330, 285)
+def sfx_baa_soft(rng): return lp(bleat(rng, 0.5, 300, 270, 20), 2200) * 0.7
+def sfx_baa_low(rng): return bleat(rng, 0.9, 185, 160, 14, 'aa')
+def sfx_baa_lamb(rng): return bleat(rng, 0.6, 540, 480, 30)
+
+
+def sfx_baa_yawn(rng):
+    d = 1.3
+    x = voice(rng, d, lambda u: 290 + 120 * np.sin(np.pi * np.clip(u * 1.4, 0, 1)) - 80 * u, 'aa', 0.3, 18, 0.35, 0.08, 0.5)
+    return x
+
+
+def sfx_baa_laugh(rng):
+    out = np.zeros(int(0.8 * SR))
+    for i in range(4):
+        x = bleat(rng, 0.15, 420 - i * 15, 380 - i * 15, 0, 'aa'); o = int(i * 0.17 * SR); out[o:o + len(x)] += x
+    return out
+
+
+def sfx_chuckle_sheep(rng):
+    out = np.zeros(int(0.6 * SR))
+    for i in range(3):
+        x = bleat(rng, 0.13, 260 - i * 20, 240 - i * 20, 0, 'uh'); o = int(i * 0.16 * SR); out[o:o + len(x)] += x
+    return out
+
+
+def sfx_aww(rng):
+    d = 1.4; out = np.zeros(int(d * SR) + SR // 2)
+    for k in range(6):
+        f = 300 + 70 * rng.random()
+        x = voice(rng, d, lambda u, f=f: f * (1.15 - 0.3 * u), 'aa', 0.2, 0, 0, 0.15, 0.5) * (0.6 + 0.4 * rng.random())
+        o = int(rng.random() * 0.12 * SR); out[o:o + len(x)] += x
+    return out
+
+
+def sfx_swoon(rng):
+    x = slide_whistle(1300, 500, 0.7) * 0.6
+    y = voice(rng, 0.9, lambda u: 420 - 150 * u, 'oo', 0.2, 0, 0, 0.05, 0.4)
+    out = np.zeros(int(1.0 * SR)); out[:len(x)] += x; out[int(0.1 * SR):int(0.1 * SR) + len(y)] += y * 0.8
+    return out
+
+
+def sfx_meow(rng):
+    return voice(rng, 0.55, lambda u: 520 + 260 * np.sin(np.pi * u) - 120 * u, (850, 1650, 3100), 0.1, 0, 0, 0.03, 0.15)
+
+
+def sfx_oof(rng): return voice(rng, 0.28, lambda u: 210 - 70 * u, 'oo', 0.5, 0, 0, 0.005, 0.12) * 1.2
+def sfx_groan(rng): return voice(rng, 1.1, lambda u: 125 - 25 * u + 6 * np.sin(2 * np.pi * 4 * u), 'uh', 0.3, 0, 0, 0.12, 0.4)
+def sfx_hmm(rng): return lp(voice(rng, 0.75, lambda u: 140 + 30 * np.sin(np.pi * u * 1.5), 'mm', 0.1, 0, 0, 0.05, 0.2), 900) * 1.5
+def sfx_yelp(rng): return voice(rng, 0.32, lambda u: 480 + 420 * np.sin(np.pi * u * 0.8), 'eh', 0.2, 0, 0, 0.01, 0.12)
+def sfx_yell(rng): return voice(rng, 0.95, lambda u: 330 - 60 * u + 8 * np.sin(2 * np.pi * 5.5 * u), 'aa', 0.25, 0, 0, 0.03, 0.3, 1.3)
+def sfx_strain(rng): return voice(rng, 1.1, lambda u: 150 + 40 * u + 10 * np.sin(2 * np.pi * 9 * u), 'eh', 0.7, 11, 0.3, 0.2, 0.2) * env(int(1.1 * SR), 0.6, 0.1, 1, 0.2)
+
+
+def sfx_gasp(rng):
+    n = int(0.4 * SR); x = bp(noise(n, rng), 700, 3500) * np.sin(np.pi * np.linspace(0, 1, n) ** 0.4) ** 2
+    return x * 0.9
+
+
+def sfx_sneeze(rng):
+    n = int(0.45 * SR)
+    burst = bp(noise(n, rng), 1500, 7000) * expdec(n, 0.08)
+    v = voice(rng, 0.45, lambda u: 260 - 80 * u, 'oo', 0.4, 0, 0, 0.005, 0.2)
+    return burst * 1.2 + v * 0.7
+
+
+def sfx_gulp(rng):
+    n = int(0.3 * SR)
+    x = np.sin(phase(glide(380, 140, n))) * env(n, 0.005, 0.05, 0.7, 0.1)
+    return x + lp(noise(n, rng), 600) * expdec(n, 0.03) * 0.3
+
+
+def sfx_chew(rng):
+    out = np.zeros(int(0.9 * SR))
+    for i in range(4):
+        n = int(0.1 * SR); x = bp(noise(n, rng), 700, 2600) * expdec(n, 0.025); o = int(i * 0.2 * SR); out[o:o + n] += x * (0.7 + 0.3 * rng.random())
+    return out
+
+
+def sfx_spit(rng):
+    n = int(0.25 * SR)
+    return np.pad(sfx_pop(rng), (0, n))[:n] * 0.6 + hp(noise(n, rng), 2000) * env(n, 0.01, 0.06, 0.3, 0.1) * 0.6
+
+
+def sfx_rub(rng):
+    d = 0.9; t = t_(d); n = len(t)
+    return lp(noise(n, rng), 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * 6 * t)) ** 2 * env(n, 0.05, 0.1, 1, 0.1) * 0.7
+
+
+def sfx_boing(rng):
+    d = 0.65; t = t_(d); n = len(t)
+    fr = glide(140, 300, n) * (1 + 0.28 * np.sin(2 * np.pi * 13 * t) * np.exp(-t * 3))
+    return (np.sin(phase(fr)) + 0.25 * np.sin(phase(fr * 2.01))) * expdec(n, 0.3)
+
+
+def sfx_step_hoof(rng):
+    n = int(0.09 * SR); t = t_(0.09)
+    return (bp(noise(n, rng), 1400, 3200) * 0.6 + np.sin(2 * np.pi * 900 * t) * 0.5) * expdec(n, 0.012)
+
+
+def sfx_patter(rng):
+    out = np.zeros(int(1.4 * SR))
+    for i in range(7):
+        n = int(0.06 * SR); x = lp(noise(n, rng), 900) * expdec(n, 0.012); o = int(i * 0.19 * SR); out[o:o + n] += x
+    return out
+
+
+def sfx_tap(rng):
+    n = int(0.08 * SR); return bp(noise(n, rng), 1200, 4000) * expdec(n, 0.01)
+
+
+def sfx_clap(rng):
+    n = int(0.15 * SR); return bp(noise(n, rng), 800, 3500) * expdec(n, 0.02) * 1.2
+
+
+def sfx_applause(rng):
+    d = 2.2; n = int(d * SR); out = np.zeros(n)
+    for i in range(160):
+        o = int(rng.random() * (n - SR // 4)); m = int(0.05 * SR)
+        f = 900 + rng.random() * 2500
+        out[o:o + m] += bp(noise(m, rng), f * 0.6, f * 1.4) * expdec(m, 0.01) * (0.4 + 0.6 * rng.random())
+    return out * env(n, 0.15, 0.2, 1, 0.8)
+
+
+def sfx_thump(rng):
+    n = int(0.5 * SR)
+    return np.sin(phase(glide(90, 38, n))) * expdec(n, 0.12) * 1.2 + lp(noise(n, rng), 400) * expdec(n, 0.05) * 0.6
+
+
+def sfx_bonk(rng):
+    n = int(0.3 * SR); t = t_(0.3); fr = glide(620, 420, n)
+    return (np.sin(phase(fr)) + 0.4 * np.sin(phase(fr * 2.4))) * expdec(n, 0.06)
+
+
+def sfx_clonk(rng): return metal([380, 1010, 1930], 0.45, rng, [0.12, 0.06, 0.04]) + np.pad(sfx_thud(rng), (0, SR))[:int(0.45 * SR)] * 0.4
+def sfx_clunk(rng): return np.pad(sfx_thud(rng), (0, SR // 4)) * 0.8 + np.pad(sfx_bonk(rng), (0, int(0.3 * SR)))[:int(0.35 * SR) + SR // 4] * 0.5
+
+
+def sfx_clatter(rng):
+    out = np.zeros(int(0.9 * SR))
+    for i in range(10):
+        o = int((i * 0.07 + rng.random() * 0.04) * SR); x = sfx_tap(rng) * (1 - i * 0.07); out[o:o + len(x)] += x
+    return out
+
+
+def sfx_crash(rng):
+    d = 1.3; n = int(d * SR)
+    x = bp(noise(n, rng), 300, 6000) * expdec(n, 0.25)
+    x[:int(0.5 * SR)] += sfx_thump(rng)[:int(0.5 * SR)]
+    c = np.pad(sfx_clatter(rng), (int(0.25 * SR), n))[:n]
+    return x + c * 0.8
+
+
+def sfx_crash_pot(rng):
+    d = 1.0; n = int(d * SR)
+    x = metal([2100, 3400, 5200], d, rng, [0.08, 0.05, 0.03]) * 0.8 + hp(noise(n, rng), 2000) * expdec(n, 0.05)
+    x += np.pad(sfx_clatter(rng), (int(0.12 * SR), n))[:n] * 0.6
+    return x
+
+
+def sfx_scrape(rng):
+    d = 0.65; t = t_(d); n = len(t)
+    return bp(noise(n, rng), 400, 1600) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t)) * env(n, 0.05, 0.1, 0.8, 0.2)
+
+
+def sfx_slide(rng):
+    n = int(0.9 * SR); x = noise(n, rng); out = np.zeros(n); B = 256; zi = None
+    for i in range(0, n, B):
+        f = 1400 - 900 * i / n
+        sos = signal.butter(2, [f * 0.6, f * 1.4], 'bandpass', fs=SR, output='sos')
+        if zi is None: zi = np.zeros((sos.shape[0], 2))
+        out[i:i + B], zi = signal.sosfilt(sos, x[i:i + B], zi=zi)
+    return out * env(n, 0.03, 0.1, 0.8, 0.3) * 0.7
+
+
+def sfx_scrabble(rng):
+    out = np.zeros(int(0.9 * SR))
+    for i in range(14):
+        n = int(0.04 * SR); o = int((i * 0.06 + rng.random() * 0.02) * SR); out[o:o + n] += bp(noise(n, rng), 1500, 5000) * expdec(n, 0.012)
+    return out
+
+
+def sfx_snatch(rng):
+    s = sfx_swish(rng); n = int(0.25 * SR); out = np.zeros(n)
+    out[:min(n, len(s))] += s[:n] * 0.6; p = sfx_pop(rng); o = int(0.12 * SR); out[o:o + len(p)] += p[:n - o]
+    return out
+
+
+def sfx_slap(rng):
+    n = int(0.25 * SR)
+    return hp(noise(n, rng), 900) * expdec(n, 0.018) * 1.3 + np.sin(phase(glide(160, 70, n))) * expdec(n, 0.04) * 0.4
+
+
+def sfx_pat_head(rng):
+    out = np.zeros(int(0.6 * SR))
+    for i in range(3):
+        n = int(0.07 * SR); o = int(i * 0.16 * SR); out[o:o + n] += lp(noise(n, rng), 1100) * expdec(n, 0.015)
+    return out
+
+
+def sfx_poke(rng):
+    n = int(0.14 * SR); return np.sin(phase(glide(650, 950, n))) * env(n, 0.005, 0.04, 0.5, 0.06)
+
+
+def sfx_poof(rng):
+    n = int(0.6 * SR)
+    return lp(noise(n, rng), 1400) * env(n, 0.02, 0.15, 0.3, 0.3) + np.sin(phase(glide(220, 120, n))) * expdec(n, 0.1) * 0.3
+
+
+def sfx_float(rng):
+    d = 1.6; t = t_(d); n = len(t)
+    x = np.sin(phase(glide(330, 660, n) * (1 + 0.01 * np.sin(2 * np.pi * 5 * t)))) * 0.35 * np.sin(np.pi * np.linspace(0, 1, n))
+    out = x.copy()
+    for i, mm in enumerate([79, 83, 86, 91]):
+        c = celesta(midi(mm), 0.8) * 0.4; o = int(i * 0.25 * SR); out[o:o + len(c)] += c[:n - o]
+    return out
+
+
+def sfx_feather(rng):
+    n = int(0.7 * SR); return hp(noise(n, rng), 3000) * np.sin(np.pi * np.linspace(0, 1, n)) ** 2 * 0.25
+
+
+def sfx_climb(rng):
+    out = np.zeros(int(1.2 * SR))
+    for i in range(4):
+        x = sfx_scrape(rng)[:int(0.2 * SR)] * 0.6; o = int(i * 0.28 * SR); out[o:o + len(x)] += x
+        st = sfx_step(rng); out[o:o + len(st)] += st * 0.7
+    return out
+
+
+def sfx_catch(rng):
+    n = int(0.25 * SR); return lp(noise(n, rng), 700) * expdec(n, 0.05) + np.sin(phase(glide(140, 80, n))) * expdec(n, 0.05) * 0.5
+
+
+def sfx_tinkle(rng):
+    out = np.zeros(int(1.0 * SR))
+    for i, mm in enumerate([96, 91, 100]):
+        c = celesta(midi(mm), 0.7) * 0.6; o = int(i * 0.09 * SR); out[o:o + len(c)] += c[:len(out) - o]
+    return out
+
+
+def sfx_tick(rng):
+    n = int(0.05 * SR); t = t_(0.05)
+    return (np.sin(2 * np.pi * 3200 * t) * 0.6 + bp(noise(n, rng), 2000, 6000) * 0.3) * expdec(n, 0.006)
+
+
+def sfx_tock(rng):
+    n = int(0.06 * SR); t = t_(0.06)
+    return (np.sin(2 * np.pi * 2300 * t) * 0.6 + bp(noise(n, rng), 1500, 4000) * 0.3) * expdec(n, 0.008)
+
+
+def sfx_alarm(rng):
+    d = 0.8; t = t_(d); n = len(t)
+    x = metal([2350, 3900, 5600], d, rng, [0.5, 0.3, 0.2]) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 24 * t)))
+    return x * env(n, 0.005, 0.05, 1, 0.08)
+
+
+def sfx_tada(rng):
+    out = np.zeros(int(1.4 * SR))
+    a = brass(midi(67), 0.14, 1.0); out[:len(a)] += a * 0.8
+    o = int(0.2 * SR)
+    for mm in (60, 64, 67, 72):
+        b = brass(midi(mm), 1.0, 1.0); out[o:o + len(b)] += b * 0.4
+    return out
+
+
+def sfx_rev(rng):
+    d = 1.0; t = t_(d); n = len(t)
+    fr = glide(35, 95, n)
+    return lp(saw(phase(fr)) * (0.6 + 0.4 * np.sign(np.sin(phase(fr * 0.5)))), 1200) * env(n, 0.05, 0.1, 0.9, 0.15) * 0.8
+
+
+def sfx_zoom(rng):
+    s = sfx_swish(rng) * 0.6; w = slide_whistle(500, 1400, 0.35) * 0.4
+    out = np.zeros(max(len(s), len(w))); out[:len(s)] += s; out[:len(w)] += w
+    return out
+
+
+def sfx_sting_uhoh(rng):
+    out = np.zeros(int(1.0 * SR))
+    a = reed(midi(64), 0.22, 0, 1800); out[:len(a)] += a
+    b = reed(midi(60), 0.5, 0.5, 1800); o = int(0.28 * SR); out[o:o + len(b)] += b
+    return out
+
+
+def sfx_sting_shock(rng):
+    d = 0.9; n = int(d * SR)
+    x = strings([midi(m) for m in (73, 74, 80)], d, 0.01, 16) * expdec(n, 0.4)
+    return x + sum(brass(midi(m), d, 1.0) for m in (49, 55)) * 0.3 * expdec(n, 0.2)
+
+
+def sfx_wobble(rng):
+    d = 0.8; t = t_(d); n = len(t)
+    fr = 210 * (1 + 0.18 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 2.5))
+    return np.sin(phase(fr)) * expdec(n, 0.35) * 0.8
+
+
+def sfx_squeeze(rng):
+    n = int(0.35 * SR); u = np.linspace(0, 1, n)
+    fr = 850 + 450 * np.sin(np.pi * u)
+    ph = phase(fr); return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env(n, 0.02, 0.05, 0.7, 0.08) * 0.7
+
+
 SFX = {k[4:]: v for k, v in list(globals().items()) if k.startswith('sfx_')}

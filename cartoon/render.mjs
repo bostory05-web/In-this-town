@@ -3,7 +3,7 @@
 //   node cartoon/render.mjs page <page.html> <name>  → build/cartoon/<name>.png (a sheet page that exposes window.SHEET)
 //   node cartoon/render.mjs cues                      → build/cartoon/<ep>/cues.json (sound cue list for the mixer)
 //   node cartoon/render.mjs video [workers]           → build/cartoon/<ep>/video.mp4 (silent, parallel chunks)
-// env: EP (default ep01), FPS (30), W/H (1080x1920), SCALE (0.5 for quick previews)
+// env: EP (default ep01), FPS (30), SCALE (0.5 for quick previews); frame size comes from the episode (SIZE, default 1080x1920)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const REPO = path.resolve(ROOT, '..');
 const EP = process.env.EP || 'ep01';
 const FPS = +(process.env.FPS || 30);
 const SCALE = +(process.env.SCALE || 1);
-const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
+const W = Math.round(1920 * SCALE), H = Math.round(1920 * SCALE); // viewport only; the canvas takes the episode's SIZE
 const BUILD = path.join(REPO, 'build', 'cartoon', EP);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.wav': 'audio/wav' };
 
@@ -81,7 +81,7 @@ try {
     }
   } else if (mode === 'cues') {
     const page = await openFilm(browser, port);
-    const info = await page.evaluate(() => ({ duration: window.FILM.DURATION, fps: window.FILM.FPS, shots: window.FILM.SHOTS, cues: window.FILM.CUES, music: window.FILM.MUSIC }));
+    const info = await page.evaluate(() => ({ duration: window.FILM.DURATION, fps: window.FILM.FPS, shots: window.FILM.SHOTS, cues: window.FILM.CUES, music: window.FILM.MUSIC, ambience: window.FILM.AMB || [] }));
     fs.mkdirSync(BUILD, { recursive: true });
     fs.writeFileSync(path.join(BUILD, 'cues.json'), JSON.stringify(info, null, 1));
     console.log('wrote', path.join(BUILD, 'cues.json'), info.cues.length, 'cues', info.duration, 's');

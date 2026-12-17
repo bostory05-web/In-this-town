@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The flock — model sheet</title></head>
+<body style="margin:0;background:#111"><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { drawSheep } from './js/characters/sheep.js';
+import { drawDoddle, pose, EXPR } from './js/characters/doddle.js';
+import { frameBegin } from './js/core/ink.js';
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+frameBegin(0.3); ctx.__base = ctx.getTransform();
+ctx.fillStyle = '#c9d6ee'; ctx.fillRect(0, 0, 1920, 1080);
+ctx.fillStyle = '#9fb894'; ctx.fillRect(0, 980, 1920, 100);
+const row1 = 470, row2 = 960;
+drawDoddle(ctx, pose({ x: 170, y: row2, s: 0.95, face: { ...EXPR.annoyed } }), 0.3);
+const S = [
+  [430, row1, { mode: 'stand', eyes: 1, mouth: 'smile' }],
+  [760, row1, { mode: 'walk', phase: 0.25, eyes: 0.5, mouth: 'chew' }],
+  [1110, row1 - 80, { mode: 'jump', tuck: 1, eyes: 1.3, mouth: 'o', head: { tilt: -0.15 } }],
+  [1460, row1, { mode: 'stand', eyes: 0.45, mouth: 'chew', brow: 1, flip: -1 }],
+  [1760, row1, { mode: 'lie', eyes: 0, mouth: 'smile' }],
+  [480, row2, { mode: 'sit', eyes: 0.5, mouth: 'smirk', brow: 0.8 }],
+  [820, row2, { mode: 'stand', eyes: 1.25, mouth: 'baa', look: [0.6, -0.3] }],
+  [1150, row2, { mode: 'walk', phase: 0.75, lamb: true, eyes: 1, mouth: 'grin' }],
+  [1400, row2 - 60, { mode: 'float', eyes: 0, mouth: 'smile' }],
+  [1720, row2, { mode: 'stand', lamb: true, eyes: 0.5, mouth: 'smirk', brow: 0.7, flip: -1 }],
+];
+for (const [x, y, o] of S) drawSheep(ctx, { x, y, ...o }, 0.3);
+window.SHEET = { ready: true, png: () => c.toDataURL('image/png') };
+</script></body></html>

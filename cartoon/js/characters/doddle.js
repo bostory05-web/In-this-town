@@ -48,6 +48,7 @@ function merge(a, b) {
   const o = Array.isArray(a) ? a.slice() : { ...a };
   for (const k in b) {
     const v = b[k];
+    if (v === undefined) continue; // an unset key keeps the default
     o[k] = v && typeof v === 'object' && !Array.isArray(v) && typeof v !== 'function' && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) ? merge(a[k], v) : v;
   }
   return o;

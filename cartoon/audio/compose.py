@@ -2,7 +2,7 @@
 synth orchestra (synth.py). Returns events: (start_seconds, mono_array, pan, gain).
 Silence between sections is deliberate: cartoon comedy lives in the pauses."""
 import numpy as np
-from synth import SR, midi, pluck, celesta, reed, brass, strings, timp, env
+from synth import SR, midi, pluck, celesta, reed, brass, strings, timp, env, choir
 
 N = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 
@@ -163,6 +163,78 @@ def sec_march(t0, t1):
     return ev
 
 
+# ---------------------------------------------------------------- Episode 2 (long form): looping themes
+def loop(phrase, beats, t0, t1, bpm):
+    """Repeat a [(beat, note, dur)] phrase of `beats` beats until t1."""
+    out = []; k = 0; b = 60.0 / bpm
+    while t0 + k * beats * b < t1:
+        out += [(x + k * beats, n, d) for x, n, d in phrase]; k += 1
+    return out
+
+
+def sec_sheep(t0, t1):
+    """The counting theme: a bouncy pizzicato tune in G, a hop on every bar, a clarinet answering."""
+    bpm = 116
+    mel = [(0, 'G4', .5), (1, 'B4', .5), (1.5, 'D5', .5), (2, 'B4', .5), (3, 'G4', .9),
+           (4, 'A4', .5), (5, 'C5', .5), (5.5, 'E5', .5), (6, 'D5', .5), (7, 'B4', .9),
+           (8, 'G4', .5), (9, 'B4', .5), (9.5, 'D5', .5), (10, 'G5', .5), (11, 'E5', .9),
+           (12, 'D5', .5), (12.5, 'C5', .5), (13, 'A4', .5), (13.5, 'F#4', .5), (14, 'G4', 1.4)]
+    ev = seq(t0, bpm, loop(mel, 16, t0, t1, bpm), lambda f, d: pluck(f, 0.45, 0.75), 0.15, 0.5, t1)
+    ans = [(2.5, 'D5', .4), (6.5, 'G5', .4), (10.5, 'B5', .4), (15, 'D5', .8)]
+    ev += seq(t0, bpm, loop(ans, 16, t0, t1, bpm), lambda f, d: reed(f, d, 0.3, 3000), -0.2, 0.22, t1)
+    bass = [(b, n, 1) for i, (r, f) in enumerate([('G2', 'D3'), ('A2', 'E3'), ('G2', 'D3'), ('D2', 'A2')]) for b, n in [(i * 4, r), (i * 4 + 2, f)]]
+    ev += seq(t0, bpm, loop(bass, 16, t0, t1, bpm), lambda f, d: pluck(f, 0.5, 0.25), -0.05, 0.75, t1)
+    return cut(ev, t1, 0.05)
+
+
+def sec_chase(t0, t1):
+    """A light galop for the chase: quick staccato reed over an oom-pah, not loud."""
+    bpm = 152
+    mel = [(0, 'E5', .3), (0.5, 'D#5', .3), (1, 'E5', .3), (1.5, 'B4', .3), (2, 'G#4', .3), (2.5, 'B4', .3), (3, 'E4', .6),
+           (4, 'F#4', .3), (4.5, 'G#4', .3), (5, 'A4', .3), (5.5, 'B4', .3), (6, 'C#5', .3), (6.5, 'D#5', .3), (7, 'E5', .6)]
+    ev = seq(t0, bpm, loop(mel, 8, t0, t1, bpm), lambda f, d: reed(f, d, 0.1, 3200), 0.1, 0.42, t1)
+    oom = [(b, n, .4) for i in range(2) for b, n in [(i * 4, 'E2'), (i * 4 + 1, 'B2'), (i * 4 + 2, 'B1'), (i * 4 + 3, 'B2')]]
+    ev += seq(t0, bpm, loop(oom, 8, t0, t1, bpm), lambda f, d: pluck(f, 0.35, 0.3), -0.1, 0.7, t1)
+    return cut(ev, t1, 0.04)
+
+
+def sec_sky(t0, t1):
+    """Floating among the sleeping flock: soft choir pad and a slow celesta, dreamy and still."""
+    d = t1 - t0; ev = []
+    chords = [('F3', 'A3', 'C4', 'E4'), ('D3', 'F3', 'A3', 'C4'), ('Bb2', 'D3', 'F3', 'A3'), ('C3', 'E3', 'G3', 'C4')]
+    step = 4.0; k = 0
+    while t0 + k * step < t1:
+        L = min(step + 1.0, t1 - (t0 + k * step))
+        if L > 0.3:
+            ev.append((t0 + k * step, choir([midi(m(n)) for n in chords[k % 4]], L) * 0.5, 0, 0.3))
+        k += 1
+    mel = [(0, 'C6', 2), (2, 'A5', 2), (4, 'F5', 2), (6, 'E5', 2), (8, 'D5', 2), (10, 'F5', 2), (12, 'G5', 4)]
+    ev += seq(t0, 60, loop(mel, 16, t0, t1, 60), lambda f, dd: celesta(f, 2.2), 0.15, 0.22, t1)
+    return cut(ev, t1, 0.4)
+
+
+def sec_dawn(t0, t1):
+    """Sunrise: warm strings rise and a reed sings a simple morning tune."""
+    d = t1 - t0; ev = []
+    pad = strings([midi(m(n)) for n in ('C3', 'G3', 'E4')], d, a=min(2.5, d * 0.4))
+    ev.append((t0, pad, 0, 0.25))
+    mel = [(0, 'E5', 1), (1, 'G5', 1), (2, 'C6', 2), (4, 'B5', 1), (5, 'G5', 1), (6, 'A5', 2), (8, 'G5', 1), (9, 'E5', 1), (10, 'F5', 1), (11, 'D5', 1), (12, 'C5', 3)]
+    ev += seq(t0 + 1.0, 96, loop(mel, 16, t0, t1, 96), lambda f, dd: reed(f, dd * 0.95, 0.6, 2400), 0.1, 0.3, t1)
+    ev += seq(t0 + 1.0, 96, loop([(i, n, 1) for i, n in enumerate(['C5', 'E5', 'G5', 'E5'] * 4)], 16, t0, t1, 96), lambda f, dd: celesta(f, 0.9), -0.15, 0.12, t1)
+    return cut(ev, t1, 0.6)
+
+
+def sec_outro(t0, t1):
+    """The last joke's button: the counting theme, then a 'ta-DA' on the iris."""
+    ev = sec_sheep(t0, t1 - 0.5)
+    tb = t1 - 0.3
+    ev.append((tb - 0.16, brass(midi(m('D4')), 0.12, 1.0), 0, 0.45))
+    for n in ('G3', 'B3', 'D4', 'G4'):
+        ev.append((tb, brass(midi(m(n)), 0.5, 1.0), 0, 0.32))
+    ev.append((tb, timp(midi(m('G2')), 0.6, 1.0), 0, 0.7))
+    return ev
+
+
 SECTIONS = {k[4:]: v for k, v in list(globals().items()) if k.startswith('sec_')}
 
 
@@ -172,5 +244,6 @@ def score(music):
         fn = SECTIONS.get(s['kind'])
         if fn is None:
             print('  (no music for kind', s['kind'], ')'); continue
-        ev += fn(s['t0'], s['t1'])
+        g = s.get('gain', 1.0)
+        ev += [(t, x, p, gg * g) for t, x, p, gg in fn(s['t0'], s['t1'])]
     return ev

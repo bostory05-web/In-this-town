@@ -3,8 +3,8 @@
 <style>
   html,body{margin:0;background:#111;color:#ddd;font:14px system-ui,sans-serif}
   #wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px}
-  canvas{height:calc(100vh - 70px);aspect-ratio:9/16;background:#000}
-  .render canvas{height:100vh;width:100vw}
+  canvas{max-height:calc(100vh - 70px);max-width:96vw;aspect-ratio:9/16;background:#000}
+  .render canvas{height:auto;width:auto}
   #bar{display:flex;gap:8px;align-items:center;width:min(90vw,700px)}
   #scrub{flex:1}
 </style></head>
@@ -12,14 +12,17 @@
 <div id="bar"><button id="play">▶</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="time">0.00</span><span id="shot"></span></div></div>
 <audio id="snd" preload="auto"></audio>
 <script type="module">
-import { makeFilm, W, H } from './js/core/film.js';
+import { makeFilm, setSize } from './js/core/film.js';
+import * as FILMMOD from './js/core/film.js';
 const q = new URLSearchParams(location.search);
 const epName = q.get('ep') || 'ep01';
 const scale = +(q.get('scale') || (q.has('render') ? 1 : 0.5));
 const c = document.getElementById('c');
-c.width = Math.round(W * scale); c.height = Math.round(H * scale);
 try {
   const ep = await import(`./js/episodes/${epName}/story.js`);
+  if (ep.SIZE) setSize(...ep.SIZE);
+  c.width = Math.round(FILMMOD.W * scale); c.height = Math.round(FILMMOD.H * scale);
+  if (FILMMOD.W > FILMMOD.H) c.style.aspectRatio = '16/9';
   const FILM = makeFilm(ep, c, scale);
   window.FILM = FILM;
   if (q.has('render')) { document.body.className = 'render'; document.getElementById('bar').remove(); FILM.renderAt(0); }

@@ -3,7 +3,9 @@
 import { frameBegin } from './ink.js';
 import { hash, clamp } from './util.js';
 
-export const W = 1080, H = 1920;
+// Frame size: vertical 1080x1920 by default; an episode can export SIZE = [1920, 1080] for horizontal (setSize).
+export let W = 1080, H = 1920;
+export function setSize(w, h) { W = w; H = h; }
 
 // world → screen: (x, y) is the world point at the centre of frame, z the zoom; shake adds a small tremble.
 export function camera(ctx, c, fn) {
@@ -94,7 +96,7 @@ export function makeFilm(ep, canvas, scale = 1) {
     grain(ctx, t, ep.GRAIN ?? 0.055);
     return s.name;
   }
-  return { renderAt, SHOTS: SHOTS.map(({ name, t0, t1 }) => ({ name, t0, t1 })), DURATION, CUES, MUSIC: ep.MUSIC || [], FPS: ep.FPS || 30, ready: true };
+  return { renderAt, SHOTS: SHOTS.map(({ name, t0, t1 }) => ({ name, t0, t1 })), DURATION, CUES, MUSIC: ep.MUSIC || [], AMB: ep.AMBIENCE || [], FPS: ep.FPS || 30, ready: true };
 }
 
 // Draw fn into an offscreen layer and multiply it by a light tint (only where the layer has paint), then put it on ctx.

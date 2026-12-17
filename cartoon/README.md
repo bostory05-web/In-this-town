@@ -1,8 +1,8 @@
-# Mr. Doddle — 2D cartoon studio (vertical shorts)
+# Mr. Doddle — 2D cartoon studio (vertical shorts and 16:9 long form)
 
 A small hand-drawn-style cartoon engine: everything is drawn in code on an HTML canvas (ink outlines with a gentle
 "line boil", flat colour + crescent shading, paper grain), rendered frame by frame in headless Chromium, scored and
-sound-designed in Python, and muxed to a 1080×1920, 30 fps MP4.
+sound-designed in Python, and muxed to a 30 fps MP4: 1080×1920 for Shorts (Ep1), 1920×1080 for long form (Ep2).
 
 The series bible, the 10 story ideas and the chosen shot list are in [`STORY_IDEAS.md`](STORY_IDEAS.md).
 
@@ -10,6 +10,7 @@ The series bible, the 10 story ideas and the chosen shot list are in [`STORY_IDE
 
 ```bash
 bash cartoon/make.sh ep01 Mr_Doddle_Ep01_Too_Bright_to_Sleep   # ~2-3 min: frames, sound, final MP4 + _send copy
+bash cartoon/make.sh ep02 Mr_Doddle_Ep02_Counting_Sheep        # ~20 min: the 7-minute horizontal episode
 ```
 
 Step by step (what `make.sh` runs):
@@ -38,12 +39,16 @@ cartoon/
   plates.html              empty background plates -> output/cartoon/ep01/backgrounds/*.png
   js/core/util.js          easing, keyframes K(), steps S(), windows win(), autoBlink(), noise
   js/core/ink.js           the drawing style: boiling splines, paint() with shading, tubes, ovals, glows
-  js/core/film.js          1080x1920 stage, camera(), shake(), lighting tint layer, vignette, iris, grain, timeline
+  js/core/film.js          stage (1080x1920 by default; an episode's SIZE sets it, e.g. [1920, 1080]), camera(), shake(), lighting tint layer, vignette, iris, grain, timeline
   js/characters/doddle.js  Mr. Doddle rig: pose object -> drawing (IK arms/legs, expressions, mouths, nightcap)
   js/characters/muffin.js  Muffin the cat: sit / loaf / curl / walk
+  js/characters/sheep.js   the flock: cloud-wool sheep and lambs (stand / walk / jump / lie / sit / float)
   js/sets/                 sky.js (sky, moon, sun, stars, hills, light tints), bedroom.js, exterior.js, rooftop.js
   js/props/props.js        pail + lid, butterfly net, washtub, curtain veil
-  js/episodes/ep01/story.js  THE EPISODE: 14 shots, their sound cues and the music plan
+  js/episodes/ep01/story.js  Ep1 (Short): 14 shots, their sound cues and the music plan
+  js/episodes/ep02/          Ep2 (long form): common.js (shared helpers), act1-4.js (53 shots), story.js (size, music,
+                             ambience)
+  js/episodes/ep02thumb/     the Ep2 thumbnail as a one-shot scene (rendered at 1920x1080, saved at 1280x720)
   audio/synth.py           instruments (pizzicato, celesta, reed, brass, strings, timpani, choir) + 40-odd SFX
   audio/compose.py         music sections (night, grumpy, tiptoe, sad, idea, fanfare, lullaby, march...)
   audio/mix.py             renders cues + score + steady low ambience -> mix.wav, exports stems
@@ -74,13 +79,25 @@ Everything about the episode lives in `js/episodes/ep01/story.js`.
 
 After editing, preview in the browser, render a contact sheet, then `bash cartoon/make.sh`.
 
+## Long-form episodes (16:9)
+
+- Export `SIZE = [1920, 1080]` from the episode's `story.js`; the player, renderer and every set follow it. A camera
+  at `z: 1` then shows 1920 world px across (sets are drawn wide enough for that: bedroom x -600..3400).
+- Split the shots into acts (`act1.js`…) of about 2 minutes, each ending on a cliffhanger (mid-roll ad spots), and
+  share helpers in `common.js`.
+- `AMBIENCE = [{ kind, t0, t1, gain }]` sets the steady low bed (e.g. crickets, then birds at dawn); `mix.py` falls
+  back to Ep1's rule when it is empty.
+- QA: `EP=ep02 SCALE=0.4 K=0.6 python3 cartoon/tools/contact.py sheet.png --shots 0.15,0.5,0.85 C` makes a contact
+  sheet of every shot whose name starts with `C`.
+
 ## How to make another episode
 
-1. Pick a story from `STORY_IDEAS.md` and write its shot list (6–10 scenes, 40–60 s, a 2-second hook, no dialogue).
-2. Copy `js/episodes/ep01/` to `js/episodes/ep02/` and replace the shots, cues and `MUSIC`.
+1. Pick a story from `STORY_IDEAS.md` and write its shot list (Short: 6–10 scenes, 40–60 s, a 2-second hook; long
+   form: 4 acts of ~2 min, a surprise every minute; never dialogue).
+2. Copy `js/episodes/ep01/` (Short) or `js/episodes/ep02/` (long form) to a new folder and replace the shots, cues and `MUSIC`.
 3. Reuse the characters, sets and props; add a new set as a module in `js/sets/` with `sky / far / farLights / near
    / lights` layers (see `rooftop.js`), and new props in `js/props/`.
-4. `EP=ep02 SCALE=0.5 node cartoon/render.mjs stills ...` to check, then `bash cartoon/make.sh ep02 Mr_Doddle_Ep02_<Title>`.
+4. `EP=ep02 SCALE=0.5 node cartoon/render.mjs stills ...` to check, then `bash cartoon/make.sh epN Mr_Doddle_EpNN_<Title>`.
 
 Keep the characters on model: Mr. Doddle always wears the blue/cream striped nightcap with the yellow tassel, the
 green striped pyjamas and purple slippers; Muffin is white with grey patches and half-shut yellow eyes.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build one cartoon episode end to end:  bash cartoon/make.sh [ep01] [Output_Name]
-#   frames -> silent video -> cue list -> score + SFX mix -> final 1080x1920 MP4 (-14 LUFS) + _send copy.
+#   frames -> silent video -> cue list -> score + SFX mix -> final MP4 at the episode size (-14 LUFS) + _send copy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 EP=${1:-ep01}

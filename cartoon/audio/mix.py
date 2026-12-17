@@ -43,12 +43,16 @@ for c in info['cues']:
 for t, x, pan, g in score(info['music']):
     place(mus, t, np.asarray(x, dtype=np.float64), pan, g * 0.42)
 
-# Ambience: steady and low (no swells, no left-right movement). Night crickets until the dawn shot, then birds.
-dawn = next(s['t0'] for s in info['shots'] if s['name'].startswith('12')) + 1.0
-night = norm(SFX['crickets'](rng, dur=dawn + 0.5), 1.0) * 0.05
-place(amb, 0.0, night, 0.0, 1.0)
-birds = norm(SFX['birds'](rng, dur=D - dawn), 1.0) * 0.06
-place(amb, dawn, birds, 0.0, 1.0)
+# Ambience: steady and low (no swells, no left-right movement). The episode's AMBIENCE plan if it has one;
+# else (Ep1) night crickets until the dawn shot, then birds.
+plan = info.get('ambience') or []
+if not plan:
+    dawn = next(s['t0'] for s in info['shots'] if s['name'].startswith('12')) + 1.0
+    plan = [{'kind': 'crickets', 't0': 0.0, 't1': dawn + 0.5, 'gain': 0.05}, {'kind': 'birds', 't0': dawn, 't1': D, 'gain': 0.06}]
+for a in plan:
+    x = norm(SFX[a['kind']](rng, dur=a['t1'] - a['t0']), 1.0) * a.get('gain', 0.05)
+    f = min(len(x) // 2, int(0.6 * SR)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+    place(amb, a['t0'], x, 0.0, 1.0)
 
 mix = sfx + mus + amb
 mix = mix[: int(D * SR)]

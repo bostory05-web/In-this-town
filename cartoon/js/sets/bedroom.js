@@ -11,11 +11,11 @@ export const WIN = { x0: 150, y0: 760, x1: 590, y1: 1300 };
 export const BED = { cx: 1000, pillowY: 1330, quiltY: 1440 };
 
 function wallpaper(ctx) {
-  ctx.fillStyle = '#6d6cb8'; ctx.fillRect(-600, -400, 2800, 2120);
+  ctx.fillStyle = '#6d6cb8'; ctx.fillRect(-600, -400, 4000, 2120);
   // soft vertical stripes + little fleur motifs, like an old cottage paper
   ctx.fillStyle = 'rgba(80,78,160,0.55)';
-  for (let x = -600; x < 2200; x += 120) ctx.fillRect(x + 50, -400, 20, 2120);
-  for (let y = -350, r = 0; y < 1700; y += 130, r++) for (let x = -600 + (r % 2) * 60; x < 2200; x += 120) {
+  for (let x = -600; x < 3400; x += 120) ctx.fillRect(x + 50, -400, 20, 2120);
+  for (let y = -350, r = 0; y < 1700; y += 130, r++) for (let x = -600 + (r % 2) * 60; x < 3400; x += 120) {
     ctx.save(); ctx.translate(x, y); ctx.fillStyle = 'rgba(70,66,150,0.85)';
     ctx.beginPath(); ctx.moveTo(0, -18); ctx.quadraticCurveTo(10, -6, 0, 10); ctx.quadraticCurveTo(-10, -6, 0, -18); ctx.fill();
     ctx.beginPath(); ctx.ellipse(-11, 2, 8, 5, -0.5, 0, 7); ctx.ellipse(11, 2, 8, 5, 0.5, 0, 7); ctx.fill();
@@ -23,14 +23,14 @@ function wallpaper(ctx) {
     ctx.restore();
   }
   // skirting + floor
-  rrect(ctx, -620, 1690, 2840, 50, 6, '#e9dcc0', { w: 5, shade: '#c8b897', sh: [0, -10] });
-  ctx.fillStyle = '#9c6b45'; ctx.fillRect(-600, 1740, 2800, 1100);
+  rrect(ctx, -620, 1690, 4040, 50, 6, '#e9dcc0', { w: 5, shade: '#c8b897', sh: [0, -10] });
+  ctx.fillStyle = '#9c6b45'; ctx.fillRect(-600, 1740, 4000, 1100);
   ctx.strokeStyle = 'rgba(60,36,20,0.55)';
-  for (let i = -3; i < 12; i++) { // planks converge toward the wall
+  for (let i = -3; i < 18; i++) { // planks converge toward the wall
     const x = i * 200 - 0;
     ctx.beginPath(); ctx.moveTo(800 + (x - 800) * 0.8, 1740); ctx.lineTo(800 + (x - 800) * 1.9, 2640); lw(ctx, 4); ctx.stroke();
   }
-  for (const y of [1860, 2040, 2300]) { ctx.beginPath(); ctx.moveTo(-600, y); ctx.lineTo(2200, y); lw(ctx, 3); ctx.stroke(); }
+  for (const y of [1860, 2040, 2300]) { ctx.beginPath(); ctx.moveTo(-600, y); ctx.lineTo(3400, y); lw(ctx, 3); ctx.stroke(); }
 }
 
 function windowFrame(ctx, st, t) {
@@ -41,15 +41,32 @@ function windowFrame(ctx, st, t) {
   drawSky(ctx, x0, y0, x1 - x0, y1 - y0, st.L, 0.95);
   drawStars(ctx, x0, y0, x1 - x0, y1 - y0 - 150, st.L, t, 26, 11);
   drawHills(ctx, x0 - 40, x1 + 40, y1 - 40, 90, rgb(lerp3([40, 60, 110], [96, 170, 96], st.L.dawn)), 'rgba(0,0,0,0.25)', 4, 3, st.L.dawn > 0.5 ? '#3e8a4e' : '#23345e');
+  if (st.outside) st.outside(ctx); // things seen through the window (sheep waiting on the lawn)
   ctx.restore();
-  // glass sheen
-  ctx.save(); ctx.globalAlpha = 0.14; ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.moveTo(x0 + 30, y1); ctx.lineTo(x0 + 140, y0); ctx.lineTo(x0 + 200, y0); ctx.lineTo(x0 + 90, y1); ctx.fill(); ctx.restore();
-  // muntins
+  const op = clamp(st.winOpen || 0);
   const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - 20;
-  rrect(ctx, mx - 11, y0 - 4, 22, y1 - y0 + 8, 4, '#efe6cf', { w: 5 });
-  rrect(ctx, x0 - 4, my - 11, x1 - x0 + 8, 22, 4, '#efe6cf', { w: 5 });
+  if (op < 0.02) {
+    // glass sheen
+    ctx.save(); ctx.globalAlpha = 0.14; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.moveTo(x0 + 30, y1); ctx.lineTo(x0 + 140, y0); ctx.lineTo(x0 + 200, y0); ctx.lineTo(x0 + 90, y1); ctx.fill(); ctx.restore();
+    // muntins
+    rrect(ctx, mx - 11, y0 - 4, 22, y1 - y0 + 8, 4, '#efe6cf', { w: 5 });
+    rrect(ctx, x0 - 4, my - 11, x1 - x0 + 8, 22, 4, '#efe6cf', { w: 5 });
+  }
   paint(ctx, (c) => c.rect(x0, y0, x1 - x0, y1 - y0), null, { w: 6 });
+  if (op >= 0.02) {
+    // two casements swung open into the room (foreshortened, a little bigger as they come toward us)
+    const hw = (x1 - x0) / 2;
+    for (const sd of [-1, 1]) {
+      const hx = sd < 0 ? x0 : x1, w = hw * Math.cos(op * 1.35) * sd * -1, grow = Math.sin(op * 1.35) * 40;
+      const pts = [[hx, y0], [hx + w, y0 - grow], [hx + w, y1 + grow], [hx, y1]];
+      blob(ctx, pts, 'rgba(170,200,240,0.35)', { tension: 0, w: 5 });
+      stroke(ctx, [[hx + w * 0.5, y0 - grow * 0.5], [hx + w * 0.5, y1 + grow * 0.5]], 9, { color: '#efe6cf' });
+      stroke(ctx, [[hx, my], [hx + w, my]], 9, { color: '#efe6cf' });
+      stroke(ctx, pts.concat([pts[0]]), 12, { color: '#efe6cf', tension: 0 });
+      stroke(ctx, pts.concat([pts[0]]), 3, { tension: 0 });
+    }
+  }
   // sill
   rrect(ctx, x0 - 50, y1 + 22, x1 - x0 + 100, 34, 8, '#f3ebd6', { w: 6, shade: '#cbbd9c', sh: [0, -8] });
   // a little potted cactus on the sill (character detail)
@@ -133,8 +150,25 @@ function nightstand(ctx, st, t) {
   }
 }
 
+// the rest of the room, to the right of the nightstand (seen in wide 16:9 shots): a wardrobe, a rug, a coat hook
+function roomRight(ctx, st) {
+  // wardrobe
+  rrect(ctx, 2620, 960, 420, 790, 10, '#b9824e', { w: 6, shade: '#8d5a32', sh: [-16, 0] });
+  rrect(ctx, 2600, 940, 460, 50, 8, '#cf9661', { w: 6 });
+  for (const x of [2640, 2835]) rrect(ctx, x, 1010, 185, 560, 8, '#c58c58', { w: 4.5 });
+  for (const x of [2805, 2855]) oval(ctx, x, 1300, 10, 12, '#f0d090', { w: 4, n: 8 });
+  rrect(ctx, 2640, 1600, 380, 110, 6, '#c58c58', { w: 4.5 });
+  // rug
+  ctx.save(); ctx.translate(2150, 1900); ctx.scale(1, 0.28);
+  oval(ctx, 0, 0, 520, 300, '#d9a441', { w: 6, n: 18 });
+  oval(ctx, 0, 0, 430, 230, '#c0504d', { w: 3.5, n: 18 });
+  oval(ctx, 0, 0, 300, 150, '#e8c46a', { w: 3, n: 16 });
+  ctx.restore();
+}
+
 export function base(ctx, st, t) {
   wallpaper(ctx);
+  roomRight(ctx, st);
   windowFrame(ctx, st, t);
   curtains(ctx, st, t);
   picture(ctx);
