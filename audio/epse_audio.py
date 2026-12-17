@@ -137,100 +137,104 @@ def tiptoe(m, t0, t1, gain, step=0.32):  # sneaking: low plucks up and down, a w
 
 def score():
     m = Bus(); D = DUR
-    # ---- cold open: rain, a cello hold, a slow pulse; Daichi turns ("took you long enough"), Kaito's eyes, the white flash
-    hold(m, T('open roof wide'), T('valley day'), (26, 38, 45), 0.06)
-    pulse(m, T('open blade grip'), T('open kaito eyes', 2.6), 0.75, 0.05, seq=(38, 38, 45, 38))
-    m.add(taiko(2.0, 54), T('open blade grip'), 0.08)
-    swell(m, T('open kaito eyes'), T('open kaito eyes', 2.7), (50, 57, 62, 65, 69), 0.06)
-    hit(m, T('open kaito eyes', 2.7), 0.08)
-    # ---- act 1: the village by day ("Two Tickets"), the kids by the river (music box), the hands (glass), the ramen
-    # stand ("Tiptoe" for the comedy), the noodles, the cat, the chase, the splash, the sunset meal (the theme, soft)
-    theme(m, T('valley day', 0.3), T('river kids'), 0.5, 0.045)
+    # ---- cold open (v2): the chase over the rooftops (taiko under a low hold), the leap, the landing; Daichi's back,
+    # "Took you long enough", the blade drawn; Kaito trembling; Saeki's order (a hit); the swing, the white-out
+    hold(m, T('open run'), T('valley day'), (26, 38, 45), 0.055)
+    drums(m, T('open run'), T('open land', 0.4), 0.32, 0.05, pat='x.xox.xo')
+    ostinato(m, T('open run'), T('open land', 0.2), (50, 53, 57, 53), 0.16, 0.022, inst=pluck)
+    hit(m, T('open land', 0.15), 0.07)
+    pulse(m, T('open h1'), T('open h2'), 0.75, 0.05, seq=(38, 38, 45, 38))
+    swell(m, T('open tremble'), T('open h2'), (50, 57, 62, 65, 69), 0.05)
+    hit(m, T('open h2', 0.1), 0.08)
+    swell(m, T('open swing'), T('open swing', 2.3), (50, 57, 62, 65, 70), 0.07)
+    m.add(crash(2.2), T('open swing', 2.3), 0.03)
+    # ---- act 1: the village by day (the theme), the kids by the river (music box), the hands (glass), the sparring and
+    # the ramen stand (comedy: xylophone, "Tiptoe" for the cat), the chase, the splash, the sunset meal (the theme, soft)
+    theme(m, T('valley day', 0.2), T('river kids'), 0.5, 0.045)
     theme(m, T('river kids'), T('kids hands clasp'), 0.55, 0.04, inst=music_box, oct_=12, arp=None, pad_gain=0.5)
-    m.add(glass(hz(81), 3.5), T('kids hands clasp', 1.6), 0.045); m.add(glass(hz(86), 3.0), T('adult hands clasp', 0.1), 0.035)
-    pad(m, T('kids hands clasp'), T('ramen stand', 0.3), CH['D'][1:], 0.04, bright=1500)
-    theme(m, T('ramen stand'), T('noodle toss', 1.2), 0.42, 0.035, inst=xylo, oct_=0, arp=pluck, arp_gain=0.4, pad_gain=0.3)
-    notes(m, T('noodle toss', 1.2), [(74, 1), (78, 1), (81, 1), (86, 2)], 0.12, xylo, 0.04)
-    m.add(slide([(0, 1400), (0.6, 400)], 0.7), T('noodle toss', 2.6), 0.025)
-    m.add(tuba(hz(31), 0.5), T('noodle toss', 4.4), 0.06); m.add(tuba(hz(30), 1.0), T('noodle toss', 4.8), 0.06)   # womp womp
-    tiptoe(m, T('cat steals', 0.4), T('cat steals', 3.8), 0.04)
-    sting(m, T('cat steals', 3.8), 0.05)
-    ostinato(m, T('chase'), T('bridge leap', 3.0), (62, 69, 74, 69, 65, 69, 74, 77), 0.2, 0.03, inst=pluck)
+    m.add(glass(hz(81), 3.5), T('kids hands clasp', 1.4), 0.045); m.add(glass(hz(86), 3.0), T('adult hands clasp', 0.1), 0.035)
+    ostinato(m, T('spar charge'), T('spar up', 1.0), (62, 69, 74, 69), 0.2, 0.025, inst=pluck)
+    m.add(tuba(hz(31), 0.5), T('spar charge', 2.6), 0.05); m.add(tuba(hz(26), 1.0), T('spar charge', 2.95), 0.05)
+    theme(m, T('spar up', 1.0), T('noodle toss', 1.0), 0.42, 0.032, inst=xylo, oct_=0, arp=pluck, arp_gain=0.4, pad_gain=0.3)
+    notes(m, T('noodle toss', 1.0), [(74, 1), (78, 1), (81, 1), (86, 2)], 0.12, xylo, 0.04)
+    m.add(slide([(0, 1400), (0.6, 400)], 0.7), T('noodle toss', 2.2), 0.025)
+    m.add(tuba(hz(31), 0.5), T('noodle toss', 3.3), 0.06); m.add(tuba(hz(30), 1.0), T('noodle toss', 3.7), 0.06)   # womp womp
+    theme(m, T('kaito r2'), T('cat steals'), 0.42, 0.025, inst=None, arp=pluck, arp_gain=0.4, pad_gain=0.3)
+    tiptoe(m, T('cat steals', 0.3), T('cat steals', 3.4), 0.04)
+    sting(m, T('cat steals', 3.4), 0.05)
+    ostinato(m, T('daichi r4'), T('bridge leap', 3.0), (62, 69, 74, 69, 65, 69, 74, 77), 0.2, 0.028, inst=pluck)
     drums(m, T('chase'), T('bridge leap', 3.0), 0.4, 0.04, pat='xoxo')
     m.add(slide([(0, 600), (0.9, 1500), (1.5, 300)], 1.6), T('bridge leap', 1.6), 0.025)
-    m.add(tuba(hz(26), 1.4), T('daichi in water', 0.2), 0.06)
-    theme(m, T('daichi in water', 2.2), T('pull out', 4.8), 0.42, 0.03, inst=xylo, arp=pluck, arp_gain=0.35, pad_gain=0.3)
-    theme(m, T('eating sunset'), T('guards arrive', 2.6), 0.6, 0.035, inst=flute, arp=koto, arp_gain=0.35, pad_gain=0.6, bright=1100)
-    # ---- the guards: the tune stops, a low hold; "we promised, remember?" (strings and one flute phrase), the walk away (sad)
-    hold(m, T('guards arrive', 3.0), T('promise'), (26, 38, 44), 0.05)
+    m.add(tuba(hz(26), 1.4), T('bridge leap', 3.2), 0.06)
+    theme(m, T('kaito r5'), T('pull out', 3.8), 0.42, 0.028, inst=xylo, arp=pluck, arp_gain=0.35, pad_gain=0.3)
+    theme(m, T('sunset r7'), T('guards arrive', 1.0), 0.6, 0.035, inst=flute, arp=koto, arp_gain=0.35, pad_gain=0.6, bright=1100)
+    # ---- the guards: the tune stops, a low hold; "we promised" (strings, piano), the walk away (the theme in minor)
+    hold(m, T('guards arrive', 1.2), T('promise'), (26, 38, 44), 0.05)
     pad(m, T('promise'), T('walk away'), CH['Bm'][1:], 0.035, bright=1100)
     m.add(piano(hz(74), 3), S('d2', 0.1), 0.04); m.add(piano(hz(78), 3), S('d2', 0.8), 0.03)
-    theme(m, T('walk away'), T('gate shuts', 2.4), 0.7, 0.035, mel=TTm, chords=TTm_CH, inst=flute, arp=None, pad_gain=0.55, bright=900)
-    m.add(boom(4, 40), T('gate shuts', 2.4), 0.06)
-    # ---- act 2: the gang house ("Envelope": the pulse and cello), b1, the envelope, the target, the station (the pulse
-    # quickening), the train, black, the empty platform, the hands, the mirror (sad), Daichi with ramen (the theme on the
-    # music box), the second cup, the red seal, the photo (impact), Kaito's face (cliffhanger)
+    theme(m, T('walk away'), T('gate shuts', 2.0), 0.7, 0.035, mel=TTm, chords=TTm_CH, inst=flute, arp=None, pad_gain=0.55, bright=900)
+    m.add(boom(4, 40), T('gate shuts', 2.0), 0.06)
+    # ---- act 2: the gang house (pulse and cello), tea, the bow, b1 and b5, the envelope, the target (hit), the station
+    # (the pulse quickening), the train, black, the empty platform, the hands, the mirror, Daichi with ramen (music box),
+    # the second cup, the second envelope, Daichi's photo (impact), Kaito's face, b7 (cliffhanger)
     hold(m, T('gang house night'), T('station'), (26, 38, 45), 0.05)
     pulse(m, T('gang house night', 1.0), T('envelope slides'), 0.9, 0.04)
-    m.add(taiko(1.6, 58), T('envelope slides', 1.0), 0.06)
-    pulse(m, T('envelope slides', 1.5), T('station'), 0.75, 0.045)
-    hit(m, T('photo target', 0.2), 0.06)
+    m.add(taiko(1.6, 58), T('envelope slides', 0.5), 0.06)
+    pulse(m, T('envelope slides', 1.0), T('station'), 0.75, 0.045)
+    hit(m, T('photo target', 0.05), 0.06)
     pulse(m, T('station'), T('train passes'), 0.6, 0.05, seq=(38, 38, 41, 38, 38, 38, 45, 38))
     drums(m, T('target tie'), T('train passes'), 0.6, 0.035, pat='x.o.')
-    swell(m, T('train coming'), T('train passes', 2.2), (50, 57, 62, 65, 70), 0.06)
-    hold(m, T('empty platform'), T('daichi bursts in'), (38, 45, 50, 53), 0.04, bright=700)
-    m.add(piano(hz(69), 3), T('washing hands', 1.0), 0.035); m.add(piano(hz(65), 3), T('washing hands', 3.0), 0.03); m.add(piano(hz(62), 4), T('mirror', 0.5), 0.035)
+    swell(m, T('train coming'), T('train passes', 1.8), (50, 57, 62, 65, 70), 0.06)
+    hold(m, T('empty platform'), T('daichi d3'), (38, 45, 50, 53), 0.04, bright=700)
+    m.add(piano(hz(69), 3), T('washing hands', 0.8), 0.035); m.add(piano(hz(65), 3), T('washing hands', 2.8), 0.03); m.add(piano(hz(62), 4), T('mirror', 0.4), 0.035)
     theme(m, S('d3', -0.2), T('second cup'), 0.6, 0.03, inst=music_box, oct_=12, arp=koto, arp_gain=0.3, pad_gain=0.5)
     hold(m, T('second cup'), T('photo daichi'), (26, 38, 45), 0.05)
     pulse(m, T('second cup', 0.5), T('photo daichi'), 0.6, 0.05)
     swell(m, T('kaito opens 2'), T('photo daichi'), (50, 57, 62, 65, 69), 0.07)
     hit(m, T('photo daichi', 0.05), 0.1)
     m.add(strings([hz(q) for q in (50, 56, 62, 65)], TE('kaito shock') - T('kaito shock'), att=0.05, rel=0.6, bright=2000, trem=7), T('kaito shock'), 0.05)
-    sting(m, T('kaito shock', 2.6), 0.05)
-    # ---- act 3: b2 (low), the rooftops ("Tiptoe"), the barrel and the post (comedy), the cat (the theme, warm), the
-    # harbour (the pulse), the badge (a hit), the guards (cliffhanger), the bridge at night (the theme in minor), the
-    # flashback (music box, major), the boss and the koi (low), the climb (taiko building)
-    hold(m, T('boss b2'), T('kaito on roof edge'), (26, 38, 44), 0.05)
-    tiptoe(m, T('kaito on roof edge', 0.5), T('thin post', 1.0), 0.035)
-    m.add(xylo(hz(86), 0.4), T('following', 4.2), 0.04); m.add(xylo(hz(81), 0.4), T('following', 4.35), 0.04)
+    hold(m, T('boss b7'), T('kaito on roof edge'), (26, 38, 44), 0.05)
+    sting(m, T('kaito fist', 0.3), 0.05)
+    # ---- act 3: following Daichi ("Tiptoe"), the post (comedy), the cat (the theme, warm), the harbour (the pulse),
+    # the handover (a hit), the guards (cliffhanger), the koi (low), the bridge at night (minor), the flashback, the climb
+    tiptoe(m, T('kaito on roof edge', 0.3), T('feeding d9'), 0.035)
+    m.add(xylo(hz(86), 0.4), T('following d7', 3.6), 0.04); m.add(xylo(hz(81), 0.4), T('following d7', 3.75), 0.04)
     m.add(slide([(0, 900), (0.3, 1800)], 0.35), T('thin post', 1.0), 0.02)
-    tiptoe(m, T('thin post', 4.0), T('feeding the cat'), 0.03, step=0.36)
-    theme(m, T('feeding the cat'), T('to the harbour'), 0.55, 0.032, inst=flute, arp=koto, arp_gain=0.35, pad_gain=0.5)
-    hold(m, T('to the harbour'), T('guards watching'), (26, 38, 45), 0.045)
-    pulse(m, T('harbour meeting'), T('handover', 3.4), 0.75, 0.045)
-    hit(m, T('handover', 3.6), 0.06)
-    pulse(m, T('kaito hardens'), T('guards watching', 4.0), 0.55, 0.05)
-    swell(m, T('guards watching'), T('guards watching', 4.2), (50, 57, 62, 65, 69), 0.06); sting(m, T('guards watching', 4.2), 0.05)
-    theme(m, T('bridge night', 0.4), T('flashback'), 0.75, 0.033, mel=TTm, chords=TTm_CH, inst=flute, arp=None, pad_gain=0.5, bright=900)
-    theme(m, T('flashback'), T('boss and koi'), 0.55, 0.03, inst=music_box, oct_=12, arp=None, pad_gain=0.4)
-    hold(m, T('boss and koi'), T('roof again'), (26, 38, 44), 0.05)
-    drums(m, T('climbing to the roof'), T('roof again'), 0.75, 0.04, pat='x.o.')
-    # ---- act 4: the roof (cello, the pulse), k1 (a hit as the blade comes up), the palm (glass), the tickets and d4/d5
-    # (the theme opens out, minor to major), the blade falls (silence, then the clatter), the guards (taiko building),
-    # b3/b4 (low), "together, then" (the theme on full strings over taiko), the scuffle (comedy hits), the police (the
-    # turn), the boss's face (a hit), the roof as the rain stops (warm), the dawn train and the valley (the finale)
-    hold(m, T('roof again'), T('blade falls'), (26, 38, 45), 0.05)
-    pulse(m, T('roof again', 1.0), T('daichi palm'), 0.75, 0.045)
+    theme(m, T('feeding d9'), T('to the harbour'), 0.55, 0.032, inst=flute, arp=koto, arp_gain=0.35, pad_gain=0.5)
+    hold(m, T('to the harbour'), T('koi b8'), (26, 38, 45), 0.045)
+    pulse(m, T('harbour meeting'), T('handover', 3.0), 0.75, 0.045)
+    hit(m, T('handover', 3.2), 0.06)
+    pulse(m, T('kaito k5'), T('guards watching', 2.6), 0.55, 0.05)
+    swell(m, T('guards watching'), T('guards watching', 2.8), (50, 57, 62, 65, 69), 0.06); sting(m, T('guards watching', 2.8), 0.05)
+    hold(m, T('koi b8'), T('bridge night'), (26, 38, 44), 0.05)
+    theme(m, T('bridge night', 0.3), T('flashback'), 0.75, 0.033, mel=TTm, chords=TTm_CH, inst=flute, arp=None, pad_gain=0.5, bright=900)
+    theme(m, T('flashback'), T('climbing to the roof', 0.5), 0.55, 0.03, inst=music_box, oct_=12, arp=None, pad_gain=0.4)
+    drums(m, T('climbing to the roof'), T('roof d10'), 0.75, 0.04, pat='x.o.')
+    # ---- act 4: the roof (cello, the pulse), k1 (a hit), the palm (glass), the offer and the tickets (piano), d4/d5 (the
+    # theme, minor), the blade (silence, the clatter), the guards (taiko), b3/b4 (low), "together" (the theme on full
+    # strings over taiko), the scuffle and the kick, the lanterns (the turn), the boss's face, b9, the high five (warm),
+    # the dawn train and the valley (the finale)
+    hold(m, T('roof d10'), T('blade shakes'), (26, 38, 45), 0.05)
+    pulse(m, T('roof d10', 0.6), T('daichi palm'), 0.75, 0.045)
     hit(m, S('k1', LINES['k1']['dur'] * 0.6), 0.06)
-    m.add(glass(hz(81), 3.5), T('daichi palm', 1.2), 0.045)
+    m.add(glass(hz(81), 3.5), T('daichi palm', 1.0), 0.045)
     pad(m, T('daichi offers'), T('daichi d4'), CH['Dm'][1:], 0.035, bright=1000)
     m.add(piano(hz(69), 3), T('tickets', 0.4), 0.035); m.add(piano(hz(74), 3), T('tickets', 1.4), 0.035)
-    theme(m, T('daichi d4'), T('blade falls', 0.3), 0.6, 0.035, mel=TTm, chords=['Dm', 'Bb', 'F', 'A7'], inst=None, arp=koto, arp_gain=0.3, pad_gain=0.7, bright=1000)
+    theme(m, T('daichi d4'), T('blade shakes', 0.3), 0.6, 0.035, mel=TTm, chords=['Dm', 'Bb', 'F', 'A7'], inst=None, arp=koto, arp_gain=0.3, pad_gain=0.7, bright=1000)
     m.add(flute(hz(74), 1.6), S('d5', 0.2), 0.03); m.add(flute(hz(76), 1.0), S('d5', 1.9), 0.03); m.add(flute(hz(78), 2.6), S('d5', 3.0), 0.035)
-    hold(m, T('guards climb'), T('kaito run'), (26, 38, 45), 0.05)
-    drums(m, T('kaito run'), T('together'), 0.5, 0.05, pat='x.x.xoxo')
-    ostinato(m, T('kaito run', 1.5), T('boss arrives'), (62, 65, 69, 65), 0.25, 0.025)
+    hold(m, T('guards climb'), T('kaito k2'), (26, 38, 45), 0.05)
+    drums(m, T('kaito k2'), T('boss arrives'), 0.5, 0.045, pat='x.x.xoxo')
     hold(m, T('boss arrives'), T('together'), (26, 38, 44), 0.05)
-    hit(m, T('together', 1.4), 0.08)
-    theme(m, T('together', 1.4), T('scuffle', 9.0), 0.45, 0.04, inst=flute, oct_=0, arp=koto, arp_gain=0.45, pad_gain=0.9, bright=2200)
-    drums(m, T('together', 1.4), T('scuffle', 8.6), 0.45, 0.05, pat='x.xox.xo')
+    hit(m, S('k3', 0.1), 0.08)
+    theme(m, S('k3', 0.1), T('kick', 3.2), 0.45, 0.04, inst=flute, oct_=0, arp=koto, arp_gain=0.45, pad_gain=0.9, bright=2200)
+    drums(m, S('k3', 0.1), T('kick', 3.0), 0.45, 0.05, pat='x.xox.xo')
     for at in (2.4, 5.2, 7.4): m.add(tuba(hz(28), 0.6), T('scuffle', at), 0.05)
     pad(m, T('lanterns below'), T('boss shock'), CH['D'][1:], 0.045, bright=1800)
     notes(m, T('lanterns below', 0.5), [(62, 1), (66, 1), (69, 1), (74, 2), (78, 3)], 0.3, flute, 0.035)
     hit(m, T('boss shock', 0.1), 0.07)
-    m.add(tuba(hz(31), 0.6), T('arrest', 1.5), 0.04); m.add(tuba(hz(26), 1.2), T('arrest', 2.0), 0.04)
-    pad(m, T('looking down'), T('dawn train'), CH['G'][1:], 0.035, bright=1300)
-    m.add(celesta(hz(81), 3), T('looking down', 2.0), 0.035)
+    m.add(tuba(hz(31), 0.6), TE('arrest b9', -1.6), 0.04); m.add(tuba(hz(26), 1.2), TE('arrest b9', -1.1), 0.04)
+    pad(m, T('high five'), T('dawn train'), CH['G'][1:], 0.035, bright=1300)
+    m.add(celesta(hz(81), 3), T('high five', 1.2), 0.035)
     theme(m, T('dawn train'), D - 1.0, 0.55, 0.045, inst=flute, arp=koto, arp_gain=0.4, pad_gain=0.8, bright=1500)
     m.add(glass(hz(86), 4), T('two hands', 0.5), 0.03)
     return m.x
@@ -374,11 +378,14 @@ SND = {'thunder': lambda: thunder(1.3), 'plop': plop, 'chime': lambda: celesta(h
        'clasp_big': lambda: lay(thump(160, 0.3), clap(0.08) * 0.8), 'run_roof': lambda: steps(4.0, 5.5, 1300), 'slip': slip, 'thud': body_drop,
        'splash_barrel': barrel_splash, 'whistles': lambda: lay(police_whistle(1.0), (police_whistle(0.8) * 0.7, 1.1), (police_whistle(1.2) * 0.5, 2.0)),
        'umbrella_drop': umbrella_drop, 'train_leave': lambda: lay(train_whistle(1.6), (chug(6.0, 2.0), 0.6)), 'snore': lambda: snore(2.5, 0.4),
-       'hit': lambda: knock(500) * 0.3}
+       'hit': lambda: knock(500) * 0.3, 'draw': lambda: lay(scrape(0.5, 3000, 9000) * 0.6, (glint() * 0.4, 0.3)),
+       'whoosh_soft': lambda: whoosh(0.6, 300, 1500), 'sip': lambda: slurp(0.3), 'bowl_down': lambda: lay(knock(700) * 0.5, thump(220, 0.15) * 0.5),
+       'nom': lambda: lay(knock(420) * 0.4, (knock(380) * 0.4, 0.18), (knock(400) * 0.3, 0.36)), 'koi': plop, 'push': lambda: thump(120, 0.3)}
 LEVEL = {'thunder': 0.5, 'chime': 0.25, 'clasp': 0.5, 'whoosh': 0.25, 'jump': 0.25, 'meow': 0.35, 'meow_happy': 0.3, 'crash': 0.45, 'run': 0.4,
          'splash': 0.5, 'slurp': 0.18, 'steps': 0.35, 'pour': 0.22, 'slide': 0.4, 'paper': 0.3, 'bell': 0.18, 'train_far': 0.28, 'train_pass': 0.5,
          'tap': 0.12, 'impact': 0.55, 'clatter': 0.6, 'whistles': 0.18, 'train_leave': 0.3, 'snore': 0.25, 'glint': 0.2, 'freeze': 0.3, 'clap': 0.5,
-         'steps_roof': 0.3, 'run_roof': 0.3, 'shock_small': 0.25, 'shrug': 0.3, 'door_slam': 0.5, 'plop': 0.35, 'chop': 0.35, 'splat': 0.45}
+         'steps_roof': 0.3, 'run_roof': 0.3, 'shock_small': 0.25, 'shrug': 0.3, 'door_slam': 0.5, 'plop': 0.35, 'chop': 0.35, 'splat': 0.45, 'draw': 0.35, 'whoosh_soft': 0.18, 'sip': 0.15, 'bowl_down': 0.3,
+         'nom': 0.25, 'koi': 0.2, 'push': 0.35, 'hit': 0.4}
 BEDS = {'rain', 'birds', 'river', 'street', 'night', 'room_tone', 'station', 'wind', 'rain_in', 'lake', 'river_night', 'train_in', 'drone',
         'sigh', 'laugh_silent', 'crowd', 'shock'}  # these are ambiences (laid from the shot list below) or silent beats
 

@@ -293,6 +293,9 @@ export function prop(g, kind, s = 1) {
   else if (kind === 'paper') { g.rotate(-0.1); poly(g, [[-0.7, -0.5], [0.7, -0.5], [0.7, 0.5], [-0.7, 0.5]]); fl(g, '#ece6d4', 0.025); g.beginPath(); for (let k = 0; k < 5; k++) { g.moveTo(-0.6, -0.3 + k * 0.17); g.lineTo(k % 2 ? 0.1 : 0.6, -0.3 + k * 0.17); } line(g, 0.04, '#8a8478'); }
   else if (kind === 'dango') { g.beginPath(); g.moveTo(0, 0.3); g.lineTo(0, -1.0); line(g, 0.04, '#c8a060'); for (const [y, c] of [[-0.25, '#9ac86a'], [-0.5, '#f6f0e0'], [-0.75, '#f4a0b8']]) { g.beginPath(); g.arc(0, y, 0.14, 0, TAU); fl(g, c, 0.02); } }
   else if (kind === 'fan') { g.beginPath(); g.moveTo(0, 0.2); g.arc(0, 0.2, 0.9, -2.4, -0.7); g.closePath(); fl(g, '#e8dcc0', 0.03); g.beginPath(); for (let k = 0; k < 7; k++) { const a = -2.4 + k * 0.283; g.moveTo(0, 0.2); g.lineTo(Math.cos(a) * 0.9, 0.2 + Math.sin(a) * 0.9); } line(g, 0.015, '#6a4a32'); }
+  else if (kind === 'stick') { g.beginPath(); g.moveTo(0, 0.5); g.lineTo(0, -2.4); line(g, 0.16, INK); g.beginPath(); g.moveTo(0, 0.5); g.lineTo(0, -2.4); line(g, 0.1, '#b07a44'); for (const y of [0.25, 0.05]) { g.beginPath(); g.moveTo(-0.06, y); g.lineTo(0.06, y - 0.04); line(g, 0.03, '#5a3a20'); } }
+  else if (kind === 'chopsticks') { for (const o of [-0.05, 0.05]) { g.beginPath(); g.moveTo(o, 0.25); g.lineTo(o * 2.4, -0.95); line(g, 0.05, INK); g.beginPath(); g.moveTo(o, 0.25); g.lineTo(o * 2.4, -0.95); line(g, 0.028, '#c8955a'); } }
+  else if (kind === 'knife') { poly(g, [[-0.05, 0.35], [0.05, 0.35], [0.05, 0.0], [-0.05, 0.0]]); fl(g, '#3a2a22', 0.02); poly(g, [[-0.07, 0.0], [0.1, 0.0], [0.12, -0.75], [-0.07, -0.6]]); fl(g, '#c9d0d8', 0.02); }
   else if (kind === 'umbrella') { g.beginPath(); g.moveTo(0, 0.4); g.lineTo(0, -2.2); line(g, 0.05, '#4a3a2a'); g.beginPath(); g.moveTo(-1.5, -1.6); g.quadraticCurveTo(0, -3.0, 1.5, -1.6); g.closePath(); fl(g, '#b5332c', 0.03); }
   g.restore();
 }
@@ -315,10 +318,22 @@ function ik(l1, l2, dx, dy, bendSign) { // two-bone reach to (dx,dy) from the sh
   const a1 = base + bendSign * c; const ex = Math.sin(a1) * l1, ey = Math.cos(a1) * l1; return [a1, Math.atan2(dx - ex, dy - ey)];
 }
 
-function hand(g, x, y, r, L, palm, a = 0) {
-  g.save(); g.translate(x, y); g.rotate(-a); g.beginPath(); g.ellipse(0, r * 0.15, r * 0.82, r * 1.12, 0, 0, TAU); fl(g, L.skin, 0.028);
-  g.beginPath(); g.ellipse(r * 0.7, -r * 0.2, r * 0.3, r * 0.5, -0.5, 0, TAU); fl(g, L.skin, 0.022); g.restore();
-  if (palm) { g.beginPath(); g.moveTo(x - r * 0.6, y - r * 0.3); g.lineTo(x + r * 0.6, y + r * 0.25); line(g, 0.03, '#b0564a'); }
+function hand(g, x, y, r, L, palm, a = 0, mir = 1, lw = 0.03, open = false) {
+  // local frame: +y runs from the wrist to the fingertips, +x towards the thumb (mir flips it)
+  g.save(); g.translate(x, y); g.rotate(-a); g.scale(mir, 1);
+  const w = r * 0.62, len = open ? r * 2.1 : r * 1.75;
+  // thumb (behind the palm edge)
+  g.beginPath(); g.ellipse(w * 0.95, r * 0.62, r * 0.2, r * 0.46, -0.45, 0, TAU); fl(g, L.skin, lw * 0.8);
+  // palm + fingers as one rounded mitten
+  g.beginPath(); g.moveTo(-w * 0.85, -r * 0.05); g.lineTo(-w, r * 0.9);
+  if (open) { for (let k = 0; k < 4; k++) { const x0 = -w + k * w * 0.5; g.lineTo(x0, len - r * 0.25); g.quadraticCurveTo(x0 + w * 0.25, len + r * 0.08, x0 + w * 0.5, len - r * 0.25); } }
+  else g.bezierCurveTo(-w * 1.02, len, w * 1.02, len, w, r * 0.9);
+  g.lineTo(w * 0.85, -r * 0.05); g.closePath(); g.fillStyle = L.skin; g.fill(); line(g, lw);
+  // finger gaps (closed) and a knuckle shade
+  if (!open) for (const fx of [-0.33, 0.05, 0.42]) { g.beginPath(); g.moveTo(w * fx, len * 0.97 - r * 0.02); g.lineTo(w * fx, len * 0.97 - r * 0.42); line(g, lw * 0.6); }
+  g.beginPath(); g.moveTo(-w * 0.95, r * 0.95); g.bezierCurveTo(-w, len * 0.98, -w * 0.3, len * 1.02, -w * 0.1, len * 0.98); g.lineTo(-w * 0.55, r * 0.9); g.closePath(); g.fillStyle = 'rgba(120,60,50,0.16)'; g.fill();
+  if (palm) { g.beginPath(); g.moveTo(-w * 0.6, r * 0.35); g.lineTo(w * 0.55, r * 0.95); line(g, lw * 1.1, '#b0564a'); }
+  g.restore();
 }
 
 // ------------------------------------------------------------------ the whole figure
@@ -328,31 +343,52 @@ export function drawChar(g, id, P = {}) {
   if (P.shadow !== false) { g.fillStyle = 'rgba(0,0,0,0.22)'; g.beginPath(); g.ellipse(0, 0, B.shW * 1.2, 0.28, 0, 0, TAU); g.fill(); }
   const lw = 0.045 / Math.max(0.6, s / 40) * 1.0 + 0.0; // line weight in units (roughly constant on screen)
   const LW = Math.max(0.03, Math.min(0.08, 2.2 / s));
-  g.translate(0, -(P.bob || 0) + (P.sit ? B.thigh * (view === 'side' ? 0.85 : 0.68) : 0) + (P.crouch || 0));
+  g.translate(0, -(P.bob || 0) + (P.kneel ? -B.hip - 2.6 * B.legW : P.sit ? (view === 'side' ? B.thigh * 0.85 : B.thigh - 0.5) : 0) + (P.crouch || 0));
   if (view === 'side') sideBody(g, L, B, P, dir, LW); else frontBody(g, L, B, P, LW);
+  if (P.mark) { // an anime reaction mark over the head: '!', '?', '...', or 'vein'
+    g.save(); g.translate(view === 'side' ? 0.75 * dir : 0.85, B.eye - 1.55); g.rotate(0.12); g.font = 'bold 1px sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round';
+    const txt = P.mark === '...' ? '...' : P.mark; g.lineWidth = 0.12; g.strokeStyle = INK; g.fillStyle = P.mark === '!' ? '#ffe14a' : '#ffffff';
+    g.strokeText(txt, 0, 0); g.fillText(txt, 0, 0); g.restore();
+  }
   g.restore();
 }
 
-function armAngles(B, spec, side, view, dir) {
-  if (!spec) spec = {};
-  if (spec.reach) { const [a1, a2] = ik(B.upper, B.fore, spec.reach[0], spec.reach[1], view === 'side' ? -dir : side * (spec.flip ? -1 : 1)); return [a1, a2]; }
+function armAngles(B, spec, side, view, dir, P = {}) {
+  if (!spec) spec = P.kneel ? { reach: view === 'side' ? [dir * 1.25, B.hip - B.sh + 0.15] : [-side * 0.42, B.hip - B.sh + 0.05] } : {};
+  if (spec.reach) {
+    if (view === 'side') return ik(B.upper, B.fore, spec.reach[0], spec.reach[1], -dir);
+    // front view: of the two elbow solutions take the one whose elbow sits further out from the body (flip: the other)
+    const A = ik(B.upper, B.fore, spec.reach[0], spec.reach[1], 1), Bb = ik(B.upper, B.fore, spec.reach[0], spec.reach[1], -1);
+    const outA = Math.sin(A[0]) * side, outB = Math.sin(Bb[0]) * side;
+    return (outA >= outB) !== !!spec.flip ? A : Bb;
+  }
   const a = spec.a ?? 0.07, b = spec.b ?? 0.12;
   if (view === 'side') return [dir * a, dir * (a + b)];
   return [side * a, side * (a - b)];
 }
 function legAngles(B, spec, side, view, dir, P) {
   if (!spec) spec = {};
+  if (P.kneel && view === 'side') return [dir * 1.42, -dir * 1.62];
   if (P.sit && view === 'side') return [dir * (spec.a ?? 1.45), dir * ((spec.a ?? 1.45) - (spec.b ?? 1.5))];
   const a = spec.a ?? 0.05, b = spec.b ?? 0;
   if (view === 'side') return [dir * a, dir * (a - b)];
   return [side * a, side * (a + b * 0.15)];
 }
 
-function drawArm(g, L, B, x, y, ang, LW, holdKind, palmScar, sleeve) {
+function drawArm(g, L, B, x, y, ang, LW, holdKind, palmScar, sleeve, mir = 1, openHand = false, capC = null) {
   const [ex, ey, hx, hy] = chain(x, y, ang[0], B.upper, ang[1], B.fore);
-  limb(g, [[x, y], [ex, ey], [hx, hy]], B.armW, sleeve, LW);
-  hand(g, hx + Math.sin(ang[1]) * B.hand * 0.6, hy + Math.cos(ang[1]) * B.hand * 0.6, B.hand, L, palmScar, ang[1]);
-  if (holdKind) { g.save(); g.translate(hx + Math.sin(ang[1]) * B.hand * 0.9, hy + Math.cos(ang[1]) * B.hand * 0.9); g.rotate(holdKind.rot ?? -ang[1] * 0.3); prop(g, holdKind.kind || holdKind, holdKind.s || (L.build === 'kid' ? 0.75 : 1)); g.restore(); }
+  // ink, then fill; then a fill-only patch over the root, so the arm has no outline where it meets the shoulder and
+  // grows out of the body (its two side lines run into the torso like a sleeve seam)
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.lineTo(hx, hy); g.lineWidth = B.armW * 2 + LW * 2; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.lineTo(hx, hy); g.lineWidth = B.armW * 2; g.strokeStyle = sleeve; g.stroke();
+  g.beginPath(); g.arc(x, y, B.armW + LW * 1.1, 0, TAU); g.fillStyle = capC || sleeve; g.fill();
+  // elbow crease and the cuff
+  const ux = Math.sin(ang[1]), uy = Math.cos(ang[1]), nx = uy, ny = -ux, cw = B.armW * 1.05;
+  g.beginPath(); g.moveTo(hx - ux * B.armW * 0.5 + nx * cw, hy - uy * B.armW * 0.5 + ny * cw); g.lineTo(hx - ux * B.armW * 0.5 - nx * cw, hy - uy * B.armW * 0.5 - ny * cw); line(g, LW * 0.8);
+  const wx = hx - ux * B.armW * 0.2, wy = hy - uy * B.armW * 0.2;
+  hand(g, wx, wy, B.hand, L, palmScar, ang[1], mir, LW, openHand);
+  if (holdKind) { g.save(); g.translate(wx + ux * B.hand * 1.1, wy + uy * B.hand * 1.1); g.rotate(holdKind.rot ?? -ang[1] * 0.3); prop(g, holdKind.kind || holdKind, holdKind.s || (L.build === 'kid' ? 0.75 : 1)); g.restore(); }
   return [hx, hy];
 }
 function drawLeg(g, L, B, x, y, ang, LW, dir, side) {
@@ -375,7 +411,8 @@ function torsoShape(g, B, view, lean) {
 function frontBody(g, L, B, P, LW) {
   const T = L.top, lean = P.lean || 0;
   // legs (pivot at the hip, the torso leans above them)
-  if (P.sit) { const B2 = { ...B, thigh: B.thigh * 0.3 }; for (const side of [-1, 1]) drawLeg(g, L, B2, side * B.hipW * 0.55, B.hip, [side * 0.5, side * 0.08], LW, 0, side); }
+  if (P.kneel) { /* the lap is drawn after the torso */ }
+  else if (P.sit) { const B2 = { ...B, thigh: 0.5 }; for (const side of [-1, 1]) { const kx = side * B.hipW * 0.55; drawLeg(g, L, B2, kx, B.hip, [side * 0.06, side * 0.03], LW, 0, side); } }
   else for (const side of [-1, 1]) { const sp = side < 0 ? P.legL : P.legR; drawLeg(g, L, B, side * B.hipW * 0.5, B.hip, legAngles(B, sp, side, 'front', 1, P), LW, 0, side); }
   if (P.sit) { /* knees forward: drawn as short thighs above */ }
   g.save(); g.translate(0, B.hip); g.rotate(lean); g.translate(0, -B.hip);
@@ -396,15 +433,18 @@ function frontBody(g, L, B, P, LW) {
   if (T.collar) for (const sd of [-1, 1]) { poly(g, [[sd * 0.2, B.neck + 0.05], [sd * 0.55, B.neck + 0.35], [sd * 0.45, B.sh + 0.85], [sd * 0.28, B.neck + 0.45]]); fl(g, sd > 0 ? T.sh : T.c, LW * 0.8); }
   g.restore(); torsoShape(g, B, 'front'); line(g, LW);
   if (T.kind !== 'tee') { g.beginPath(); g.moveTo(-B.hipW, B.hip + 0.25); g.lineTo(B.hipW, B.hip + 0.25); line(g, LW); }
+  if (P.sit && !P.kneel) for (const side of [-1, 1]) { g.beginPath(); g.ellipse(side * B.hipW * 0.55, B.hip + 0.42, B.legW * 1.2, B.legW * 0.85, 0, 0, TAU); fl(g, side > 0 ? L.pants[1] : L.pants[0], LW); }
+  if (P.kneel) for (const side of [-1, 1]) { g.beginPath(); g.ellipse(side * B.hipW * 0.52, B.hip + 0.36, B.legW * 1.45, B.legW * 1.45, 0, 0, TAU); fl(g, side > 0 ? L.pants[1] : L.pants[0], LW); }
   if (L.scarf) { smooth(g, [[-0.62, B.neck + 0.25], [-0.25, B.neck + 0.05], [0.25, B.neck + 0.05], [0.62, B.neck + 0.25], [0.5, B.neck + 0.62], [0, B.neck + 0.55], [-0.5, B.neck + 0.62]]); fl(g, L.scarf[0], LW);
     const fl2 = P.scarfWave || 0; poly(g, [[0.15, B.neck + 0.5], [0.45, B.neck + 0.52], [0.52 + fl2 * 0.3, B.neck + 1.6], [0.36 + fl2 * 0.3, B.neck + 1.52], [0.24 + fl2 * 0.25, B.neck + 1.66]]); fl(g, L.scarf[1], LW); }
   // arms in front of the body
   const hands = {};
   for (const side of [-1, 1]) {
-    const key = side < 0 ? 'L' : 'R', sp = side < 0 ? P.armL : P.armR, ang = armAngles(B, sp, side, 'front', 1);
+    const key = side < 0 ? 'L' : 'R', sp = side < 0 ? P.armL : P.armR, ang = armAngles(B, sp, side, 'front', 1, P);
     const hold = P.hold && P.hold[key];
-    hands[key] = drawArm(g, L, B, side * B.shW * 0.92, B.sh + 0.25, ang, LW, hold, P.showPalm === key && L.scarPalm, T.kind === 'tee' ? L.skin : T.c);
-    if (T.kind === 'tee') { const [ex, ey] = chain(side * B.shW * 0.92, B.sh + 0.25, ang[0], B.upper * 0.42, 0, 0); limb(g, [[side * B.shW * 0.92, B.sh + 0.25], [ex, ey]], B.armW * 1.4, T.c, LW); }
+    const rx = side * B.shW * 0.8, sl = T.kind === 'tee' ? L.skin : (side > 0 ? T.sh : T.c);
+    hands[key] = drawArm(g, L, B, rx, B.sh + 0.48, ang, LW, hold, P.showPalm === key && L.scarPalm, sl, -side, P.openHand === key || P.openHand === true, T.kind === 'tee' ? T.c : null);
+    if (T.kind === 'tee') { const [ex, ey] = chain(rx, B.sh + 0.48, ang[0], B.upper * 0.42, 0, 0); limb(g, [[rx, B.sh + 0.48], [ex, ey]], B.armW * 1.4, T.c, LW); }
   }
   g.save(); g.translate(0, B.eye); g.rotate(P.tilt || 0); g.scale(B.head, B.head); headFront(g, L, P); g.restore();
   g.restore();
@@ -419,8 +459,8 @@ function sideBody(g, L, B, P, dir, LW) {
   g.save(); drawLeg(g, L, B, -0.05 * dir, B.hip, legAngles(B, farLeg[0], -1, 'side', dir, P), LW, dir, -1); g.restore();
   g.save(); g.translate(0, B.hip); g.rotate(lean * dir); g.translate(0, -B.hip);
   g.save(); g.scale(dir, 1); g.restore();
-  const farA = armAngles(B, arms[0][0], -1, 'side', dir);
-  drawArm(g, L, B, 0.05 * dir, B.sh + 0.25, farA, LW, P.hold && P.hold.L, P.showPalm === 'L' && L.scarPalm, T.kind === 'tee' ? L.skin : T.sh);
+  const farA = armAngles(B, arms[0][0], -1, 'side', dir, P);
+  drawArm(g, L, B, 0.05 * dir, B.sh + 0.3, farA, LW, P.hold && P.hold.L, P.showPalm === 'L' && L.scarPalm, T.kind === 'tee' ? L.skin : T.sh, dir, P.openHand === 'L' || P.openHand === true, T.kind === 'tee' ? T.sh : null);
   g.restore();
   drawLeg(g, L, B, 0.05 * dir, B.hip, legAngles(B, nearLeg[0], 1, 'side', dir, P), LW, dir, 1);
   g.save(); g.translate(0, B.hip); g.rotate(lean * dir); g.translate(0, -B.hip);
@@ -434,9 +474,9 @@ function sideBody(g, L, B, P, dir, LW) {
   if (L.scarf) { smooth(g, [[-0.45, B.neck + 0.2], [0.3, B.neck + 0.12], [0.45, B.neck + 0.5], [-0.4, B.neck + 0.6]]); fl(g, L.scarf[0], LW);
     const w = P.scarfWave || 0; poly(g, [[-0.4, B.neck + 0.35], [-0.25, B.neck + 0.5], [-1.2 - w * 0.4, B.neck + 0.9 + w * 0.2], [-1.25 - w * 0.4, B.neck + 0.65]]); fl(g, L.scarf[1], LW); }
   g.restore();
-  const nearA = armAngles(B, arms[1][0], 1, 'side', dir);
-  drawArm(g, L, B, 0.0, B.sh + 0.25, nearA, LW, P.hold && P.hold.R, P.showPalm === 'R' && L.scarPalm, T.kind === 'tee' ? L.skin : T.c);
-  if (T.kind === 'tee') { const [ex, ey] = chain(0, B.sh + 0.25, nearA[0], B.upper * 0.42, 0, 0); limb(g, [[0, B.sh + 0.25], [ex, ey]], B.armW * 1.4, T.c, LW); }
+  const nearA = armAngles(B, arms[1][0], 1, 'side', dir, P);
+  drawArm(g, L, B, 0.0, B.sh + 0.3, nearA, LW, P.hold && P.hold.R, P.showPalm === 'R' && L.scarPalm, T.kind === 'tee' ? L.skin : T.c, dir, P.openHand === 'R' || P.openHand === true, T.kind === 'tee' ? T.c : null);
+  if (T.kind === 'tee') { const [ex, ey] = chain(0, B.sh + 0.3, nearA[0], B.upper * 0.42, 0, 0); limb(g, [[0, B.sh + 0.3], [ex, ey]], B.armW * 1.4, T.c, LW); }
   g.save(); g.translate(0.05 * dir, B.eye); g.rotate((P.tilt || 0) * dir); g.scale(B.head * dir, B.head); headSide(g, L, P); g.restore();
   g.restore();
 }
@@ -473,3 +513,12 @@ export function drawCat(g, P) {
   if (P.fish) { g.save(); g.translate(hx + 0.35, hy + 0.25); g.rotate(0.2); prop(g, 'fish', 0.9); g.restore(); }
   g.restore();
 }
+
+// ------------------------------------------------------------------ pose blending (for tweens and talk gestures)
+// any arm spec ({a, b} or {reach}) as a hand position from the shoulder, so two poses can be blended smoothly
+export function armReach(id, spec, key, view = 'front', dir = 1, P = {}) {
+  const B = BUILD[LOOKS[id].build], side = key === 'L' ? -1 : 1;
+  if (spec && spec.reach) return spec.reach.slice();
+  const [a1, a2] = armAngles(B, spec, side, view, dir, P); const [, , hx, hy] = chain(0, 0, a1, B.upper, a2, B.fore); return [hx, hy];
+}
+export const armLen = (id) => { const B = BUILD[LOOKS[id].build]; return B.upper + B.fore; };

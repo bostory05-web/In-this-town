@@ -1,11 +1,61 @@
 {
  "title": "The Second Envelope",
- "about": "Standalone anime short (Dec 2026). Mostly silent, told with faces, action and music; no narrator. Speakers (locked voices): kaito (hero), saeki (boss), daichi (buddy).",
+ "about": "Standalone anime short (Dec 2026). Told mostly with action, faces and music, with short dialogue; no narrator. Speakers (locked voices): kaito (hero), saeki (boss), daichi (buddy). v2: new cold open (h1, h2), banter in act 1, d1 retired (the viewer disliked the take).",
  "lines": [
   {
-   "id": "d1",
+   "id": "h1",
    "who": "daichi",
-   "text": "Took you long enough."
+   "text": "If you're going to do it, Kaito... do it now."
+  },
+  {
+   "id": "h2",
+   "who": "saeki",
+   "text": "Your best friend, or your life. Choose."
+  },
+  {
+   "id": "r1",
+   "who": "daichi",
+   "text": "Kaito! Watch this. The famous flying noodle!"
+  },
+  {
+   "id": "r2",
+   "who": "kaito",
+   "text": "Famous, huh?"
+  },
+  {
+   "id": "r3",
+   "who": "daichi",
+   "text": "I meant to do that."
+  },
+  {
+   "id": "r4",
+   "who": "daichi",
+   "text": "Hey! That's my best fish! Come back here!"
+  },
+  {
+   "id": "r5",
+   "who": "kaito",
+   "text": "You never change."
+  },
+  {
+   "id": "r6",
+   "who": "daichi",
+   "text": "The cat started it!"
+  },
+  {
+   "id": "r7",
+   "who": "daichi",
+   "text": "One day we leave this village. Just you and me. Somewhere by the sea."
+  },
+  {
+   "id": "r8",
+   "who": "kaito",
+   "text": "And who pays for the ramen?"
+  },
+  {
+   "id": "r9",
+   "who": "daichi",
+   "text": "You, obviously!"
   },
   {
    "id": "d2",
@@ -13,9 +63,19 @@
    "text": "We promised, remember?"
   },
   {
+   "id": "r10",
+   "who": "kaito",
+   "text": "I'll be back before the noodles get cold."
+  },
+  {
    "id": "b1",
    "who": "saeki",
    "text": "Family is everything, Kaito."
+  },
+  {
+   "id": "b5",
+   "who": "saeki",
+   "text": "And family takes care of its problems."
   },
   {
    "id": "d3",
@@ -23,9 +83,54 @@
    "text": "Hey, you look terrible! Come on, sit down, the ramen's getting cold."
   },
   {
-   "id": "b2",
+   "id": "k4",
+   "who": "kaito",
+   "text": "Daichi... not tonight."
+  },
+  {
+   "id": "d6",
+   "who": "daichi",
+   "text": "Every night is ramen night. Eat."
+  },
+  {
+   "id": "b6",
    "who": "saeki",
-   "text": "That's why it has to be you."
+   "text": "You did well. One more job."
+  },
+  {
+   "id": "b7",
+   "who": "saeki",
+   "text": "He's been talking to the police, Kaito. That's why it has to be you."
+  },
+  {
+   "id": "d7",
+   "who": "daichi",
+   "text": "Hello? Is someone there?"
+  },
+  {
+   "id": "d8",
+   "who": "daichi",
+   "text": "Huh. Must be the wind."
+  },
+  {
+   "id": "d9",
+   "who": "daichi",
+   "text": "Don't tell Kaito I'm feeding you his fish."
+  },
+  {
+   "id": "k5",
+   "who": "kaito",
+   "text": "So it's true..."
+  },
+  {
+   "id": "b8",
+   "who": "saeki",
+   "text": "Tonight, Kaito. Don't make me wait."
+  },
+  {
+   "id": "d10",
+   "who": "daichi",
+   "text": "I knew he'd send you."
   },
   {
    "id": "k1",
@@ -61,6 +166,21 @@
    "id": "k3",
    "who": "kaito",
    "text": "Together, then."
+  },
+  {
+   "id": "b9",
+   "who": "saeki",
+   "text": "You'll regret this!"
+  },
+  {
+   "id": "d11",
+   "who": "daichi",
+   "text": "Are we there yet?"
+  },
+  {
+   "id": "k6",
+   "who": "kaito",
+   "text": "Go back to sleep."
   }
  ]
 }

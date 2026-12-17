@@ -8,6 +8,8 @@ import { LINES } from './js/epse/timing.js';
 import { SETS, TOD, W, drawChar, S, clamp, focusLines, TAU } from './js/epse/kit.js';
 import { drawCat } from './js/anime/chars.js';
 import { rain, petals } from './js/anime/sets.js';
+import { life, gesture } from './js/epse/motion.js';
+import { speedLines, impactFrame } from './js/epse/kit.js';
 const q = new URLSearchParams(location.search), PW = +(q.get('w') || 1920), PH = +(q.get('h') || 1080), K = PW / W.w;
 const c = document.getElementById('c'); c.width = PW; c.height = PH; const g = c.getContext('2d');
 const A = document.createElement('canvas'); A.width = PW; A.height = PH; const ga = A.getContext('2d');
@@ -22,8 +24,9 @@ function drawActors(acts, s, cam, lt, t, T) {
   for (const a of acts) {
     if (a.fn) { a.fn(ga, cam, lt); continue; }
     if (a.cat) { const ct = a.cat; drawCat(ga, { ...ct, x: W.w / 2 + (ct.x - cam.x) * cam.z, y: W.h / 2 + ((ct.y || 0) - cam.y) * cam.z, s: (ct.s || 40) * cam.z }); continue; }
-    const P = { ...(a.pose || {}) }; n++;
-    if (P.talk) P.mouth = Math.max(P.mouth || 0, mouthFor(s, P.talk, lt));
+    let P = { ...(a.pose || {}) }; n++;
+    P = life(P, t, (SEED[a.id] || 0) + n * 0.37);
+    if (P.talk) { P.mouth = Math.max(P.mouth || 0, mouthFor(s, P.talk, lt)); P = gesture(a.id, P, lt, (s.lines || []).find(([k]) => k === P.talk), LINES[P.talk]); }
     if (P.blink === undefined && P.eyes !== 'closed') { const ph = (t + (SEED[a.id] || 0) * 1.7 + n * 0.9) % 3.9; P.blink = ph < 0.05 ? 0.6 : ph < 0.1 ? 1 : ph < 0.14 ? 0.5 : 0; }
     drawChar(ga, a.id, { ...P, x: W.w / 2 + (a.x - cam.x) * cam.z, y: W.h / 2 + ((a.y || 0) - cam.y) * cam.z, s: S * cam.z });
   }
@@ -32,7 +35,8 @@ function drawActors(acts, s, cam, lt, t, T) {
 }
 function renderAt(t) {
   t = clamp(t, 0, DURATION - 1e-4); const s = shotAt(t), lt = t - s.t0, u = lt / s.dur;
-  const cam = s.cam ? s.cam(lt, u) : { x: 0, y: -300, z: 1 };
+  const cam = { ...(s.cam ? s.cam(lt, u) : { x: 0, y: -300, z: 1 }) };
+  for (const [at, amp, d = 0.4] of s.shake || []) { const k = lt - at; if (k >= 0 && k < d) { const f = amp * (1 - k / d) ** 2 / cam.z; cam.x += Math.sin(k * 71) * f; cam.y += Math.cos(k * 53) * f * 0.7; } }
   const T = s.tod ? TOD[s.tod] : null;
   g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W.w, W.h);
   SETS[s.set](g, cam, { tod: s.tod, t, ...(s.so || {}) });
@@ -46,6 +50,8 @@ function renderAt(t) {
   if (fx.rain) rain(g, t, fx.rain);
   if (fx.petals) petals(g, t, Math.round(40 * fx.petals));
   if (fx.focus) focusLines(g, t, fx.focus);
+  if (fx.speed) speedLines(g, t, typeof fx.speed === 'function' ? fx.speed(lt) : fx.speed, fx.speedDir || 1);
+  for (const at of s.impact || []) impactFrame(g, lt - at);
   if (fx.sepia) { g.globalCompositeOperation = 'color'; g.fillStyle = 'rgba(176,136,80,0.75)'; g.fillRect(0, 0, W.w, W.h); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,235,200,0.12)'; g.fillRect(0, 0, W.w, W.h); }
   // a soft vignette
   const vg = g.createRadialGradient(W.w / 2, W.h / 2, 500, W.w / 2, W.h / 2, 1150); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.28)'); g.fillStyle = vg; g.fillRect(0, 0, W.w, W.h);

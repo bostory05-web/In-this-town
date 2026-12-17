@@ -310,7 +310,7 @@ export const SETS = {
   },
   // the low table, drawn in front of people kneeling behind it
   table(g, cam, { t = 0, cups = 1, pot = true } = {}) {
-    layer(g, cam, 1, () => { g.beginPath(); g.moveTo(-520, -120); g.lineTo(520, -120); g.lineTo(560, -60); g.lineTo(-560, -60); g.closePath(); g.fillStyle = '#2a0e0c'; g.fill(); line(g, 3); rect(g, -560, -60, 1120, 40, '#1a0806'); rect(g, -520, -20, 40, 140, '#1a0806'); rect(g, 480, -20, 40, 140, '#1a0806');
+    layer(g, cam, 1, () => { g.beginPath(); g.moveTo(-520, -120); g.lineTo(520, -120); g.lineTo(560, -60); g.lineTo(-560, -60); g.closePath(); g.fillStyle = '#2a0e0c'; g.fill(); line(g, 3); rect(g, -560, -60, 1120, 40, '#1a0806'); g.fillStyle = 'rgba(14,6,5,0.88)'; g.fillRect(-520, -20, 1040, 24); rect(g, -520, -20, 40, 140, '#1a0806'); rect(g, 480, -20, 40, 140, '#1a0806');
       g.fillStyle = 'rgba(255,200,150,0.15)'; g.fillRect(-500, -118, 600, 8);
       if (pot) { g.beginPath(); g.ellipse(-300, -150, 60, 50, 0, 0, TAU); g.fillStyle = '#3a2a22'; g.fill(); line(g, 2); g.beginPath(); g.moveTo(-250, -160); g.lineTo(-205, -195); line(g, 10, '#3a2a22'); g.beginPath(); g.arc(-300, -210, 46, Math.PI, 0); line(g, 5, '#2a1a12'); }
       for (let i = 0; i < cups; i++) { const cx = 80 + i * 140; g.beginPath(); g.moveTo(cx - 28, -150); g.lineTo(cx - 22, -118); g.lineTo(cx + 22, -118); g.lineTo(cx + 28, -150); g.closePath(); g.fillStyle = '#e9e2cf'; g.fill(); line(g, 2); g.beginPath(); g.ellipse(cx, -150, 28, 7, 0, 0, TAU); g.fillStyle = '#6d8a3a'; g.fill(); line(g, 1.5);

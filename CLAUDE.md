@@ -74,7 +74,16 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Voices (the viewer picked, locked, ALL CONSISTENT): Kaito = `hero` (LibriTTS-R 2086), Saeki = `boss` (7729),
   Daichi = `buddy` (6555). No narrator.
 - Arms in chars.js: `{reach: [dx, dy]}` is from the shoulder in character units, +y down (hands in front of the body
-  have dy > 0); the elbow bends outward.
+  have dy > 0); the elbow bends outward (`flip: true` takes the other elbow, e.g. a hand reaching sideways over a table).
+- v2 (the viewer: "the hand is out of the body", "a shitty hook", "two people staring at each other doing nothing"):
+  arms grow out of the torso (a fill-only root patch, no outline seam) and end in mitten hands at the wrist; poses are
+  keyframed (`film/js/epse/motion.js` `keys()`: hold, then a fast snap into the next pose), every actor gets idle
+  life (breathing, sway, eye drift; `still: true` turns it off) and a talk gesture on its free hand (`noGesture`);
+  `kneel: true` (seiza at the low table), `sit`, `openHand`, `mark` ('!', '?', '...'); shot `shake`, `impact`
+  (inverted frame), `fx.speed` lines. Every two-shot has an action (eating, cooking, sparring, pouring, a high five),
+  dialogue is short banter between the beats, and the hook opens on the chase with Daichi speaking first
+  ("If you're going to do it, Kaito... do it now.") and Saeki's order ("Your best friend, or your life. Choose.").
+  Hands held at a low table must sit above its top edge (dy ~0.2-0.85 with the close table cameras), or props float.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.

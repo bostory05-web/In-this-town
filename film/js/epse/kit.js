@@ -93,5 +93,23 @@ export function photoCard(g, x, y, sc, who, rot = 0, o = {}) {
   if (o.mark) { g.beginPath(); g.arc(sc * 0.25, sc * 0.42, sc * 0.06, 0, TAU); g.fillStyle = '#a8161c'; g.fill(); }
   g.restore();
 }
+// anime speed lines: horizontal streaks racing across the frame (k = strength, dir = the way the action moves)
+export function speedLines(g, t, k = 1, dir = 1) {
+  if (k <= 0) return; const r = rnd(Math.floor(t * 24) % 997);
+  for (let i = 0; i < 46 * k; i++) { const y = r() * W.h, len = 300 + r() * 900, x = ((r() * 3000 + t * 5200 * dir) % 3000 + 3000) % 3000 - 600, w = 2 + r() * 6;
+    g.fillStyle = `rgba(255,255,255,${(0.18 + r() * 0.35) * Math.min(1, k)})`; g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y - w / 2); g.lineTo(x + len, y + w / 2); g.closePath(); g.fill(); }
+}
+// an impact frame: two frames of inverted black/white with radial lines, then a quick white fade (k = time since the hit)
+export function impactFrame(g, k) {
+  if (k < 0 || k > 0.3) return;
+  if (k < 0.09) { g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(0, 0, W.w, W.h); g.globalCompositeOperation = 'source-over'; focusLines(g, 7, 1.6, 'rgba(0,0,0,0.75)'); }
+  else { g.fillStyle = `rgba(255,255,255,${0.6 * (1 - (k - 0.09) / 0.21)})`; g.fillRect(0, 0, W.w, W.h); }
+}
+// a dust puff on the ground (u 0..1 over its life)
+export function dust(g, cam, x, y, u, size = 1) {
+  if (u <= 0 || u >= 1) return; const z = cam.z * size, sx = W.w / 2 + (x - cam.x) * cam.z, sy = W.h / 2 + (y - cam.y) * cam.z;
+  for (let i = 0; i < 7; i++) { const a = Math.PI * (0.05 + 0.9 * i / 6), d = 140 * z * (0.3 + u); g.beginPath(); g.arc(sx + Math.cos(a) * d * (i % 2 ? 1 : 0.7) * (i < 3.5 ? -1 : 1), sy - Math.sin(a) * d * 0.35, (30 + 25 * u) * z, 0, TAU);
+    g.fillStyle = `rgba(225,215,200,${0.7 * (1 - u)})`; g.fill(); }
+}
 export { drawChar, prop, SETS, W, TOD, rnd, INK, LOOKS };
-export const KNEEL = 3.6 * S;   // how far a kneeling figure sinks behind a low table
+export const KNEEL = 3.97 * S;  // how far a kneeling figure (kneel: true) sits lower than standing

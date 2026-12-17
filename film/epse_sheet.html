@@ -18,6 +18,15 @@ if (which === 'cast') {
   drawChar(g, 'boss', { x: 1430, y: 1200, s: 105, view: 'side', dir: -1, sit: true, armR: { a: 1.2, b: 0.6 }, hold: { R: 'teacup' } });
   drawChar(g, 'kaito', { x: 1750, y: 1200, s: 105, view: 'side', dir: 1, armR: { a: 1.5, b: 0.0 }, hold: { R: { kind: 'blade', rot: 0 } }, brows: 'angry', eyes: 'narrow' });
   drawCat(g, { x: 2000, y: 1200, s: 45, pose: 'walk', ph: 0.3 }); drawCat(g, { x: 2250, y: 1200, s: 45, pose: 'sit', fish: true });
+} else if (which === 'poses2') {
+  drawChar(g, 'kaito', { x: 180, y: 1200, s: 105, kneel: true, armR: { reach: [-0.3, 2.2] }, armL: { reach: [0.4, 2.3] } });
+  drawChar(g, 'daichi', { x: 480, y: 1200, s: 105, kneel: true, view: 'side', dir: 1, armR: { reach: [1.4, 1.8] }, hold: { R: 'chopsticks' } });
+  drawChar(g, 'boss', { x: 800, y: 1200, s: 105, sit: true, armR: { reach: [-0.5, 2.0] }, armL: { reach: [0.5, 2.0] } });
+  drawChar(g, 'daichi', { x: 1110, y: 1200, s: 105, armL: { reach: [-1.0, 1.0] }, openHand: 'L', mouth: 0.5, mark: '!' });
+  drawChar(g, 'kaito', { x: 1420, y: 1200, s: 105, view: 'side', dir: -1, armR: { reach: [-2.2, 0.8] }, openHand: 'R', mark: '?' });
+  drawChar(g, 'boss', { x: 1730, y: 1200, s: 105, armR: { reach: [-0.9, 1.6] }, openHand: 'R' });
+  drawChar(g, 'kaitoKid', { x: 1990, y: 1200, s: 105, armR: { a: 2.7, b: 0.2 }, openHand: 'R' });
+  drawChar(g, 'daichiKid', { x: 2230, y: 1200, s: 105, view: 'side', dir: -1, ...walk(0.6, 1) });
 } else if (which === 'faces') {
   const f = [['kaito', {}], ['kaito', { eyes: 'wide', brows: 'shock', gloom: 1 }], ['kaito', { turn: 0.6, brows: 'sad', tears: 1 }], ['daichi', { mouth: 0.7, smile: 0.9 }], ['daichi', { turn: -0.5, eyes: 'happy', smile: 1, mouth: 0.4 }], ['boss', { brows: 'cold', smile: 0.3 }]];
   f.forEach(([id, o], i) => { g.save(); drawChar(g, id, { x: 200 + i * 400, y: 2600, s: 230, ...o }); g.restore(); });
