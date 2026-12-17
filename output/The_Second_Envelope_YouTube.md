@@ -12,6 +12,8 @@ Other title options:
 
 ## Description
 
+My boss handed me two envelopes. The first one was a stranger. The second one was my best friend.
+
 Kaito and Daichi grew up like brothers in Kazamori, a hidden village in the mountains. As kids they made a promise by the river, and they still have the scars on their palms. Years later Kaito works for Saeki, the boss of the village gang. His first envelope holds a stranger's photo. His second holds his best friend's.
 
 A short anime film told mostly with action, and only a few words. What would you do with the second envelope?
@@ -41,7 +43,7 @@ Would you have done it? Tell us in the comments 👇
 Original story and animation. Kazamori and every character in it are our own; the look is inspired by classic Japanese anime. All music is original.
 Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
 
-#anime #animation #shortfilm #animeshortfilm #bestfriends #storytime #animatedshort
+#anime #animation #shortfilm #animeshortfilm #bestfriends #storytime #animatedshort #animestory #plottwist
 
 ## Tags
-anime short film, animated short film, anime, best friends, brotherhood, gang story, assassin anime, ninja village, hidden village, anime story, emotional anime, sad anime, plot twist, short film, animation, the second envelope, kaito, daichi, anime friendship, betrayal, loyalty
+i was ordered to kill my best friend, anime short film, animated short film, anime story, best friends, best friend betrayal, gang boss, assassin anime, ninja village, hidden village, emotional anime, sad anime, plot twist, story time animated, my story animated, short film, animation, the second envelope, kaito, daichi, anime friendship, betrayal, loyalty
