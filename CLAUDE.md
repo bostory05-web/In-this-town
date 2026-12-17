@@ -84,6 +84,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   dialogue is short banter between the beats, and the hook opens on the chase with Daichi speaking first
   ("If you're going to do it, Kaito... do it now.") and Saeki's order ("Your best friend, or your life. Choose.").
   Hands held at a low table must sit above its top edge (dy ~0.2-0.85 with the close table cameras), or props float.
+- Thumbnail (the viewer: "do a better thumbnail like his", a big first-person story channel): one huge, shocked face on
+  the left holding the key object (the sealed envelope with Daichi's photo), the story behind him in bright daylight on
+  the right (Daichi waving at the ramen stand) with a red target ring, ONE short white label (MY BEST FRIEND) with a red
+  arrow, an orange rim light around the face only (draw the character off-screen, then glow the silhouette), saturate
+  1.3. No big yellow title words. First-person titles ("I Was Ordered To Kill My Best Friend").
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.

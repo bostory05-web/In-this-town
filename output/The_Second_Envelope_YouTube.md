@@ -1,12 +1,14 @@
 # The Second Envelope — YouTube copy
 
-**Title:** His Boss Ordered Him to Kill His Best Friend | Anime Short Film
+**Title:** I Was Ordered To Kill My Best Friend
 
 Other title options:
+- My Boss Gave Me a Second Envelope... It Was My Best Friend
+- His Boss Ordered Him to Kill His Best Friend | Anime Short Film
 - The Second Envelope: The Next Target Was His Best Friend (Anime Short)
 - BEST FRIEND… Was His Next Target | Animated Short Film
 
-**Thumbnail:** `output/The_Second_Envelope_thumbnail.png` (1920x1080) / `_1280.jpg`
+**Thumbnail:** `output/The_Second_Envelope_thumbnail.png` (1920x1080) / `_1280.jpg`: Kaito huge and in shock on the left holding the sealed envelope with Daichi's photo; Daichi waving at the ramen stand on the right in a red target ring; MY BEST FRIEND with a red arrow (story-channel style, `film/epse_thumb.html?v=c`)
 
 ## Description
 
