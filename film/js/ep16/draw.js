@@ -33,7 +33,7 @@ const arrow = (x, x0, y0, x1, y1, col = '#e8231c', w = 16) => { const a = Math.a
   x.beginPath(); x.moveTo(x1, y1); x.lineTo(x1 - Math.cos(a - 0.5) * w * 3, y1 - Math.sin(a - 0.5) * w * 3); x.lineTo(x1 - Math.cos(a + 0.5) * w * 3, y1 - Math.sin(a + 0.5) * w * 3); x.closePath(); x.fillStyle = col; x.fill(); };
 function blob(x, pts, fill, w = 5) { x.beginPath(); pts.forEach(([px, py], i) => { const q = pts[(i + 1) % pts.length]; const mx = (px + q[0]) / 2, my = (py + q[1]) / 2; if (i === 0) x.moveTo(mx, my); else x.quadraticCurveTo(px, py, mx, my); }); const p0 = pts[0], q0 = pts[1]; x.quadraticCurveTo(p0[0], p0[1], (p0[0] + q0[0]) / 2, (p0[1] + q0[1]) / 2); x.closePath(); x.fillStyle = fill; x.fill(); if (w) out(x, w); }
 // a sailing ship (side view, s px a unit, about 32 units long), bow to +x
-function ship(x, px, py, s, { dir = 1, hull = '#6a4426', band = '#e2c070', sail = '#f4ecd8', masts = 2, flag = '#c0392b', torn = false } = {}) {
+export function ship(x, px, py, s, { dir = 1, hull = '#6a4426', band = '#e2c070', sail = '#f4ecd8', masts = 2, flag = '#c0392b', torn = false } = {}) {
   x.save(); x.translate(px, py); x.scale(s * dir, s);
   x.beginPath(); x.moveTo(-15, -4.5); x.lineTo(13, -3.5); x.lineTo(17, -6); x.lineTo(15.5, -3); x.quadraticCurveTo(12, 3, 8, 3.2); x.lineTo(-11, 3.2); x.quadraticCurveTo(-15, 1.2, -15.5, -6); x.lineTo(-13.5, -5.6); x.closePath();
   x.fillStyle = hull; x.fill(); x.lineWidth = 0.3; x.strokeStyle = INK; x.stroke();
@@ -59,7 +59,7 @@ function avenger(x, px, py, s, { col = '#5a6a7a', dir = 1, a = 1 } = {}) {
   x.restore();
 }
 // a little cartoon compass dial: needle at angle a (0 = up), cross: a red X over it
-function dial(x, px, py, r, a, { cross = false, face = '#f6efdc', label = true } = {}) {
+export function dial(x, px, py, r, a, { cross = false, face = '#f6efdc', label = true } = {}) {
   x.beginPath(); x.arc(px, py, r * 1.12, 0, TAU); x.fillStyle = '#c89a3c'; x.fill(); out(x, 5);
   x.beginPath(); x.arc(px, py, r, 0, TAU); x.fillStyle = face; x.fill(); out(x, 3);
   for (let i = 0; i < 16; i++) { const b = i * TAU / 16, l = i % 4 ? 0.1 : 0.2; x.beginPath(); x.moveTo(px + Math.sin(b) * r * (1 - l), py - Math.cos(b) * r * (1 - l)); x.lineTo(px + Math.sin(b) * r * 0.97, py - Math.cos(b) * r * 0.97); x.lineWidth = 3; x.strokeStyle = INK; x.stroke(); }

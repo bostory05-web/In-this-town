@@ -96,7 +96,21 @@ export const SFX = [
 
 // ---------------------------------------------------------------- captions moved off the pictures' own words
 // [from, to, ASS numpad position, margin left, margin bottom/top] for the captions that start in [from, to)
-export const PLACES = [];
+export const PLACES = [
+  [S_('a9', -0.1), S_('a12', -0.1), 8, 0, 175],                 // Columbus's log: under the title (the dates sit low)
+  [S_('a15', -0.1), W_('a15', 'When', 0, -0.2), 8, 0, 60],      // the Sargasso Sea: top (NO COAST AT ALL sits low)
+  [S_('b6', -0.1), S_('b7', -0.1), 8, 0, 60],                   // lightning vs the sun: top (the labels sit low)
+  [S_('b8', -0.1), S_('b9', -0.1), 8, 0, 60],                   // warm water, cold wind: top
+  [S_('b12', -0.1), S_('b13', -0.1), 7, 80, 40],                // Saint Elmo's fire: top left (the saint's line sits low right)
+  [S_('c12', -0.1), S_('c15', -0.1), 8, 0, 175],                // the Cyclops, Flight 19: under the title
+  [S_('d5', -0.1), S_('d6', -0.1), 1, 80, 40],                  // the North Star: bottom left, off NORTH POLE
+  [S_('d11', -0.1), S_('d12', -0.1), 1, 80, 40],                // pink sand: bottom left, off TINY RED SHELLS
+  [S_('e2', -0.1), S_('e3', -0.1), 1, 60, 40],                  // the magazine: bottom left, beside it
+  [S_('e3', -0.1), S_('e4', -0.1), 8, 0, 60],                   // the busy sea: top (the banner sits low)
+  [S_('e5', -0.1), S_('e6', -0.1), 1, 80, 40],                  // the magnetic pole: bottom left, off the compass
+  [S_('e6', -0.1), S_('e7', -0.1), 8, 0, 60],                   // the torch and the campfire: top, in the night sky
+  [S_('e9', -0.1), S_('e10', -0.1), 2, 0, 12],                  // the last page: as low as it goes
+];
 
 // ---------------------------------------------------------------- name cards (top left) [from, to, text]
 export const LABELS = [
