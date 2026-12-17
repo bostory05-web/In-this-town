@@ -5,7 +5,7 @@
 
 Why it works: "Bermuda Triangle" is one of the most-searched mysteries on YouTube, so the video can be found by search
 as well as by the feed, and "We sailed into…" promises a story, not a lecture (35 characters, so phones show all of it).
-It is the same promise as the thumbnail (a grey ghost ship in a lightning flash, Haldor screaming "GHOST SHIP?!") and
+It is the same promise as the thumbnail (Finn's shocked face by lantern light, a ghost ship with torn sails in the fog) and
 the video's first seconds (the storm, the spinning compass, Haldor yelling "We're in the Triangle!"). The twist (the
 hundred-year-old logbook page that describes Finn) stays hidden.
 
@@ -66,12 +66,18 @@ bermuda triangle, bermuda triangle mystery, the bermuda triangle explained, ghos
 Haldor is STILL saying "I told you it was the Triangle" 😱 So what was it: time travel, or a very good trick? 👇
 
 ## Thumbnails (Test & Compare: upload all three)
-1. **GHOST SHIP?!** (main): the grey ghost ship in a lightning flash, Haldor screaming with his lantern.
+1. **GHOST SHIP / BUT NOBODY IS ON IT** (main, in the style of Ep6 "Still Lit", your favourite): a real frame from the
+   episode, Finn's shocked face lit by his lantern at the lower left, the ghost ship with torn sails in the fog on the right,
+   lightning far behind her; big yellow words top left and one white hook line, like STILL LIT / BUT NO ONE IS THERE.
    `output/Lost_Legends_Episode_016_thumbnail_1280.jpg`
-2. **NO NORTH?!** (the title): the giant compass with its needle spinning over the red Triangle, Captain Crane gasping.
-   `output/Lost_Legends_Episode_016_thumbnail_B_no_north_1280.jpg`
-3. **THAT'S ME?!** (the twist): the old logbook page with the line about the boy circled in red, Finn in shock.
+2. **GHOST SHIP?!** (poster style): the grey ghost ship in a lightning flash, Haldor screaming with his lantern.
+   `output/Lost_Legends_Episode_016_thumbnail_B_poster_ghost_1280.jpg`
+3. **THAT'S ME?!** (poster style, the twist): the old logbook page with the line about the boy circled in red, Finn in shock.
    `output/Lost_Legends_Episode_016_thumbnail_C_thats_me_1280.jpg`
+
+Spares: the same Ep6-style frame with the hook IN THE BERMUDA TRIANGLE
+(`..._thumbnail_A2_bermuda_1280.jpg`), with Haldor instead of Finn (`..._thumbnail_A3_haldor_1280.jpg`), and the poster
+NO NORTH?! (the giant spinning compass, Captain Crane gasping; `..._thumbnail_D_no_north_1280.jpg`).
 
 ## Voices (locked)
 Narrator: the channel narrator (the human-based voice you picked, "VOICE 1"). Dialogue, 3 speakers, each on screen with

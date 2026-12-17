@@ -113,7 +113,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   fills half the frame), white sticker outlines with a drop shadow, the reacting character in a comic speech bubble
   (Luckiest Guy font, 1-2 words, the ?! in red), a fat red arrow at the thing to look at. Make 3 different ideas
   (mystery / the title / the twist) for YouTube's Test & Compare. Ep15 main: GHOST?! (glowing eyes in the dark).
-  Ep16 (`film/js/ep16/poster.js`, `poster16.html`): GHOST SHIP?! (main), NO NORTH?!, THAT'S ME?!.
+  Ep16 posters (`film/js/ep16/poster.js`, `poster16.html`): GHOST SHIP?!, NO NORTH?!, THAT'S ME?!. Then the viewer asked
+  for "the thumbnail of the video I liked" (Ep6), so the Ep16 main is back in the Ep6 STILL LIT style: a real 3D frame
+  (`thumbShot` in film/js/ep16/shots.js, page `film/thumb16.html`, `THUMBPAGE=thumb16.html ... render.mjs thumb gaf_wheel`):
+  Finn's face big at the lower left, lit warm by his lantern, looking up at the ghost ship in the fog on the right, a far
+  flash behind her, the Kestrel's own rigging hidden; GHOST SHIP (yellow) / BUT NOBODY IS ON IT (white) top left.
 - **The three fixes (Dec 2026, from Ep16; the viewer: "do the 3 things holding the channel back")**:
   1. *Animation that looks cheap* (flat unlit cards): at night the toon cards now take real light
      (`film/js/ep16/light.js`, `litCard` + `setLight`: ambient, up to 4 world-space point lights such as a lantern in a

@@ -942,6 +942,34 @@ cut(S_('e14', -0.3), 'e14: next time: a ship found sailing all by herself, with 
   finish(S, c, null); return FG({ exposure: 1.0, sat: 0.6 });
 });
 
+// ------------------------------------------------------------------ the YouTube thumbnail (thumb.js), Ep6 "Still Lit" style
+// A real frame (the viewer's favourite thumbnail was Ep6's): one face big at the lower left, lit warm by the lantern,
+// staring up at the ghost ship in the fog on the right; clear dark sky top left for the words. v: 'a' Finn, 'b' Haldor;
+// a trailing 'f' adds a far flash of lightning behind her.
+export function thumbShot(W, c, v = 'a') {
+  const t = 400, who = v[0] === 'b' ? 'bosun' : 'finn', fl = v.includes('f') ? 0.55 : 0;
+  const atmo = { ...A16.fog, fogDensity: 0.017, zenith: [0.012, 0.018, 0.034], horizon: [0.055, 0.07, 0.1], fog: [0.055, 0.07, 0.1], cloudCover: 0.85 };
+  const S = deck(W, t, { atmo, wind: 0.1, flag: 0.05, roll: 0, lamp: 0, ghost: true, light: { amb: [0.13, 0.16, 0.25], rim: { dir: [0.55, 0.8], col: [0.22, 0.28, 0.42], w: 2 } } });
+  S.U.uFlash.value = fl;
+  const C = V(6.2, DECK + 1.35, -1.6), L = V(-3, DECK + 5.8, -20);
+  const f = L.clone().sub(C); f.y = 0; f.normalize(); const r = V(-f.z, 0, f.x);
+  const G = C.clone().addScaledVector(f, 44).addScaledVector(r, 13);
+  ghostOn(S, t, { x: G.x, z: G.z, h: v.includes('q') ? 0.35 : 0.95, wheel: 0.3 });
+  // nothing of the Kestrel's own rigging between the face and the ghost ship (thumbnail only)
+  const sh = S.ship.group; sh.updateMatrixWorld(true);
+  const cards = new Set(ALL.map((x) => x.group)), top = sh.localToWorld(V(0, DECK + 2.4, 0)).y, bb = new THREE.Box3();
+  const inCard = (o) => { for (let q = o; q; q = q.parent) if (cards.has(q)) return true; return false; };
+  sh.traverse((o) => { if (o.isMesh && !inCard(o) && bb.setFromObject(o).max.y > top) o.visible = false; });
+  const P = C.clone().addScaledVector(f, 1.42).addScaledVector(r, -0.5), H0 = HEAD(who);
+  const y0 = C.y + 0.08 - H0;
+  put(who, P.x, P.z, { armL: [-0.15, 0.1], armR: [0.15, -0.1], brows: 'worried', wide: 1, mouth: 0.55, round: 1, look: 0.2, eyeX: 1, eyeY: 0.7, lid: 0, sweat: who === 'bosun' ? 1 : 0, mute: true }, y0);
+  // the lantern he holds, just out of the frame below: warm light up onto the face, from the camera's side
+  lamp(sh.localToWorld(P.clone().setY(y0 + H0 - 0.6).addScaledVector(f, -0.5).addScaledVector(r, 0.25)), [3.4, 2.1, 0.95], 3.4);
+  cam(S, c, [C.x, C.y, C.z], [L.x, L.y, L.z], 40);
+  finish(S, c, null);
+  return FG({ exposure: 1.0, sat: 1.05, contrast: 1.12, vignette: 0.45, bloom: 0.4, thresh: 0.75, tint: [0.92, 0.98, 1.1], grain: 0 });
+}
+
 // ------------------------------------------------------------------ the edit
 CUTS.sort((a, b) => a.at - b.at);
 export const SHOTS = CUTS.map((c, i) => ({ t0: i ? c.at : 0, t1: i < CUTS.length - 1 ? CUTS[i + 1].at : DURATION, name: c.name, set: c.set, run: c.run }));
