@@ -753,4 +753,95 @@ def sfx_squeeze(rng):
     ph = phase(fr); return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env(n, 0.02, 0.05, 0.7, 0.08) * 0.7
 
 
+# ------------------------------------------------------------------ Episode 3: the attic of old things
+def sfx_cough_cat(rng):
+    out = np.zeros(int(0.8 * SR))
+    for i in range(3):
+        n = int(0.14 * SR); x = bp(noise(n, rng), 600, 3000) * env(n, 0.005, 0.04, 0.4, 0.06) + voice(rng, 0.14, 420 - i * 30, (850, 1650, 3100), 0.6) * 0.4
+        o = int(i * 0.2 * SR); out[o:o + n] += x[:n]
+    return out
+
+
+def sfx_static(rng, dur=0.6):
+    n = int(dur * SR); return lp(hp(noise(n, rng), 300), 7000) * env(n, 0.01, 0.05, 0.8, 0.05) * 0.5
+
+
+def sfx_tv_on(rng):
+    n = int(0.6 * SR); t = t_(0.6)
+    thunk = lp(noise(n, rng), 400) * expdec(n, 0.03)
+    whine = np.sin(2 * np.pi * 15600 * t) * 0.04 + np.sin(phase(glide(60, 120, n))) * expdec(n, 0.2) * 0.5
+    return thunk + whine
+
+
+def sfx_click(rng):
+    n = int(0.05 * SR); t = t_(0.05)
+    return (bp(noise(n, rng), 2000, 6000) * 0.6 + np.sin(2 * np.pi * 1800 * t) * 0.4) * expdec(n, 0.005)
+
+
+def square(f, d, duty=0.5):
+    t = t_(d); return np.sign(np.sin(2 * np.pi * f * t) - np.cos(np.pi * duty)) * env(len(t), 0.003, 0.02, 0.7, 0.02)
+
+
+def sfx_chip_start(rng):
+    out = np.zeros(int(0.8 * SR))
+    for i, mm in enumerate([72, 76, 79, 84]):
+        x = square(midi(mm), 0.09) * 0.5; o = int(i * 0.09 * SR); out[o:o + len(x)] += x
+    x = square(midi(88), 0.3) * 0.5; o = int(0.36 * SR); out[o:o + len(x)] += x
+    return out
+
+
+def sfx_tape_wind(rng):
+    d = 3.2; n = int(d * SR); out = np.zeros(n)
+    tt = 0.0
+    while tt < d - 0.05:  # clicks speeding up (the reel), then a whirr
+        rate = 4 + 40 * (tt / d) ** 2
+        x = sfx_click(rng) * 0.5; o = int(tt * SR); out[o:o + len(x)] += x[:n - o]
+        tt += 1 / rate
+    u = np.linspace(0, 1, n)
+    out += lp(noise(n, rng), 1500) * u ** 2 * 0.25
+    return out
+
+
+def sfx_charge(rng):
+    n = int(0.6 * SR); return np.sin(phase(glide(1500, 6000, n))) * env(n, 0.05, 0.1, 0.6, 0.05) * 0.25
+
+
+def sfx_shutter(rng):
+    out = np.zeros(int(0.35 * SR)); a = sfx_click(rng); out[:len(a)] += a
+    b = lp(noise(int(0.08 * SR), rng), 2500) * expdec(int(0.08 * SR), 0.015); o = int(0.06 * SR); out[o:o + len(b)] += b
+    return out * 1.3
+
+
+def sfx_eject(rng):
+    d = 0.7; t = t_(d); n = len(t)
+    return (saw(phase(np.full(n, 140.0))) * 0.4 + bp(noise(n, rng), 800, 2500) * 0.3) * (0.7 + 0.3 * np.sin(2 * np.pi * 30 * t)) * env(n, 0.03, 0.05, 0.8, 0.08) * 0.6
+
+
+def sfx_shake_paper(rng):
+    d = 2.0; t = t_(d); n = len(t)
+    return bp(noise(n, rng), 1500, 6000) * np.abs(np.sin(2 * np.pi * 6 * t)) ** 3 * env(n, 0.05, 0.1, 1, 0.2) * 0.8
+
+
+def sfx_flicker(rng):
+    d = 0.7; t = t_(d); n = len(t)
+    return bp(noise(n, rng), 2000, 7000) * (np.sin(2 * np.pi * 17 * t) > 0.2) * 0.4 + np.sin(2 * np.pi * 100 * t) * 0.15 * (np.sin(2 * np.pi * 9 * t) > 0)
+
+
+def sfx_fuse(rng):
+    n = int(0.6 * SR)
+    return np.pad(sfx_pop(rng), (0, n))[:n] * 1.2 + bp(noise(n, rng), 1000, 6000) * expdec(n, 0.08) * 0.8
+
+
+def sfx_power_down(rng):
+    d = 1.3; n = int(d * SR)
+    return (saw(phase(glide(240, 30, n))) * 0.4 + np.sin(phase(glide(120, 20, n))) * 0.5) * env(n, 0.005, 0.1, 0.8, 0.4) * 0.8
+
+
+def sfx_tablet_on(rng):
+    out = np.zeros(int(0.9 * SR))
+    for i, mm in enumerate([84, 91]):
+        c = celesta(midi(mm), 0.7) * 0.5; o = int(i * 0.12 * SR); out[o:o + len(c)] += c[:len(out) - o]
+    return out
+
+
 SFX = {k[4:]: v for k, v in list(globals().items()) if k.startswith('sfx_')}

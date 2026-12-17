@@ -235,6 +235,38 @@ def sec_outro(t0, t1):
     return ev
 
 
+# ---------------------------------------------------------------- Episode 3: 8-bit tune and a boombox groove
+def sec_chip(t0, t1):
+    from synth import square
+    bpm = 150
+    mel = [(0, 'C5', .5), (0.5, 'E5', .5), (1, 'G5', .5), (1.5, 'E5', .5), (2, 'A5', .5), (2.5, 'G5', .5), (3, 'E5', 1),
+           (4, 'F5', .5), (4.5, 'A5', .5), (5, 'G5', .5), (5.5, 'E5', .5), (6, 'D5', .5), (6.5, 'E5', .5), (7, 'C5', 1)]
+    ev = seq(t0, bpm, loop(mel, 8, t0, t1, bpm), lambda f, d: square(f, d * 0.9, 0.25) * 0.5, 0.0, 0.3, t1)
+    bass = [(i, n, .45) for i, n in enumerate(['C3', 'G3', 'C3', 'G3', 'F2', 'C3', 'G2', 'D3'])]
+    ev += seq(t0, bpm, loop(bass, 8, t0, t1, bpm), lambda f, d: square(f, d, 0.5) * 0.4, 0.0, 0.3, t1)
+    return cut(ev, t1, 0.02)
+
+
+def sec_groove(t0, t1):
+    rng = np.random.default_rng(5)
+    bpm = 114; b = 60 / bpm; ev = []
+    k = 0
+    while t0 + k * b < t1:
+        s = t0 + k * b
+        if k % 2 == 0: ev.append((s, timp(52, 0.3, 1.0), 0, 0.5))  # kick
+        else:
+            n = int(0.15 * SR); sn = np.random.default_rng(k).normal(0, 1, n) * np.exp(-np.arange(n) / (0.04 * SR))
+            ev.append((s, sn, 0, 0.18))  # snare
+        n = int(0.05 * SR); hh = np.random.default_rng(k + 99).normal(0, 1, n) * np.exp(-np.arange(n) / (0.008 * SR))
+        ev.append((s + b / 2, hh, 0, 0.08))
+        k += 1
+    bass = [(0, 'E2', .7), (1.5, 'E2', .4), (2, 'G2', .7), (3, 'A2', .5), (3.5, 'B2', .4)]
+    ev += seq(t0, bpm, loop(bass, 4, t0, t1, bpm), lambda f, d: pluck(f, 0.4, 0.4), 0.0, 0.8, t1)
+    stab = [(1, 'E4', .3), (3, 'G4', .3)]
+    ev += seq(t0, bpm, loop(stab, 4, t0, t1, bpm), lambda f, d: brass(f, d, 0.7) * 0.6, 0.1, 0.3, t1)
+    return cut(ev, t1, 0.02)
+
+
 SECTIONS = {k[4:]: v for k, v in list(globals().items()) if k.startswith('sec_')}
 
 
