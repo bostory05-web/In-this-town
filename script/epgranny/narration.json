@@ -23,6 +23,6 @@
   {"id": "c5", "who": "teller", "hold": 0.15, "text": "Still rocking. Still knitting."},
   {"id": "d1", "who": "teller", "hold": 0.3, "text": "She lands on a beach. Chair first."},
   {"id": "d2", "who": "teller", "hold": 0.2, "text": "One scarf. Finished."},
-  {"id": "d3", "who": "teller", "hold": 0.3, "text": "Where should Granny go next?"}
+  {"id": "d3", "who": "teller", "hold": 0.3, "text": "Tell us where Granny goes next."}
  ]
 }
