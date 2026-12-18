@@ -135,5 +135,19 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Ep16 "We Sailed Into the Bermuda Triangle" (12 min) is the template for the scary look: the night storm, fog, the
   ghost ship (builders.js `buildShip`, grey and torn), the ghost cabin by moonlight, Finn's hammock by candle.
 
+## "What If" Shorts (Dec 2026, from a reference video the viewer liked)
+- The viewer wanted the style of a viral "What if the luckiest man alive met the dinosaurs?" Short, without copying it
+  and without its "luckiest human" hero: ~40 s vertical, one crazy premise, no crew and no ship. First one: **"What If a
+  Grandma Fell Into a Volcano?"** (`film/js/epgranny/`, `script/epgranny/`, `audio/epgranny_*.py`, output
+  `Lost_Legends_Short_Granny_Volcano*`).
+- Look: real 3D cel shading, not flat cards (`film/js/epgranny/toon3d.js`: MeshToonMaterial with a 3-step ramp, inverted-
+  hull ink outlines of constant pixel width, `setInk(px)`); the face is drawn on a canvas wrapped on the head sphere
+  (`granny.js` FACES); limbs placed by two-bone IK; bright saturated sets; a dynamic camera (rush lines, snap zooms,
+  shake); a countdown HUD at the top (ERUPTION 0:30, red under 10 s) and 1-3 word block captions (yellow hot words).
+  Render vertical-native: `EP=granny W=1080 H=1920 node render/render.mjs video 24`; `EXTRA=px=40` passes URL params.
+- Voice: one excited narrator, actor `teller` (the viewer picked VOICE 2 of 3: LibriTTS-R reader 7176, exaggeration
+  0.8), locked at 129.6 Hz (the pitch of the picked take; the reference clip itself sits at 110 Hz, and expressive
+  takes drift up to 190 Hz, so lock to the audition take, then re-record the lines outside +/-2 st). No characters speak.
+
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
