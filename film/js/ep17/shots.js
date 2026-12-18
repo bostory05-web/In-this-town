@@ -628,8 +628,22 @@ sh('r12', 0, 'beach', stBeach, (t, k) => ({ pos: V(3.2, 0.8, 5.0), tg: Ch, fov: 
 sh('r13', 0, 'beach', stBeach, (t, k) => ({ tg: () => wpos(LIST.paper).add(V(0, 0.3, 0)), tg2: () => wpos(LIST.paper).add(V(0, -0.42, 0)), yaw: 0.12, pitch: 0.0, d: [0.95, 0.65], fov: 36 }));
 sh('r14', 0, 'beach', stBeach, (t, k) => ({ tg: chairY(1.0), yaw: [0.35, 0.6], pitch: [0.1, 0.35], d: [2.6, 8.5] }));
 
+// ---- the thumbnail (Ep6 style: a real frame from the film): ?thumb=a|b|c, rendered with `render.mjs stills 0`.
+// Everest: Biscuit frozen in his ice cube, big at the lower left; Granny sipping her tea behind him; clear sky top left.
+const THUMB = new URLSearchParams(location.search).get('thumb');
+function stThumb(w, v) {
+  const W = stPeak(w, S('e8', 0.2)); GHOST.visible = false; PLANE.visible = false;
+  const hl = [-0.06, 0.36, 0.34]; G.pose({ lean: 0.04, head: [0.05, -0.25, 0.08], hand: { [-1]: hl, [1]: [0.05, 0.42, 0.37] } }); needles(false); cupInHand(hl); TEA.tick(0, 0.25);
+  faceAt(0.5, v === 'b' ? 'happy' : 'content');
+  catBeside(w, 'peak', 0, new URLSearchParams(location.search).get('cf') || 'shock', { frozen: true, tail: 0.3, look: [0.4, 0.1], head: [0.05, 0.25, 0.12] }, [-0.66, 0, 0.42], 0.45); frost(1);
+  return W;
+}
+function thumbCam() {
+  const q = new URLSearchParams(location.search), n = (k, d) => +(q.get(k) ?? d);
+  return { pos: () => chairPt(n('cx', -0.55), n('cy', 0.5), n('cz', 2.1)), tg: () => chairPt(n('tx', -0.05), n('ty', 0.78), n('tz', 0.2)), fov: n('fov', 42), hand: 0 };
+}
 function w17() { return WORLD; }
-export const SHOTS = SH.map((s, i) => {
+const SHOTS_ALL = SH.map((s, i) => {
   const t0 = i === 0 ? 0 : s.t0(), nx = SH[i + 1], t1 = nx ? nx.t0() : DURATION;
   return { name: s.name, set: s.set, t0, t1, run: (w, t, k, cam) => {
     CUR = { t0, t1 }; scarfLen = 0.2 + 0.6 * clamp(t / S('r10'));
@@ -638,6 +652,10 @@ export const SHOTS = SH.map((s, i) => {
     return g(s.set, gr);
   } };
 });
+export const SHOTS = THUMB ? [{ name: 'thumb', set: 'peak', t0: 0, t1: DURATION, run: (w, t, k, cam) => {
+  CUR = { t0: 0, t1: DURATION }; scarfLen = 0.5; stThumb(w, THUMB); cm(cam, 0, 0, thumbCam(THUMB));
+  return g('peak', { vignette: 0.28, sat: 1.15, grain: 0 });
+} }] : SHOTS_ALL;
 
 // ---- overlay: Biscuit's hearts (only when they matter) and 1-3 word captions -----------------------------------------
 function heartWindow(t) {
@@ -667,6 +685,11 @@ const CHUNKS = (() => {
 })();
 export function overlay(t) {
   const L = [];
+  if (THUMB) { // 8 lives gone, 1 left (the words go on in render/ep17_thumb.py)
+    const q = new URLSearchParams(location.search), hx = +(q.get('hx') ?? 0.05), hy = +(q.get('hy') ?? 0.085);
+    for (let i = 0; i < 9; i++) L.push({ heart: true, x: hx + i * 0.046, y: hy, size: 96, scale: i === 0 ? 1.25 : 1, rot: 0, alpha: 1, color: i === 0 ? '#ff3b4a' : 'rgba(120,120,135,0.8)', stroke: '#1b1022' });
+    return L;
+  }
   const a = heartWindow(t);
   if (a > 0.01) {
     let slots = 9, lost = lostAt(t);
