@@ -170,8 +170,14 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   consistent ("zoom in, zoom out"); no random cuts.
 - Raycasts against a set on the first frame need `scene.updateMatrixWorld(true)` after building (Ep17's slope put
   everything 22 m too high in each fresh render part). Ink outlines are BackSide hulls: a camera inside a mesh sees black.
-- Thumbnail: a posed real frame (`?thumb=a` in shots.js, `render/ep17_thumb.py`): Biscuit frozen in his ice cube big
-  at the lower left, Granny sipping tea, 9 LIVES (yellow) / GRANNY USED 8 (white) and the hearts in the sky on the right.
+- Thumbnails: the viewer did not like the Ep6-style frame (Biscuit in his ice cube, 9 LIVES / GRANNY USED 8) and asked
+  for the reference channel's style (OneLuckyBloke): the calm hero big in the middle, smug, drink in hand, looking at us,
+  total chaos around, two short lines in Luckiest Guy, white on top and yellow at the bottom ("SHIP SINKS. / HE'S
+  FINE."). Ep17: `?thumb=v` (Granny in the volcano, burning rocks raining, Biscuit leaping) + `render/ep17_thumb.py v`:
+  8 LIVES GONE. / SHE'S FINE.
+- Channel art (`?thumb=s`, `render/channel_art.py`): banner 2560x1440 (Granny + Biscuit in the sky, LOST LEGENDS /
+  GRANNY IS ALWAYS FINE., all inside the 1546x423 safe area) and an 800x800 profile picture (smug Granny with tea,
+  Biscuit peeking over the chair).
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.

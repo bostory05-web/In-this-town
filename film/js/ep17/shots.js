@@ -653,8 +653,21 @@ function stThumbV(w) {
   W.burst(0, [-1.6, 0.42, -1.2], 0.3, 1.2); W.burst(1, [1.9, 0.42, -0.9], 0.4, 1.1); W.burst(2, [-0.3, 0.1, -2.6], 0.35, 1.4); W.burst(3, [1.2, 0.1, -3.2], 0.3, 1.2);
   return W;
 }
+// ?thumb=s: the channel banner and profile picture. Granny floating in her chair in the blue sky, smug, tea in hand,
+// looking at us; Biscuit on the chair back, worried (render/channel_art.py puts the words on).
+function stThumbS(w) {
+  const q = new URLSearchParams(location.search), t = 1.0;
+  const W = stSky(w, t, 0, 'smug', q.get('cf') || 'scared');
+  const hl = [-0.08, 0.36, 0.34]; G.pose({ lean: 0.03, head: [0.02, +(q.get('gy') ?? 0), -0.06], hand: { [-1]: hl, [1]: [0.06, 0.42, 0.37] } }); needles(false); cupInHand(hl); TEA.tick(0, 0.25);
+  G.setFace(q.get('gf') || 'smug', [0, 0]); C.rock(0);
+  catBack(t, q.get('cf') || 'scared', { crouch: 0.3, tail: 0.9, head: [0.05, -0.35, 0], look: [-0.3, 0] }); GHOST.visible = false;
+  if (q.get('cb')) { CAT.root.position.set(+q.get('cb'), +(q.get('cby') ?? 0.58), 0.22); CAT.root.rotation.set(0, -0.3, 0); } // on the armrest (banner)
+  W.gull.group.visible = false;
+  return W;
+}
 function stThumb(w, v) {
   if (v[0] === 'v') return stThumbV(w);
+  if (v[0] === 's') return stThumbS(w);
   const W = stPeak(w, S('e8', 0.2)); GHOST.visible = false; PLANE.visible = false;
   const hl = [-0.06, 0.36, 0.34]; G.pose({ lean: 0.04, head: [0.05, -0.25, 0.08], hand: { [-1]: hl, [1]: [0.05, 0.42, 0.37] } }); needles(false); cupInHand(hl); TEA.tick(0, 0.25);
   faceAt(0.5, v === 'b' ? 'happy' : 'content');
@@ -675,7 +688,7 @@ const SHOTS_ALL = SH.map((s, i) => {
     return g(s.set, gr);
   } };
 });
-const TSET = THUMB && THUMB[0] === 'v' ? 'crater' : 'peak';
+const TSET = THUMB ? ({ v: 'crater', s: 'sky' }[THUMB[0]] || 'peak') : null;
 export const SHOTS = THUMB ? [{ name: 'thumb', set: TSET, t0: 0, t1: DURATION, run: (w, t, k, cam) => {
   CUR = { t0: 0, t1: DURATION }; scarfLen = 0.5; stThumb(w, THUMB); cm(cam, 0, 0, thumbCam(THUMB));
   return g(TSET, { vignette: 0.28, sat: 1.2, grain: 0 });
@@ -709,7 +722,7 @@ const CHUNKS = (() => {
 })();
 export function overlay(t) {
   const L = [];
-  if (THUMB && THUMB[0] === 'v') return L;
+  if (THUMB && THUMB[0] !== 'a') return L;
   if (THUMB) { // 8 lives gone, 1 left (the words go on in render/ep17_thumb.py)
     const q = new URLSearchParams(location.search), hx = +(q.get('hx') ?? 0.05), hy = +(q.get('hy') ?? 0.085);
     for (let i = 0; i < 9; i++) L.push({ heart: true, x: hx + i * 0.046, y: hy, size: 96, scale: i === 0 ? 1.25 : 1, rot: 0, alpha: 1, color: i === 0 ? '#ff3b4a' : 'rgba(120,120,135,0.8)', stroke: '#1b1022' });
