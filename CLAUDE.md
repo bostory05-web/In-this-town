@@ -153,5 +153,25 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   questions and very short lines ("Ten seconds.") drift most, so write the lines as short statements, use `SEED=n` for a
   fresh round, and set a bad take aside before re-recording (it poisons the take-against-take check).
 
+## Granny & Biscuit (long form, Dec 2026)
+- The viewer wanted a recurring character in every video: **Biscuit**, Granny's orange tabby cat with 9 lives
+  (`film/js/ep17/cat.js`, cel-shaded like Granny: canvas face with names grumpy/scared/shock/dizzy/angry/happy/smug/
+  want/sleep, pose params sit/crouch/run/flat/fluff/toast/frozen/dizzy). Granny (`epgranny/granny.js`) never
+  speaks; the channel narrator tells it. First episode: Ep17 "Granny Took Her Cat to the Most Dangerous Places on
+  Earth" (7.5 min, 1920x1080, `film/js/ep17/`, `audio/ep17_*.py`): volcano, Everest, Mariana Trench, Death Valley,
+  Bermuda Triangle, then the true story of the nine lives. He ends with 1 life left: the next episode goes on from it.
+- **No timers on screen** (the viewer: "not all with those timers"). The only HUD is Biscuit's row of 9 hearts
+  (post.js `heart` layer), shown only when it matters: the promise in the cold open, around each lost life (the
+  rightmost heart pops and goes grey, a little ghost cat floats up, the same "wah-wah" cue every time), "one life
+  left", and the end. Captions stay (1-3 words, yellow hot words).
+- **Camera**: every shot uses the move library `cm()` in `film/js/ep17/shots.js` (orbit a target with yaw/pitch/
+  distance pairs that ease from start to end: push-ins, pull-back reveals, cranes with `tg2`, top-down spirals, `punch`
+  snap zooms, `pos` for fixed cameras, `floor` to stay above the ground, `fx` speed lines). Keep the moves eased and
+  consistent ("zoom in, zoom out"); no random cuts.
+- Raycasts against a set on the first frame need `scene.updateMatrixWorld(true)` after building (Ep17's slope put
+  everything 22 m too high in each fresh render part). Ink outlines are BackSide hulls: a camera inside a mesh sees black.
+- Thumbnail: a posed real frame (`?thumb=a` in shots.js, `render/ep17_thumb.py`): Biscuit frozen in his ice cube big
+  at the lower left, Granny sipping tea, 9 LIVES (yellow) / GRANNY USED 8 (white) and the hearts in the sky on the right.
+
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
