@@ -51,16 +51,16 @@ export function buildPeak() {
   for (let i = 0; i < 26; i++) { const c = cloud(rnd, 6 + rnd() * 10); const a = rnd() * Math.PI * 2, d = 40 + rnd() * 200; c.position.set(Math.cos(a) * d, -34 - rnd() * 20, Math.sin(a) * d); scene.add(c); }
   const blow = points(900, rnd, [[-14, 14], [-6, 8], [-14, 14]], 0.09, 0xffffff, 0.9); scene.add(blow);
   // the avalanche: a wall of snow puffs that rolls down the run behind the sled
-  const aval = []; for (let i = 0; i < 34; i++) { const s = M(new THREE.IcosahedronGeometry(1, 2), snow, { parent: scene, ink: 0.8, shadow: false }); s.visible = false; s.userData = { x: (rnd() - 0.5) * 9, r: 0.7 + rnd() * 1.4, ph: rnd() }; aval.push(s); }
+  const aval = []; for (let i = 0; i < 34; i++) { const s = M(new THREE.IcosahedronGeometry(1, 2), snow, { parent: scene, ink: 0.8, shadow: false }); s.visible = false; s.userData = { x: (rnd() - 0.5) * 3.6, r: 0.5 + rnd() * 0.9, ph: rnd() }; aval.push(s); }
   const crack = M(new THREE.PlaneGeometry(3.2, 0.08), new THREE.MeshBasicMaterial({ color: 0x3a5a9a, transparent: true, opacity: 0 }), { rot: [-Math.PI / 2, 0, 0.4], pos: [0.4, 0.02, 1.4], parent: scene, ink: 0, shadow: false, receive: false });
-  const W = { scene, flags, blow, aval, crack, sun: L.sun, hemi: L.hemi };
-  W.tick = (t, wind = 1, av = -1, sledS = 0) => { // av: avalanche progress (seconds since it starts; < 0 none); sledS: where the sled is
+  const W = { scene, flags, blow, aval, crack, summit, slab, sun: L.sun, hemi: L.hemi };
+  W.tick = (t, wind = 1, av = -1, sledS = 0, path = slopeAt) => { // av: avalanche progress (seconds since it starts; < 0 none); sledS: where the sled is on path(s)
     flags.forEach((f, i) => { f.rotation.set(Math.sin(t * 7 + i) * 0.35 * wind, 0.4 + Math.sin(t * 5 + i * 2) * 0.3 * wind, 0); });
     movePoints(blow, (a, b, c) => [fr(a + t * 0.09 * wind), fr(b - t * 0.015), fr(c + t * 0.02 * wind + Math.sin(t + a * 9) * 0.01)]);
-    const c0 = slopeAt(Math.max(0, sledS)); blow.position.set(c0.x, c0.y, c0.z);
+    const c0 = path(sledS); blow.position.set(c0.x, c0.y, c0.z);
     crack.material.opacity = av >= -0.6 ? Math.min(1, (av + 0.6) * 3) : 0;
     aval.forEach((s, i) => { const u = s.userData; s.visible = av > 0; if (!s.visible) return;
-      const front = Math.max(0, sledS - 2.2 - u.ph * 2.5 + Math.sin(t * 3 + i) * 0.3), p = slopeAt(front);
+      const front = (sledS - 2.2 - u.ph * 2.5 + Math.sin(t * 3 + i) * 0.3), p = path(front);
       const side = V(-SLOPE.dir.z, 0, SLOPE.dir.x).multiplyScalar(u.x);
       s.position.set(p.x + side.x, p.y + u.r * 0.6 + Math.abs(Math.sin(t * 4 + i)) * 0.3, p.z + side.z); s.scale.setScalar(u.r * Math.min(1, av * 2)); s.rotation.set(t * 2 + i, t, 0); });
   };
@@ -137,7 +137,7 @@ export function buildDesert() {
   const eggRock = M(rockGeo(0.45, 2, 5, 0.45), rockM, { pos: [1.05, 0.12, 0.55], parent: scene });
   for (let i = 0; i < 7; i++) { const a = rnd() * Math.PI * 2, d = 3 + rnd() * 6; M(rockGeo(0.2 + rnd() * 0.4, 1, i, 0.6), rockM, { pos: [Math.cos(a) * d, 0.05, Math.sin(a) * d], parent: scene }); }
   const sunDisc = M(new THREE.SphereGeometry(9, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.9, 2.4), fog: false }), { pos: [60, 120, -220], parent: scene, ink: 0, shadow: false });
-  const mirage = M(new THREE.PlaneGeometry(90, 9), new THREE.MeshBasicMaterial({ map: canvasTex(64, 64, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(120,190,255,0)'); g.addColorStop(0.5, 'rgba(110,185,255,0.95)'); g.addColorStop(1, 'rgba(120,190,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }), { rot: [-Math.PI / 2, 0, 0], pos: [0, 0.03, -34], parent: scene, ink: 0, shadow: false, receive: false });
+  const mirage = M(new THREE.PlaneGeometry(70, 1.6), new THREE.MeshBasicMaterial({ map: canvasTex(64, 64, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(120,190,255,0)'); g.addColorStop(0.5, 'rgba(110,185,255,0.95)'); g.addColorStop(1, 'rgba(120,190,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }), { rot: [0, 0, 0], pos: [0, 0.7, -16], parent: scene, ink: 0, shadow: false, receive: false });
   // the egg: white, a yolk, and little fry bubbles
   const egg = new THREE.Group(); egg.position.set(1.05, 0.33, 0.6); scene.add(egg);
   const white = M(new THREE.CircleGeometry(0.13, 24), toon(0xffffff), { parent: egg, rot: [-Math.PI / 2, 0, 0], ink: 0.6 });
@@ -146,7 +146,7 @@ export function buildDesert() {
   const shell = M(new THREE.SphereGeometry(0.06, 14, 10), toon(0xfff2dc), { parent: scene, scale: [1, 1.3, 1], ink: 0.7 }); shell.visible = false;
   // the park sign
   const sign = new THREE.Group(); sign.position.set(-2.2, 0, -1.2); sign.rotation.y = 0.5; scene.add(sign);
-  M(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 6), toon(0x7a5232), { parent: sign, pos: [0, 0.6, 0] });
+  M(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 6), toon(0x7a5232), { parent: sign, pos: [0, 0.6, -0.07] });
   M(new THREE.BoxGeometry(0.9, 0.42, 0.05), toon(0xffffff, { map: canvasTex(512, 240, (c, w, h) => { c.fillStyle = '#7a4a22'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f2e2b8'; c.lineWidth = 10; c.strokeRect(12, 12, w - 24, h - 24);
     c.fillStyle = '#f2e2b8'; c.textAlign = 'center'; c.font = 'bold 54px Anton, sans-serif'; c.fillText('PLEASE', w / 2, 90); c.fillText('DON\'T FRY EGGS', w / 2, 170); }) }), { parent: sign, pos: [0, 1.15, 0] });
   // the dust storm: a wall of tan puffs coming from far away
@@ -155,7 +155,7 @@ export function buildDesert() {
   const haze = points(500, rnd, [[-10, 10], [0, 4], [-10, 10]], 0.12, 0xffd9a0, 0.5); scene.add(haze);
   const W = { scene, egg, shell, sign, eggRock, mirage, sunDisc, dust, haze, sun: L.sun, hemi: L.hemi };
   W.tick = (t, storm = -1, mir = 0) => { // storm: seconds since the wall appears (< 0: none); mir: mirage strength
-    mirage.material.opacity = mir * (0.75 + 0.25 * Math.sin(t * 7)); mirage.position.z = -34 - mir * 4; mirage.visible = mir > 0.01;
+    mirage.material.opacity = mir * (0.75 + 0.25 * Math.sin(t * 7)); mirage.position.z = -16 - mir * 2; mirage.visible = mir > 0.01;
     movePoints(haze, (a, b, c) => [fr(a + t * 0.02), fr(b + t * 0.01), c]);
     dust.forEach((s, i) => { const u = s.userData; s.visible = storm >= 0; if (!s.visible) return;
       const z = -90 + storm * 22 + u.ph * 6; s.position.set(u.x, u.r * 0.7 + u.y * 14, z); s.scale.setScalar(u.r * (1 + 0.1 * Math.sin(t * 2 + i))); s.rotation.set(t * 0.4 + i, t * 0.3, 0); });
@@ -184,7 +184,7 @@ export function buildStorm() {
   // lightning bolt
   const bolt = new THREE.Group(); scene.add(bolt);
   { let p = V(0, 40, 0); const r2 = mulberry32(9); const boltM = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3, 1.6) });
-    for (let i = 0; i < 12; i++) { const q = p.clone().add(V((r2() - 0.5) * 6, -40 / 12, (r2() - 0.5) * 2)); const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1, 6), boltM); const d = q.clone().sub(p); seg.position.copy(p).addScaledVector(d, 0.5); seg.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); seg.scale.y = d.length(); bolt.add(seg); p = q; } }
+    for (let i = 0; i < 12; i++) { const q = p.clone().add(V((r2() - 0.5) * 6, -40 / 12, (r2() - 0.5) * 2)); const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1, 6), boltM); const d = q.clone().sub(p); seg.position.copy(p).addScaledVector(d, 0.5); seg.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); seg.scale.y = d.length(); bolt.add(seg); p = q; } bolt.userData.end = p.clone(); }
   bolt.visible = false;
   const flashL = new THREE.PointLight(0xdfe8ff, 0, 60, 1.2); scene.add(flashL);
   const rain = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xcfe0f0, transparent: true, opacity: 0.55 }));
@@ -205,7 +205,7 @@ export function buildStorm() {
     p.needsUpdate = true; seaGeo.computeVertexNormals(); sea.position.set(center.x, 0, center.z);
     whirl.visible = funnel.visible = wh > 0.02; whirl.material.opacity = Math.min(1, wh * 1.5); whirl.rotation.z = t * 1.6; funnel.rotation.y = -t * 2.2; whirl.scale.setScalar(0.4 + wh * 0.6); funnel.scale.set(wh, wh, wh);
     rain.visible = storm > 0.25; rain.material.opacity = 0.55 * storm;
-    if (rain.visible) { const b = rain.userData.base, q = rain.geometry.attributes.position.array; for (let i = 0; i < b.length; i += 3) { q[i] = b[i] + center.x; q[i + 1] = ((b[i + 1] - t * 14) % 16 + 16) % 16; q[i + 2] = b[i + 2] + center.z; } rain.geometry.attributes.position.needsUpdate = true; }
+    if (rain.visible) { const b = rain.userData.base, q = rain.geometry.attributes.position.array; for (let i = 0; i < b.length; i += 3) { const j = i - (i % 6); const y0 = ((b[j + 1] - t * 14) % 16 + 16) % 16; q[i] = b[i] + center.x; q[i + 1] = y0 + (b[i + 1] - b[j + 1]); q[i + 2] = b[i + 2] + center.z; } rain.geometry.attributes.position.needsUpdate = true; }
     flashL.intensity = flash * 40;
   };
   W.tick(0);
