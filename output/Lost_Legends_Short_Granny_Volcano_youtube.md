@@ -1,6 +1,6 @@
 # Lost Legends Short: WHAT IF A GRANDMA FELL INTO A VOLCANO?
 
-Vertical 1080x1920, about 40 seconds, in the new Shorts style (a cel-shaded 3D cartoon with ink outlines, a countdown
+Vertical 1080x1920, 45 seconds (`Lost_Legends_Short_Granny_Volcano.mp4`), in the new Shorts style (a cel-shaded 3D cartoon with ink outlines, a countdown
 at the top, 1-3 word captions). Narrator: the Shorts voice the viewer picked (VOICE 2).
 
 ## Title
@@ -20,7 +20,7 @@ What if a grandma fell into a volcano? 🌋👵 She was only looking for a warm 
 
 The volcano erupts in 30 seconds. She is not in a hurry.
 
-So… where should we drop Granny next? Tell us in the comments 👇
+Where should Granny go next? Tell us in the comments 👇
 
 Lava really is over 1,000 °C (1,800 °F). Granny's tea is, of course, hotter.
 
@@ -38,4 +38,4 @@ grandma fell into a volcano, cartoon, 3d animation, funny animation, animated sh
 chair, Lost Legends
 
 ## Pinned comment
-Where should we drop Granny next? 👇 (the best answer becomes the next Short)
+Where should Granny go next? 👇 (the best answer becomes the next Short)

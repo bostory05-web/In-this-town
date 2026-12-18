@@ -148,6 +148,10 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Voice: one excited narrator, actor `teller` (the viewer picked VOICE 2 of 3: LibriTTS-R reader 7176, exaggeration
   0.8), locked at 129.6 Hz (the pitch of the picked take; the reference clip itself sits at 110 Hz, and expressive
   takes drift up to 190 Hz, so lock to the audition take, then re-record the lines outside +/-2 st). No characters speak.
+  Measure the audition take with the SAME search band as the lines (the first lock, 129.6 Hz, was measured with the
+  reference's band and read 137.4 Hz the voicebank way: a wasted round). This excited voice takes 10-36 tries per line:
+  questions and very short lines ("Ten seconds.") drift most, so write the lines as short statements, use `SEED=n` for a
+  fresh round, and set a bad take aside before re-recording (it poisons the take-against-take check).
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
