@@ -1,6 +1,6 @@
 # Event Horizon (Granny & Biscuit 1), Lost Legends Ep17 files: GRANNY TOOK HER CAT TO THE MOST DANGEROUS PLACES ON EARTH
 
-Horizontal 1920x1080, {{LEN}} (`Lost_Legends_Episode_017.mp4`, send copy `Lost_Legends_Episode_017_send.mp4`).
+Horizontal 1920x1080, 6:53 (`Lost_Legends_Episode_017.mp4`, send copy `Lost_Legends_Episode_017_send.mp4`).
 The first long video of the Granny series, in the Granny Short's look (cel-shaded 3D cartoon with ink outlines).
 Granny never speaks; Biscuit, her orange cat, is the recurring character: he starts with 9 lives and ends with 1.
 Narrator: the locked channel narrator. No timers on screen, only Biscuit's hearts when a life is lost.
@@ -33,7 +33,13 @@ Then the true story of the legend: why do people say cats have nine lives? (And 
 Where should Granny take Biscuit next? He has one life left. Tell us in the comments 👇
 
 Chapters
-{{CH}}
+0:00 Granny's list
+0:32 Stop 1: An active volcano
+1:23 Stop 2: Mount Everest
+2:31 Stop 3: The Mariana Trench
+3:34 Stop 4: Death Valley
+4:38 Stop 5: The Bermuda Triangle
+5:38 The true story of the nine lives
 
 True facts in this video:
 • Lava is melted rock, often 1,000 to 1,200 °C.
