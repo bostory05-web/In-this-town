@@ -1,0 +1,1 @@
+{"name":"pendulum-wave-short","version":"1.0.0","type":"module","description":"YouTube Short: 15-pendulum wave (Rapier revolute joints), seamless 20 s loop","scripts":{"render":"node render/render.mjs --workers 3"},"dependencies":{"@dimforge/rapier3d-compat":"^0.14.0","@fontsource/inter":"^5.1.0","esbuild":"^0.24.0","three":"^0.170.0"}}
