@@ -48,7 +48,7 @@ export function ship(x, px, py, s, { dir = 1, hull = '#6a4426', band = '#e2c070'
   x.restore();
 }
 // a WWII torpedo bomber seen from the side (Flight 19: a big single engine, a glass canopy, a tall tail), s px a metre
-function avenger(x, px, py, s, { col = '#5a6a7a', dir = 1, a = 1 } = {}) {
+export function avenger(x, px, py, s, { col = '#5a6a7a', dir = 1, a = 1 } = {}) {
   x.save(); x.globalAlpha *= a; x.translate(px, py); x.scale(s * dir, s);
   x.beginPath(); x.moveTo(6, 0); x.quadraticCurveTo(6.2, -0.9, 5.2, -1.0); x.lineTo(1.5, -1.25); x.quadraticCurveTo(0, -2.0, -1.6, -1.2); x.lineTo(-5.2, -0.6); x.lineTo(-6.2, -2.6); x.lineTo(-7.0, -2.6); x.lineTo(-6.6, -0.2); x.lineTo(-5.0, 0.4); x.quadraticCurveTo(0, 1.3, 5.2, 0.9); x.quadraticCurveTo(6.2, 0.7, 6, 0); x.closePath();
   x.fillStyle = col; x.fill(); x.lineWidth = 0.14; x.strokeStyle = INK; x.stroke();
@@ -213,8 +213,8 @@ function chart(x, o) {
 }
 // the islands (map coordinates on a 1920 x 1080 sheet): the American coast and Florida, Cuba, the Bahamas,
 // Hispaniola, Puerto Rico, Bermuda
-const MIAMI = [560, 520], BERMUDA = [1500, 200], PR = [1330, 860];
-function mapLand(x, land, ink, k = 1) {
+export const MIAMI = [560, 520], BERMUDA = [1500, 200], PR = [1330, 860];
+export function mapLand(x, land, ink, k = 1) {
   x.save(); x.globalAlpha *= k;
   blob(x, [[0, 0], [700, 0], [720, 90], [640, 170], [600, 260], [560, 320], [575, 420], [585, 500], [560, 560], [520, 540], [470, 430], [420, 330], [330, 300], [200, 330], [0, 360]], land, 4);   // the coast and Florida
   blob(x, [[250, 690], [420, 660], [600, 700], [760, 740], [900, 800], [860, 820], [700, 790], [520, 760], [380, 740], [250, 720]], land, 4);   // Cuba

@@ -6,7 +6,7 @@
 //   EP=16 THUMBPAGE=poster16.html W=1920 H=1080 node render/render.mjs thumb [variants]   -> build/thumb/<v>.png
 import { toon } from '../toon.js';
 import { lanternHeld } from '../ep15/draw.js';
-import { ship, dial, candleHeld } from './draw.js';
+import { ship, dial, candleHeld, avenger, mapLand, MIAMI, BERMUDA, PR } from './draw.js';
 
 const W = 1920, H = 1080, TAU = Math.PI * 2;
 for (const [n, u] of [['Luckiest', 'fonts/luckiest.woff2'], ['Bangers', 'fonts/bangers.woff2'], ['Anton', 'fonts/anton.woff2'], ['Caveat', 'fonts/caveat700.woff2'], ['FellSC', 'fonts/fell-sc.woff2']]) {
@@ -174,7 +174,147 @@ V.page = (words = "THAT'S ME?!") => {
   arrow([1820, 1020], [1880, 860], [1560, 800]);
 };
 
+// ------------------------------------------------------------------ the Triangle itself (the viewer liked NO NORTH?! and
+// GHOST SHIP?!, "make some for the Bermuda Triangle"): the red Triangle is the subject, its corners pinned and named
+// (MIAMI, BERMUDA, PUERTO RICO) so it reads as the Bermuda Triangle at a glance, with no title words
+const triPath = (g, T) => { g.beginPath(); g.moveTo(...T[0]); g.lineTo(...T[1]); g.lineTo(...T[2]); g.closePath(); };
+function triEdge(T, { glowA = 0.35 } = {}) {
+  ctx.save(); triPath(ctx, T); ctx.lineJoin = 'round';
+  if (glowA) { ctx.shadowColor = `rgba(255,40,30,${glowA * 2})`; ctx.shadowBlur = 60; }
+  ctx.lineWidth = 50; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 32; ctx.strokeStyle = '#e8231c'; ctx.stroke(); ctx.restore();
+}
+function pin(p, name, dx, dy, size = 66) {
+  ctx.save(); ctx.beginPath(); ctx.arc(p[0], p[1], 26, 0, TAU); ctx.fillStyle = '#ffe600'; ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.lineWidth = 8; ctx.strokeStyle = '#141010'; ctx.stroke(); ctx.restore();
+  if (name) word(name, p[0] + dx, p[1] + dy, { size, ew: 0.2 });
+}
+// a whirlpool seen from above: dark in the middle, foam arms spiralling in
+function whirlpool(g, cx, cy, R, { arms = 7, turns = 1.35, sq = 1 } = {}) {
+  const gr = g.createRadialGradient(cx, cy, 0, cx, cy, R); gr.addColorStop(0, '#000000'); gr.addColorStop(0.22, '#02080e'); gr.addColorStop(0.6, '#0a2c3e'); gr.addColorStop(1, 'rgba(14,60,84,0)');
+  g.save(); g.translate(cx, cy); g.scale(1, sq); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.translate(-cx, -cy); g.fill(); g.restore();
+  for (let a = 0; a < arms; a++) {
+    const a0 = a / arms * TAU + 0.3 * Math.sin(a * 2.1);
+    for (const [lw, col] of [[26, '120,200,230', 0.22], [10, '228,246,255', 0.9]].map(([w, c, al]) => [w, [c, al]]))
+      for (let i = 0; i < 90; i++) {
+        const u0 = i / 90, u1 = (i + 1) / 90, P = (u) => { const th = a0 + u * turns * TAU, r = R * (0.92 - 0.84 * u); return [cx + r * Math.cos(th), cy + r * Math.sin(th) * sq]; };
+        g.beginPath(); g.moveTo(...P(u0)); g.lineTo(...P(u1)); g.lineCap = 'round'; g.lineWidth = lw * (1 - 0.75 * u0); g.strokeStyle = `rgba(${col[0]},${col[1] * Math.sin(Math.PI * Math.min(1, u0 * 1.15))})`; g.stroke();
+      }
+  }
+}
+
+// 4. THE WHIRLPOOL (the mystery, at night): the red Triangle on a black stormy sea, a whirlpool in the middle pulling the
+// Kestrel and a plane in; Haldor huge with his lantern, yelling "TURN BACK!!"
+V.whirl = (words = 'TURN BACK!!') => {
+  const T = [[1655, 110], [870, 590], [1730, 990]], C = [(T[0][0] + T[1][0] + T[2][0]) / 3 + 20, (T[0][1] + T[1][1] + T[2][1]) / 3 + 10];
+  burst(C[0], C[1], '#061626', '#0b2438', { n: 22, glow: 'rgba(255,90,70,0.35)', gr: 760, vig: 0.6 });
+  bolt(1880, -20, 1800, 420, 5, 12);
+  rainStreaks(200, 0.22);
+  // inside the Triangle: dark red water with the whirlpool
+  const inside = layer((g) => { g.save(); triPath(g, T); g.clip();
+    const rg = g.createRadialGradient(...C, 40, ...C, 620); rg.addColorStop(0, '#1a0606'); rg.addColorStop(1, '#5a0e0c'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,160,140,0.10)'; g.lineWidth = 4; for (let r = 0; r < 16; r++) { g.beginPath(); for (let i = 0; i <= 64; i++) g.lineTo(i * 30, 80 + r * 62 + 7 * Math.sin(i * 0.8 + r)); g.stroke(); }
+    whirlpool(g, ...C, 330, { arms: 7, turns: 1.3 });
+    g.restore(); });
+  ctx.drawImage(inside, 0, 0);
+  triEdge(T);
+  // the Kestrel, tipping into the whirl, and a plane diving in
+  const ks = layer((g) => { g.translate(C[0] - 175, C[1] - 150); g.rotate(0.55); ship(g, 0, 0, 6.6, { masts: 2 }); });
+  put(sticker(ks, 9), { shadow: 0.5, blur: 30 });
+  const pl = layer((g) => { g.translate(C[0] + 150, C[1] + 170); g.rotate(2.4); avenger(g, 0, 0, 13, { col: '#8a9aa8' }); });
+  put(sticker(pl, 8), { shadow: 0.5, blur: 30 });
+  glow(...C, 160, 'rgba(0,0,0,0.0)');
+  pin(T[0], 'BERMUDA', -250, 20, 62); pin(T[1], 'MIAMI', 40, -88, 62); pin(T[2], 'PUERTO RICO', -290, 6, 54);
+  const hl = toonAt('bosun', { brows: 'shock', wide: 1, mouth: 1, round: 0.7, sweat: 1, look: 0.55, eyeY: 0.1, armL: [-2.5, 0.4], armR: { reach: [0.62, 0.95], hold: lanternHeld(1) }, mute: true }, 400, 630, 860);
+  glow(430, 660, 560, 'rgba(255,150,40,0.45)');
+  put(sticker(hl.img, 15));
+  glow(948, 1000, 200, 'rgba(255,220,120,0.6)');
+  if (words) bubble(480, 160, 640, 250, [440, 300], words, { size: 140 });
+  arrow([1160, 1050], [1060, 820], [C[0] - 190, C[1] - 70]);
+};
+
+// 5. THE MAP (the title, bright): the old chart with the Triangle in red, the Kestrel's dotted course running straight
+// into it, a big ? where the line stops; Finn pointing in shock: "IN THERE?!"
+V.map = (words = 'IN THERE?!') => {
+  const cx = 1310, cy = 568, x0 = 430, y0 = 110, s = 0.9, w = (1640 - x0) * s, h = (950 - y0) * s, rot = -0.035;
+  burst(cx, cy, '#ff8a00', '#ffb020', { n: 20, glow: 'rgba(255,245,210,0.8)', gr: 700, vig: 0.35 });
+  const M = (p) => { const lx = (p[0] - x0) * s - w / 2, ly = (p[1] - y0) * s - h / 2; return [cx + lx * Math.cos(rot) - ly * Math.sin(rot), cy + lx * Math.sin(rot) + ly * Math.cos(rot)]; };
+  const T0 = [MIAMI, BERMUDA, PR], Cm = [(MIAMI[0] + BERMUDA[0] + PR[0]) / 3, (MIAMI[1] + BERMUDA[1] + PR[1]) / 3 + 15];
+  const card = layer((g) => { g.save(); g.translate(cx, cy); g.rotate(rot);
+    g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 22); g.save(); g.clip();
+    const sg = g.createLinearGradient(0, -h / 2, 0, h / 2); sg.addColorStop(0, '#5fb6dc'); sg.addColorStop(1, '#2f86bc'); g.fillStyle = sg; g.fillRect(-w / 2, -h / 2, w, h);
+    g.translate(-w / 2, -h / 2); g.scale(s, s); g.translate(-x0, -y0);
+    g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 4; for (let r = 0; r < 22; r++) { g.beginPath(); for (let i = 0; i <= 64; i++) g.lineTo(i * 30, r * 48 + 8 * Math.sin(i * 0.7 + r)); g.stroke(); }
+    mapLand(g, '#86c060', '#2a3a20', 1);
+    g.save(); triPath(g, T0); g.clip(); const tg = g.createRadialGradient(...Cm, 20, ...Cm, 560); tg.addColorStop(0, '#7a0c0a'); tg.addColorStop(1, '#c4231a'); g.fillStyle = tg; g.fillRect(0, 0, 2000, 1100);
+    g.strokeStyle = 'rgba(255,200,180,0.16)'; g.lineWidth = 4; for (let r = 0; r < 22; r++) { g.beginPath(); for (let i = 0; i <= 64; i++) g.lineTo(i * 30, r * 48 + 8 * Math.sin(i * 0.7 + r)); g.stroke(); } g.restore();
+    triPath(g, T0); g.lineJoin = 'round'; g.lineWidth = 34; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 20; g.strokeStyle = '#e8231c'; g.stroke();
+    // the Kestrel's course: dashes from Miami straight into the middle
+    const a = [MIAMI[0] + 30, MIAMI[1] + 10], e = [Cm[0] - 40, Cm[1] + 4];
+    g.lineCap = 'round'; for (const [lw, col] of [[22, '#fff'], [12, '#141010']]) { g.setLineDash([26, 26]); g.beginPath(); g.moveTo(...a); g.lineTo(...e); g.lineWidth = lw; g.strokeStyle = col; g.stroke(); } g.setLineDash([]);
+    g.restore(); g.lineWidth = 10; g.strokeStyle = '#141010'; g.stroke(); g.restore(); });
+  put(sticker(card, 16));
+  // the Kestrel on the line, and the ? where it ends
+  const kp = M([MIAMI[0] + 250, MIAMI[1] + 6]);
+  const ks = layer((g) => { g.translate(kp[0], kp[1] + 30); g.rotate(rot); ship(g, 0, 0, 4.2, { masts: 2 }); });
+  put(sticker(ks, 8), { shadow: 0.4, blur: 20 });
+  const q = M(Cm); word('?', q[0] + 40, q[1] - 10, { size: 300, fill: '#ffe600', rot: 0.12 });
+  pin(M(BERMUDA), 'BERMUDA', -40, -84, 64); pin(M(PR), 'PUERTO RICO', -60, 86, 58);
+  const fi = toonAt('finn', { ...gasp, sweat: 1, look: 0.55, eyeY: 0.05, armL: [-2.45, 0.35], armR: { reach: [0.66, 0.86], point: true }, mute: true }, 380, 640, 900);
+  put(sticker(fi.img, 15));
+  pin(M(MIAMI), 'MIAMI', 30, 92, 60);
+  if (words) bubble(470, 150, 620, 240, [430, 290], words, { size: 140 });
+  arrow([1840, 1040], [1880, 780], [q[0] + 170, q[1] + 60]);
+};
+
+// 6. GONE (the vanishing, teal): the red Triangle on a dark sea; a ship sailing into it turns to dust from the bow back,
+// a plane fades out over it; Captain Crane gasping: "GONE?!"
+function dissolve(img, x0, x1, seed = 1, drift = [120, -40]) {
+  // the part of a layer right of x0 fades out (gone by x1) with a cold glow on the fading edge, and blows away as sparks
+  const c = mk(), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const fade = g.createLinearGradient(x0, 0, x1, 0); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
+  const tint = g.createLinearGradient(x0 - 60, 0, x1, 0); tint.addColorStop(0, 'rgba(150,220,255,0)'); tint.addColorStop(0.45, 'rgba(170,230,255,0.75)'); tint.addColorStop(1, 'rgba(170,230,255,0.9)');
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = tint; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, 0, W, H);
+  // sparks from where it was: little glowing dots drifting off up and to the right
+  const d = img.getContext('2d').getImageData(0, 0, W, H).data, sz = 14; x0 = Math.round(x0); x1 = Math.round(x1);
+  g.globalCompositeOperation = 'lighter';
+  for (let y = 0; y < H; y += sz) for (let x = x0 - 20; x < W - sz; x += sz) {
+    const r = Math.abs(Math.sin((x * 12.9898 + y * 78.233 + seed) * 43758.5453)) % 1, u = (x - x0) / (x1 - x0);
+    if (!d[((y + 7) * W + x + 7) * 4 + 3] || r > 0.55 * Math.min(1, Math.max(0, u + 0.2))) continue;
+    const k = 0.2 + 1.8 * r, px = x + drift[0] * k, py = y + drift[1] * k + 26 * Math.sin(x * 0.04 + seed), rr = 3 + 5 * (1 - r);
+    const sg = g.createRadialGradient(px, py, 0, px, py, rr * 2.4); sg.addColorStop(0, 'rgba(235,250,255,0.95)'); sg.addColorStop(0.35, 'rgba(150,215,255,0.6)'); sg.addColorStop(1, 'rgba(120,190,255,0)');
+    g.fillStyle = sg; g.fillRect(px - rr * 2.4, py - rr * 2.4, rr * 4.8, rr * 4.8);
+  }
+  g.globalCompositeOperation = 'source-over'; return c;
+}
+V.gone = (words = 'GONE?!') => {
+  const T = [[1640, 100], [925, 570], [1720, 995]], C = [(T[0][0] + T[1][0] + T[2][0]) / 3, (T[0][1] + T[1][1] + T[2][1]) / 3];
+  burst(C[0], C[1], '#0d6e8a', '#1690ae', { n: 20, glow: 'rgba(255,240,200,0.5)', gr: 700, vig: 0.45 });
+  const inside = layer((g) => { g.save(); triPath(g, T); g.clip();
+    const rg = g.createRadialGradient(...C, 30, ...C, 640); rg.addColorStop(0, '#0e2a44'); rg.addColorStop(1, '#040c18'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(235,240,255,${0.3 + 0.5 * Math.abs(Math.sin(i * 3.7))})`; g.beginPath(); g.arc(800 + Math.abs(Math.sin(i * 12.3)) * 1000, 80 + Math.abs(Math.sin(i * 7.1)) * 900, 2 + 2 * Math.abs(Math.sin(i)), 0, TAU); g.fill(); }
+    g.strokeStyle = 'rgba(160,200,255,0.12)'; g.lineWidth = 4; for (let r = 0; r < 16; r++) { g.beginPath(); for (let i = 0; i <= 64; i++) g.lineTo(i * 30, 80 + r * 62 + 7 * Math.sin(i * 0.8 + r)); g.stroke(); }
+    g.restore(); });
+  ctx.drawImage(inside, 0, 0);
+  glow(...C, 380, 'rgba(120,180,255,0.22)');
+  // the ship: whole at the stern (left), dust from the middle on
+  const shp = layer((g) => { ship(g, C[0] - 20, C[1] + 70, 9.5, { masts: 2 }); });
+  put(dissolve(sticker(shp, 9), C[0] - 90, C[0] + 150, 3, [150, -70]), { shadow: 0.45, blur: 30 });
+  // a plane above it, half gone
+  const pl = layer((g) => { g.translate(C[0] + 110, C[1] - 250); g.rotate(-0.12); avenger(g, 0, 0, 11, { col: '#9aa8b4' }); });
+  put(dissolve(sticker(pl, 7), C[0] + 60, C[0] + 190, 7, [110, -40]), { shadow: 0.4, blur: 24 });
+  triEdge(T, { glowA: 0.3 });
+  pin(T[0], 'BERMUDA', -250, 20, 62); pin(T[1], 'MIAMI', 40, -88, 62); pin(T[2], 'PUERTO RICO', -290, 6, 54);
+  const cr = toonAt('captain', { ...gasp, look: 0.5, eyeY: -0.05, armL: [-2.45, 0.35], armR: [2.0, -0.2], mute: true }, 370, 640, 860);
+  put(sticker(cr.img, 16));
+  if (words) bubble(470, 160, 560, 250, [430, 300], words, { size: 160 });
+  arrow([1240, 1060], [1180, 880], [C[0] + 60, C[1] + 120]);
+};
+
 const VARIANTS = {
+  tri_whirl: () => V.whirl(), tri_whirl_in: () => V.whirl('WE\'RE IN?!'),
+  tri_map: () => V.map(), tri_map_short: () => V.map('SHORTCUT?!'),
+  tri_gone: () => V.gone(), tri_gone_v: () => V.gone('VANISHED?!'),
   ghost: () => V.ghost(), ghost_lost: () => V.ghost('WE\'RE LOST?!'),
   compass: () => V.compass(), compass_tri: () => V.compass('THE TRIANGLE?!'),
   page: () => V.page(), page_1721: () => V.page('1721?!'),

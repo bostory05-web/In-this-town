@@ -80,6 +80,16 @@ Haldor is STILL saying "I told you it was the Triangle" 😱 So what was it: tim
 3. **THAT'S ME?!** (poster style, the twist): the old logbook page with the line about the boy circled in red, Finn in shock.
    `output/Lost_Legends_Episode_016_thumbnail_C_thats_me_1280.jpg`
 
+More posters of the Triangle itself (you liked NO NORTH?! and GHOST SHIP?!): the red Triangle big on the right with
+its corners pinned and named (MIAMI, BERMUDA, PUERTO RICO), so it reads as the Bermuda Triangle at a glance.
+Try them as a second Test & Compare round, against the winner of the first:
+4. **TURN BACK!!** (night): a whirlpool inside the Triangle pulling in the Kestrel and a plane, lightning, Haldor
+   yelling with his lantern. `..._thumbnail_E_turn_back_1280.jpg` (other words: WE'RE IN?! `..._E2_were_in_1280.jpg`)
+5. **IN THERE?!** (bright): the chart with the Triangle in red, the Kestrel's dotted course running straight into it
+   and a big yellow ?, Finn pointing. `..._thumbnail_F_in_there_1280.jpg` (other words: SHORTCUT?! `..._F2_shortcut_1280.jpg`)
+6. **GONE?!** (teal): a ship and a plane inside the Triangle turning into ghost sparks, Captain Crane gasping.
+   `..._thumbnail_G_gone_1280.jpg` (other words: VANISHED?! `..._G2_vanished_1280.jpg`)
+
 Spares: the same Ep6-style frame with the hook IN THE BERMUDA TRIANGLE
 (`..._thumbnail_A2_bermuda_1280.jpg`), with Haldor instead of Finn (`..._thumbnail_A3_haldor_1280.jpg`), and the poster
 NO NORTH?! (the giant spinning compass, Captain Crane gasping; `..._thumbnail_D_no_north_1280.jpg`).
