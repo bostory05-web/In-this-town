@@ -144,7 +144,7 @@ shot('cracks', 'crater', () => S('a1'), () => S('a2'), (w, t, k, cam) => {
   aim(cam, V(0.95, 0.66, 2.45), V(0.05, lerp(0.6, 0.85, ease(k)), 0.2), 46); shake(cam, t, 0.5);
   return g('crater');
 });
-// a2: feet down on the warm floor: underfloor heating
+// a2: feet down on the warm floor: free underfloor heating
 shot('toes', 'crater', () => S('a2'), () => S('a3'), (w, t, k, cam) => {
   const W = crater(w, t); W.cracks.material.opacity = 0.9;
   const wig = Math.sin(t * 10) * 0.25 * smooth(0.25, 0.4, k);
