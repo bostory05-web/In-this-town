@@ -8,13 +8,13 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const B = {
-  r: 0.0035, n: +(process.env.GB_N || 1800), rows: 12, dx: 0.032, dy: 0.027, pegR: 0.004,
+  r: 0.0035, n: +(process.env.GB_N || 1000), rows: 12, dx: 0.032, dy: 0.027, pegR: 0.004,
   gapZ: 0.0145,            // inner thickness between the glass panes (~2 bead diameters)
-  binTop: 0.30, pegTop: 0.66, nozzleY: 0.695, rate: +(process.env.GB_RATE || 140), // beads per second
+  binTop: 0.30, pegTop: 0.66, nozzleY: 0.685, rate: +(process.env.GB_RATE || 70), // beads per second
 };
 B.bins = B.rows + 1;
 B.width = B.bins * B.dx;
-const DT = 1 / 900, REC_HZ = 30, DUR = +(process.env.GB_DUR || 18);
+const DT = 1 / 900, REC_HZ = 30, DUR = +(process.env.GB_DUR || 21);
 
 await RAPIER.init();
 const R = RAPIER;

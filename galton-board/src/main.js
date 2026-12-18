@@ -15,11 +15,11 @@ function buildEdit() {
     { id: 'hook', v0: 0, v1: 1.2, map: () => last },
     { id: 'rewind', v0: 1.2, v1: 2.1, map: (u) => last * (1 - smooth(u / 0.9)) },
     { id: 'pour1', v0: 2.1, v1: 6.1, map: (u) => u },                // real time
-    { id: 'pour2', v0: 6.1, v1: 15.1, map: (u) => 4 + u * 1.45 },   // 1.45x
+    { id: 'pour2', v0: 6.1, v1: 15.6, map: (u) => 4 + u * 1.7 },   // 1.7x
   ];
-  const endS = Math.min(last, 4 + 9 * 1.45);
-  shots.push({ id: 'end', v0: 15.1, v1: 18.6, map: () => endS });
-  return { shots, total: 18.6, at: (t) => { const sh = shots.find((s) => t < s.v1) || shots[shots.length - 1]; return { sh, s: sh.map(t - sh.v0) }; } };
+  const endS = Math.min(last, 4 + 9.5 * 1.7);
+  shots.push({ id: 'end', v0: 15.6, v1: 18.8, map: () => endS });
+  return { shots, total: 18.8, at: (t) => { const sh = shots.find((s) => t < s.v1) || shots[shots.length - 1]; return { sh, s: sh.map(t - sh.v0) }; } };
 }
 
 async function init() {
@@ -82,9 +82,9 @@ function frame(fi) {
   const g = outG, age = t - sh.v0;
   const vg = g.createRadialGradient(W / 2, H * 0.5, H * 0.3, W / 2, H * 0.5, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.4)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   const txt = (text, y, size, fill, bg, sc, a = 1) => { if (a <= 0 || sc <= 0) return; g.save(); g.globalAlpha = a; g.translate(W / 2, y); g.scale(sc, sc); g.font = `900 ${size}px "InterX", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(text).width; if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(-w / 2 - 26, -size * 0.6, w + 52, size * 1.18, 20); g.fill(); } else { g.lineWidth = size * 0.14; g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(text, 0, 0); } g.fillStyle = fill; g.fillText(text, 0, 2); g.restore(); };
-  if (sh.id === 'hook' || sh.id === 'rewind') { const a0 = t; txt('1,800 RANDOM BOUNCES.', 150, 80, '#ffffff', null, easeOutBack(a0 / 0.3)); txt('SAME SHAPE EVERY TIME', 255, 74, '#11131a', '#ffd43b', easeOutBack((a0 - 0.15) / 0.3), a0 > 0.15 ? 1 : 0); }
+  if (sh.id === 'hook' || sh.id === 'rewind') { const a0 = t; txt('1,000 RANDOM BOUNCES.', 150, 80, '#ffffff', null, easeOutBack(a0 / 0.3)); txt('SAME SHAPE EVERY TIME', 255, 74, '#11131a', '#ffd43b', easeOutBack((a0 - 0.15) / 0.3), a0 > 0.15 ? 1 : 0); }
   if (sh.id === 'rewind') { g.save(); g.globalAlpha = 0.85; g.font = `800 44px "JBMono", monospace`; g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.fillText('◀◀ REWIND', W / 2, 1700); g.restore(); g.fillStyle = 'rgba(120,150,255,0.06)'; g.fillRect(0, 0, W, H); }
-  if (sh.id === 'pour2') { g.save(); g.globalAlpha = 0.7; g.font = `800 28px "JBMono", monospace`; g.fillStyle = '#ffffff'; g.fillText('1.5× SPEED', W - 230, 1730); g.restore(); }
+  if (sh.id === 'pour2') { g.save(); g.globalAlpha = 0.7; g.font = `800 28px "JBMono", monospace`; g.fillStyle = '#ffffff'; g.fillText('1.7× SPEED', W - 230, 1730); g.restore(); }
   if (sh.id === 'end') {
     // theoretical binomial curve drawn over the bins
     const n = B.rows, total = META.hist.reduce((a, b) => a + b, 0);
@@ -93,6 +93,11 @@ function frame(fi) {
     const perHeight = (B.dx / (2 * B.r)) * (B.gapZ / (2 * B.r)) / (2 * B.r * 0.87);
     const choose = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return c; };
     const prog = smooth(age / 1.2);
+    const mu0 = n / 2, sd0 = Math.sqrt(n) / 2, peakPx = 1 / (sd0 * Math.sqrt(2 * Math.PI));
+    // measured pile height in the centre bin (from the final simulated positions)
+    const lastK = (META.frames - 1) * B.n * 3; let pileTop = 0; const cx = 0;
+    for (let i = 0; i < B.n; i++) { const x = POS[lastK + i * 3], y = POS[lastK + i * 3 + 1]; if (Math.abs(x - cx) < B.dx / 2 && y < B.binTop && y > pileTop) pileTop = y; }
+    pileTop += B.r;
     g.save(); g.lineWidth = 8; g.strokeStyle = '#ffd43b'; g.shadowColor = '#ffd43b'; g.shadowBlur = 18; g.beginPath();
     const steps = 120;
     for (let j = 0; j <= steps * prog; j++) {
@@ -100,7 +105,7 @@ function frame(fi) {
       const pk = (k) => choose(n, Math.max(0, Math.min(n, k))) / Math.pow(2, n);
       // smooth interpolation of the binomial (normal approx) for a nice curve
       const mu = n / 2, sd = Math.sqrt(n) / 2, px = Math.exp(-((kf - mu) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI));
-      const count = px * total, hgt = count / perHeight;
+      const hgt = (px / peakPx) * pileTop;
       const x = -B.width / 2 + (kf + 0.5) * B.dx;
       const [sx, sy] = proj(x, Math.min(hgt, B.binTop + 0.05));
       if (j === 0) g.moveTo(sx, sy); else g.lineTo(sx, sy);
@@ -120,11 +125,11 @@ function events() {
     // per-frame contact density -> granular clicks
     for (let f = Math.ceil(sh.v0 * FPS); f < sh.v1 * FPS; f++) {
       const { s } = edit.at(f / FPS); const k = Math.round(s * META.REC_HZ); const c = META.counts[Math.min(META.counts.length - 1, k)] || [0, 0];
-      const rate = sh.id === 'pour2' ? 1.45 : 1;
+      const rate = sh.id === 'pour2' ? 1.7 : 1;
       ev.push({ type: 'grain', t: f / FPS, peg: Math.round(c[0] * rate), land: Math.round(c[1] * rate) });
     }
   }
-  ev.push({ type: 'endchime', t: 15.1 + 0.6 });
+  ev.push({ type: 'endchime', t: 15.6 + 0.6 });
   ev.push({ type: 'end', t: edit.total });
   return ev;
 }
