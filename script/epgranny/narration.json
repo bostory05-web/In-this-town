@@ -16,7 +16,7 @@
   {"id": "b3", "who": "teller", "hold": 0.25, "text": "But then her yarn rolls into the lava."},
   {"id": "b4", "who": "teller", "hold": 0.2, "text": "Now she's angry."},
   {"id": "b5", "who": "teller", "hold": 0.2, "text": "One swing of the cane. Yarn saved."},
-  {"id": "c1", "who": "teller", "hold": 0.3, "text": "Ten seconds."},
+  {"id": "c1", "who": "teller", "hold": 0.3, "text": "Ten seconds left."},
   {"id": "c2", "who": "teller", "hold": 0.15, "text": "She sits back down. Right on top of the vent."},
   {"id": "c3", "who": "teller", "hold": 0.25, "text": "The volcano blows."},
   {"id": "c4", "who": "teller", "hold": 0.2, "text": "Two miles straight up."},
