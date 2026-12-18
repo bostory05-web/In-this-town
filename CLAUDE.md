@@ -152,6 +152,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   reference's band and read 137.4 Hz the voicebank way: a wasted round). This excited voice takes 10-36 tries per line:
   questions and very short lines ("Ten seconds.") drift most, so write the lines as short statements, use `SEED=n` for a
   fresh round, and set a bad take aside before re-recording (it poisons the take-against-take check).
+- **Memory:** each `voicebank.py say` process takes ~4.8 GB. Run at most 2 at once (Ep17: a third one for a single
+  re-take got both big jobs OOM-killed). Queue extra lines after the running jobs instead.
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
