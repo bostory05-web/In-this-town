@@ -8,13 +8,13 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const B = {
-  r: 0.0035, n: 1800, rows: 12, dx: 0.032, dy: 0.027, pegR: 0.004,
+  r: 0.0035, n: +(process.env.GB_N || 1800), rows: 12, dx: 0.032, dy: 0.027, pegR: 0.004,
   gapZ: 0.0145,            // inner thickness between the glass panes (~2 bead diameters)
-  binTop: 0.30, pegTop: 0.66, nozzleY: 0.74, rate: 140, // beads per second
+  binTop: 0.30, pegTop: 0.66, nozzleY: 0.695, rate: +(process.env.GB_RATE || 140), // beads per second
 };
 B.bins = B.rows + 1;
 B.width = B.bins * B.dx;
-const DT = 1 / 900, REC_HZ = 30, DUR = 18;
+const DT = 1 / 900, REC_HZ = 30, DUR = +(process.env.GB_DUR || 18);
 
 await RAPIER.init();
 const R = RAPIER;
@@ -24,7 +24,7 @@ world.numSolverIterations = 6;
 const fixed = world.createRigidBody(R.RigidBodyDesc.fixed());
 const pegHandles = new Set(), floorHandles = new Set();
 const box = (hx, hy, hz, x, y, z, rotZ = 0, set = null) => {
-  const c = world.createCollider(R.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setRotation({ x: 0, y: 0, z: Math.sin(rotZ / 2), w: Math.cos(rotZ / 2) }).setFriction(0.15).setRestitution(0.2), fixed);
+  const c = world.createCollider(R.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setRotation({ x: 0, y: 0, z: Math.sin(rotZ / 2), w: Math.cos(rotZ / 2) }).setFriction(0.3).setRestitution(0.1), fixed);
   if (set) set.add(c.handle);
   return c;
 };
@@ -44,7 +44,7 @@ for (let row = 0; row < B.rows; row++) {
   for (let k = -1; k <= B.bins; k++) {
     const x = -half + (k + 0.5 + off) * B.dx - B.dx / 2 + B.dx / 2;
     const xx = row % 2 === 0 ? -half + (k + 0.5) * B.dx : -half + k * B.dx;
-    if (xx < -half + B.pegR * 1.5 || xx > half - B.pegR * 1.5) continue;
+    if (xx < -half - 1e-6 || xx > half + 1e-6) continue; // pegs exactly at the walls act as half-pegs
     const c = world.createCollider(R.ColliderDesc.cylinder(T, B.pegR).setTranslation(xx, y, 0).setRotation({ x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 }).setFriction(0.2).setRestitution(0.12).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), fixed);
     pegHandles.add(c.handle); pegs.push([xx, y]);
   }
@@ -67,7 +67,7 @@ const t0 = Date.now();
 for (let s = 0; s <= steps; s++) {
   const t = s * DT;
   while (spawned < B.n && spawned < t * B.rate) {
-    const b = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation((rnd() - 0.5) * 0.004, B.nozzleY, (rnd() - 0.5) * (B.gapZ - 2 * B.r) * 0.9).setLinvel(0, -0.25, 0).setCanSleep(true));
+    const b = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation((rnd() - 0.5) * 0.004, B.nozzleY, (rnd() - 0.5) * (B.gapZ - 2 * B.r) * 0.9).setLinvel(0, -0.1, 0).setLinearDamping(+(process.env.GB_DAMP || 6.5)).setCanSleep(true));
     const c = world.createCollider(R.ColliderDesc.ball(B.r).setDensity(2500).setFriction(0.2).setRestitution(0.1).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), b);
     beadHandles.set(c.handle, spawned);
     beads.push(b); spawned++;
@@ -95,6 +95,6 @@ for (let i = 0; i < B.n; i++) { const x = last[i * 3], y = last[i * 3 + 1]; if (
 fs.mkdirSync(path.join(ROOT, 'build'), { recursive: true });
 const out = Buffer.alloc(recBuf.length * B.n * 12);
 recBuf.forEach((a, k) => Buffer.from(a.buffer).copy(out, k * B.n * 12));
-fs.writeFileSync(path.join(ROOT, 'build/sim.bin'), out);
-fs.writeFileSync(path.join(ROOT, 'build/meta.json'), JSON.stringify({ B, REC_HZ, frames: recBuf.length, pegs, counts, hist }));
+if (!process.env.GB_TEST) fs.writeFileSync(path.join(ROOT, 'build/sim.bin'), out);
+if (!process.env.GB_TEST) fs.writeFileSync(path.join(ROOT, 'build/meta.json'), JSON.stringify({ B, REC_HZ, frames: recBuf.length, pegs, counts, hist }));
 console.log('bins:', hist.join(' '), ' total in bins', hist.reduce((a, b) => a + b, 0));
