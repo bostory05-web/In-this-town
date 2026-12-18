@@ -1,0 +1,5 @@
+node_modules/
+build/
+out/preview/
+out/test_*.mp4
+render.log
