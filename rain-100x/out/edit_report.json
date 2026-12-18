@@ -1,0 +1,11 @@
+{
+ "duration": 21.2,
+ "frames": 636,
+ "shots": [],
+ "impacts": {
+  "shatterT": 13.552908067405223,
+  "melonT": 15.037913054786623,
+  "hits": 6780
+ },
+ "massPerLevel": null
+}
