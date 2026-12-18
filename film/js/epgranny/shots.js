@@ -334,7 +334,7 @@ function clock(t) {
   if (t < c) return 10 - 10 * (t - b) / (c - b);
   return 0;
 }
-const HOT = new Set(['VOLCANO?', 'THIRTY', 'SECONDS.', 'LAVA.', 'LAVA', 'FLOORS.', 'HOTTER.', 'UMBRELLA.', 'ANGRY.', 'CANE.', 'SAVED.', 'TEN', 'LEFT.', 'VENT.', 'BLOWS.', 'TWO', 'MILES', 'BEACH.', 'FINISHED.', 'GRANNY']);
+const HOT = new Set(['VOLCANO?', 'THIRTY', 'SECONDS.', 'LAVA.', 'LAVA', 'FLOOR!', 'HOTTER.', 'UMBRELLA.', 'ANGRY.', 'CANE.', 'SAVED.', 'TEN', 'LEFT.', 'VENT.', 'BLOWS.', 'TWO', 'MILES', 'BEACH.', 'FINISHED.', 'GRANNY']);
 const CHUNKS = (() => {
   const out = [];
   for (const id of Object.keys(WT)) {
