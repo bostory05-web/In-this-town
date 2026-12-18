@@ -71,7 +71,6 @@ Biscuit has ONE life left. Where should Granny take him next? 🌕 The moon is a
 ```
 
 ## Thumbnail
-`Lost_Legends_Episode_017_thumbnail_1280.jpg`: {{THUMB}}
-
-## Mid-roll ad spots
-{{MID}}
+`Lost_Legends_Episode_017_thumbnail_1280.jpg`: a real frame from the film (Ep6 style). Biscuit frozen solid in his ice
+cube on top of Everest, big at the lower left; Granny behind him, eyes shut, happily sipping her tea; **9 LIVES**
+(yellow) / **GRANNY USED 8** (white) in the clear sky on the right, and his 9 hearts with only one still red.
