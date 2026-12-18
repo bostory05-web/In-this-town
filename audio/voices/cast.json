@@ -231,8 +231,8 @@
     "longer_s": 0.22,
     "keep_s": 0.12
    },
-   "f0_hz": 129.6,
-   "f0_note": "the pitch of the VOICE 2 audition take the viewer picked (129.6 Hz); the voice print is the mean of the 8 Granny takes nearest that pitch"
+   "f0_hz": 137.4,
+   "f0_note": "the pitch of the VOICE 2 audition take the viewer picked, measured the way voicebank measures the lines (yin around the locked pitch): 137.4 Hz; the voice print is the mean of the 8 Granny takes nearest that pitch"
   }
  },
  "characters": {
