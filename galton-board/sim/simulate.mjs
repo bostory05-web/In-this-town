@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const B = {
   r: 0.0035, n: +(process.env.GB_N || 1000), rows: 12, dx: 0.032, dy: 0.027, pegR: 0.004,
   gapZ: 0.0145,            // inner thickness between the glass panes (~2 bead diameters)
-  binTop: 0.30, pegTop: 0.66, nozzleY: 0.685, rate: +(process.env.GB_RATE || 70), // beads per second
+  binTop: 0.30, pegTop: 0.66, nozzleY: 0.678, rate: +(process.env.GB_RATE || 70), // beads per second
 };
 B.bins = B.rows + 1;
 B.width = B.bins * B.dx;
@@ -51,7 +51,7 @@ for (let row = 0; row < B.rows; row++) {
 }
 // funnel (hopper) above the first peg row
 const fy = B.nozzleY - 0.02;
-box(0.07, 0.003, T, -0.072, fy + 0.03, 0, -0.55); box(0.07, 0.003, T, 0.072, fy + 0.03, 0, 0.55);
+// (the hopper is visual only: a 2-bead-wide physical throat jams, as real hoppers do)
 
 // beads spawn at the nozzle at a steady rate
 let seed = 77; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -67,7 +67,7 @@ const t0 = Date.now();
 for (let s = 0; s <= steps; s++) {
   const t = s * DT;
   while (spawned < B.n && spawned < t * B.rate) {
-    const b = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation((rnd() - 0.5) * 0.004, B.nozzleY, (rnd() - 0.5) * (B.gapZ - 2 * B.r) * 0.9).setLinvel(0, -0.1, 0).setLinearDamping(+(process.env.GB_DAMP || 6.5)).setCanSleep(true));
+    const b = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation((rnd() - 0.5) * 0.004, B.nozzleY, (rnd() - 0.5) * (B.gapZ - 2 * B.r) * 0.9).setLinvel(0, -0.1, 0).setLinearDamping(+(process.env.GB_DAMP || 6.5)).setCanSleep(false));
     const c = world.createCollider(R.ColliderDesc.ball(B.r).setDensity(2500).setFriction(0.2).setRestitution(0.1).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), b);
     beadHandles.set(c.handle, spawned);
     beads.push(b); spawned++;
