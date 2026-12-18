@@ -1,0 +1,16 @@
+{
+  "name": "planet-drop-short",
+  "version": "1.0.0",
+  "description": "YouTube Short: same ball dropped on 5 planets — Rapier physics, one fixed camera, rendered to MP4",
+  "type": "module",
+  "scripts": {
+    "render": "node render/render.mjs --workers 3"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}
