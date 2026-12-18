@@ -1,0 +1,1 @@
+{"name":"galton-board-short","version":"1.0.0","type":"module","description":"YouTube Short: Galton board — thousands of Rapier balls form a bell curve","scripts":{"render":"node render/render.mjs --workers 3"},"dependencies":{"@dimforge/rapier3d-compat":"^0.14.0","@fontsource/inter":"^5.1.0","@fontsource/jetbrains-mono":"^5.1.0","esbuild":"^0.24.0","three":"^0.170.0"}}
