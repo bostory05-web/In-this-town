@@ -1,4 +1,4 @@
-# Lost Legends Ep17: GRANNY TOOK HER CAT TO THE MOST DANGEROUS PLACES ON EARTH
+# Event Horizon (Granny & Biscuit 1), Lost Legends Ep17 files: GRANNY TOOK HER CAT TO THE MOST DANGEROUS PLACES ON EARTH
 
 Horizontal 1920x1080, {{LEN}} (`Lost_Legends_Episode_017.mp4`, send copy `Lost_Legends_Episode_017_send.mp4`).
 The first long video of the Granny series, in the Granny Short's look (cel-shaded 3D cartoon with ink outlines).
@@ -48,22 +48,22 @@ True facts in this video:
 • In Spain, Italy and Germany the saying is that cats have seven lives, not nine.
 • Cats jump at cucumbers because of the surprise: anything that appears behind them without a sound. Please don't try it on your cat.
 
-This is Lost Legends. Every legend has a true story.
+Every legend has a true story.
 
 Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
 
-#granny #cat #animation #mounteverest #bermudatriangle #funny #lostlegends
+#granny #cat #animation #mounteverest #bermudatriangle #funny #eventhorizon
 ```
 
 ## Hashtags
-#granny #cat #animation #mounteverest #bermudatriangle #funny #lostlegends
+#granny #cat #animation #mounteverest #bermudatriangle #funny #eventhorizon
 
 ## Tags
 granny, grandma, funny grandma, granny and cat, cat nine lives, do cats have 9 lives, nine lives, cat, funny cat,
 most dangerous places on earth, dangerous places, volcano, lava, mount everest, top of everest, mariana trench,
 bottom of the ocean, anglerfish, death valley, hottest place on earth, mirage, bermuda triangle, bermuda triangle
 explained, righting reflex, cats land on their feet, cats and cucumbers, 3d animation, cartoon, funny animation,
-animated story, Lost Legends
+animated story, Event Horizon
 
 ## Pinned comment
 ```

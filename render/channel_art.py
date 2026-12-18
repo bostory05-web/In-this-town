@@ -17,6 +17,7 @@ if not os.path.exists(os.path.join(FONTS, 'luckiest.ttf')):
     from fontTools.ttLib import TTFont
     os.makedirs(FONTS, exist_ok=True); f = TTFont(os.path.join(ROOT, 'film', 'fonts', 'luckiest.woff2')); f.flavor = None; f.save(os.path.join(FONTS, 'luckiest.ttf'))
 banner_src, pfp_src, out = sys.argv[1:4]
+NAME = os.environ.get('NAME', 'LOST LEGENDS')  # the Granny series runs on the viewer's other channel: NAME='EVENT HORIZON'
 
 
 def words(img, text, base, size, fill, left, track=4, stroke=0.09, shadow=10):
@@ -36,7 +37,9 @@ def pop(img): return ImageEnhance.Contrast(ImageEnhance.Color(img.convert('RGB')
 # ---- banner: the name big beside Granny, the tagline under it, all inside the safe area (x 507-2053, y 508-931)
 b = pop(Image.open(banner_src)); W, H = b.size
 x0 = int(W * 0.418)
-b, x1 = words(b, 'LOST LEGENDS', int(H * 0.545), 148, (255, 255, 255), x0, stroke=0.1, shadow=12)
+fn = ImageFont.truetype(os.path.join(FONTS, 'luckiest.ttf'), 148); wn = sum(fn.getlength(ch) for ch in NAME) + 4 * (len(NAME) - 1)
+size = int(min(148, 148 * (W * 2010 / 2560 - x0) / wn))  # fit inside the safe area (right edge 2053 of 2560)
+b, x1 = words(b, NAME, int(H * 0.545), size, (255, 255, 255), x0, stroke=0.1, shadow=12)
 b, _ = words(b, "GRANNY IS ALWAYS FINE.", int(H * 0.615), 70, (255, 230, 0), x0 + 6, track=3)
 b.convert('RGB').save(out + '_Banner.png')
 # a preview of what each screen shows (red: safe area on every device)

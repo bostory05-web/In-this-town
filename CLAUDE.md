@@ -154,6 +154,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   fresh round, and set a bad take aside before re-recording (it poisons the take-against-take check).
 
 ## Granny & Biscuit (long form, Dec 2026)
+- **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
+  Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
+  `NAME='EVENT HORIZON' python3 render/channel_art.py ... output/Event_Horizon_Channel`.
 - The viewer wanted a recurring character in every video: **Biscuit**, Granny's orange tabby cat with 9 lives
   (`film/js/ep17/cat.js`, cel-shaded like Granny: canvas face with names grumpy/scared/shock/dizzy/angry/happy/smug/
   want/sleep, pose params sit/crouch/run/flat/fluff/toast/frozen/dizzy). Granny (`epgranny/granny.js`) never
