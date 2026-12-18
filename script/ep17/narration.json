@@ -1,0 +1,523 @@
+{
+ "title": "Granny Took Her Cat to the Most Dangerous Places on Earth",
+ "about": "Ep17 GRANNY AND BISCUIT, the first long video of the Granny series (the Granny Short's 3D cel-shaded look). Granny (calm, knitting, tea, never hurries) takes Biscuit, her orange cat with nine lives, to five deadly real places; a hearts counter in the corner goes from 9 to 1. Each stop has real facts; the last act is the true story of the nine lives legend. Only the channel narrator speaks (locked voice).",
+ "tail": 1.5,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "This is Biscuit. He's a cat, so he has nine lives."
+  },
+  {
+   "id": "o2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "By the end of this video, he will have exactly one left."
+  },
+  {
+   "id": "o3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Because this is Granny. And Granny has a list of the most dangerous places on Earth."
+  },
+  {
+   "id": "o4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "She wants to visit every single one of them. Today. And Biscuit is coming too."
+  },
+  {
+   "id": "o5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Cats have nine lives. That's the legend. This is Lost Legends. Every legend has a true story."
+  },
+  {
+   "id": "o6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And the true story of the nine lives is stranger than anything that happens to Biscuit today."
+  },
+  {
+   "id": "v1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop one. An active volcano."
+  },
+  {
+   "id": "v2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny parks her rocking chair right on the edge of the crater."
+  },
+  {
+   "id": "v3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Lava is melted rock, and it can be over a thousand degrees."
+  },
+  {
+   "id": "v4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny says it's lovely. Just like sitting by the fireplace."
+  },
+  {
+   "id": "v5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit does not think it's lovely. Biscuit is hiding under the chair."
+  },
+  {
+   "id": "v6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then a bubble of lava pops right next to him."
+  },
+  {
+   "id": "v7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And that's life number one. Gone."
+  },
+  {
+   "id": "v8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit comes back a little singed, and very grumpy."
+  },
+  {
+   "id": "v9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny doesn't notice. She's busy knitting him a tiny sweater."
+  },
+  {
+   "id": "v10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then the ground starts to shake, and the rocks start falling."
+  },
+  {
+   "id": "v11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny opens her umbrella. The rocks bounce right off it."
+  },
+  {
+   "id": "v12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit has no umbrella. But he does have very fast legs."
+  },
+  {
+   "id": "v13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And when the volcano finally blows, Granny's chair rides the blast all the way into the sky."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop two. The top of Mount Everest. The highest point on the whole planet."
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It's almost nine kilometres up. That's nearly as high as jumbo jets fly."
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Every breath up here has only about a third of the oxygen you breathe at the beach."
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The wind can blow faster than a car on the motorway, and in winter it gets colder than thirty degrees below zero."
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny finds a nice flat rock and pours herself a cup of tea."
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But up here, water boils at only about seventy degrees. So Granny's tea is only warm. She is not happy about it."
+  },
+  {
+   "id": "e7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit sits still for one second too long, and freezes solid."
+  },
+  {
+   "id": "e8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Ice cube cat. That's life number two."
+  },
+  {
+   "id": "e9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny defrosts him with the teapot. Then Biscuit sneezes."
+  },
+  {
+   "id": "e10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And on a mountain covered in snow, one sneeze is all it takes."
+  },
+  {
+   "id": "e11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Avalanche. A big one can race down a mountain faster than a car."
+  },
+  {
+   "id": "e12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny tips back her rocking chair and rides the snow like a sled."
+  },
+  {
+   "id": "e13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit does not. That's life number three."
+  },
+  {
+   "id": "e14",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "They slide down the whole mountain, off a cliff, and straight into the ocean."
+  },
+  {
+   "id": "p1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop three. The bottom of the ocean. The Mariana Trench."
+  },
+  {
+   "id": "p2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It goes down almost eleven kilometres. You could drop Mount Everest in here and it would disappear."
+  },
+  {
+   "id": "p3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny brought two fishbowls. One for her, and one for Biscuit."
+  },
+  {
+   "id": "p4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Down here it's pitch black. Sunlight stops a long, long way above."
+  },
+  {
+   "id": "p5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And the water pushes down more than a thousand times harder than the air at the surface."
+  },
+  {
+   "id": "p6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "That's like an elephant standing on your thumb."
+  },
+  {
+   "id": "p7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit gets squished flat. A pancake with whiskers. That's life number four."
+  },
+  {
+   "id": "p8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny is fine. Nobody knows why Granny is fine."
+  },
+  {
+   "id": "p9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then a little light appears in the dark, and it's swimming closer."
+  },
+  {
+   "id": "p10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "An anglerfish. A real deep sea fish that hunts with a glowing light on its head."
+  },
+  {
+   "id": "p11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And Biscuit is a cat. Cats chase lights."
+  },
+  {
+   "id": "p12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny gives the anglerfish one bonk with her cane, and it swims away to think about its choices."
+  },
+  {
+   "id": "p13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then her yarn snags on a submarine heading up, and it tows them all the way to dry land."
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop four. Death Valley, in California."
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "In nineteen thirteen, it hit fifty-six point seven degrees. The hottest air ever measured on Earth."
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And the ground gets even hotter. It has reached ninety-four degrees."
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny says it's a dry heat. She puts on her sun hat and keeps knitting."
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit lies down on the sand for a nap."
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He wakes up toasted. Crispy on both sides. That's life number five."
+  },
+  {
+   "id": "d7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny cracks an egg on a rock, and it starts to fry."
+  },
+  {
+   "id": "d8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "People really try this here. The park rangers have asked them to please stop."
+  },
+  {
+   "id": "d9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then Biscuit sees water. A beautiful blue lake, right there on the sand."
+  },
+  {
+   "id": "d10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He runs, and runs, and runs. But it's a mirage. Hot air bends the light from the sky, so the sand looks like water."
+  },
+  {
+   "id": "d11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He runs so far that he runs out of breath. That's life number six."
+  },
+  {
+   "id": "d12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then a dust storm rolls in. A wall of sand as tall as a building."
+  },
+  {
+   "id": "d13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And it blows Granny's chair right across America and out over the sea."
+  },
+  {
+   "id": "t1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop five. The Bermuda Triangle."
+  },
+  {
+   "id": "t2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It's the patch of ocean between Miami, Bermuda and Puerto Rico. People say ships and planes vanish here."
+  },
+  {
+   "id": "t3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny's chair floats. It is a very good chair."
+  },
+  {
+   "id": "t4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "She takes out her compass. The needle starts to spin. Biscuit's fur stands up."
+  },
+  {
+   "id": "t5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then the sky goes dark, and a storm comes out of nowhere."
+  },
+  {
+   "id": "t6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Lightning hits the water right next to Biscuit. That's life number seven."
+  },
+  {
+   "id": "t7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He comes back as a ball of fluff, with every hair standing straight up."
+  },
+  {
+   "id": "t8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then the sea starts to turn. A whirlpool."
+  },
+  {
+   "id": "t9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny keeps rocking. Her chair goes round and round, like a merry-go-round."
+  },
+  {
+   "id": "t10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit gets dizzy, and falls in. That's life number eight."
+  },
+  {
+   "id": "t11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "One life left."
+  },
+  {
+   "id": "t12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then the storm stops, just as fast as it started. The sea goes flat and calm."
+  },
+  {
+   "id": "t13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Here's the true story of the Triangle. It doesn't lose more ships than any other busy ocean. It just has sudden storms, and lots of ships."
+  },
+  {
+   "id": "r1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Now, the true story of the nine lives."
+  },
+  {
+   "id": "r2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Cats really do survive things that should hurt them. Especially falls."
+  },
+  {
+   "id": "r3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "A falling cat twists in the air and lands on its feet. Scientists call it the righting reflex."
+  },
+  {
+   "id": "r4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Vets in New York once studied one hundred and thirty-two cats that fell from tall buildings. Nine out of ten survived."
+  },
+  {
+   "id": "r5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "That's probably where the legend comes from. An animal that keeps walking away."
+  },
+  {
+   "id": "r6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But not every country says nine. In Spain, Italy and Germany, cats only get seven lives."
+  },
+  {
+   "id": "r7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "So in Spain, Biscuit would already be out of lives."
+  },
+  {
+   "id": "r8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "One more true thing. Cats are scared of cucumbers. Or really, of anything that appears behind them without a sound."
+  },
+  {
+   "id": "r9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Vets say it's the surprise that scares them, so please don't try it on your cat."
+  },
+  {
+   "id": "r10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Back on the beach, Granny finishes the sweater. It fits Biscuit perfectly. He's warm. He's safe."
+  },
+  {
+   "id": "r11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then Granny puts down her shopping bag right behind him. There's a cucumber in it."
+  },
+  {
+   "id": "r12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit jumps so high, he almost reaches the moon."
+  },
+  {
+   "id": "r13",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Which is handy, because the moon is the next stop on Granny's list."
+  },
+  {
+   "id": "r14",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit has one life left. Where should Granny take him next? Tell us in the comments."
+  }
+ ]
+}

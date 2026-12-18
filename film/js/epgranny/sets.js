@@ -57,15 +57,15 @@ export function cloud(rnd, size = 1, color = 0xffffff) {
   }
   return g;
 }
-function dot(sz = 64) { return canvasTex(sz, sz, (c, w) => { const g = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); }); }
-function lights(scene, o) {
+export function dot(sz = 64) { return canvasTex(sz, sz, (c, w) => { const g = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); }); }
+export function lights(scene, o) {
   const hemi = new THREE.HemisphereLight(o.sky, o.ground, o.hemi); scene.add(hemi);
   const sun = new THREE.DirectionalLight(o.sun, o.sunI); sun.position.set(...o.sunPos); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); const s = o.shadow || 4; Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 120 });
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun); scene.add(sun.target);
   return { hemi, sun };
 }
-function rockGeo(r, detail, seed, squash = 0.7) {
+export function rockGeo(r, detail, seed, squash = 0.7) {
   const g = new THREE.IcosahedronGeometry(r, detail), p = g.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = 1 + 0.22 * Math.sin(v.x * 7 + seed) * Math.cos(v.z * 6 - seed) + 0.1 * Math.sin(v.y * 11 + seed * 2); v.multiplyScalar(n); v.y *= squash; p.setXYZ(i, v.x, v.y, v.z); }
   g.computeVertexNormals(); return g;

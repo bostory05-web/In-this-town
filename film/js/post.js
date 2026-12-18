@@ -125,6 +125,18 @@ export class Post {
         if (L.stroke) { ctx.lineWidth = (L.lw ?? 0.004) * this.w; ctx.strokeStyle = L.stroke; ctx.stroke(); }
         ctx.restore(); continue;
       }
+      if (L.heart) { // a drawn heart (Ep17's lives counter): x, y centre as fractions, size in px at 1080 high, color, scale
+        const k = this.h / 1080, s = (L.size ?? 40) * k * (L.scale ?? 1);
+        ctx.save(); ctx.globalAlpha = L.alpha ?? 1; ctx.translate(L.x * this.w, L.y * this.h); ctx.rotate(L.rot ?? 0);
+        ctx.beginPath(); ctx.moveTo(0, s * 0.42);
+        ctx.bezierCurveTo(-s * 0.62, -s * 0.02, -s * 0.5, -s * 0.52, 0, -s * 0.22);
+        ctx.bezierCurveTo(s * 0.5, -s * 0.52, s * 0.62, -s * 0.02, 0, s * 0.42); ctx.closePath();
+        ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10 * k; ctx.shadowOffsetY = 3 * k;
+        ctx.lineJoin = 'round'; ctx.lineWidth = s * 0.12; ctx.strokeStyle = L.stroke || '#1b1022'; ctx.stroke();
+        ctx.shadowColor = 'transparent'; ctx.fillStyle = L.color || '#ff3b4a'; ctx.fill();
+        if (L.shine !== false && (L.color || '').indexOf('rgba') < 0) { ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(-s * 0.2, -s * 0.13, s * 0.09, s * 0.06, -0.6, 0, 7); ctx.fill(); }
+        ctx.restore(); continue;
+      }
       if (L.block) { // the thumbnail's words on the living opening: heavy block letters, a black edge, a soft drop shadow
         const k = this.h / 1080, size = L.size * k * (L.scale ?? 1);
         ctx.save(); ctx.globalAlpha = L.alpha ?? 1; ctx.translate((L.x ?? 0.05) * this.w, L.y * this.h);
