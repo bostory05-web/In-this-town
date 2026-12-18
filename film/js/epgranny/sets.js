@@ -129,7 +129,10 @@ export function buildCrater() {
   const W = { scene, lava, isle, vent, ventGlow, lavaL, bubbles, big, rocks, embers, smoke, cracks, slab, sun: L.sun, hemi: L.hemi };
   W.burst = (g, pos, k, size = 1) => { for (const o of blobs[g]) { const y = o.u * size * k - 4.9 * k * k; const vis = k > 0 && y > -0.1; o.b.visible = vis; if (!vis) continue;
     o.b.position.set(pos[0] + Math.cos(o.a) * o.v * size * k, pos[1] + y, pos[2] + Math.sin(o.a) * o.v * size * k); o.b.scale.setScalar(o.s * size); } };
-  W.reset = () => { blobs.flat().forEach((o) => (o.b.visible = false)); rocks.forEach((r) => (r.visible = false)); big.visible = false; cracks.material.opacity = 0; };
+  const vpuff = []; for (let i = 0; i < 7; i++) { const p = M(new THREE.IcosahedronGeometry(0.12, 2), toon(0xb8a8a4), { parent: vent, shadow: false, receive: false }); p.visible = false; vpuff.push(p); }
+  W.ventSmoke = (t, amt) => vpuff.forEach((p, i) => { const k = (t * 0.9 + i / vpuff.length) % 1; p.visible = amt > 0;
+    const a = i * 2.4; p.position.set(Math.cos(a) * (0.2 + k * 0.5), 0.05 + k * 1.6, Math.sin(a) * (0.2 + k * 0.4)); p.scale.setScalar(amt * (0.6 + k * 2.2) * Math.sin(Math.PI * Math.min(k * 1.2, 1)) + 1e-3); });
+  W.reset = () => { vpuff.forEach((p) => (p.visible = false)); blobs.flat().forEach((o) => (o.b.visible = false)); rocks.forEach((r) => (r.visible = false)); big.visible = false; cracks.material.opacity = 0; };
   W.tick = (t, heat = 0) => {
     lava.uniforms.uTime.value = t; lava.uniforms.uHeat.value = heat;
     lavaL.forEach((l, i) => { l.intensity = (5 + heat * 6) * (0.85 + 0.15 * Math.sin(t * 3 + i * 2)); });
@@ -218,13 +221,13 @@ export function buildSky() {
   return W;
 }
 export function seagull() {
-  const g = new THREE.Group(), w = toon(0xffffff), grey = toon(0xb8c0cc), y = toon(0xffb21a);
+  const g = new THREE.Group(), w = toon(0xffffff), grey = toon(0xd0d6e0), y = toon(0xffb21a);
   M(new THREE.SphereGeometry(0.16, 16, 12), w, { scale: [0.8, 0.8, 1.6], parent: g });
   M(new THREE.SphereGeometry(0.11, 14, 10), w, { pos: [0, 0.08, 0.24], parent: g });
   M(new THREE.ConeGeometry(0.035, 0.12, 8), y, { pos: [0, 0.07, 0.37], rot: [Math.PI / 2, 0, 0], parent: g, ink: 0.5 });
   for (const s of [-1, 1]) M(new THREE.SphereGeometry(0.018, 8, 6), toon(0x111111), { pos: [s * 0.06, 0.12, 0.31], parent: g, ink: 0 });
-  const wings = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.1, 0.05, 0); g.add(p); M(new THREE.BoxGeometry(0.5, 0.02, 0.16), grey, { pos: [s * 0.25, 0, 0], parent: p, ink: 0.6 }); return p; });
-  return { group: g, flap: (t) => { const a = Math.sin(t * 9) * 0.6; wings[0].rotation.z = -a; wings[1].rotation.z = a; } };
+  const wings = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.1, 0.05, 0); g.add(p); M(new THREE.BoxGeometry(0.36, 0.02, 0.13), grey, { pos: [s * 0.18, 0, 0], parent: p, ink: 0.5 }); return p; });
+  return { group: g, flap: (t) => { const a = Math.sin(t * 9) * 0.45; wings[0].rotation.z = -a; wings[1].rotation.z = a; } };
 }
 
 // ---- beach --------------------------------------------------------------------------------------------------

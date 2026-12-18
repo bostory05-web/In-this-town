@@ -114,7 +114,7 @@ shot('fall-with', 'crater', () => S('o1', 0.5), TL, (w, t, k, cam) => {
   const y = fallY(t); crater(w, t, V(0, y, 0.25)); knit(t, { head: [0.0, 0.05, 0] }); faceAt(t, k > 0.45 ? 'look' : 'calm');
   C.group.rotation.z = Math.sin(t * 1.7) * 0.06;
   const h = headW();
-  aim(cam, V(0.55, h.y - 0.25 + 0.1 * k, 2.3 - 0.5 * k), V(0, h.y - 0.45, 0.25), 44); handheld(cam, t, 2); shake(cam, t, 0.3);
+  aim(cam, V(lerp(2.0, 1.5, k), h.y - 0.35, lerp(1.3, 1.6, k)), V(0, h.y - 0.5, 0.25), 44, -0.12); handheld(cam, t, 2); shake(cam, t, 0.3);
   FX.place(w.crater.scene, cam, t, 0.7, 1);
   return g('crater');
 });
@@ -254,16 +254,16 @@ shot('ten', 'crater', () => S('c1'), () => S('c2'), (w, t, k, cam) => {
 const hopZ = (k) => { const n = 3, u = clamp(k) * n, i = Math.floor(Math.min(u, n - 1e-6)), f = u - i; return lerp(0.25, -0.55, (i + ease(f)) / n); };
 shot('hop', 'crater', () => S('c2'), () => S('c2', 0.5), (w, t, k, cam) => {
   const W = crater(w, t); W.cracks.material.opacity = 1;
-  const kk = clamp((k - 0.15) / 0.85); const z = hopZ(kk);
+  const kk = clamp((k - 0.15) / 0.85); const z = hopZ(kk); W.ventSmoke(t, 0.5);
   place(w, 'crater', V(0, 0.42 + Math.abs(Math.sin(kk * Math.PI * 3)) * 0.08, z)); C.rock(-Math.sin(kk * Math.PI * 6) * 0.22);
   knit(t, { lean: lerp(0.4, 0.06, smooth(0, 0.15, k)) }); faceAt(t, 'calm');
-  aim(cam, V(1.9, 1.25, 2.6), V(0, 0.95, -0.1), 44); shake(cam, t, 0.6);
+  aim(cam, V(2.3, 1.4, 3.1), V(0, 1.1, -0.15), 44); shake(cam, t, 0.6);
   return g('crater');
 });
 shot('vent', 'crater', () => S('c2', 0.5), () => S('c3'), (w, t, k, cam) => {
   const W = crater(w, t, V(0, 0.42, -0.55)); W.cracks.material.opacity = 1; knit(t); faceAt(t, 'content');
   W.ventGlow.material.color.setRGB(4 + Math.sin(t * 20), 1.8, 0.3);
-  aim(cam, V(1.3, 1.0, 2.0), V(0, 0.85, -0.55), 46); shake(cam, t, 1.1, 30);
+  aim(cam, V(1.55, 1.05, 2.45), V(0, 1.05, -0.55), 48); shake(cam, t, 1.1, 30); W.ventSmoke(t, 1);
   return g('crater', { bloom: 0.7 });
 });
 
@@ -271,7 +271,7 @@ shot('vent', 'crater', () => S('c2', 0.5), () => S('c3'), (w, t, k, cam) => {
 shot('blow', 'outside', () => S('c3'), () => S('c4'), (w, t, k, cam) => {
   const tb = S('c3') + 0.08; w.outside.tick(t, t - tb); setInk(5, 60);
   if (C.group.parent) C.group.parent.remove(C.group);
-  aim(cam, V(8, 14, lerp(165, 140, easeOut(k))), V(0, lerp(48, 70, easeOut(k)), 0), 52); shake(cam, t, t > tb ? 2.4 * Math.exp(-(t - tb) * 1.2) + 0.4 : 0.3, 18);
+  aim(cam, V(14, 26, lerp(330, 290, easeOut(k))), V(0, lerp(52, 75, easeOut(k)), 0), 40); shake(cam, t, t > tb ? 2.4 * Math.exp(-(t - tb) * 1.2) + 0.4 : 0.3, 18);
   return g('outside', { flash: Math.max(0, 1 - (t - tb) * 5) * (t > tb ? 0.9 : 0), bloom: 0.5 });
 });
 
@@ -299,7 +299,7 @@ shot('land-beach', 'beach', () => S('d1'), () => S('d2'), (w, t, k, cam) => {
   w.beach.tick(t, t - ti, [0, 0, 0]); setInk(6);
   place(w, 'beach', V(0, Math.max(y, 0), 0)); landSquash(t, ti); knit(t); faceAt(t, 'calm');
   if (t > ti) scarfLen = 0.5;
-  aim(cam, V(1.4, 0.55, 3.4), V(0, lerp(2.2, 0.9, smooth(S('d1'), ti, t)), 0), 46); shake(cam, t, t > ti ? 2 * Math.exp(-(t - ti) * 3) : 0.1);
+  aim(cam, V(1.4, Math.max(0.55, y * 0.55 + 0.55), 3.4), V(0, Math.max(y + 0.95, 0.9), 0), 46); shake(cam, t, t > ti ? 2 * Math.exp(-(t - ti) * 3) : 0.1);
   if (t < ti) FX.place(w.beach.scene, cam, t, 0.4 * smooth(ti - 0.6, ti - 0.3, t), 1);
   return g('beach');
 });
@@ -307,7 +307,7 @@ shot('scarf', 'beach', () => S('d2'), () => S('d3'), (w, t, k, cam) => {
   w.beach.tick(t, 9); setInk(6); place(w, 'beach', V(0, 0, 0));
   const up = easeOut(k / 0.25); scarfLen = lerp(0.5, 1.15, up);
   G.pose({ lean: 0, head: [lerp(0.15, -0.08, up), lerp(0, 0.25, up), 0], hand: { [-1]: [-0.14, 0.22, 0.3], [1]: [lerp(0.1, 0.36, up), lerp(0.24, 1.02, up), lerp(0.33, 0.2, up)] } });
-  needles(false); K.scarf.visible = true; K.setLength(scarfLen); K.scarf.position.copy(G.arms[1].hand.position).add(V(0, 0.02, 0)); K.scarf.rotation.set(0, 0, 0);
+  needles(false); K.scarf.visible = true; K.setLength(scarfLen); K.scarf.position.copy(G.arms[1].hand.position).add(V(0, 0.02, 0)); K.scarf.rotation.set(0.08 * Math.sin(t * 2.3), 0, 0.12 * Math.sin(t * 3.1) * up);
   faceAt(t, up > 0.5 ? 'grin' : 'calm');
   aim(cam, V(0.3, 1.25, 2.9), V(0, 1.0, 0.2), 44); handheld(cam, t);
   return g('beach');

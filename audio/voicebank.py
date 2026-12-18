@@ -253,13 +253,16 @@ def say(cfg_path, out_dir, ids=None):
             pmin = float(min(o @ e for o in others)) if others and not short else 1.0
             good = bool(wer <= D['max_wer'] and sim >= thr and dev <= D['max_f0_dev_semitones'] and pmin >= D['pair_min_similarity'])
             score = sim if pmin == 1.0 else 0.5 * (sim + pmin)
-            tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'pair_min': round(pmin, 3), 'f0': round(fz, 1), 'dur': round(len(y) / SR, 2), 'good': good,
+            tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'pair_min': round(pmin, 3), 'f0': round(fz, 1), 'dev': round(dev, 2), 'dur': round(len(y) / SR, 2), 'good': good,
                           'gaps_closed': gaps})
             if good and (best is None or score > best[1]): best = (k, score)
             k += 1
         if best is None:  # nothing passed every test: keep the closest voice among those with the right words
+            # (the right words first, then the actor's pitch, then the most alike to the print and to the other lines)
             okw = [t for t in tried if t['wer'] <= D['max_wer']] or tried
-            best = (max(okw, key=lambda t: t['sim'])['k'], None); print(f"!! {L['id']}: no candidate passed; kept the closest (check it)")
+            okp = [t for t in okw if t.get('dev', 0) <= D['max_f0_dev_semitones']] or okw
+            best = (max(okp, key=lambda t: t['sim'] if t['pair_min'] == 1.0 else 0.5 * (t['sim'] + t['pair_min']))['k'], None)
+            print(f"!! {L['id']}: no candidate passed; kept the closest (check it)")
         os.replace(os.path.join(out_dir, f"{L['id']}.cand{best[0]}.wav"), dst)
         for f in os.listdir(out_dir):
             if f.startswith(L['id'] + '.cand'): os.remove(os.path.join(out_dir, f))
