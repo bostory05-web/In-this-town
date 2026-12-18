@@ -146,7 +146,7 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   shake); a countdown HUD at the top (ERUPTION 0:30, red under 10 s) and 1-3 word block captions (yellow hot words).
   Render vertical-native: `EP=granny W=1080 H=1920 node render/render.mjs video 24`; `EXTRA=px=40` passes URL params.
 - Voice: one excited narrator, actor `teller` (the viewer picked VOICE 2 of 3: LibriTTS-R reader 7176, exaggeration
-  0.8), locked at 129.6 Hz (the pitch of the picked take; the reference clip itself sits at 110 Hz, and expressive
+  0.8), locked at 137.4 Hz (the pitch of the picked take, measured the voicebank way; the reference clip itself sits at 110 Hz, and expressive
   takes drift up to 190 Hz, so lock to the audition take, then re-record the lines outside +/-2 st). No characters speak.
   Measure the audition take with the SAME search band as the lines (the first lock, 129.6 Hz, was measured with the
   reference's band and read 137.4 Hz the voicebank way: a wasted round). This excited voice takes 10-36 tries per line:
