@@ -3,6 +3,7 @@
 # copy to send (under 400 MB).
 #   render/ep16_build.sh chunks [i ...]   # render chunks (all by default); a chunk already finished is skipped
 #   render/ep16_build.sh finish           # captions + name cards, master, send copy
+#   render/ep16_build.sh send             # only the send copy (under 400 MB) from the master
 # Needs: build/ep16/timeline.json and film/js/ep16/timing.js from the takes (audio/ep16_timing.py), and
 # build/ep16/soundtrack.wav (audio/ep16_audio.py).
 set -e
@@ -44,13 +45,19 @@ EOF
     -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -r 24 -c:a aac -b:a 320k -ar 48000 \
     -movflags +faststart -shortest $OUT.mp4
   ls -la $OUT.mp4; ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT.mp4
-  # the send copy: the master itself when it is under 400 MB (flat toon frames compress well: Ep8's master is 190 MB,
-  # smaller than an 8.5 Mbit/s re-encode), else two passes at 8.5 Mbit/s
+  "$0" send ;;
+send)
+  # the send copy: the master itself when it is under 400 MB (flat toon frames compress well: Ep8's master is 190 MB),
+  # else two passes sized to the running time (~380 MB: a fixed 8.5 Mbit/s gives 750 MB for 12 minutes)
+  OUT=output/Lost_Legends_Episode_016
   if [ $(stat -c %s $OUT.mp4) -lt 400000000 ]; then cp $OUT.mp4 ${OUT}_send.mp4; else
-  ffmpeg -y -loglevel error -i $OUT.mp4 -c:v libx264 -preset medium -b:v 8.5M -pass 1 -passlogfile $D/send16 -an -f null /dev/null
-  ffmpeg -y -loglevel error -i $OUT.mp4 -c:v libx264 -preset medium -b:v 8.5M -maxrate 12M -bufsize 16M -pass 2 -passlogfile $D/send16 \
-    -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ${OUT}_send.mp4; fi
+  DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT.mp4)
+  VK=$(python3 -c "print(int(380e6 * 8 / $DUR / 1000) - 192)")
+  echo "send copy: video ${VK}k + audio 192k for ${DUR} s"
+  ffmpeg -y -loglevel error -i $OUT.mp4 -c:v libx264 -preset medium -b:v ${VK}k -pass 1 -passlogfile $D/send16 -an -f null /dev/null
+  ffmpeg -y -loglevel error -i $OUT.mp4 -c:v libx264 -preset medium -b:v ${VK}k -maxrate $((VK * 3 / 2))k -bufsize $((VK * 3))k \
+    -pass 2 -passlogfile $D/send16 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ${OUT}_send.mp4; fi
   ls -la ${OUT}_send.mp4
   ffmpeg -v error -i ${OUT}_send.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" || true ;;
-*) echo "usage: $0 chunks [i ...] | finish"; exit 1 ;;
+*) echo "usage: $0 chunks [i ...] | finish | send"; exit 1 ;;
 esac
