@@ -36,26 +36,22 @@ box(0.004, 0.5, T, -half - 0.004, 0.45, 0); box(0.004, 0.5, T, half + 0.004, 0.4
 box(half + 0.02, 0.01, T, 0, -0.01, 0, 0, floorHandles);
 // bin dividers
 for (let k = 1; k < B.bins; k++) box(0.0012, B.binTop / 2, T, -half + k * B.dx, B.binTop / 2, 0, 0, floorHandles);
-// pegs: staggered rows (cylinders along z)
+// pegs: full-width staggered rows (cylinders along z), like a real Galton board
 const pegs = [];
 for (let row = 0; row < B.rows; row++) {
-  const y = B.pegTop - row * B.dy, n = row + 1;
-  for (let k = 0; k < n; k++) {
-    const x = (k - (n - 1) / 2) * B.dx;
-    const c = world.createCollider(R.ColliderDesc.cylinder(T, B.pegR).setTranslation(x, y, 0).setRotation({ x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 }).setFriction(0.1).setRestitution(0.35).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), fixed);
-    pegHandles.add(c.handle); pegs.push([x, y]);
+  const y = B.pegTop - row * B.dy;
+  const off = row % 2 === 0 ? 0 : 0.5;           // alternate rows shift by half a column
+  for (let k = -1; k <= B.bins; k++) {
+    const x = -half + (k + 0.5 + off) * B.dx - B.dx / 2 + B.dx / 2;
+    const xx = row % 2 === 0 ? -half + (k + 0.5) * B.dx : -half + k * B.dx;
+    if (xx < -half + B.pegR * 1.5 || xx > half - B.pegR * 1.5) continue;
+    const c = world.createCollider(R.ColliderDesc.cylinder(T, B.pegR).setTranslation(xx, y, 0).setRotation({ x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 }).setFriction(0.2).setRestitution(0.12).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), fixed);
+    pegHandles.add(c.handle); pegs.push([xx, y]);
   }
-  // guide ramps outside the peg triangle so beads stay in the triangle
 }
-// funnel (hopper) above the first peg
+// funnel (hopper) above the first peg row
 const fy = B.nozzleY - 0.02;
 box(0.07, 0.003, T, -0.072, fy + 0.03, 0, -0.55); box(0.07, 0.003, T, 0.072, fy + 0.03, 0, 0.55);
-// side guides along the peg triangle (so beads can't fall outside the triangle)
-const ang = Math.atan2(B.dy, B.dx / 2);
-const triH = (B.rows - 1) * B.dy;
-const gl = Math.hypot(triH, (B.rows - 1) * B.dx / 2) / 2;
-box(gl, 0.002, T, -((B.rows - 1) * B.dx / 4) - B.dx * 0.85, B.pegTop - triH / 2, 0, ang);
-box(gl, 0.002, T, ((B.rows - 1) * B.dx / 4) + B.dx * 0.85, B.pegTop - triH / 2, 0, -ang);
 
 // beads spawn at the nozzle at a steady rate
 let seed = 77; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -72,7 +68,7 @@ for (let s = 0; s <= steps; s++) {
   const t = s * DT;
   while (spawned < B.n && spawned < t * B.rate) {
     const b = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation((rnd() - 0.5) * 0.004, B.nozzleY, (rnd() - 0.5) * (B.gapZ - 2 * B.r) * 0.9).setLinvel(0, -0.25, 0).setCanSleep(true));
-    const c = world.createCollider(R.ColliderDesc.ball(B.r).setDensity(2500).setFriction(0.15).setRestitution(0.3).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), b);
+    const c = world.createCollider(R.ColliderDesc.ball(B.r).setDensity(2500).setFriction(0.2).setRestitution(0.1).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), b);
     beadHandles.set(c.handle, spawned);
     beads.push(b); spawned++;
   }
