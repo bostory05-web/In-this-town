@@ -1,0 +1,28 @@
+{
+ "title": "What If a Grandma Fell Into a Volcano?",
+ "about": "Shorts 1 (vertical, about 40 s), in the style the viewer sent: 'What if ... ?' in the first two seconds, a countdown at the top (ERUPTION 0:30), one or two big words at a time, short punchy lines with dry jokes, a hero who stays perfectly calm while everything goes crazy and escapes every danger by luck, fast cuts, a question for the comments at the end. The hero is our own: Granny (grey bun, round glasses, lavender cardigan, pink dress, slippers), who keeps knitting a red scarf. Only the Shorts narrator speaks (actor teller, VOICE 2). Real fact: lava is about 700 to 1,200 degrees Celsius.",
+ "tail": 1.2,
+ "lines": [
+  {"id": "o1", "who": "teller", "hold": 0.15, "text": "What if a grandma fell into a volcano?"},
+  {"id": "o2", "who": "teller", "hold": 0.2, "text": "She was only looking for a warm spot to knit."},
+  {"id": "o3", "who": "teller", "hold": 0.2, "text": "This volcano erupts in thirty seconds."},
+  {"id": "o4", "who": "teller", "hold": 0.15, "text": "She is not in a hurry."},
+  {"id": "a1", "who": "teller", "hold": 0.25, "text": "The floor turns to lava."},
+  {"id": "a2", "who": "teller", "hold": 0.15, "text": "She calls it underfloor heating."},
+  {"id": "a3", "who": "teller", "hold": 0.25, "text": "Lava is over a thousand degrees."},
+  {"id": "a4", "who": "teller", "hold": 0.15, "text": "Her tea is hotter."},
+  {"id": "b1", "who": "teller", "hold": 0.3, "text": "Then the rocks start falling."},
+  {"id": "b2", "who": "teller", "hold": 0.15, "text": "She brought an umbrella."},
+  {"id": "b3", "who": "teller", "hold": 0.25, "text": "But then her yarn rolls into the lava."},
+  {"id": "b4", "who": "teller", "hold": 0.2, "text": "Now she's angry."},
+  {"id": "b5", "who": "teller", "hold": 0.2, "text": "One swing of the cane. Yarn saved."},
+  {"id": "c1", "who": "teller", "hold": 0.3, "text": "Ten seconds."},
+  {"id": "c2", "who": "teller", "hold": 0.15, "text": "She sits back down. Right on top of the vent."},
+  {"id": "c3", "who": "teller", "hold": 0.25, "text": "The volcano blows."},
+  {"id": "c4", "who": "teller", "hold": 0.2, "text": "Two miles straight up."},
+  {"id": "c5", "who": "teller", "hold": 0.15, "text": "Still rocking. Still knitting."},
+  {"id": "d1", "who": "teller", "hold": 0.3, "text": "She lands on a beach. Chair first."},
+  {"id": "d2", "who": "teller", "hold": 0.2, "text": "One scarf. Finished."},
+  {"id": "d3", "who": "teller", "hold": 0.3, "text": "So where should we drop Granny next?"}
+ ]
+}

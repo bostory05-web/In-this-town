@@ -213,6 +213,24 @@
    "exaggeration": 0.7,
    "cfg_weight": 0.4,
    "f0_hz": 160.0
+  },
+  "teller": {
+   "type": "the Shorts narrator: a dry, funny, lively storyteller (quick deadpan jokes, a lot of emotion)",
+   "ref": {
+    "libritts_r": "7176",
+    "clips": [
+     "7176_92135_000004_000000",
+     "7176_92135_000006_000007",
+     "7176_92135_000006_000006"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.8,
+   "cfg_weight": 0.3,
+   "tighten": {
+    "longer_s": 0.22,
+    "keep_s": 0.12
+   }
   }
  },
  "characters": {
@@ -234,6 +252,7 @@
   "speed": "streamer",
   "_speed": "Speed (a cartoon of the streamer IShowSpeed, an unofficial fan parody; toon look 'speed': red number 7 shirt, tall twists), Dec 2026: the viewer picked VOICE 1 (reader 260). He keeps this voice in every episode.",
   "mrbeast": "host",
-  "_mrbeast": "MrBeast (a cartoon of the YouTuber, an unofficial fan parody; toon look 'beast': light-blue hoodie, swept-up brown hair, short beard), Dec 2026: VOICE 1 (reader 2902). He keeps this voice in every episode."
+  "_mrbeast": "MrBeast (a cartoon of the YouTuber, an unofficial fan parody; toon look 'beast': light-blue hoodie, swept-up brown hair, short beard), Dec 2026: VOICE 1 (reader 2902). He keeps this voice in every episode.",
+  "_teller": "The vertical Shorts (Dec 2026, the viewer's style reference: 'What if ... ?', a countdown, short punchy lines): the viewer picked VOICE 2 of five (reader 7176, dry and funny) as the Shorts narrator. Every Short keeps this voice."
  }
 }
