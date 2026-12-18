@@ -235,7 +235,7 @@ def say(cfg_path, out_dir, ids=None):
                   if O['id'] != L['id'] and CAST['characters'].get(O['who'], O['who']) == who and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
                   and sf.info(os.path.join(out_dir, O['id'] + '.wav')).duration >= D['short_line_s']]
         while k < D['max_candidates'] and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
-            m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + 31 * k + sum(map(ord, L['id'])))
+            m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + int(os.environ.get('SEED', 0)) + 31 * k + sum(map(ord, L['id'])))  # SEED: a fresh round of takes, same voice
             with torch.inference_mode():
                 w = m.generate(L['text'], exaggeration=C['exaggeration'], cfg_weight=C['cfg_weight'], temperature=D['temperature']).squeeze(0).cpu().numpy()
             y, _ = librosa.effects.trim(w, top_db=42)
