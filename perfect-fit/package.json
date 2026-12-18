@@ -1,0 +1,16 @@
+{
+  "name": "perfect-fit-short",
+  "version": "1.0.0",
+  "description": "YouTube Short: perfect fit — shapes self-align through chamfered holes (Rapier), one fixed camera",
+  "type": "module",
+  "scripts": {
+    "render": "node render/render.mjs --workers 3"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}
