@@ -1,0 +1,323 @@
+{
+ "duration": 19.299999999999997,
+ "frames": 579,
+ "shots": [
+  {
+   "id": "hook",
+   "v0": 0,
+   "v1": 1.4
+  },
+  {
+   "id": "main",
+   "v0": 1.4,
+   "v1": 16.9
+  },
+  {
+   "id": "end",
+   "v0": 16.9,
+   "v1": 19.299999999999997
+  }
+ ],
+ "impacts": [
+  {
+   "type": "hit",
+   "t": 1,
+   "k": 0,
+   "mass": 1,
+   "E": 24.5,
+   "target": "NAIL",
+   "result": "driven"
+  },
+  {
+   "type": "hit",
+   "t": 2.15,
+   "k": 1,
+   "mass": 2,
+   "E": 49,
+   "target": "WALNUT",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 3.3,
+   "k": 2,
+   "mass": 4,
+   "E": 98,
+   "target": "GLASS BOTTLE",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 4.45,
+   "k": 3,
+   "mass": 8,
+   "E": 196,
+   "target": "BRICK",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 5.8,
+   "k": 4,
+   "mass": 16,
+   "E": 392,
+   "target": "PHONE",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 7.15,
+   "k": 5,
+   "mass": 32,
+   "E": 784,
+   "target": "BOWLING BALL",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 8.5,
+   "k": 6,
+   "mass": 64,
+   "E": 1568,
+   "target": "CONCRETE BLOCK",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 9.85,
+   "k": 7,
+   "mass": 128,
+   "E": 3136,
+   "target": "STEEL ANVIL",
+   "result": "survived"
+  },
+  {
+   "type": "hit",
+   "t": 11.55,
+   "k": 8,
+   "mass": 256,
+   "E": 6272,
+   "target": "STEEL ANVIL",
+   "result": "bench"
+  },
+  {
+   "type": "hit",
+   "t": 13.25,
+   "k": 9,
+   "mass": 512,
+   "E": 12544,
+   "target": "STEEL ANVIL",
+   "result": "floorcrack"
+  },
+  {
+   "type": "hit",
+   "t": 14.95,
+   "k": 10,
+   "mass": 1024,
+   "E": 25088,
+   "target": "STEEL ANVIL",
+   "result": "floorbreak",
+   "tilesBroken": [
+    [
+     -0.75,
+     -0.25
+    ],
+    [
+     -0.75,
+     0.25
+    ],
+    [
+     -0.25,
+     -0.75
+    ],
+    [
+     -0.25,
+     -0.25
+    ],
+    [
+     -0.25,
+     0.25
+    ],
+    [
+     -0.25,
+     0.75
+    ],
+    [
+     0.25,
+     -0.75
+    ],
+    [
+     0.25,
+     -0.25
+    ],
+    [
+     0.25,
+     0.25
+    ],
+    [
+     0.25,
+     0.75
+    ],
+    [
+     0.75,
+     -0.25
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ]
+  }
+ ],
+ "hist": [
+  {
+   "type": "hit",
+   "t": 1,
+   "k": 0,
+   "mass": 1,
+   "E": 24.5,
+   "target": "NAIL",
+   "result": "driven"
+  },
+  {
+   "type": "hit",
+   "t": 2.15,
+   "k": 1,
+   "mass": 2,
+   "E": 49,
+   "target": "WALNUT",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 3.3,
+   "k": 2,
+   "mass": 4,
+   "E": 98,
+   "target": "GLASS BOTTLE",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 4.45,
+   "k": 3,
+   "mass": 8,
+   "E": 196,
+   "target": "BRICK",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 5.8,
+   "k": 4,
+   "mass": 16,
+   "E": 392,
+   "target": "PHONE",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 7.15,
+   "k": 5,
+   "mass": 32,
+   "E": 784,
+   "target": "BOWLING BALL",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 8.5,
+   "k": 6,
+   "mass": 64,
+   "E": 1568,
+   "target": "CONCRETE BLOCK",
+   "result": "broken"
+  },
+  {
+   "type": "hit",
+   "t": 9.85,
+   "k": 7,
+   "mass": 128,
+   "E": 3136,
+   "target": "STEEL ANVIL",
+   "result": "survived"
+  },
+  {
+   "type": "hit",
+   "t": 11.55,
+   "k": 8,
+   "mass": 256,
+   "E": 6272,
+   "target": "STEEL ANVIL",
+   "result": "bench"
+  },
+  {
+   "type": "hit",
+   "t": 13.25,
+   "k": 9,
+   "mass": 512,
+   "E": 12544,
+   "target": "STEEL ANVIL",
+   "result": "floorcrack"
+  },
+  {
+   "type": "hit",
+   "t": 14.95,
+   "k": 10,
+   "mass": 1024,
+   "E": 25088,
+   "target": "STEEL ANVIL",
+   "result": "floorbreak",
+   "tilesBroken": [
+    [
+     -0.75,
+     -0.25
+    ],
+    [
+     -0.75,
+     0.25
+    ],
+    [
+     -0.25,
+     -0.75
+    ],
+    [
+     -0.25,
+     -0.25
+    ],
+    [
+     -0.25,
+     0.25
+    ],
+    [
+     -0.25,
+     0.75
+    ],
+    [
+     0.25,
+     -0.75
+    ],
+    [
+     0.25,
+     -0.25
+    ],
+    [
+     0.25,
+     0.25
+    ],
+    [
+     0.25,
+     0.75
+    ],
+    [
+     0.75,
+     -0.25
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ]
+  }
+ ]
+}
