@@ -631,7 +631,30 @@ sh('r14', 0, 'beach', stBeach, (t, k) => ({ tg: chairY(1.0), yaw: [0.35, 0.6], p
 // ---- the thumbnail (Ep6 style: a real frame from the film): ?thumb=a|b|c, rendered with `render.mjs stills 0`.
 // Everest: Biscuit frozen in his ice cube, big at the lower left; Granny sipping her tea behind him; clear sky top left.
 const THUMB = new URLSearchParams(location.search).get('thumb');
+// ?thumb=v (the viewer's pick, in the reference channel's style): Granny big in the middle, smug, tea in hand, looking at
+// us, while the volcano goes off all around her (rocks raining, lava bursting) and Biscuit panics, singed, his ghost
+// floating up. Words (render/ep17_thumb.py): 8 LIVES GONE. / SHE'S FINE.
+function stThumbV(w) {
+  const q = new URLSearchParams(location.search), t = S('v12') + 1.0;
+  const W = stCrater(w, t);
+  const hl = [-0.08, 0.36, 0.34]; G.pose({ lean: 0.03, head: [0.02, 0, -0.06], hand: { [-1]: hl, [1]: [0.06, 0.42, 0.37] } }); needles(false); cupInHand(hl); TEA.tick(0, 0.25);
+  U.group.visible = false; G.setFace(q.get('gf') || 'smug', [0, 0]);
+  // Biscuit leaping in a panic beside her, singed
+  const cp = chairPt(+(q.get('kx') ?? 0.66), +(q.get('ky') ?? 0.5), +(q.get('kz') ?? 0.5));
+  catAt(w, 'crater', t, cp, C.group.rotation.y - 0.35, q.get('cf') || 'shock', { run: 1.4, stretch: 0.8, tail: 1, toast: 0.6, look: [-0.3, 0.2] });
+  GHOST.visible = false;
+  // rocks raining down all around her (in the frame), lava bursting out of the lake
+  if (!W.trails) W.trails = W.rocks.map(() => { // a fire trail behind each falling rock (thumbnail only)
+    const g = new THREE.Group(), mk = (r, h, c, o) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 18, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false })); m.position.y = h / 2; g.add(m); };
+    mk(0.2, 1.5, 0xff5a10, 0.55); mk(0.12, 1.0, 0xffd040, 0.8); W.scene.add(g); return g; });
+  [[-1.05, 1.75, -0.6], [1.25, 2.1, -1.4], [-1.7, 1.0, -2.2], [1.7, 1.1, -0.3], [-0.55, 2.45, -1.8], [0.55, 1.55, -2.6]].forEach(([x, y, z], i) => {
+    const r = W.rocks[i]; if (!r) return; r.visible = true; r.position.copy(chairPt(x, y, z)); r.rotation.set(i * 1.3, i * 0.7, 0); r.scale.setScalar(0.55);
+    const tr = W.trails[i]; tr.position.copy(r.position); tr.rotation.set(0, 0, x > 0 ? -0.45 : 0.45); tr.scale.setScalar(0.85); });
+  W.burst(0, [-1.6, 0.42, -1.2], 0.3, 1.2); W.burst(1, [1.9, 0.42, -0.9], 0.4, 1.1); W.burst(2, [-0.3, 0.1, -2.6], 0.35, 1.4); W.burst(3, [1.2, 0.1, -3.2], 0.3, 1.2);
+  return W;
+}
 function stThumb(w, v) {
+  if (v[0] === 'v') return stThumbV(w);
   const W = stPeak(w, S('e8', 0.2)); GHOST.visible = false; PLANE.visible = false;
   const hl = [-0.06, 0.36, 0.34]; G.pose({ lean: 0.04, head: [0.05, -0.25, 0.08], hand: { [-1]: hl, [1]: [0.05, 0.42, 0.37] } }); needles(false); cupInHand(hl); TEA.tick(0, 0.25);
   faceAt(0.5, v === 'b' ? 'happy' : 'content');
@@ -652,9 +675,10 @@ const SHOTS_ALL = SH.map((s, i) => {
     return g(s.set, gr);
   } };
 });
-export const SHOTS = THUMB ? [{ name: 'thumb', set: 'peak', t0: 0, t1: DURATION, run: (w, t, k, cam) => {
+const TSET = THUMB && THUMB[0] === 'v' ? 'crater' : 'peak';
+export const SHOTS = THUMB ? [{ name: 'thumb', set: TSET, t0: 0, t1: DURATION, run: (w, t, k, cam) => {
   CUR = { t0: 0, t1: DURATION }; scarfLen = 0.5; stThumb(w, THUMB); cm(cam, 0, 0, thumbCam(THUMB));
-  return g('peak', { vignette: 0.28, sat: 1.15, grain: 0 });
+  return g(TSET, { vignette: 0.28, sat: 1.2, grain: 0 });
 } }] : SHOTS_ALL;
 
 // ---- overlay: Biscuit's hearts (only when they matter) and 1-3 word captions -----------------------------------------
@@ -685,6 +709,7 @@ const CHUNKS = (() => {
 })();
 export function overlay(t) {
   const L = [];
+  if (THUMB && THUMB[0] === 'v') return L;
   if (THUMB) { // 8 lives gone, 1 left (the words go on in render/ep17_thumb.py)
     const q = new URLSearchParams(location.search), hx = +(q.get('hx') ?? 0.05), hy = +(q.get('hy') ?? 0.085);
     for (let i = 0; i < 9; i++) L.push({ heart: true, x: hx + i * 0.046, y: hy, size: 96, scale: i === 0 ? 1.25 : 1, rot: 0, alpha: 1, color: i === 0 ? '#ff3b4a' : 'rgba(120,120,135,0.8)', stroke: '#1b1022' });
