@@ -587,8 +587,36 @@ const SHOTS_ALL = SH.map((s, i) => {
     return g(s.set, { ...gr, flash: Math.max(gr.flash || 0, flashA(t)) });
   } };
 });
+// ---- the 360 style reel (?spin=1): one smooth turn around Granny and Biscuit in the dinosaur jungle, then a crane up
+// that shows the whole world with the T-rex behind them. Render: EP=18 EXTRA=spin=1 node render/render.mjs video 24 0 24 spin.mp4
+const SPIN = new URLSearchParams(location.search).get('spin');
+const SP_R = 0.489, SP_Y0 = 0.35, SP_T = 23.5;
+const spYaw = (t) => { // ramp up over 1.5 s, one full steady turn, slow to a stop in front (12.8-15.8 s), then the crane
+  const a = Math.min(t, 1.5), b = clamp(t - 1.5, 0, 11.28), c = clamp(t - 12.78, 0, 3);
+  return SP_Y0 + SP_R * (a * a / 3 + b + c - c * c / 6);
+};
+const SP_END = spYaw(SP_T), SP_REX = V(-Math.sin(SP_END) * 9.5, 0, -Math.cos(SP_END) * 9.5);
+function stSpin(w, t) {
+  const W = stJungle(w, 40 + t, true);
+  REX.group.visible = true; REX.group.position.copy(SP_REX); REX.group.rotation.set(0, Math.atan2(-SP_REX.x, -SP_REX.z), 0);
+  const roar = smooth(19.0, 19.8, t) * (1 - smooth(22.0, 22.9, t));
+  REX.pose({ t: 40 + t, walk: null, jaw: 0.06 + 0.03 * Math.sin(t * 1.7) + 0.85 * roar, head: [0.22 + 0.04 * Math.sin(t * 0.9) - 0.3 * roar, 0.18 * Math.sin(t * 0.35)], reach: 0, sniff: 0,
+    lean: 0.05 + 0.1 * roar, tail: 0.3 + 0.1 * Math.sin(t * 0.8), blink: ((t * 0.21) % 1) < 0.03, look: 1 });
+  REX.group.scale.setScalar(1.3);
+  knit(t); faceAt(t, t > 19.3 ? 'smug' : 'content');
+  const look = Math.sin(spYaw(t) - 0.35);   // Biscuit's head follows the camera a little
+  catBeside(w, 'jungle', t, t > 19.3 ? 'shock' : 'happy', { tail: 0.5 + 0.3 * Math.sin(t * 2.2), head: [0, clamp(look * 0.6, -0.6, 0.6), 0], look: [clamp(look * 0.5, -0.5, 0.5), 0], fluff: 0.5 * roar }, [0.62, 0, 0.3], -0.35);
+  return W;
+}
+function spinCam(t) {
+  const k = ease(clamp((t - 13) / 7));
+  return { tg: V(0.2, lerp(0.72, 1.9, k), 0.1), yaw: spYaw(t), pitch: lerp(0.12, 0.17, k), d: lerp(2.6, 6.2, k), fov: lerp(38, 50, k), hand: 0 };
+}
 const TSET = THUMB ? (THUMB[0] === 'b' ? 'beach' : 'jungle') : null;
-export const SHOTS = THUMB ? [{ name: 'thumb', set: TSET, t0: 0, t1: DURATION, run: (w, t, k, cam) => {
+export const SHOTS = SPIN ? [{ name: 'spin', set: 'jungle', t0: 0, t1: DURATION, run: (w, t, k, cam) => {
+  CUR = { t0: 0, t1: DURATION }; stSpin(w, t); cm(cam, t, 0, spinCam(t));
+  return g('jungle', { flash: 0, grain: 0.006 });
+} }] : THUMB ? [{ name: 'thumb', set: TSET, t0: 0, t1: DURATION, run: (w, t, k, cam) => {
   CUR = { t0: 0, t1: DURATION }; stThumb(w, THUMB); cm(cam, 0, 0, thumbCam(THUMB));
   return g(TSET, { vignette: 0.2, sat: 1.22, grain: 0, flash: 0 });
 } }] : SHOTS_ALL;
@@ -627,7 +655,7 @@ const CHUNKS = (() => {
 })();
 export function overlay(t) {
   const L = [];
-  if (THUMB) return L;
+  if (THUMB || SPIN) return L;
   const a = heartWindow(t) * (1 - flashA(t));
   if (a > 0.01) {
     const lives = livesAt(t), nums = WT.g8.map((x) => x[1]), ex = wordT('o2', /eight/);
