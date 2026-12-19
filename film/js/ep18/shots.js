@@ -459,7 +459,7 @@ const reveal = (at, yaw, pitch, d, tgy = 1.4) => (t, k) => ({ tg: () => at.clone
 
 // ---- cold open ------------------------------------------------------------------------------------------------------
 const cold = (w, t) => stJungle(w, t, true);
-sh('o1', 0, 'jungle', cold, (t, k) => ({ tg: Ch, tg2: () => V(1.8, 2.4, 0.6), yaw: [0.15, -0.35], pitch: [0.0, 0.08], d: [0.7, 7.5], fov: 38, shake: () => (t > wordT('o1', /Tyrann/) + 0.1 ? 0.8 * Math.exp(-(t - wordT('o1', /Tyrann/) - 0.1) * 2.5) : 0) }));
+sh('o1', 0, 'jungle', cold, (t, k) => ({ tg: Ch, tg2: () => V(1.8, 2.4, 0.6), yaw: [0.15, -0.35], pitch: [-0.07, 0.08], d: [0.62, 7.5], fov: 38, shake: () => (t > wordT('o1', /Tyrann/) + 0.1 ? 0.8 * Math.exp(-(t - wordT('o1', /Tyrann/) - 0.1) * 2.5) : 0) }));
 sh('o1', () => wordT('o1', /Tyrann/) + 0.05, 'jungle', cold, (t, k) => ({ tg: rexHead, yaw: [-1.35, -1.2], pitch: [-0.15, -0.1], d: [5.5, 4.2], ry: 0, ease: 'punch', shake: () => 0.6 * Math.exp(-(t - CUR.t0) * 2) }));
 sh('o2', 0, 'beach', stBeach, (t, k) => ({ tg: chairY(0.8), yaw: [0.5, 0.25], pitch: [0.2, 0.1], d: [5.5, 3.4] }));
 sh('o3', 0, 'beach', stBeach, (t, k) => ({ tg: Gh, tg2: () => Gh().lerp(MOON.position, 0.012), pos: () => chairPt(0.9, 0.5, 2.9), fov: [36, 40] }));
