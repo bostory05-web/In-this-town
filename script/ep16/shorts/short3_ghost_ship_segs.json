@@ -1,0 +1,82 @@
+[
+ {
+  "from": 325.625,
+  "to": 332.5,
+  "shift": 0.045,
+  "rise": 0,
+  "zoom": 0.5,
+  "name": "b20: everything was quiet; a thick white fog lay on the water (the cre"
+ },
+ {
+  "from": 332.5,
+  "to": 333.708333,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "b20: and right in front of you, in the fog, there was a ship"
+ },
+ {
+  "from": 333.708333,
+  "to": 335.916667,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "b21: a ship with torn sails (looking up at them)"
+ },
+ {
+  "from": 335.916667,
+  "to": 337.625,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "b21: no lights, no sound (her dark lanterns, her black windows)"
+ },
+ {
+  "from": 337.625,
+  "to": 339.666667,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "b21: and nobody at the wheel"
+ },
+ {
+  "from": 363.75,
+  "to": 368.375,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.48,
+  "name": "c5: her deck was wet and empty; ropes lay loose everywhere (the three "
+ },
+ {
+  "from": 368.375,
+  "to": 373.083333,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "c5: and the wheel was turning, a little left, a little right, all by i"
+ },
+ {
+  "from": 373.083333,
+  "to": 377.083333,
+  "shift": -0.1,
+  "rise": 0,
+  "zoom": 0.5,
+  "name": "c6: below, in the captain's cabin, the table was set for dinner (they "
+ },
+ {
+  "from": 377.083333,
+  "to": 384.333333,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "c6: plates, cups, bread; half a meal still on the plates"
+ },
+ {
+  "from": 384.333333,
+  "to": 388.333333,
+  "shift": 0,
+  "rise": 0,
+  "zoom": 0.52,
+  "name": "c7: Finn \u2014 They're gone, Captain. Every single one of them is gone."
+ }
+]

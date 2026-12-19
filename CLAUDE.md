@@ -180,9 +180,22 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   total chaos around, two short lines in Luckiest Guy, white on top and yellow at the bottom ("SHIP SINKS. / HE'S
   FINE."). Ep17: `?thumb=v` (Granny in the volcano, burning rocks raining, Biscuit leaping) + `render/ep17_thumb.py v`:
   8 LIVES GONE. / SHE'S FINE.
-- Channel art (`?thumb=s`, `render/channel_art.py`): banner 2560x1440 (Granny + Biscuit in the sky, LOST LEGENDS /
+- Channel art (`?thumb=s`, `render/channel_art.py`): banner 2560x1440 (Granny + Biscuit in the sky, EVENT HORIZON /
   GRANNY IS ALWAYS FINE., all inside the 1546x423 safe area) and an 800x800 profile picture (smug Granny with tea,
-  Biscuit peeking over the chair).
+  Biscuit peeking over the chair): `output/Event_Horizon_Channel_*`.
+
+## Lost Legends channel plan (Dec 2026, the viewer said "go")
+- Lost Legends = the true stories behind famous legends, with the Kestrel crew; no Granny, no celebrity crossovers.
+  Channel art: `output/Lost_Legends_Channel_*` (the crew on the Kestrel's deck, LOST LEGENDS / EVERY LEGEND HAS /
+  A TRUE STORY., profile picture Finn waving); commands in `render/channel_art.py`.
+- Every long episode gets 3 Shorts cut from it (no new voice): segments in `script/epN/shorts/*_segs.json`
+  (one per shot, `zoom` = share of the 16:9 width shown, ~0.40-0.52 for close-ups; `shift` NEGATIVE moves the
+  content RIGHT; snap every cut to the first frame of its shot, `ceil((t + 0.0051) * 24) / 24`, because shots.txt
+  rounds to 0.01 s and a frame of the previous shot slips in), rendered with
+  `VERT=1 EP=N W=1080 H=1920 node render/render.mjs cut <segs> <clean.mp4>`, then captions + sound with
+  `WORDS_JSON=build/epN/short/words.json EP=N python3 render/make_short.py <segs> <clean.mp4> <out.mp4>` (one at a
+  time: it shares build/epN/short), covers in `render/short_covers.py`. A 2D fact picture shows whole (zoom 0.9).
+  Ep16: no north / ghost fire / ghost ship (`output/Lost_Legends_Episode_016_short*`).
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.

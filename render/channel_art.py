@@ -7,7 +7,12 @@ back (profile picture). Everything that matters sits in YouTube's banner safe ar
       node render/render.mjs stills 1
   EP=17 W=800 H=800 NOLOG=1 EXTRA="thumb=s&cx=0.15&cy=1.3&cz=2.5&tx=0.12&ty=1.22&tz=0&fov=34" STILLS=pfp \
       node render/render.mjs stills 1
-  python3 render/channel_art.py build/ep17/banner/t001.00.png build/ep17/pfp/t001.00.png output/Lost_Legends_Channel"""
+  NAME='EVENT HORIZON' python3 render/channel_art.py build/ep17/banner/t001.00.png build/ep17/pfp/t001.00.png output/Event_Horizon_Channel
+Lost Legends (the Kestrel crew on deck, the group photo of film/js/epcrew with a camera from the URL):
+  EP=crew W=2560 H=1440 NOLOG=1 EXTRA="cx=0.6&cy=4.5&cz=16&tx=0.6&ty=0.9&tz=-0.45&fov=22" STILLS=banner node render/render.mjs stills 49.71
+  EP=crew W=800 H=800 NOLOG=1 EXTRA="solo=finn&cx=2.97&cy=1.0&cz=1.45&tx=2.97&ty=0.93&tz=-0.54&fov=33" STILLS=pfp node render/render.mjs stills 49.71
+  TAG='EVERY LEGEND HAS|A TRUE STORY.' X0=0.205 XR=0.515 NY=0.49 DIM=110 python3 render/channel_art.py \
+      build/epcrew/banner/t049.71.png build/epcrew/pfp/t049.71.png output/Lost_Legends_Channel"""
 import os, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
@@ -36,11 +41,18 @@ def pop(img): return ImageEnhance.Contrast(ImageEnhance.Color(img.convert('RGB')
 
 # ---- banner: the name big beside Granny, the tagline under it, all inside the safe area (x 507-2053, y 508-931)
 b = pop(Image.open(banner_src)); W, H = b.size
-x0 = int(W * 0.418)
+# text block: left edge X0 and right edge XR (fractions of the width), name baseline NY; TAG lines split by '|'
+TAG = os.environ.get('TAG', 'GRANNY IS ALWAYS FINE.').split('|')
+x0, xr, ny = int(W * float(os.environ.get('X0', 0.418))), W * float(os.environ.get('XR', 2010 / 2560)), float(os.environ.get('NY', 0.545))
+if os.environ.get('DIM'):  # a soft dark patch behind the words, so they read over a busy deck
+    m = Image.new('L', b.size, 0); ImageDraw.Draw(m).ellipse((x0 - W * 0.08, H * (ny - 0.17), xr + W * 0.05, H * (ny + 0.05 + 0.055 * len(TAG))), fill=int(os.environ['DIM']))
+    b = Image.composite(Image.new('RGBA', b.size, (0, 0, 0, 255)), b, m.filter(ImageFilter.GaussianBlur(70)))
 fn = ImageFont.truetype(os.path.join(FONTS, 'luckiest.ttf'), 148); wn = sum(fn.getlength(ch) for ch in NAME) + 4 * (len(NAME) - 1)
-size = int(min(148, 148 * (W * 2010 / 2560 - x0) / wn))  # fit inside the safe area (right edge 2053 of 2560)
-b, x1 = words(b, NAME, int(H * 0.545), size, (255, 255, 255), x0, stroke=0.1, shadow=12)
-b, _ = words(b, "GRANNY IS ALWAYS FINE.", int(H * 0.615), 70, (255, 230, 0), x0 + 6, track=3)
+size = int(min(148, 148 * (xr - x0) / wn))  # fit inside the safe area (right edge 2053 of 2560)
+b, x1 = words(b, NAME, int(H * ny), size, (255, 255, 255), x0, stroke=0.1, shadow=12)
+ft = ImageFont.truetype(os.path.join(FONTS, 'luckiest.ttf'), 70)
+ts = int(min(70, min(70 * (xr - x0 - 6) / (sum(ft.getlength(ch) for ch in t) + 3 * (len(t) - 1)) for t in TAG)))
+for i, t in enumerate(TAG): b, _ = words(b, t, int(H * ny + (i + 1) * ts * 1.12 + 0.012 * H), ts, (255, 230, 0), x0 + 6, track=3)
 b.convert('RGB').save(out + '_Banner.png')
 # a preview of what each screen shows (red: safe area on every device)
 pv = b.convert('RGB').copy(); d = ImageDraw.Draw(pv); sw, sh = 1546 * W / 2560, 423 * H / 1440

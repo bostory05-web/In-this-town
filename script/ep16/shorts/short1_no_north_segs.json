@@ -1,0 +1,82 @@
+[
+ {
+  "from": 157.166667,
+  "to": 161.541667,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "a17: every few minutes you checked the compass; north straight ahead ("
+ },
+ {
+  "from": 161.541667,
+  "to": 164.125,
+  "shift": 0,
+  "rise": 0,
+  "zoom": 0.52,
+  "name": "a17: good (Finn at the wheel, the lantern's light on his face)"
+ },
+ {
+  "from": 164.125,
+  "to": 170.208333,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "a18: and then, the needle moved, all by itself; it kept on turning"
+ },
+ {
+  "from": 170.208333,
+  "to": 171.791667,
+  "shift": 0,
+  "rise": 0,
+  "zoom": 0.52,
+  "name": "a18: ... and it kept on turning (Finn's face, lit from below)"
+ },
+ {
+  "from": 171.791667,
+  "to": 175.583333,
+  "shift": 0,
+  "rise": 0,
+  "zoom": 0.48,
+  "name": "a19: Finn \u2014 Captain! Captain, come quick! It's the compass!"
+ },
+ {
+  "from": 175.583333,
+  "to": 182.958333,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "a20: far out in the dark, across the water, a little light floating, g"
+ },
+ {
+  "from": 182.958333,
+  "to": 187.666667,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "b1: Crane came up in his nightshirt, with his hat on"
+ },
+ {
+  "from": 187.666667,
+  "to": 191.0,
+  "shift": 0.0,
+  "rise": 0,
+  "zoom": 0.4,
+  "name": "b1: he tapped the glass; the needle didn't care"
+ },
+ {
+  "from": 191.0,
+  "to": 196.666667,
+  "shift": 0,
+  "rise": 0,
+  "zoom": 0.52,
+  "name": "b2: Crane \u2014 Somebody has put iron next to it. Iron pulls a needle. Hal"
+ },
+ {
+  "from": 196.666667,
+  "to": 202.25,
+  "shift": 0,
+  "rise": 0,
+  "zoom": 0.46,
+  "name": "b3: Haldor \u2014 My knife's in my boot, Captain! That's not iron. That's t"
+ }
+]

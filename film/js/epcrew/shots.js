@@ -90,7 +90,10 @@ cut(GROUP_T, 'the crew', (W, t, k, cam) => { // the group photo: everyone looks 
   C.captain.pose({ t, smile: 0.35, look: 0.0, brows: 'angry', armL: [-0.12, 0.08], armR: [0.12, -0.08] });
   C.finn.pose({ t, smile: 0.9, mouth: 0.35, look: 0.0, blush: 0.5, armL: [-0.1, 0.05], armR: [2.25, 0.55] });
   C.ruth.pose({ t, smile: 0.6, look: -0.05, ...hips('ruth') });
-  camS(S, cam, V(2.42, DECK + 1.05, 3.4), V(2.42, DECK + 0.97, -0.45), 33); shade(S, V(2.4, 2, -0.4), 8); faceAll(cam); return GR();
+  // channel art: ?cx=&cy=&cz=&tx=&ty=&tz=&fov= moves the camera (ship space, heights above the deck)
+  const q = new URLSearchParams(location.search), n = (k, d) => (q.has(k) ? +q.get(k) : d);
+  if (q.has('solo')) for (const id of CREW) C[id].group.visible = id === q.get('solo'); // profile picture: one face
+  camS(S, cam, V(n('cx', 2.42), DECK + n('cy', 1.05), n('cz', 3.4)), V(n('tx', 2.42), DECK + n('ty', 0.97), n('tz', -0.45)), n('fov', 33)); shade(S, V(2.4, 2, -0.4), 8); faceAll(cam); return GR();
 });
 export const PHOTO_T = GROUP_T + 1.0;
 
