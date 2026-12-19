@@ -195,7 +195,7 @@ export function makeRocket() {
   const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.38, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.8, 1.6), transparent: true, opacity: 0.95, depthWrite: false })); f2.rotation.x = Math.PI; f2.position.y = -0.19; flame.add(f2);
   // the button box on the right armrest
   // side by side across the armrest (MOON inside, TIME outside), each name on the box's front, readable from the front
-  const box = new THREE.Group(); box.position.set(0.29, 0.735, 0.13); g.add(box);
+  const box = new THREE.Group(); box.position.set(0.335, 0.735, 0.255); g.add(box);
   M(new THREE.BoxGeometry(0.2, 0.06, 0.11), toon(0x3a6fd8), { parent: box, ink: 0.7 });
   const btn = (col, x, label) => { const b = M(new THREE.CylinderGeometry(0.032, 0.035, 0.028, 18), toon(col), { parent: box, pos: [x, 0.04, -0.005], ink: 0.6 });
     const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 0.034), new THREE.MeshBasicMaterial({ map: canvasTex(256, 102, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = INKC; c.font = 'bold 80px Anton, sans-serif'; c.textAlign = 'center'; c.fillText(label, w / 2, 84); }) }));
