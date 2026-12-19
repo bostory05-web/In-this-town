@@ -180,6 +180,14 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   total chaos around, two short lines in Luckiest Guy, white on top and yellow at the bottom ("SHIP SINKS. / HE'S
   FINE."). Ep17: `?thumb=v` (Granny in the volcano, burning rocks raining, Biscuit leaping) + `render/ep17_thumb.py v`:
   8 LIVES GONE. / SHE'S FINE.
+- **Ep18 "Granny Took Her Cat Back in Time"** (4 min, `film/js/ep18/`, `audio/ep18_*.py`): goes on from Ep17 (1 life
+  left) and gives Biscuit all 9 back in Egypt. Time-jump grammar, the same every time: the button close-up (the box on
+  the front of the right armrest, MOON inside, TIME outside, names on its front), a push into the glowing portal, the
+  time tunnel, a soft 0.16 s white flash in, then a pull-back reveal of the new world, one sound cue (`jump_cue`). The
+  viewer asked for zoom in / zoom out moves "but not so much that I throw up": eased moves only, gentle shake.
+  Thumbnail, a new SPLIT-SCREEN style (`render/ep18_thumb.py`): cause left (the circled TIME button), effect right (the
+  T-rex over Biscuit), a white lightning split, WRONG / BUTTON. on the left half only.
+  A 360 style reel: `EXTRA=spin=1 ... render.mjs video 24 0 23.5 spin.mp4` (one turn around them, crane to the T-rex).
 - Channel art (`?thumb=s`, `render/channel_art.py`): banner 2560x1440 (Granny + Biscuit in the sky, EVENT HORIZON /
   GRANNY IS ALWAYS FINE., all inside the 1546x423 safe area) and an 800x800 profile picture (smug Granny with tea,
   Biscuit peeking over the chair): `output/Event_Horizon_Channel_*`.
