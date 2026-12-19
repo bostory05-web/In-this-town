@@ -6,17 +6,18 @@ import * as THREE from 'three';
 import { toon, M, canvasTex, between } from '../epgranny/toon3d.js';
 
 const V = (...a) => new THREE.Vector3(...a);
-const ORANGE = 0xf0892a, CREAM = 0xffe6c4, PINK = 0xff9fb0, PAW = 0xfff4e6;
+const ORANGE0 = 0xf0892a, CREAM0 = 0xffe6c4, PINK = 0xff9fb0, PAW = 0xfff4e6;
+const PAL0 = { fur: '#f0892a', dark: '#d96a14', cream: '#ffe6c4' };
 
 // ---- the face: an equirect canvas, front at u = 0.5 -------------------------------------------------------------
 const FW = 1024, FH = 512, EX = 62, EY = 0.45 * FH; // eyes at u = 0.5 +- EX px, latitude ~ +9 deg
-function drawFace(ctx, name, look = [0, 0]) {
+function drawFace(ctx, name, look = [0, 0], pal = PAL0) {
   const w = FW, h = FH, cx = w / 2;
-  ctx.fillStyle = '#f0892a'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#d96a14'; // tabby stripes over the top and the back of the head
+  ctx.fillStyle = pal.fur; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = pal.dark; // tabby stripes over the top and the back of the head
   for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.ellipse(cx + i * 46, h * 0.2, 13, h * 0.17, i * 0.08, 0, 7); ctx.fill(); }
   for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(w * (0.05 + i * 0.03), h * 0.35, 12, h * 0.2, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(w * (0.95 - i * 0.03), h * 0.35, 12, h * 0.2, 0, 0, 7); ctx.fill(); }
-  ctx.fillStyle = '#ffe6c4'; // muzzle and chin
+  ctx.fillStyle = pal.cream; // muzzle and chin
   ctx.beginPath(); ctx.ellipse(cx - 34, h * 0.585, 48, 34, 0, 0, 7); ctx.ellipse(cx + 34, h * 0.585, 48, 34, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(cx, h * 0.67, 70, 48, 0, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,120,130,0.35)'; ctx.beginPath(); ctx.ellipse(cx - 118, h * 0.56, 26, 15, 0, 0, 7); ctx.ellipse(cx + 118, h * 0.56, 26, 15, 0, 0, 7); ctx.fill();
@@ -35,7 +36,7 @@ function drawFace(ctx, name, look = [0, 0]) {
   };
   const lid = (sx, k, tilt = 0) => { // a flat upper lid covering k of the eye, tilted (grumpy)
     const x = cx + sx * EX, y = EY;
-    ctx.fillStyle = '#f0892a'; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+    ctx.fillStyle = pal.fur; ctx.strokeStyle = ink; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(x - 40, y - 44 + 70 * k - tilt * sx * 14); ctx.lineTo(x + 40, y - 44 + 70 * k + tilt * sx * 14); ctx.lineTo(x + 40, y - 60); ctx.lineTo(x - 40, y - 60); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(x - 36, y - 44 + 70 * k - tilt * sx * 13); ctx.lineTo(x + 36, y - 44 + 70 * k + tilt * sx * 13); ctx.stroke();
   };
@@ -65,7 +66,10 @@ function drawFace(ctx, name, look = [0, 0]) {
 
 function capsule(r, len, color, o = {}) { const g = new THREE.CapsuleGeometry(r, len, 6, 14); return M(g, toon(color), { ink: o.ink ?? 1, shadow: true, receive: false }); }
 
-export function makeCat() {
+// opts (Ep18): another cat from the same model: { fur, dark, cream (hex numbers), fangs }
+export function makeCat(opts = {}) {
+  const ORANGE = opts.fur ?? ORANGE0, CREAM = opts.cream ?? CREAM0, DARK = opts.dark ?? 0xd96a14;
+  const hx = (n) => '#' + n.toString(16).padStart(6, '0'), pal = { fur: hx(ORANGE), dark: hx(DARK), cream: hx(CREAM) };
   const root = new THREE.Group(); root.name = 'biscuit';
   const body = capsule(0.115, 0.16, ORANGE); root.add(body); body.userData.len = 0.39;
   const belly = M(new THREE.SphereGeometry(0.1, 20, 14), toon(CREAM), { ink: 0, receive: false }); body.add(belly); belly.position.set(0, 0.0, 0.03); belly.scale.set(0.9, 1.5, 0.95);
@@ -87,13 +91,14 @@ export function makeCat() {
       wk.position.set(s * 0.12, -0.045 + a * 0.1, 0.105); wk.rotation.set(0, 0, s * (Math.PI / 2 + a)); head.add(wk);
     }
   }
+  const fangs = []; if (opts.fangs) for (const sx of [-1, 1]) { const f = M(new THREE.ConeGeometry(0.014, 0.12, 10), toon(0xfffbef), { ink: 0.8, receive: false, pos: [sx * 0.035, -0.12, 0.115], rot: [Math.PI + 0.12, 0, 0] }); head.add(f); fangs.push(f); }
   const bowl = M(new THREE.SphereGeometry(0.22, 32, 20), new THREE.MeshToonMaterial({ color: 0xcff4ff, gradientMap: null, transparent: true, opacity: 0.28, depthWrite: false }), { ink: 0.5, shadow: false, receive: false });
   head.add(bowl); bowl.position.set(0, -0.01, 0.01); bowl.visible = false; bowl.renderOrder = 5;
   // legs and paws
   const legs = [], paws = [];
   for (let i = 0; i < 4; i++) { const l = capsule(0.032, 0.1, ORANGE); root.add(l); legs.push(l); const p = M(new THREE.SphereGeometry(0.04, 16, 10), toon(PAW), { ink: 1, receive: false, scale: [1, 0.7, 1.25] }); root.add(p); paws.push(p); }
   // tail: 7 segments
-  const tail = []; for (let i = 0; i < 7; i++) { const s = capsule(0.03 - i * 0.002, 0.04, i === 6 ? 0xd96a14 : ORANGE); root.add(s); tail.push(s); }
+  const tail = []; for (let i = 0; i < 7; i++) { const s = capsule(0.03 - i * 0.002, 0.04, i === 6 ? DARK : ORANGE); root.add(s); tail.push(s); }
   // effects: the ice block, the lightning fluff, the dizzy stars
   const ice = M(new THREE.BoxGeometry(0.62, 0.66, 0.72, 1, 1, 1), new THREE.MeshToonMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.55, depthWrite: false }), { ink: 1.4, shadow: false, receive: false });
   root.add(ice); ice.position.set(0, 0.3, 0.04); ice.visible = false; ice.renderOrder = 4;
@@ -107,7 +112,7 @@ export function makeCat() {
   const C = { root, body, head, skull, legs, paws, tail, sweater, bowl, ice, fluff,
     setFace(name = 'calm', look = [0, 0]) {
       const key = `${name}|${look.map((x) => x.toFixed(1)).join(',')}`; if (key === face + faceLook) return; face = name; faceLook = key.slice(name.length);
-      drawFace(faceCanvas.getContext('2d'), name, look); faceTex.needsUpdate = true;
+      drawFace(faceCanvas.getContext('2d'), name, look, pal); faceTex.needsUpdate = true;
     },
     // p: { sit 0..1, run: phase or null, speed, crouch 0..1, head: [pitch, yaw, roll], tail 0..1 (up), wag, t,
     //      flat 0..1, fluff 0..1, frozen bool, toast 0..1, dizzy bool, stretch (jump) 0..1, tuck 0..1 }

@@ -1,0 +1,277 @@
+{
+ "title": "Granny Took Her Cat Back in Time",
+ "about": "Ep18 GRANNY AND BISCUIT 2 (Event Horizon channel, never 'Lost Legends'). Biscuit starts with 1 life left (from Ep17). Granny's chair has a rocket and two buttons, MOON and TIME; she presses TIME. Stops: the dinosaurs (T. rex, the asteroid), the Ice Age (woolly mammoth, sabre-toothed cat), ancient Egypt (Bastet; Biscuit treated like a god, his 9 lives come back). Each jump is a zoom into a time portal and a white flash, then a zoom out. Then the true story of cats and Egypt. Only the channel narrator speaks (locked voice).",
+ "tail": 1.5,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit has one life left. And this is a Tyrannosaurus rex."
+  },
+  {
+   "id": "o2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Last time, Granny used up eight of Biscuit's nine lives in a single day."
+  },
+  {
+   "id": "o3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "So today, she promised him something nice and safe. A trip to the Moon."
+  },
+  {
+   "id": "o4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But Granny pressed the wrong button."
+  },
+  {
+   "id": "o5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "By the end of this video, Biscuit will meet a dinosaur, a woolly mammoth, and a whole country that thinks he's a god."
+  },
+  {
+   "id": "o6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Cats have nine lives. That's the legend. But every legend has a true story."
+  },
+  {
+   "id": "m1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Granny's rocking chair has a brand new rocket engine, and two big buttons. One says Moon."
+  },
+  {
+   "id": "m2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The other one says Time. Granny presses that one."
+  },
+  {
+   "id": "m3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Back, and back, and back. Sixty-eight million years back."
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop one. The age of the dinosaurs."
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The air is hot and steamy, the ferns are taller than houses, and there are no cats anywhere on Earth. Not yet."
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny parks her chair in the jungle and gets out her knitting."
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit hears footsteps. Very big footsteps."
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "A Tyrannosaurus rex. As long as a bus, with teeth as big as bananas."
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It had one of the strongest bites of any land animal that ever lived."
+  },
+  {
+   "id": "d7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But its arms were tiny. About as long as a grown-up's arm."
+  },
+  {
+   "id": "d8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The T-rex sniffs Biscuit. Biscuit does not move a single whisker."
+  },
+  {
+   "id": "d9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny holds out a ball of yarn. The T-rex tries to grab it, but those tiny arms can't reach."
+  },
+  {
+   "id": "d10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It roars so loud that Biscuit's fur blows straight back."
+  },
+  {
+   "id": "d11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then the sky lights up. A rock from space, about ten kilometres wide, is heading for Earth."
+  },
+  {
+   "id": "d12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "That's the one that ended the dinosaurs. Granny presses the button. Just in time."
+  },
+  {
+   "id": "i1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop two. Twenty thousand years ago. The Ice Age."
+  },
+  {
+   "id": "i2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Giant sheets of ice covered whole countries. So much water was frozen that the sea was more than a hundred metres lower than today."
+  },
+  {
+   "id": "i3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny knits faster. Biscuit is already wearing three sweaters."
+  },
+  {
+   "id": "i4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Then something big and hairy walks out of the snow. A woolly mammoth."
+  },
+  {
+   "id": "i5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "As tall as an elephant, with curly tusks and fur as long as your arm."
+  },
+  {
+   "id": "i6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And here's a strange one. Some mammoths were still alive when the pyramids of Egypt were built."
+  },
+  {
+   "id": "i7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But someone else has spotted Biscuit. A sabre-toothed cat. His very, very distant cousin."
+  },
+  {
+   "id": "i8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Its fangs were longer than a pencil. Biscuit tries to say hello. The sabre-tooth tries to say lunch."
+  },
+  {
+   "id": "i9",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Granny presses the button."
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Stop three. Ancient Egypt, two thousand five hundred years ago."
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Even then, the pyramids were already ancient. About two thousand years old."
+  },
+  {
+   "id": "g3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Biscuit walks into a temple, and there she is. A giant golden goddess with the head of a cat. Her name is Bastet."
+  },
+  {
+   "id": "g4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "In ancient Egypt, cats were special. They kept mice and snakes away from the grain, and people believed the gods protected them."
+  },
+  {
+   "id": "g5",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "When a family's cat died, they shaved off their eyebrows to show how sad they were."
+  },
+  {
+   "id": "g6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "So Biscuit gets a golden collar, a velvet cushion, and a bowl of fish. He's not just a cat any more. He's a god."
+  },
+  {
+   "id": "g7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And then, one by one, his lives come back."
+  },
+  {
+   "id": "g8",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Two, three, four, five, six, seven, eight, nine!"
+  },
+  {
+   "id": "r1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Now, the true story of cats and Egypt."
+  },
+  {
+   "id": "r2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Egypt wasn't the first place with pet cats. The oldest pet cat ever found was buried next to a person on the island of Cyprus, about nine thousand five hundred years ago."
+  },
+  {
+   "id": "r3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And every pet cat in the world today comes from one wild cat, the African wildcat. It still lives in the desert, and it looks a lot like a tabby."
+  },
+  {
+   "id": "r4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "The Egyptians loved cats so much, they made hundreds of thousands of cat mummies."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Back in the chair, Biscuit has all nine lives again. Granny finally presses the Moon button."
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But the chair doesn't go to the Moon. It goes forward in time. Very, very far forward."
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Where should Granny take Biscuit next? Tell us in the comments."
+  }
+ ]
+}
