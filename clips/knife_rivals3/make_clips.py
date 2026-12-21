@@ -1,7 +1,7 @@
 """Best-quality vertical clip library for the next Knife Rivals video.
 SRC=<uploads dir> python3 make_clips.py [name-prefix ...]
 - 1440p/60 sources: 9:16 crop, Lanczos to 1080x1920, light sharpen.
-- 720p/30 sources: 9:16 crop, Real-ESRGAN (esrgan.py) to 1080x1920, then motion-interpolated to 60 fps.
+- 720p/30 sources: 9:16 crop, Real-ESRGAN (esrgan.py) to 1080x1920, then 60 fps by showing each real frame twice (motion interpolation smeared fast moves).
 - 'fit' clips: the whole 16:9 frame over a blurred copy of itself.
 All: a light grade (saturation/contrast), x264 CRF 14, game sound kept. Out: output/knife_rivals3_clips/."""
 import json, os, sys, glob, subprocess, shutil
@@ -41,6 +41,6 @@ for name, sid, t, d, cx, *opt in json.load(open(os.path.join(HERE, "clips.json")
             sh(PY, os.path.join(HERE, "esrgan.py"), MODEL, fi, fo, "1080", "1920")
             sh("ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(fo, "%05d.png"), *cut,
                "-map", "0:v", "-map", "1:a?", "-vf",
-               f"minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,{GRADE}", *ENC, "-shortest", out)
+               f"fps=60,{GRADE}", *ENC, "-shortest", out)
             shutil.rmtree(os.path.join(TMP, name))
     print("wrote", name, flush=True)
