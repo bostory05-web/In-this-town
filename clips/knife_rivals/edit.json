@@ -1,0 +1,29 @@
+{
+ "about": "Shot plan for the Knife Rivals clip. One entry per voice line; each shot: src (upload prefix), t (start in the source, s), at (start on this word of the line, else shared evenly), z (zoom, 1 = full height), cx (horizontal centre in the source 0..1), fit (show the whole width over a blurred copy), len (use at most this much of the source, then hold the last frame), fx (flash, shake, blur, rgb at the cut).",
+ "fps": 60,
+ "tail": 0.9,
+ "lines": [
+  [{"src": "26d680d1", "t": 1.5, "z": 1.0, "cx": 0.54, "fx": ["flash", "shake"]},
+   {"src": "1678e993", "t": 2.35, "z": 1.1, "cx": 0.55, "fx": ["rgb"]}],
+  [{"src": "489bd46a", "t": 2.0, "z": 1.25, "cx": 0.62, "fx": ["blur"]}],
+  [{"src": "dd830ed3", "t": 0.35, "cx": 0.5, "fx": ["rgb"]},
+   {"src": "1678e993", "t": 4.9, "z": 1.15, "cx": 0.52, "at": "whole", "fx": ["flash", "shake"]}],
+  [{"src": "96b12a09", "t": 6.75, "z": 1.05, "cx": 0.5, "fx": ["blur"]},
+   {"src": "26d680d1", "t": 3.85, "z": 1.05, "cx": 0.5, "at": "triple", "fx": ["flash", "shake"]}],
+  [{"src": "96b12a09", "t": 3.2, "cx": 0.55, "fx": ["rgb"]},
+   {"src": "dd830ed3", "t": 4.4, "cx": 0.5, "at": "wild", "fx": ["rgb"]},
+   {"src": "1678e993", "t": 8.4, "cx": 0.5, "at": "giant", "fx": ["rgb"]}],
+  [{"src": "ab2e166f", "t": 1.0, "z": 1.1, "cx": 0.5, "fx": ["shake"]},
+   {"src": "85d32abe", "t": 0.0, "z": 1.0, "cx": 0.45, "at": "has", "fx": ["flash", "shake"]}],
+  [{"src": "42a1f2eb", "t": 12.55, "z": 1.0, "cx": 0.5, "fx": ["blur"]},
+   {"src": "42a1f2eb", "t": 1.2, "fit": 1.7, "at": "knife", "fx": ["rgb"]}],
+  [{"src": "26d680d1", "t": 12.2, "z": 1.05, "cx": 0.5, "fx": ["shake"]},
+   {"src": "42a1f2eb", "t": 9.45, "len": 1.4, "fit": 1.9, "at": "knife", "fx": ["flash"]}]
+ ],
+ "hot": {
+  "knife": "#FFE600", "throw": "#FFE600", "whole": "#FFE600", "map": "#FFE600",
+  "double": "#FF3B3B", "triple": "#FF3B3B", "kills": "#FF3B3B",
+  "canyon": "#FFE600", "west": "#FFE600", "warehouse": "#FFE600",
+  "everyone": "#FF3B3B", "crates": "#B36BFF", "skins": "#B36BFF", "rivals": "#FF3B3B", "weapon": "#FFE600"
+ }
+}

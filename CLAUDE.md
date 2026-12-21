@@ -207,3 +207,14 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
+
+## Whop clipping clips (Dec 2026)
+- Short game ads for Whop clipping campaigns, outside the channels. First: **Knife Rivals** (Roblox), 21.5 s,
+  1080x1920 60 fps, in the style of the viewer's example (hook line, a cut every ~1 s, one big word on screen at a
+  time, "save this video", the game's name on its logo at the end). Code in `clips/knife_rivals/`: `script.json`
+  (the lines) → `voice.py` (actor `host`, takes picked on words and pitch, +-2.5 st of 150 Hz; run with a venv that
+  has chatterbox-tts, faster-whisper, librosa and setuptools<81 for the watermarker) → `edit.json` (shots per line,
+  `at` a word) → `prep.py` (SRC=<uploads>; frames to build/knife/data, linked as film/knife_data) → the three.js
+  editor `film/knife.html` / `film/js/knife/edit.js` (`PAGE=knife.html EP=knife W=1080 H=1920 node render/render.mjs
+  video 60 0 <dur> knife_clean.mp4`) → `mix.py` (beat made in code, game sound ducked, -14 LUFS) → mux to
+  `output/Knife_Rivals_Clip.mp4`; post copy in `output/Knife_Rivals_Clip_post.txt`.

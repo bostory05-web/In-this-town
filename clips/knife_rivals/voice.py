@@ -19,6 +19,7 @@ EXAG, CFG, TEMP = 0.7, 0.4, 0.7
 TAKES = int(os.environ.get("TAKES", "4"))
 GAP = 0.06          # silence between lines (fast ad pacing)
 SR_OUT = 48000
+F0 = float(os.environ.get("F0", "150"))   # the voice's pitch in this clip (median of the lines)
 
 
 def norm(s):
@@ -73,11 +74,14 @@ def main(out):
             hyp = " ".join(s.text for s in asr.transcribe(a16, language="en")[0])
             e = wer(line, hyp)
             a = trim(a, sr)
-            score = e + 0.02 * len(a) / sr          # accurate first, then snappier
-            print(f"line {i} take {k}: wer {e:.2f} {len(a)/sr:.2f}s | {hyp.strip()}", flush=True)
+            fr, vv, _ = librosa.pyin(a16, fmin=70, fmax=400, sr=16000)
+            f0 = float(np.median(fr[vv])) if vv.any() else 0.0
+            st = 12 * np.log2(max(f0, 1) / F0)
+            score = e + 0.02 * len(a) / sr + (1 if abs(st) > 2.5 else 0)  # right words, same voice, snappy
+            print(f"line {i} take {k}: wer {e:.2f} f0 {f0:.0f} ({st:+.1f} st) {len(a)/sr:.2f}s | {hyp.strip()}", flush=True)
             if best is None or score < best[0]:
                 best = (score, a, sr, k, e)
-            if e == 0 and k >= 1:
+            if e == 0 and abs(st) <= 2.5 and k >= 1:
                 break
         _, a, sr, k, e = best
         a = librosa.resample(a, orig_sr=sr, target_sr=SR_OUT)
