@@ -166,6 +166,73 @@ const back = (v) => { v = clamp01(v); const c1 = 2.2, c3 = c1 + 1; return 1 + c3
 const noise = (t, s) => Math.sin(t * 37.1 + s) * 0.6 + Math.sin(t * 61.7 + s * 2.3) * 0.4;
 const lastShot = SH[SH.length - 1];
 
+// ---------- end card, the campaign's CTA: OUT NOW!, SEARCH ON ROBLOX + a search bar typing
+// "Knife Rivals", and a PLAY NOW button popping in on "play" ----------
+function cardMesh(w, h, draw, s = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w * s, h * s), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, toneMapped: false }));
+  m.renderOrder = 11; m.visible = false; fx.add(m);
+  m.userData.redraw = (...a) => { const x = c.getContext('2d'); x.clearRect(0, 0, w, h); draw(x, w, h, ...a); t.needsUpdate = true; };
+  m.userData.redraw();
+  return m;
+}
+const outlined = (x, txt, X, Y, size, fill, stroke = 12) => {
+  x.font = `${size}px Luckiest`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  x.lineWidth = stroke; x.strokeStyle = '#000'; x.strokeText(txt, X, Y); x.fillStyle = fill; x.fillText(txt, X, Y);
+};
+const pill = (x, X, Y, w, h, r, fill) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fillStyle = fill; x.fill(); };
+const badge = cardMesh(620, 200, (x, w, h) => {
+  pill(x, 18, 34, w - 36, h - 52, 34, 'rgba(0,0,0,0.6)');
+  pill(x, 10, 20, w - 36, h - 52, 34, '#FF2D3D');
+  x.lineWidth = 8; x.strokeStyle = '#fff'; x.beginPath(); x.roundRect(10, 20, w - 36, h - 52, 34); x.stroke();
+  outlined(x, 'OUT NOW!', (w - 26) / 2, 20 + (h - 52) / 2 + 6, 104, '#fff', 14);
+});
+const label = cardMesh(1000, 140, (x, w, h) => outlined(x, 'SEARCH ON ROBLOX', w / 2, h / 2 + 6, 96, '#FFE600', 18));
+const QUERY = 'Knife Rivals';
+const bar = cardMesh(940, 170, (x, w, h, n = 0, caret = true) => {
+  pill(x, 14, 22, w - 28, h - 34, (h - 34) / 2, 'rgba(0,0,0,0.55)');
+  pill(x, 8, 10, w - 28, h - 34, (h - 34) / 2, '#fff');
+  x.lineWidth = 12; x.strokeStyle = '#8a8f98'; x.lineCap = 'round';        // magnifier
+  x.beginPath(); x.arc(92, 72, 30, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.moveTo(114, 94); x.lineTo(138, 118); x.stroke();
+  x.font = '78px Luckiest'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = '#1b1d22';
+  const s = QUERY.slice(0, n); x.fillText(s, 172, 82);
+  if (caret) { const cw = x.measureText(s).width; x.fillStyle = '#1b1d22'; x.fillRect(178 + cw, 44, 8, 74); }
+});
+const button = cardMesh(700, 190, (x, w, h) => {
+  pill(x, 16, 26, w - 32, h - 44, (h - 44) / 2, 'rgba(0,0,0,0.6)');
+  pill(x, 8, 12, w - 32, h - 44, (h - 44) / 2, '#22C55E');
+  x.lineWidth = 8; x.strokeStyle = '#fff'; x.beginPath(); x.roundRect(8, 12, w - 32, h - 44, (h - 44) / 2); x.stroke();
+  outlined(x, 'PLAY NOW', w / 2 - 40, 12 + (h - 44) / 2 + 6, 96, '#fff', 14);
+  x.beginPath(); x.moveTo(w - 150, 50); x.lineTo(w - 150, 128); x.lineTo(w - 84, 89); x.closePath();   // play arrow
+  x.lineWidth = 12; x.strokeStyle = '#000'; x.lineJoin = 'round'; x.stroke(); x.fillStyle = '#fff'; x.fill();
+});
+const lastLine = WD.filter((w) => w.line === LN.length - 1);
+const tSearch = (lastLine.find((w) => w.w.startsWith('SEARCH')) || { s: lastShot.t0 }).s;
+const tPlay = (lastLine.find((w) => w.w.startsWith('PLAY')) || { s: lastShot.t0 + 1 }).s;
+let barState = '';
+function pop(m, t, t0, y, rot = 0, size = 1) {
+  m.visible = t >= t0;
+  if (!m.visible) return;
+  const v = (t - t0) / 0.16;
+  m.scale.setScalar((0.4 + 0.6 * back(v)) * size);
+  m.rotation.set(-0.25 * Math.exp(-(t - t0) * 10), 0, rot + 0.08 * Math.exp(-(t - t0) * 6) * Math.sin((t - t0) * 30));
+  m.position.set(0, y, 0);
+}
+function endCard(t, on) {
+  for (const m of [badge, label, bar, button]) m.visible = false;
+  if (!on) return;
+  pop(badge, t, lastShot.t0 + 0.12, 520, -0.07);
+  pop(label, t, tSearch - 0.05, -150);
+  pop(bar, t, tSearch - 0.02, -290);
+  const n = Math.round(clamp01((t - tSearch - 0.12) / 0.6) * QUERY.length);
+  const caret = n < QUERY.length || Math.floor(t * 3) % 2 === 0;
+  if (`${n}${caret}` !== barState) { barState = `${n}${caret}`; bar.userData.redraw(n, caret); }
+  pop(button, t, tPlay - 0.04, -470);
+  if (t > tPlay + 0.2) button.scale.multiplyScalar(1 + 0.045 * Math.sin((t - tPlay) * 9));
+}
+
 async function renderAt(t) {
   let si = SH.findIndex((s) => t >= s.t0 && t < s.t1); if (si < 0) si = t < SH[0].t0 ? 0 : SH.length - 1;
   const s = SH[si], u = Math.max(0, t - s.t0), fxs = s.fx || [];
@@ -187,8 +254,12 @@ async function renderAt(t) {
   // speed lines while the knife is thrown across the map
   const L2 = LN[2];
   U.lines.value = t >= L2.start - 0.05 && t < L2.end ? 0.9 * (1 - clamp01((t - L2.start) / (L2.end - L2.start)) * 0.6) : 0;
-  // the logo: a shine sweeps across, twice
-  if (s === lastShot) { const v = (u - 0.35) % 1.1; U.shine.value = -0.4 + v * 2.2; } else U.shine.value = -9;
+  // the logo: a shine sweeps across, twice; the frame is lifted to make room for the CTA below it
+  if (s === lastShot) {
+    const v = (u - 0.35) % 1.1; U.shine.value = -0.4 + v * 2.2;
+    U.off.value.y -= 0.075 * easeOut(u / 0.25);
+  } else U.shine.value = -9;
+  endCard(t, s === lastShot);
   // dim the game a touch while the 3D knife is on screen
   const L1 = LN[1];
   const kOn = t >= L1.start - 0.12 && t < L2.start + 0.55;
