@@ -1,0 +1,369 @@
+{
+ "about": "Video 2 shot plan (style v2, after the viewer's reference: hook title on top, white/red one-word captions in Poppins, emoji and text pop-ins, a sound on every cut, a Roblox-style game card at the end). Shots as in knife_rivals/edit.json; cy = vertical centre of the crop. title: phrases shown at the top during line 0 (each appears on its word). stickers: pop-ins on a word (emoji, or a text card: kind timer / vs / tag).",
+ "style": "v2",
+ "fps": 60,
+ "tail": 1.3,
+ "lines": [
+  [
+   {
+    "src": "26d680d1",
+    "t": 1.5,
+    "cx": 0.54,
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   },
+   {
+    "src": "2b19d097",
+    "t": 3.2,
+    "z": 1.1,
+    "cx": 0.55,
+    "at": "only",
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   },
+   {
+    "src": "e713e0ec",
+    "t": 0.3,
+    "z": 1.05,
+    "cx": 0.5,
+    "at": "actually",
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "e713e0ec",
+    "t": 6.8,
+    "z": 1.1,
+    "cx": 0.55,
+    "fx": [
+     "blur"
+    ]
+   },
+   {
+    "src": "143c58fa",
+    "t": 2.2,
+    "z": 1.1,
+    "cx": 0.6,
+    "at": "explode",
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "96b12a09",
+    "t": 6.75,
+    "z": 1.05,
+    "cx": 0.5,
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   },
+   {
+    "src": "26d680d1",
+    "t": 3.85,
+    "z": 1.05,
+    "cx": 0.5,
+    "at": "triple",
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "267e81e0",
+    "t": 7.0,
+    "cx": 0.5,
+    "fx": [
+     "rgb"
+    ]
+   },
+   {
+    "src": "2b19d097",
+    "t": 12.6,
+    "z": 1.05,
+    "cx": 0.45,
+    "at": "wins",
+    "fx": [
+     "flash",
+     "shake"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "4c09bd39",
+    "t": 2.0,
+    "cx": 0.5,
+    "fx": [
+     "blur"
+    ]
+   },
+   {
+    "src": "143c58fa",
+    "t": 0.4,
+    "cx": 0.5,
+    "at": "wild",
+    "fx": [
+     "rgb"
+    ]
+   },
+   {
+    "src": "2b19d097",
+    "t": 6.6,
+    "cx": 0.42,
+    "at": "giant",
+    "fx": [
+     "rgb"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "25b5dd84",
+    "t": 6.0,
+    "z": 1.15,
+    "cx": 0.42,
+    "fx": [
+     "blur"
+    ]
+   },
+   {
+    "src": "25b5dd84",
+    "t": 11.0,
+    "z": 1.15,
+    "cx": 0.62,
+    "at": "team",
+    "fx": [
+     "rgb"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "267e81e0",
+    "t": 5.15,
+    "len": 1.7,
+    "fit": 1.9,
+    "fx": [
+     "flash"
+    ]
+   },
+   {
+    "src": "f62599cf",
+    "t": 8.4,
+    "fit": 1.75,
+    "at": "just",
+    "fx": [
+     "blur"
+    ]
+   }
+  ],
+  [
+   {
+    "src": "4c09bd39",
+    "t": 9.0,
+    "cx": 0.5,
+    "soft": true,
+    "fx": [
+     "blur"
+    ]
+   }
+  ]
+ ],
+ "title": [
+  {
+   "text": "NEW ROBLOX GAME",
+   "hot": "ROBLOX",
+   "at": [
+    "new"
+   ]
+  },
+  {
+   "text": "ONLY A KNIFE",
+   "hot": "KNIFE",
+   "at": [
+    "only"
+   ]
+  },
+  {
+   "text": "IT'S INSANE",
+   "hot": "INSANE",
+   "at": [
+    "insane"
+   ],
+   "emoji": "😱"
+  }
+ ],
+ "stickers": [
+  {
+   "emoji": "🔪",
+   "at": [
+    "knife"
+   ],
+   "line": 0,
+   "x": -330,
+   "y": 520,
+   "size": 230,
+   "dur": 1.2,
+   "rot": -0.3
+  },
+  {
+   "emoji": "💀",
+   "at": [
+    "explode"
+   ],
+   "line": 1,
+   "x": 300,
+   "y": 360,
+   "size": 300,
+   "dur": 0.9,
+   "rot": 0.2
+  },
+  {
+   "emoji": "🔥",
+   "at": [
+    "triple"
+   ],
+   "line": 2,
+   "x": -300,
+   "y": 380,
+   "size": 300,
+   "dur": 0.9,
+   "rot": -0.2
+  },
+  {
+   "kind": "timer",
+   "at": [
+    "five",
+    "5"
+   ],
+   "line": 3,
+   "y": 560,
+   "dur": 1.4
+  },
+  {
+   "emoji": "🏆",
+   "at": [
+    "wins"
+   ],
+   "line": 3,
+   "x": 320,
+   "y": 200,
+   "size": 250,
+   "dur": 1.0,
+   "rot": 0.15
+  },
+  {
+   "emoji": "🌵",
+   "at": [
+    "wild"
+   ],
+   "line": 4,
+   "x": 320,
+   "y": 400,
+   "size": 220,
+   "dur": 0.9,
+   "rot": 0.25
+  },
+  {
+   "kind": "vs",
+   "text": "1V1",
+   "at": [
+    "one",
+    "1"
+   ],
+   "line": 5,
+   "y": 420,
+   "dur": 1.2
+  },
+  {
+   "kind": "vs",
+   "text": "4V4",
+   "at": [
+    "four",
+    "4"
+   ],
+   "line": 5,
+   "y": 420,
+   "dur": 1.3
+  },
+  {
+   "emoji": "🤝",
+   "at": [
+    "friends"
+   ],
+   "line": 5,
+   "x": -320,
+   "y": 640,
+   "size": 220,
+   "dur": 0.9,
+   "rot": -0.2
+  },
+  {
+   "kind": "tag",
+   "text": "OUT NOW!",
+   "color": "#FF2D3D",
+   "at": [
+    "just"
+   ],
+   "line": 6,
+   "y": 560,
+   "dur": 1.2,
+   "rot": -0.08
+  },
+  {
+   "kind": "tag",
+   "text": "FREE",
+   "color": "#22C55E",
+   "at": [
+    "free"
+   ],
+   "line": 6,
+   "y": 560,
+   "dur": 1.2,
+   "rot": 0.08
+  }
+ ],
+ "hot": {
+  "knife": "#FF2B2B",
+  "insane": "#FF2B2B",
+  "throw": "#FF2B2B",
+  "map": "#FF2B2B",
+  "hit": "#FF2B2B",
+  "explode": "#FF2B2B",
+  "double": "#FF2B2B",
+  "triple": "#FF2B2B",
+  "kill": "#FF2B2B",
+  "kills": "#FF2B2B",
+  "most": "#FF2B2B",
+  "minutes": "#FF2B2B",
+  "wins": "#FF2B2B",
+  "canyon": "#FF2B2B",
+  "west": "#FF2B2B",
+  "warehouse": "#FF2B2B",
+  "versus": "#FF2B2B",
+  "vs": "#FF2B2B",
+  "5": "#FF2B2B",
+  "friends": "#FF2B2B",
+  "1v1": "#FF2B2B",
+  "4v4": "#FF2B2B",
+  "rivals": "#FF2B2B",
+  "free": "#3BFF3B",
+  "out": "#3BFF3B",
+  "came": "#3BFF3B"
+ }
+}

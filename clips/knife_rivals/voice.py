@@ -14,7 +14,7 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, "..", "..", "audio", "voices", "ref", "host.wav")
-LINES = json.load(open(os.path.join(HERE, "script.json")))["lines"]
+LINES = json.load(open(os.environ.get("SCRIPT", os.path.join(HERE, "script.json"))))["lines"]
 EXAG, CFG, TEMP = 0.7, 0.4, 0.7
 TAKES = int(os.environ.get("TAKES", "4"))
 GAP = 0.06          # silence between lines (fast ad pacing)

@@ -3,13 +3,16 @@
 frames to 1080x1920 JPEGs and its game sound to WAV, and writes the timeline the three.js
 editor reads (build/knife/data/timeline.json, served as film/knife_data/).
 
-  SRC=<dir with the uploaded clips> python3 clips/knife_rivals/prep.py
+  SRC=<dir with the uploaded clips> [CLIP=knife_rivals2] python3 clips/knife_rivals/prep.py
+CLIP picks another video: config in clips/<CLIP>/, build in build/<CLIP>/, served as film/<CLIP>_data/.
 """
 import glob, json, os, re, subprocess
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-B = os.path.join(ROOT, "build", "knife")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+CLIP = os.environ.get("CLIP", "knife_rivals")
+HERE = os.path.join(ROOT, "clips", CLIP)
+B = os.path.join(ROOT, "build", "knife" if CLIP == "knife_rivals" else CLIP)
+LINK = os.path.join(ROOT, "film", "knife_data" if CLIP == "knife_rivals" else f"{CLIP}_data")
 DATA = os.path.join(B, "data")
 SRC = os.environ["SRC"]
 W, H = 1080, 1920
@@ -90,8 +93,12 @@ def main():
             hh = int(H * z) // 2 * 2
             ww = int(sw * hh / sh) // 2 * 2
             x = int(min(max(0, s.get("cx", 0.5) * ww - W / 2), ww - W))
-            y = (hh - H) // 2
+            y = int(min(max(0, s.get("cy", 0.5) * hh - H / 2), hh - H))
             vf = f"fps={FPS},scale={ww}:{hh}:flags=lanczos,crop={W}:{H}:{x}:{y}"
+        if E.get("style") == "v2":  # quality: denoise the 720p clips before upscaling, then sharpen
+            pre = "hqdn3d=1.2:1.2:3:3," if sh < 1000 else ""
+            post = ",unsharp=5:5:0.85:3:3:0" if sh < 1000 else ",unsharp=5:5:0.4:3:3:0"
+            vf = vf.replace(f"fps={FPS},", f"fps={FPS},{pre}", 1) + post
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["t"]), "-i", f, "-t", f"{d:.3f}",
                         "-filter_complex", vf, "-q:v", "3", f"{out}/%04d.jpg"], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["t"]), "-i", f, "-t", f"{d:.3f}",
@@ -100,13 +107,29 @@ def main():
         s["dir"] = f"s{n:02d}"
         print(f"s{n:02d} {s['t0']:6.2f}-{s['t1']:6.2f}  {s['src']}@{s['t']}  {s['n']} frames  {s.get('fx', [])}")
 
+    # title phrases and pop-ins start on their word (the first in their line whose text starts with an anchor)
+    def when(item, line):
+        al = [a.lower() for a in item["at"]] if isinstance(item.get("at"), list) else [item.get("at", "")]
+        for w in words:
+            if (line is None or w["line"] == line) and any(w["k"].startswith(a) for a in al):
+                return round(w["s"], 3)
+        raise SystemExit(f"anchor {al} not heard in line {line}: {[w['k'] for w in words if line is None or w['line'] == line]}")
+    title = [dict(t, t=when(t, 0)) for t in E.get("title", [])]
+    stickers = [dict(t, t=when(t, t.get("line"))) for t in E.get("stickers", [])]
+    if E.get("style") == "v2":  # a still of the logo for the end card's thumbnail
+        f = glob.glob(os.path.join(SRC, "42a1f2eb*"))[0]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "10.2", "-i", f, "-frames:v", "1", "-vf",
+                        "crop=iw*0.5:iw*0.5*9/16:iw*0.25:(ih-iw*0.5*9/16)/2,scale=640:-2", "-q:v", "2",
+                        os.path.join(DATA, "logo.jpg")], check=True)
+
     caps = [{"w": w["w"].strip(",.!?").upper(), "s": w["s"], "e": w["e"], "line": w["line"],
              "c": E["hot"].get(key(w["w"]).strip("'"), "#FFFFFF")} for w in words]
     json.dump({"fps": FPS, "dur": round(end, 3), "w": W, "h": H, "shots": shots, "words": caps,
-               "lines": lines}, open(os.path.join(DATA, "timeline.json"), "w"), indent=1)
-    link = os.path.join(ROOT, "film", "knife_data")
-    if not os.path.islink(link):
-        os.symlink(DATA, link)
+               "lines": lines, "style": E.get("style", "v1"), "title": title,
+               "stickers": stickers},
+              open(os.path.join(DATA, "timeline.json"), "w"), indent=1)
+    if not os.path.islink(LINK):
+        os.symlink(DATA, LINK)
     print("timeline:", len(shots), "shots,", len(caps), "words,", round(end, 2), "s")
 
 
