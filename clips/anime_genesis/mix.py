@@ -73,6 +73,6 @@ put(fx, S["click"], END + 2, .7); put(fx, S["ding"], END + 2.05, .45); put(fx, S
 duck = 1 - .35 * np.clip(np.sqrt(np.convolve(fx ** 2, np.ones(2400) / 2400, "same")) / .12, 0, 1)                    # effects sit on top of the music
 m = (mus * .5 + drm * .5) * duck * .75 + fx * .95; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))
 sf.write(B + "/raw.wav", (m / np.abs(m).max() * .9).astype(np.float32), SR)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B + "/raw.wav", "-af", "acompressor=threshold=-16dB:ratio=2.5:attack=5:release=100,loudnorm=I=-13:TP=-1.2:LRA=7", "-ar", "48000", B + "/mix.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B + "/raw.wav", "-af", "acompressor=threshold=-16dB:ratio=2.5:attack=5:release=100,loudnorm=I=-13:TP=-1.2:LRA=7,alimiter=limit=0.75:level=0:attack=2:release=40", "-ar", "48000", B + "/mix.wav"], check=True)
 for a, b in [(0, 3.1), (3.2, 8), (8, 16), (17.6, 21)]:
     q = lambda x: 20 * np.log10(np.sqrt(np.mean(x[int(a * SR):int(b * SR)] ** 2)) + 1e-9); print(a, b, "music %.1f  sfx %.1f dB" % (q((mus * .5 + drm * .5) * duck * .75), q(fx * .95)))
