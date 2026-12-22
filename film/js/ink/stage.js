@@ -35,7 +35,7 @@ export class Stage {
   hide(...names) { for (const n of names) this[n].mesh.visible = false; } show(...names) { for (const n of names) this[n].mesh.visible = true; }
   // draw a cel: at = [x, y, z] in the world, ext = [x0, x1, y0, y1] metres round it, fn(pen, ctx, pxPerMetre) draws y up
   cel(name, at, ext, fn, { tint, order, k = 1, op = 1, hz = 0, haze, t = this.t, glow, gain = 1 } = {}) {
-    let c = this.cels.get(name); if (!c) { const [cv, g] = mk(64, 64), tx = tex(cv, { mip: false }), m = cardMat(tx, { depthWrite: true }), q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); q.frustumCulled = false; this.scene.add(q); c = { cv, g, tx, m, mesh: q }; this.cels.set(name, c); }
+    let c = this.cels.get(name); if (!c) { const [cv, g] = mk(64, 64), tx = tex(cv, { mip: false }), m = cardMat(tx, { depthWrite: false }), q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); q.frustumCulled = false; this.scene.add(q); c = { cv, g, tx, m, mesh: q }; this.cels.set(name, c); }
     const cam = this.cam, e = cam.matrixWorld.elements, R = [e[0], e[1], e[2]], U = [e[4], e[5], e[6]], F = [-e[8], -e[9], -e[10]], C = [e[12], e[13], e[14]], v = [at[0] - C[0], at[1] - C[1], at[2] - C[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const d = dot(v, F); if (d < cam.near) return null; const vw = cam.view && cam.view.enabled ? cam.view : { fullWidth: SW, fullHeight: SH, offsetX: 0, offsetY: 0, width: SW, height: SH };
     const p = vw.fullHeight / (2 * Math.tan(cam.fov * Math.PI / 360) / cam.zoom * d), ax = dot(v, R), ay = dot(v, U);

@@ -9,7 +9,7 @@ export const span = (t, a, b, e = 'io') => ez[e]((t - a) / (b - a));
 
 // an actor: keys on the timeline; opts: seed, walk: (t) => ({x, run, k}) distance walked, mod(P, t) last changes
 export function actor(id, keys, { base = {}, seed = 1, walk, mod, calm, still, lip } = {}) {
-  const tr = track(keys, base), fn = (t) => { let P = tr(t); if (walk) { const w = walk(t); P = gait(P, w.x, { ...w, id }); } const L = lip ? lip(id, t) : null; P = life(P, t, seed, { talk: L, emph: L ? L.e : 0, calm, still }); return mod ? mod(P, t) : P; };
+  const tr = track(keys, base), fn = (t) => { let P = tr(t); if (walk) { const w = walk(t); P = gait(P, w.x, { ...w, id }); } const L = lip ? lip(id, t) : null; P = life(P, t, seed, { talk: L, emph: L ? L.e : 0, calm, still, walking: walk ? 1 : 0 }); return mod ? mod(P, t) : P; };
   return { id, fn, draw(pen, t, x = 0, y = 0, dir = 1, hooks) { const P = fn(t), D = dragOf(id, fn, t, dir); pen.push(x, y); const k = figure(pen, id, P, D, dir, hooks); pen.pop(); return k; } };
 }
 // the camera: p position, l look-at, f field of view (vertical degrees), r roll; shake in metres

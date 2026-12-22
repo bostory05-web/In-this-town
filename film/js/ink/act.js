@@ -33,13 +33,28 @@ export function gait(P, x, { run = 0, k = 1, stride = 0.62, arms = 1, bounce = 1
 export const strideOf = (id, run = 0, stride = 0.62) => 2 * CAST[id].hip * lerp(0.36, 0.55, run) * (stride / 0.62) / lerp(0.6, 0.36, run);
 
 const h1 = (n) => { const s = Math.sin(n * 91.7) * 43758.5; return s - Math.floor(s); };
-// the life under every pose. talk = {m, r} loudness and rounding of the mouth now (0..1), emph = a slow accent 0..1
-export function life(P, t, seed = 1, { talk, emph = 0, calm = 1, still = 0 } = {}) {
-  const o = { ...P }, b = Math.sin(t * 1.75 + seed * 2.1); o.breath = P.breath + b * 0.8 * calm; o.hip = P.hip + b * 0.0022; o.lean = P.lean + noise1(t * 0.35 + seed * 9) * 0.016 * (1 - still);
-  o.hx = P.hx + noise1(t * 0.22 + seed * 5) * 0.012 * (1 - still); o.roll = P.roll + noise1(t * 0.55 + seed * 3) * 0.03 * (1 - still); o.pitch = P.pitch + noise1(t * 0.6 + seed * 4.4) * 0.05 * (1 - still);
+// the life under every pose. talk = {m, r, g}: loudness and rounding of the mouth now, g = 1 while the line runs (the hands
+// talk too); emph = a slow accent 0..1. Weight moves from foot to foot, the head follows the eyes, a laugh shakes the belly.
+const beat = (t, per, sd, dur = 0.38) => { const q = t / per + sd * 0.37, n = Math.floor(q), k = smooth(0, dur, (q - n) * per), f = (i, j) => h1(i * 5.3 + sd * 2.7 + j * 11.1) * 2 - 1; return (j) => lerp(f(n - 1, j), f(n, j), k); };
+export function life(P, t, seed = 1, { talk, emph = 0, calm = 1, still = 0, walking = 0 } = {}) {
+  const live = 1 - still, o = { ...P, nA: { ...P.nA }, fA: { ...P.fA } }, b = Math.sin(t * 1.75 + seed * 2.1), W = beat(t, 2.7, seed + 3, 0.9), G = beat(t, 1.15, seed, 0.16);
+  o.breath = P.breath + b * 0.8 * calm; o.hip = P.hip + b * 0.0022; o.lean = P.lean + noise1(t * 0.35 + seed * 9) * 0.016 * live;
+  o.hx = P.hx + noise1(t * 0.22 + seed * 5) * 0.012 * live; o.roll = P.roll + noise1(t * 0.55 + seed * 3) * 0.03 * live; o.pitch = P.pitch + noise1(t * 0.6 + seed * 4.4) * 0.05 * live;
   if (P.blink < 0.5) { const cyc = 3.1, n = Math.floor((t + seed * 1.37) / cyc), at = (n + 0.25 + 0.6 * h1(n + seed * 13)) * cyc - seed * 1.37, d = t - at, bl = (d) => d < 0 || d > 0.2 ? 0 : d < 0.07 ? d / 0.07 : 1 - (d - 0.07) / 0.13; let v = bl(d); if (h1(n * 3 + seed) > 0.72) v = Math.max(v, bl(d - 0.26)); o.blink = Math.max(P.blink, v); }
   { const n = Math.floor(t / 1.15 + seed * 0.31), k = smooth(0, 0.09, (t / 1.15 + seed * 0.31 - n) * 1.15), f = (q) => (h1(q * 5.3 + seed) - 0.5) * 0.24, g = (q) => (h1(q * 7.9 + seed) - 0.5) * 0.16; o.lx = P.lx + lerp(f(n - 1), f(n), k); o.ly = P.ly + lerp(g(n - 1), g(n), k); }
-  if (talk) { o.mo = talk.m; o.mr = talk.r; const e = emph; o.pitch += -e * 0.16 + talk.m * 0.05; o.roll += Math.sin(t * 2.3 + seed) * 0.05 * (0.3 + e); o.lean += e * 0.035; o.face = { ...P.face, bh: P.face.bh + e * 0.38, open: P.face.open * 0.3 }; }
+  if (!walking) { // weight from one foot to the other, the chest against it; the head after the eyes
+    const s = W(0) * live, L = beat(t - 0.12, 2.3, seed + 8, 0.45), y = L(1) * live; o.hx += s * 0.03; o.hip -= Math.abs(s) * 0.006; o.bend = P.bend - s * 0.16; o.lean -= s * 0.028; o.roll += s * 0.045 + y * 0.03; o.yaw = P.yaw + y * 0.1; o.pitch += L(2) * 0.05 * live;
+    for (const [A, j, sg] of [[o.nA, 3, 1], [o.fA, 4, -1]]) if (A.ik < 0.5) { A.a += -s * 0.05 * sg + b * 0.018; A.e += b * 0.03 + s * 0.04; } else A.y += b * 0.006;
+  }
+  const lo = P.face.arc ?? 0; if (lo > 0.4 && live) { const q = Math.abs(Math.sin(t * 9.5 + seed)) * lo; o.hip += (q - 0.5) * 0.022; o.breath += q * 1.6; o.pitch += (0.5 - q) * 0.07; o.lean -= 0.03 * lo; }
+  if ((P.face.sweat ?? 0) > 0.4) { o.hx += Math.sin(t * 47) * 0.004; o.roll += Math.sin(t * 41) * 0.012; }
+  if (talk) {
+    const e = emph, g = talk.g ?? 1; if (talk.on ?? 1) { o.mo = talk.m; o.mr = talk.r; o.face = { ...P.face, bh: P.face.bh + e * 0.38, open: P.face.open * 0.3 }; }
+    o.pitch += -e * 0.2 + talk.m * 0.05; o.roll += (Math.sin(t * 2.3 + seed) * 0.05 * (0.3 + e) + G(5) * 0.05) * g; o.lean += (e * 0.075 + G(6) * 0.045) * g; o.hip -= e * 0.02 * g; o.bend += G(7) * 0.16 * g; o.yaw += G(8) * 0.12 * g; o.hx += G(9) * 0.02 * g;
+    if (!walking) for (const [A, j, far] of [[o.nA, 0, 0], [o.fA, 1, 1]]) { // the hands talk on the beats; a fist on a hip or folded arms stay where they are
+      const h = A.h, busy = Array.isArray(h) && h[1] > 0.7; if (A.ik > 0.5) { A.x += G(j + 10) * 0.045 * g; A.y += (G(j + 12) * 0.05 + e * 0.06) * g; continue; }
+      if (busy && h[0] > 0.7) { A.e += e * 0.1 * g; continue; } const hi = smooth(0.45, 0.95, Math.abs(A.a)), m = g * (0.6 + 0.4 * e), r = lerp((far ? 0.42 : 0.3) + G(j) * 0.36, G(j) * 0.34 + e * 0.12, hi); A.a += r * m; A.e += lerp(0.55 + G(j + 2) * 0.5, G(j + 2) * 0.45, hi) * m; A.w = (A.w ?? 0) + G(j + 4) * 0.25 * m; if (!busy && Array.isArray(h)) A.h = h.map((x, i) => lerp(x, HANDS.open[i], 0.8 * m)); }
+  }
   return o;
 }
 // follow-through: how far the head and the chest have just moved (hair, hats, tails trail behind)

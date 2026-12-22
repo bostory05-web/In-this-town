@@ -18,7 +18,7 @@ export const NEAR = Object.fromEntries(Object.keys(B).map((k) => [k, 0.1]));
 export const buildWorld = () => lazy(B, 3);
 
 // the mouth of whoever speaks now: m open, r round, e = a slow accent on the loud words
-export function lip(id, t) { for (const q in LIP) { if (WHO[q] !== id) continue; const [a, d] = T[q]; if (t < a - 0.05 || t > a + d + 0.1) continue; const L = LIP[q], at = (A, u) => { const x = clamp(u * 24, 0, A.length - 1), i = Math.floor(x); return lerp(A[i], A[Math.min(A.length - 1, i + 1)], x - i); }; const u = t - a + 1 / 24; let e = 0; for (let j = -4; j <= 4; j++) e += at(L.m, u + j * 0.05); return { m: at(L.m, u), r: at(L.r, u), e: clamp(e / 9 * 1.5 - 0.25) }; } return null; }
+export function lip(id, t) { for (const q in LIP) { if (WHO[q] !== id) continue; const [a, d] = T[q]; if (t < a - 0.25 || t > a + d + 0.55) continue; const L = LIP[q], at = (A, u) => { const x = clamp(u * 24, 0, A.length - 1), i = Math.floor(x); return lerp(A[i], A[Math.min(A.length - 1, i + 1)], x - i); }; const u = t - a + 1 / 24, on = t >= a - 0.05 && t <= a + d + 0.1, g = smooth(a - 0.25, a + 0.15, t) * (1 - smooth(a + d - 0.05, a + d + 0.55, t)); let e = 0; for (let j = -4; j <= 4; j++) e += at(L.m, u + j * 0.05); return { m: on ? at(L.m, u) : 0, r: on ? at(L.r, u) : 0, e: on ? clamp(e / 9 * 1.5 - 0.25) : 0, g, on: on ? 1 : 0 }; } return null; }
 export const word = (id, n) => { const w = WT[id]; return w[clamp(n < 0 ? w.length + n : n, 0, w.length - 1)][1]; }; // when the n-th word of a line starts
 export const after = (id) => T[id][0] + T[id][1];
 
