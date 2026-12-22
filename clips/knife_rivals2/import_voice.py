@@ -52,8 +52,8 @@ def main(src, script, out):
     # each script line starts at its first word, found in order
     starts, wi = [], 0
     for line in lines:
-        first = key(line.split()[0])
-        while wi < len(ws) and key(ws[wi]["w"]) != first:
+        first = [key(w) for w in line.split()[:2]]              # two words: "you" alone also hits "lets you fight"
+        while wi < len(ws) and [key(w["w"]) for w in ws[wi:wi + 2]] != first:
             wi += 1
         if wi == len(ws):
             raise SystemExit(f"line not found in the recording: {line}")

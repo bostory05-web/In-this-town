@@ -218,7 +218,9 @@ Develop on the session branch given in the task; commit with the attribution lin
   editor `film/knife.html` / `film/js/knife/edit.js` (`PAGE=knife.html EP=knife W=1080 H=1920 node render/render.mjs
   video 60 0 <dur> knife_clean.mp4`) → `mix.py` (beat made in code, game sound ducked, -14 LUFS) → mux to
   `output/Knife_Rivals_Clip.mp4`; post copy in `output/Knife_Rivals_Clip_post.txt`.
-- **Anime Genesis** (Roblox, BloxClips; Dec 2026): text + music, no voice, like the viewer's example; the viewer asked
-  for few emoji overlays (this one has none). `clips/anime_genesis/` (`edit.json` on a 150 BPM grid, `prep.py`,
-  `mix.py` original track + `clips/sfx.py`), editor `film/genesis.html`. Only claim what the campaign guide or the
-  footage shows. Render 1080x1920 at 60 fps in parts in the background (over 10 min in software WebGL).
+- **Anime Genesis** (Roblox, BloxClips; Dec 2026): the viewer's own voice (`knife_rivals2/import_voice.py`), few or no
+  emoji overlays. The first cut was **too zoomed in** ("zoom out that shit"): show the gameplay WIDE (1340x1080 of the
+  1080p source in a 1080x870 window over its blur), slow zoom-outs only, no punch-ins or shake, captions UNDER the
+  picture, never over it. `clips/anime_genesis/` (`script.json`, `edit.json`, `prep.py`, `mix.py` original track +
+  `clips/sfx.py`), editor `film/genesis.html`. Only claim what the campaign guide or the footage shows. Render
+  1080x1920 at 60 fps in 3 parts in the background.

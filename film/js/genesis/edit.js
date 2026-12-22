@@ -1,8 +1,8 @@
-// Anime Genesis clip editor (text + music, no voice; after the viewer's example): the gameplay plays in a window over
-// its own blur, "breaks out" to full screen on the big hits; anime cuts (diagonal slash, flash, RGB split, zoom blur,
-// speed lines); a hook title, the game's name in 3D letters on top, two-line captions popping on the beat; an end card.
-// The name is lettered here (we have no official logo file). No emojis (the viewer asked for few overlays).
-// Render: PAGE=genesis.html EP=anime_genesis W=1080 H=1920 node render/render.mjs video 60 0 21.2 clean.mp4
+// Anime Genesis clip editor: the viewer's voice, WIDE gameplay (the first cut was too zoomed in to follow) in a window over
+// its own blur, slowly zooming OUT, nothing punching in or shaking; clean cuts (slash, soft flash); the name in 3D letters
+// above the picture and captions under it, popping word by word with the voice; an end card. No emojis.
+// The name is lettered here (we have no official logo file).
+// Render: PAGE=genesis.html EP=anime_genesis W=1080 H=1920 node render/render.mjs video 60 0 <dur> clean.mp4
 import * as THREE from 'three';
 const q = new URLSearchParams(location.search), W = +(q.get('w') || 1080), H = +(q.get('h') || 1920), D = 'anime_genesis_data';
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
@@ -12,19 +12,19 @@ for (const [n, u] of [['Poppins', 'poppins-black.ttf'], ['Bangers', 'bangers.wof
 const clamp01 = (v) => Math.min(1, Math.max(0, v)), out3 = (v) => 1 - (1 - clamp01(v)) ** 3;
 const back = (v) => { v = clamp01(v); return 1 + 3.2 * (v - 1) ** 3 + 2.2 * (v - 1) ** 2; };
 const noise = (t, s) => Math.sin(t * 37.1 + s) * 0.6 + Math.sin(t * 61.7 + s * 2.3) * 0.4;
-const BEAT = 60 / TL.bpm, END = TL.end;
+const BEAT = 60 / TL.bpm, END = TL.end, TAP = END + 1.75;
 
 // ---------- picture ----------
 const tex = new THREE.Texture(); tex.colorSpace = THREE.NoColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;
 const U = { tex: { value: tex }, zoom: { value: 1 }, off: { value: new THREE.Vector2() }, rgb: { value: 0 }, flash: { value: 0 }, blur: { value: 0 },
-  lines: { value: 0 }, time: { value: 0 }, hh: { value: 600 }, cy: { value: 960 }, soft: { value: 0 }, slash: { value: -1 }, acc: { value: new THREE.Color('#fff') } };
+  lines: { value: 0 }, time: { value: 0 }, hh: { value: 435 }, cy: { value: 1085 }, soft: { value: 0 }, slash: { value: -1 }, acc: { value: new THREE.Color('#fff') } };
 const bg = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 bg.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: /* glsl */`
     uniform sampler2D tex; uniform float zoom, rgb, flash, blur, lines, time, hh, cy, soft, slash; uniform vec2 off; uniform vec3 acc; varying vec2 vUv;
     float h1(float n){ return fract(sin(n) * 43758.5453); }
-    vec2 uvOf(vec2 p){ float s = max(1.0, hh / 600.0) * zoom; return clamp((p - vec2(540., cy)) / (vec2(1080., 1200.) * s) + 0.5 + off, 0.002, 0.998); }
+    vec2 uvOf(vec2 p){ return clamp((p - vec2(540., cy)) / (vec2(1080., 870.) * zoom) + 0.5 + off, 0.002, 0.998); }
     vec3 smp(vec2 p){ vec2 d = (p - vec2(540., cy)) * rgb; return vec3(texture2D(tex, uvOf(p + d)).r, texture2D(tex, uvOf(p)).g, texture2D(tex, uvOf(p - d)).b); }
     vec3 soften(vec2 uv, float r){ vec3 a = vec3(0.); for (int i = 0; i < 40; i++){ float k = sqrt((float(i) + .5) / 40.) * r, an = float(i) * 2.39996;
       a += texture2D(tex, clamp(uv + vec2(cos(an), sin(an) * .9) * k, .002, .998), 3.2).rgb; } return a / 40.; }
@@ -32,9 +32,9 @@ bg.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ 
       vec2 p = vUv * vec2(1080., 1920.);
       // diagonal anime slash: the halves slide apart while a white blade line runs across
       float sd = dot(p - vec2(540., cy), normalize(vec2(-0.42, 1.))), cutk = slash >= 0. ? exp(-slash * 9.) : 0.;
-      vec2 q = p + vec2(1., .42) * sign(sd) * 70. * cutk;
+      vec2 q = p + vec2(1., .42) * sign(sd) * 34. * cutk;
       float dy = abs(p.y - cy) - hh; vec3 c;
-      vec3 back_ = soften((p - vec2(540., 960.)) / vec2(1728., 1920.) + .5, .05);
+      vec3 back_ = vec3(0.); if (dy >= 0. || soft > 0.) back_ = soften((p - vec2(540., 960.)) / vec2(2384., 1920.) + .5, .05);
       back_ = mix(vec3(dot(back_, vec3(.333))), back_, 1.35) * .5;
       if (dy < 0.) {
         c = smp(q);
@@ -71,7 +71,7 @@ const width = (s, size, font = 'Poppins') => { probe.font = `${size}px ${font}`;
 const grad = (x, y0, y1, ...cs) => { const g = x.createLinearGradient(0, y0, 0, y1); cs.forEach((c, i) => g.addColorStop(i / (cs.length - 1), c)); return g; };
 function pop(m, t, t0, t1, x, y, s = 1, rot = 0) {
   m.visible = t >= t0 && t < t1; if (!m.visible) return; const k = t - t0, o = clamp01((t1 - t) / 0.08);
-  m.scale.setScalar(s * (1 + 0.9 * Math.exp(-k * 26)) * (0.55 + 0.45 * back(k / 0.13)) * (0.8 + 0.2 * o)); m.userData.op(o * clamp01(k / 0.03 + 0.4));
+  m.scale.setScalar(s * (1 + 0.3 * Math.exp(-k * 26)) * (0.55 + 0.45 * back(k / 0.13)) * (0.8 + 0.2 * o)); m.userData.op(o * clamp01(k / 0.03 + 0.4));
   m.position.set(x, y, 0); m.rotation.set(0, 0, rot);
 }
 // the game's name
@@ -82,26 +82,15 @@ const name = sprite(1000, 420, (x) => {
 }, 40, 46, '#1a0b3d');
 const status = sprite(900, 100, (x) => { x.fillStyle = '#0b0716'; x.beginPath(); x.roundRect(70, 8, 760, 80, 40); x.fill(); x.lineWidth = 5; x.strokeStyle = '#fff'; x.stroke(); text(x, 'OUT NOW • FREE ON ROBLOX', 450, 51, 45, '#fff', 0); }, 40);
 
-// hook title
-let hy = 690; const hook = TL.hook.map((h) => {
-  const full = h.parts.map((p) => p[0]).join(''), base = h.big ? 230 : h.small ? 54 : 124, size = Math.min(base, base * 960 / width(full, base)), hgt = size * 1.12;
-  const m = sprite(1080, Math.ceil(size * 1.7), (x) => { let cx = 540 - width(full, size) / 2; const y = size * .85;
-    for (const pass of [0, 1]) { let X = cx; for (const [s, c] of h.parts) { if (!pass) { x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 18; x.shadowOffsetY = 8; } else x.shadowColor = 'transparent';
-      const col = c === 1 ? grad(x, y - size * .4, y + size * .4, '#FFFBC2', '#FFD21A') : c === 2 ? grad(x, y - size * .4, y + size * .4, '#FF9A8A', '#FF1E2D') : '#fff';
-      if (!pass) { x.font = `${size}px Poppins`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = size * .2; x.strokeStyle = '#000'; x.strokeText(s, X, y); } else text(x, s, X, y, size, col, 0, 'Poppins', 'left');
-      X += width(s, size); } } }, 30, h.big ? 60 : 0, '#5c0410');
-  hy -= hgt / 2; const y = hy; hy -= hgt / 2; return { ...h, m, y };
-});
-// captions: words pop one after the other on the 8ths
-const caps = TL.caps.map((c) => {
-  let i = 0; const ws = []; c.lines.forEach((ln, li) => {
-    const txt = ln.map((w) => w.replace('*', '')), hot = ln.some((w) => w[0] === '*'), base = hot ? 150 : 104;
-    let size = base; const full = txt.join('   '), tw = width(full, base) - (txt.length - 1) * width(' ', base) * 1.2; if (tw > 980) size *= 980 / tw;
-    const sp = width(' ', size) * 1.8; let X = -(txt.reduce((a, w) => a + width(w, size), 0) + sp * (txt.length - 1)) / 2;
-    ln.forEach((w, k) => { const s = txt[k], w1 = width(s, size), isHot = w[0] === '*';
-      const m = sprite(Math.ceil(w1 + 90), Math.ceil(size * 1.6), (x) => { const y = size * .8, cx = (w1 + 90) / 2; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 14; x.shadowOffsetY = 8; text(x, s, cx, y, size, '#000', size * .2); x.shadowColor = 'transparent';
-        text(x, s, cx, y, size, isHot ? grad(x, y - size * .42, y + size * .42, '#fff', c.col, c.col) : '#fff', 0); }, 30 + i * 0.6);
-      ws.push({ m, x: X + w1 / 2, y: (li ? -508 : -386) + (c.dy || 0), t: c.t0 + i * BEAT / 2 }); X += w1 + sp; i++; }); });
+// captions: a short phrase at a time, each word popping as it is said; the first phrases are the hook, above the picture
+let topY = 730; const caps = TL.caps.map((c) => {
+  const col = TL.colors[c.line], hot = c.words.some((w) => w.hot), base = c.top ? 150 : hot ? 168 : 118, full = c.words.map((w) => w.s);
+  const total = (z) => full.reduce((a, w) => a + width(w, z), 0) + width(' ', z) * 1.7 * (full.length - 1); let size = base; if (total(size) > 990) size *= 990 / total(size);
+  let X = -total(size) / 2; const y = c.top ? topY : -478; if (c.top) topY -= size * 1.12;
+  const ws = c.words.map((w, i) => { const w1 = width(w.s, size), big = w.hot || (c.top && w.s === 'NEW'), cc = c.top ? '#FFC21A' : col;
+    const m = sprite(Math.ceil(w1 + 90), Math.ceil(size * 1.6), (x) => { const y = size * .8, cx = (w1 + 90) / 2; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 14; x.shadowOffsetY = 8; text(x, w.s, cx, y, size, '#000', size * .2); x.shadowColor = 'transparent';
+      text(x, w.s, cx, y, size, big ? grad(x, y - size * .42, y + size * .42, '#fff', cc, cc) : '#fff', 0); }, 30 + i * 0.6);
+    const o = { m, i, x: X + w1 / 2, y, t: w.t }; X += w1 + width(' ', size) * 1.7; return o; });
   return { ...c, ws };
 });
 // end card
@@ -125,26 +114,18 @@ async function renderAt(t) {
   let si = SH.findIndex((s) => t + 1e-4 < s.t1); if (si < 0) si = SH.length - 1; const s = SH[si], u = Math.max(0, t - s.t0), f = s.fx || [], has = (k) => f.includes(k);
   const i = Math.min(s.n, Math.floor(u * TL.fps + 0.01) + 1), url = (k) => `${D}/${s.dir}/${String(k).padStart(4, '0')}.jpg`;
   const img = await load(url(i)); if (tex.image !== img) { tex.image = img; tex.needsUpdate = true; } if (i < s.n) load(url(i + 1));
-  const bt = (t % BEAT), kick = t >= 3.2 ? Math.exp(-bt * 12) : 0;
-  U.zoom.value = 1.03 + 0.14 * Math.exp(-u * 9) + (has('zoom') ? 0.22 * Math.exp(-u * 7) : 0) + 0.03 * Math.min(u, 2) + 0.012 * kick;
-  const sh = has('shake') ? 0.02 * Math.exp(-u * 4.5) : 0; U.off.value.set(noise(t, 1) * sh, noise(t, 7) * sh);
-  U.rgb.value = (has('rgb') ? 0.05 : 0.01) * Math.exp(-u * 10); U.blur.value = has('blur') || has('zoom') ? 0.22 * Math.exp(-u * 10) : 0;
-  U.flash.value = has('flash') && t > 0.1 ? 0.6 * Math.max(0, 1 - u / 0.12) : 0; U.slash.value = has('slash') && u < 0.5 ? u : -1;
-  U.time.value = t; U.lines.value = has('full') ? 0.8 : has('shake') ? 0.9 * Math.exp(-u * 4) : 0;
-  const full = has('full') ? Math.min(out3(u / 0.14), SH[si + 1] && !SH[si + 1].fx.includes('full') ? clamp01((s.t1 - t) / 0.1) : 1) : 0;
-  const k = si > 0 && SH[si - 1].fx.includes('full') && has('full') ? 1 : full; U.hh.value = 600 + 380 * k; U.cy.value = 920 + 40 * k;
-  U.soft.value = has('soft') ? 0.85 * out3(u / 0.3) : 0;
-  const cap = caps.find((c) => t >= c.t0 && t < c.t1); U.acc.value.set(cap ? cap.col : t < 3.2 ? '#FF3B3B' : '#38BDFF').convertLinearToSRGB();
-
-  hook.forEach((h) => pop(h.m, t < 0.02 && h.t === 0 ? 0.06 : t, h.t, 3.2, 0, h.y, h.big ? 1 + 0.03 * Math.exp(-((t + 9) % BEAT) * 10) : 1));
-  hook.forEach((h) => { if (h.big) h.m.rotation.y = 0.16 * Math.sin(t * 3); });
+  const kick = t >= TL.drop ? Math.exp(-(((t - TL.drop) % BEAT + BEAT) % BEAT) * 12) : 0;
+  U.zoom.value = 1.0 + 0.05 * (1 - out3(u / Math.max(0.8, s.t1 - s.t0)));              // always easing out to the full picture
+  U.off.value.set(0, 0); U.blur.value = 0; U.lines.value = 0; U.time.value = t; U.rgb.value = 0.006 * Math.exp(-u * 12);
+  U.flash.value = has('flash') && si ? 0.45 * Math.max(0, 1 - u / 0.12) : 0; U.slash.value = has('slash') && u < 0.5 ? u : -1;
+  U.soft.value = has('soft') ? 0.85 * out3(u / 0.3) : 0; U.acc.value.set(TL.colors[s.line]).convertLinearToSRGB();
   // the name: slams in on the drop, stays on top, then comes to the middle for the end card
-  if (t < END) { pop(name, t, 3.2, 99, 0, 725, 0.76 + 0.022 * kick); pop(status, t, 3.6, END, 0, 535, 0.92); }
-  else { const e = out3((t - END) / 0.25); name.visible = true; name.userData.op(1); name.position.set(0, 725 - 285 * e, 0); name.scale.setScalar(0.76 + 0.3 * e + 0.03 * kick); status.visible = false; }
+  if (t < END - 1e-4) { const say = t - TL.words[6][2].s; pop(name, t, TL.drop, 99, 0, 742, 0.76 + 0.018 * kick + (say > 0 && say < 1.2 ? 0.12 * Math.sin(Math.PI * clamp01(say / 1.2)) : 0)); pop(status, t, TL.drop + 0.3, END, 0, 563, 0.92); }
+  else { const e = out3((t - END) / 0.25); name.visible = true; name.userData.op(1); name.position.set(0, 742 - 302 * e, 0); name.scale.setScalar(0.76 + 0.3 * e + 0.03 * kick); status.visible = false; }
   name.rotation.set(0.06 * Math.sin(t * 2.1), 0.2 * Math.sin(t * 1.7), 0);
-  for (const c of caps) for (const w of c.ws) pop(w.m, t, w.t, c.t1, w.x, w.y);
-  pop(play, t, END + 0.4, 99, 0, 130); pop(bar, t, END + 0.6, 99, 0, -20); pop(btn, t, END + 0.8, 99, 0, -215, 1 + 0.045 * kick - 0.1 * Math.exp(-(((t - END - 2) / 0.05) ** 2))); pop(bio, t, END + 1.2, 99, 0, -385);
-  if (bar.visible) { const n = Math.round(13 * clamp01((t - END - 0.8) / 0.8)); drawBar(n, n < 13 || Math.floor(t * 3) % 2 === 0); }
+  for (const c of caps) for (const w of c.ws) pop(w.m, t, c.top ? -0.2 : w.t, c.t1, w.x, w.y);
+  pop(play, t, END + 0.05, 99, 0, 130); pop(bar, t, END + 0.2, 99, 0, -20); pop(btn, t, END + 0.4, 99, 0, -215, 1 + 0.045 * kick - 0.1 * Math.exp(-(((t - TAP) / 0.05) ** 2))); pop(bio, t, TL.words[7][4].s - 0.03, 99, 0, -385);
+  if (bar.visible) { const n = Math.round(13 * clamp01((t - END - 0.3) / 0.7)); drawBar(n, n < 13 || Math.floor(t * 3) % 2 === 0); }
   for (let j = 0; j < NP; j++) { const v = 160 + 320 * rnd(j + 5); pp[j * 3] = (rnd(j) - .5) * 1300 + 40 * Math.sin(t * 2 + j); pp[j * 3 + 1] = ((rnd(j + 50) * 2100 + t * v) % 2100) - 1050; pp[j * 3 + 2] = -300 + 900 * rnd(j + 90); }
   pg.attributes.position.needsUpdate = true; embers.material.color.copy(U.acc.value); embers.material.opacity = 0.75;
   renderer.clear(); renderer.render(bg, bgCam); renderer.clearDepth(); renderer.render(fx, cam); return s.dir;

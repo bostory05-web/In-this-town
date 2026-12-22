@@ -1,16 +1,17 @@
-"""Sound for the Anime Genesis clip: an original anime-phonk track made in code (150 BPM, the drop at 3.2 s on the
-ultimate) and the sound pack (clips/sfx.py) on every cut, title and hit. -> build/anime_genesis/mix.wav (-13 LUFS)"""
+"""Sound for the Anime Genesis clip: an original anime-phonk track made in code (150 BPM, the drop as the game's
+name lands) and the sound pack (clips/sfx.py), all ducked under the viewer's voice. -> build/anime_genesis/mix.wav (-13 LUFS)"""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, ".."))
 import sfx
 B = os.path.join(H, "../../build/anime_genesis"); TL = json.load(open(B + "/data/timeline.json")); SR = sfx.SR
-N = int(TL["dur"] * SR); BT = 60 / TL["bpm"]; END = TL["end"]; DROP = 3.2; rng = np.random.default_rng(5)
+N = int(TL["dur"] * SR); BT = 60 / TL["bpm"]; END = TL["end"]; DROP = TL["drop"]; rng = np.random.default_rng(5)
 F = lambda x, k, f, o=2: sosfilt(butter(o, f, k, fs=SR, output="sos"), x)
 T = lambda d: np.arange(int(d * SR)) / SR
 def put(b, x, t, g=1.0):
-    i = int(round(max(0, t) * SR))
+    i = int(round(t * SR))
+    if i < 0: x = x[-i:]; i = 0
     if i < len(b): x = x[:len(b) - i]; b[i:i + len(x)] += x * g
 mid = lambda n: 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, det=0.0):
@@ -34,9 +35,9 @@ CH = [([61, 65, 68], 37), ([63, 67, 70], 39), ([65, 68, 72], 41), ([60, 63, 67],
 MEL = [[(0, 80, 1), (1, 77, .5), (1.5, 80, .5), (2, 84, 1), (3, 82, .5), (3.5, 80, .5)], [(0, 82, 1), (1, 79, .5), (1.5, 82, .5), (2, 87, 1), (3, 84, 1)],
        [(0, 84, 1.5), (1.5, 80, .5), (2, 77, 1), (3, 80, .5), (3.5, 82, .5)], [(0, 79, 1), (1, 80, .5), (1.5, 79, .5), (2, 75, 1), (3, 72, 1)]]
 mus = np.zeros(N + SR); drm = np.zeros(N + SR); sc = np.ones(N + SR)
-nb = int(np.ceil(TL["dur"] / (4 * BT)))
+nb = int(np.ceil((TL["dur"] - DROP) / (4 * BT))) + 2
 for b in range(nb):
-    t0 = b * 4 * BT; ns, r = CH[(b - 2) % 4]; intro = t0 < DROP - .01; end = t0 >= END - .01
+    t0 = DROP + (b - 2) * 4 * BT; ns, r = CH[(b - 2) % 4]; intro = t0 < DROP - .01; end = t0 >= END - .01
     put(mus, pad(ns, 4 * BT, 900 + 900 * b if intro else 4200), t0, 0.55 if intro else 0.75)
     for st, n, d in MEL[(b - 2) % 4]: put(mus, lead(n - (12 if intro else 0), d * BT), t0 + st * BT, 0.16 if intro else 0.3)
     if intro:
@@ -54,25 +55,31 @@ for k in range(8): put(drm, clap(), DROP - .8 + k * .1 if k < 6 else DROP - .2 +
 mus = np.tanh(mus * 1.1)[:N] * sc[:N]; drm = np.tanh(drm * 1.1)[:N]
 gap = np.ones(N); gap[int((DROP - .1) * SR):int(DROP * SR)] = 0.15; gap[:int((DROP - .1) * SR)] = 1.9; mus *= gap; drm *= gap                          # a breath before the drop
 S = {k: f().astype(float) for k, f in sfx.ALL.items()}; fx = np.zeros(N)
-SH = TL["shots"]
-for i, s in enumerate(SH):
+SH = TL["shots"]; W = TL["words"]
+for i, s in enumerate(SH[1:], 1):
     f = s["fx"]; t = s["t0"]
-    if i and s["d"] > .5: put(fx, S["whoosh" if i % 2 else "swoosh_down"], t - .24, .42)
-    if "slash" in f: put(fx, S["shing"], t - .01, .45); put(fx, S["hit"], t, .5)
-    elif "flash" in f: put(fx, S["boom"], t, .6); put(fx, S["hit"], t, .45)
-    elif "shake" in f or s["d"] < .5: put(fx, S["hit"], t, .5)
-    if "rgb" in f: put(fx, S["glitch"], t, .28)
-for h in TL["hook"]: put(fx, S["boom" if h.get("big") else "pop"], h["t"], .6 if h.get("big") else .5)
-put(fx, S["shing"], 1.2, .3); put(fx, S["rush"], .5, .4); put(fx, sfx.riser(1.5).astype(float), DROP - 1.55, .5); put(fx, S["rush"], DROP - .7, .5); put(fx, S["shing"], DROP, .35)
+    put(fx, S["whoosh" if i % 2 else "swoosh_down"], t - .24, .4)
+    if "slash" in f: put(fx, S["shing"], t - .01, .4); put(fx, S["hit"], t, .4)
+    elif "flash" in f: put(fx, S["hit"], t, .45); put(fx, S["boom"], t, .4)
+put(fx, S["boom"], 0, .5); put(fx, sfx.riser(1.4).astype(float), DROP - 1.45, .35); put(fx, S["shing"], DROP, .35)
 for c in TL["caps"]:
-    for k in range(sum(map(len, c["lines"]))): put(fx, S["pop"], c["t0"] + k * BT / 2, .3)
-for k in range(10): put(fx, S["click"], 8.0 + k * .16, .35)                                                          # the spin ticks
-put(fx, S["ding"], 9.6, .3); put(fx, S["ding"], 11.2, .35); put(fx, sfx.riser(1.4).astype(float), 14.6, .35)
-for k in range(13): put(fx, S["click"], END + .8 + k * .06, .4)
-put(fx, S["click"], END + 2, .7); put(fx, S["ding"], END + 2.05, .45); put(fx, S["pop"], END + .8, .5)
-duck = 1 - .35 * np.clip(np.sqrt(np.convolve(fx ** 2, np.ones(2400) / 2400, "same")) / .12, 0, 1)                    # effects sit on top of the music
-m = (mus * .5 + drm * .5) * duck * .75 + fx * .95; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))
+    for w in c["words"]:
+        if w["hot"]: put(fx, S["pop"], w["t"], .35)
+hot = lambda li, k: W[li][k]["s"]
+put(fx, S["boom"], hot(0, 8), .6); put(fx, S["rush"], SH[2]["t0"] + .2, .45); put(fx, S["boom"], hot(1, 13), .55)
+for k in range(9): put(fx, S["click"], SH[5]["t0"] + k * .13, .35)                                                   # the spin ticks
+put(fx, S["ding"], hot(3, 10), .35); put(fx, S["ding"], hot(4, 5), .35); put(fx, S["boom"], hot(5, 5), .55); put(fx, S["shing"], hot(6, 2), .35)
+for k in range(13): put(fx, S["click"], END + .3 + k * .054, .3)
+put(fx, S["click"], END + 1.75, .7); put(fx, S["ding"], END + 1.8, .45)
+v, _ = sf.read(B + "/vo/vo.wav"); vo = np.zeros(N); vo[:len(v)] = v[:N]
+rms = lambda x, w: np.sqrt(np.convolve(x ** 2, np.ones(w) / w, "same"))
+vo /= np.percentile(rms(vo, 4800), 90); vo = np.tanh(vo * .19 * .9) / .9                                                # steady speech level
+talk = np.convolve(np.clip(rms(vo, 4800) / .03, 0, 1), np.hanning(7200) / np.hanning(7200).sum(), "same")              # 0..1 while speaking
+bed = mus * .5 + drm * .5; g = 10 ** (-(3 + 9 * talk) / 20); e = 10 ** (-5 * talk / 20)
+bed = bed * g * .75; fxs = fx * .8 * e
+m = vo * 1.25 + bed + fxs; m[-int(.25 * SR):] *= np.linspace(1, 0, int(.25 * SR))
 sf.write(B + "/raw.wav", (m / np.abs(m).max() * .9).astype(np.float32), SR)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B + "/raw.wav", "-af", "acompressor=threshold=-16dB:ratio=2.5:attack=5:release=100,loudnorm=I=-13:TP=-1.2:LRA=7,alimiter=limit=0.75:level=0:attack=2:release=40", "-ar", "48000", B + "/mix.wav"], check=True)
-for a, b in [(0, 3.1), (3.2, 8), (8, 16), (17.6, 21)]:
-    q = lambda x: 20 * np.log10(np.sqrt(np.mean(x[int(a * SR):int(b * SR)] ** 2)) + 1e-9); print(a, b, "music %.1f  sfx %.1f dB" % (q((mus * .5 + drm * .5) * duck * .75), q(fx * .95)))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B + "/raw.wav", "-af", "acompressor=threshold=-16dB:ratio=2:attack=8:release=120,loudnorm=I=-13:TP=-1.2:LRA=7,alimiter=limit=0.75:level=0:attack=2:release=40", "-ar", "48000", B + "/mix.wav"], check=True)
+for l in TL["lines"]:
+    q = lambda x: 20 * np.log10(np.sqrt(np.mean(x[int(l["start"] * SR):int(l["end"] * SR)] ** 2)) + 1e-9)
+    print(l["i"], "voice %.1f  music %.1f  effects %.1f dB" % (q(vo * 1.25), q(bed), q(fxs)))
