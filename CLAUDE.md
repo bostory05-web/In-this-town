@@ -111,6 +111,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   any other heavy step (mix, ffmpeg with two `trim`s of one 1080p input) after the voices, or with `choom -n 900 --` in front, or the
   kernel kills a voice job (it happened twice in Ep20). A repeated shout ("Slower! Slower!") sits 3-5 semitones too high for
   Haldor: write one calm-to-say sentence instead.
+- Joining parts without a new encode: every part needs the same settings as the render (`-preset slow -crf 17`), or the headers differ
+  and the picture can break at a join. `ffprobe -show_data_hash md5 -show_streams` must print one and the same `extradata_hash` for
+  all parts. One 1080p re-cut next to two renders takes minutes: do it when nothing else is waiting for it.
 - Poster portraits (`film/js/ep20/poster.js`, `THUMBPAGE=thumb20.html`): Haldor half stone (the same drawing turned to grey
   by brightness, with grain, cracks and a broken edge), Medusa face to face, and `snake()`. DON'T LOOK! / TOO LATE!
 
