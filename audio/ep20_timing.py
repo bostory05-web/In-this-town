@@ -40,6 +40,7 @@ def main():
     for L in cfg['lines']:
         src = L.get('same', L['id'])
         t += L.get('hold', 0.3)
+        if 'pin' in L: t = max(t - L.get('hold', 0.3) + 0.15, L['pin'])  # this line starts at a fixed second: what comes after it can be rendered before the line in front of it is recorded
         gone = not est and not os.path.exists(os.path.join(VD, src + '.wav'))  # a take still being redone: estimate it
         if gone: missing.append(L['id'])
         if est or gone:

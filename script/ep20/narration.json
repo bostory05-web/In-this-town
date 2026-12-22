@@ -127,13 +127,14 @@
    "id": "b2c",
    "who": "haldor",
    "hold": 0.5,
-   "text": "I take it back! Slower! Slower!"
+   "text": "I take it back! Go slower, please!"
   },
   {
    "id": "b2d",
    "who": "narrator",
    "hold": 0.5,
-   "text": "He went past two soldiers, a king, and a very surprised goat. And then he stopped. Because somebody was in the way."
+   "text": "He went past two soldiers, a king, and a very surprised goat. And then he stopped. Because somebody was in the way.",
+   "pin": 145.2
   },
   {
    "id": "b3",
