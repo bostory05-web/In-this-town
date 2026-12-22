@@ -171,7 +171,9 @@ def score():
     tune(m, S('a6'), w('a6', 17) - 0.1, 0.2, 0.045, JIG, J_BASS, inst=jx, tr=-2); fall(m, w('a6', 19) + 0.15); wah(m, E('a6') - 0.1, 0.045)
     # the race up the river, then the old expedition: low strings and a tired drum
     tune(m, S('a7') + 0.1, w('a7', 14), 0.2, 0.06, RACE, R_BASS); drum(m, S('a7') + 0.1, w('a7', 14), 0.2, 0.09); tune(m, S('a7') + 0.1, w('a7', 14), 0.2, 0.028, RACE, inst=flute, tr=12)
-    pad(m, w('a7', 13), S('a8') + 0.2, (38, 45, 50, 53), 0.045, 800, trem=0.2); tune(m, w('a7', 14), S('a8') - 0.1, 0.4, 0.035, RACE, inst=pizz, tr=0)
+    pad(m, w('a7', 13), S('a7b') + 0.2, (38, 45, 50, 53), 0.045, 800, trem=0.2); tune(m, w('a7', 14), S('a7b') - 0.1, 0.4, 0.035, RACE, inst=pizz, tr=0)
+    jq = lambda f, d: lay(tuba(f / 2, max(0.18, d * 0.7)) * 0.7, xylo(f, max(d, 0.35)) * 0.5)
+    tune(m, S('a7b'), w('a7b', 12), 0.24, 0.045, JIG, None, inst=jq); m.add(slide([(0, hz(88)), (0.5, hz(62))], 0.5), w('a7b', 15) - 0.4, 0.022); m.add(lay(tuba(hz(33), 0.9), boom(1.4, 46) * 0.6), w('a7b', 15) + 0.16, 0.12); fall(m, w('a7b', 17), 0.035)
     drum(m, S('a8'), S('a9') - 0.1, 0.32, 0.11, 'x.ssx.s.'); pad(m, S('a8'), S('a9'), (38, 45, 53, 57), 0.04, 900); tune(m, S('a8') + 0.2, S('a9') - 0.1, 0.32, 0.035, RACE, inst=lambda f, d: bone(f, max(0.2, d), wah=False) * 0.7, tr=0)
     for i in range(3): m.add(stab((38, 45, 50, 56 + i), 0.3), w('a9', i) - 0.04, 0.05)
     tune(m, w('a9', 3), S('a10') - 0.1, 0.3, 0.045, [(50, 1), (0, 1), (53, 1), (0, 1), (52, 1), (0, 1), (49, 1), (0, 1)], [26 + 12, 33 + 12], inst=lambda f, d: lay(pizz(f, d), tuba(f / 2, 0.16) * 0.6))
@@ -189,8 +191,8 @@ def score():
     m.add(tuba(hz(43), 0.3), S('b6') + 0.1, 0.05); m.add(tuba(hz(50), 0.5), w('b6', 7), 0.05)
     tune(m, S('b7'), w('b7', 9), 0.3, 0.04, [(50, 1), (0, 1), (53, 1), (0, 1), (57, 1), (0, 1), (56, 1), (0, 1)], inst=pizz); m.add(glint(), w('b7', 5), 0.04); pad(m, w('b7', 13), S('b8') - 0.1, (36, 43, 48, 54), 0.05, 700, trem=0.5)
     tune(m, S('b8') - 0.1, E('b8') + 1.2, 0.155, 0.065, RACE, R_BASS, tr=3); drum(m, S('b8') - 0.1, E('b8') + 1.2, 0.155, 0.11, 'x.xoxxxo'); tune(m, S('b8') - 0.1, E('b8') + 1.2, 0.155, 0.035, RACE, inst=lambda f, d: bone(f, max(0.14, d), wah=False), tr=3)
-    golden(m, S('b9') - 0.3, S('b10'), 0.46, 0.06, major=True, dr=0.08)
-    tune(m, S('b10'), w('b11', 4), 0.23, 0.05, RACE, [41, 48, 41, 48, 36, 43, 41, 48], tr=3); drum(m, S('b10'), w('b11', 4), 0.23, 0.07); tune(m, w('b11', 9), w('b11', 21), 0.23, 0.05, JIG, J_BASS, inst=chara, tr=3); m.add(glint((81, 84, 88)), w('b11', 21), 0.03); pad(m, w('b11', 21), S('b12'), (50, 57, 62, 65), 0.035, 1200)
+    golden(m, S('b9') - 0.3, S('b9b') - 0.1, 0.46, 0.06, major=True, dr=0.08); tune(m, S('b9b'), w('b9b', 25), 0.27, 0.042, JIG, J_BASS, inst=jt, tr=-2); m.add(glint((74, 77, 81)), w('b9b', 12), 0.03); wah(m, E('b9b') - 0.05, 0.045)
+    m.add(stab((53, 60, 65, 69, 72), 0.4), w('b10b', 23) - 0.05, 0.05); m.add(glint((81, 84, 89, 93), 0.06), w('b10b', 23), 0.04); tune(m, S('b10'), w('b11', 4), 0.23, 0.05, RACE, [41, 48, 41, 48, 36, 43, 41, 48], tr=3); drum(m, S('b10'), w('b11', 4), 0.23, 0.07); tune(m, w('b11', 9), w('b11', 21), 0.23, 0.05, JIG, J_BASS, inst=chara, tr=3); m.add(glint((81, 84, 88)), w('b11', 21), 0.03); pad(m, w('b11', 21), S('b12'), (50, 57, 62, 65), 0.035, 1200)
     d = w('b12', 6) - S('b12'); m.add(strings([hz(k) for k in (48, 55, 60, 64)], d + 0.1, att=d * 0.8, rel=0.15, bright=1500), S('b12'), 0.045)
     golden(m, w('b12', 6) - 0.1, w('b12', 20) - 0.1, 0.5, 0.06, major=True)
     for i, k in enumerate((20, 22, 24)): m.add(tuba(hz((50, 48, 45)[i]), 0.3), w('b12', k), 0.05)
@@ -207,8 +209,8 @@ def score():
     m.add(stab((50, 56, 62, 68), 0.3), S('c6') - 0.05, 0.06); m.add(tuba(hz(38), 0.4), E('c6'), 0.05)
     tune(m, w('c7', 5) - 0.1, E('c7') + 0.85, 0.16, 0.06, RACE, R_BASS, tr=2); drum(m, w('c7', 5) - 0.1, E('c7') + 0.85, 0.16, 0.1); m.add(slide([(0, hz(62)), (0.6, hz(86))], 0.6), E('c7') + 0.85, 0.03)
     tune(m, S('c8') + 0.1, S('c9') - 0.3, 0.3, 0.045, JIG, None, inst=jt)
-    drum(m, S('c9') + 0.4, S('c12') - 0.2, 0.3, 0.1, 'x.o.x.oo'); tune(m, S('c9') + 0.4, w('c9', 30), 0.3, 0.045, RACE, R_BASS, inst=pizz); m.add(glint((86, 91, 95, 98)), w('c9', 34) - 0.1, 0.045)
-    tune(m, S('c10'), S('c11') - 0.1, 0.3, 0.045, RACE, R_BASS, tr=2, inst=pizz); tune(m, S('c11'), w('c11', 22), 0.3, 0.045, RACE, R_BASS, tr=3, inst=lambda f, d: lay(pizz(f, d), tuba(f / 2, 0.2) * 0.5)); wah(m, E('c11') - 0.1, 0.05)
+    drum(m, S('c9') + 0.4, w('c10b', 13), 0.3, 0.1, 'x.o.x.oo'); drum(m, S('c11'), S('c12') - 0.2, 0.3, 0.1, 'x.o.x.oo'); m.add(bell(hz(65), 3.0), w('c5b', 18), 0.05); m.add(stab((53, 60, 65, 69, 77), 0.5), w('c5b', 18), 0.05); tune(m, S('c9') + 0.4, w('c9', 30), 0.3, 0.045, RACE, R_BASS, inst=pizz); m.add(glint((86, 91, 95, 98)), w('c9', 34) - 0.1, 0.045)
+    tune(m, S('c10'), w('c10b', 13), 0.3, 0.045, RACE, R_BASS, tr=2, inst=pizz); pad(m, w('c10b', 13), S('c11') + 0.1, (38, 45, 50, 56), 0.05, 800, trem=0.4); tune(m, S('c11'), w('c11', 22), 0.3, 0.045, RACE, R_BASS, tr=3, inst=lambda f, d: lay(pizz(f, d), tuba(f / 2, 0.2) * 0.5)); wah(m, E('c11') - 0.1, 0.05)
     golden(m, S('c12') - 0.1, S('c13') - 0.2, 0.52, 0.055, major=True); m.add(bell(hz(62), 2.6), w('c13', 8) - 0.05, 0.04); pad(m, w('c13', 8), S('d1') + 0.2, (50, 56, 62), 0.045, 1000, trem=0.4)
     # --- act 4: the true story grows, and so does the band
     G0 = [w('d1', 20), w('d1', 23), w('d1', 26), w('d1', 29)]
@@ -258,7 +260,10 @@ def fx():
     a.add(rustle(0.5), S('a2') + 0.05, 0.07); a.add(lay(thump(62, 0.5), rustle(0.2) * 0.4), w('a3', 3) - 0.05, 0.2)
     for i in range(7): a.add(rustle(0.09), w('a6', 19) + i * 0.09, 0.09)
     # the river, the jungle and the old expedition
-    paddles(S('a7') + 0.2, w('a7', 13), 1.0); steps(w('a7', 14), S('a8'), 0.5, 0.05); steps(S('a8') + 0.1, S('a9'), 0.5, 0.06, 78)
+    paddles(S('a7') + 0.2, w('a7', 13), 1.0); steps(w('a7', 14), S('a7b'), 0.5, 0.05)
+    for i in range(2): a.add(lay(thump(140, 0.12), coin(1500) * 0.3), w('a7b', 6) + 0.26 + i * 0.2, 0.12)
+    for i in range(4): a.add(lay(thump(95, 0.16), rustle(0.12) * 0.4), w('a7b', 8) + 0.26 + i * 0.16, 0.12)
+    a.add(lay(boom(1.6, 48), thump(60, 0.5), rustle(0.3) * 0.4), w('a7b', 15) + 0.16, 0.34); steps(S('a8') + 0.1, S('a9'), 0.5, 0.06, 78)
     a.add(hissy(), w('a9', 0) + 0.05, 0.05); a.add(growl(0.9), w('a9', 1), 0.12); a.add(plop(300), w('a9', 2) + 0.2, 0.03)
     for k in (9, 14, 20): a.add(crunch(), w('a9', k) + 0.25, 0.08)
     a.add(croak(), w('a9', 12) + 0.1, 0.05); steps(S('a10'), S('a11') - 0.2, 0.62, 0.05, 75)
@@ -274,10 +279,13 @@ def fx():
     a.add(crackle(S('b9') - w('b4', 14), 14, 500, 5000), w('b4', 14), 0.04)
     a.add(coin(3200), w('b7', 9), 0.035); a.add(knock(280), w('b7', 13), 0.12); a.add(lp(brown(int(1.6 * SR)), 200) * np.linspace(0, 1, int(1.6 * SR)), S('b8') - 1.6, 0.22)
     d = E('b8') + 1.3 - S('b8'); n = int(d * SR); t = t_axis(n); a.add(lp(brown(n), 240) * (0.75 + 0.25 * np.sin(2 * np.pi * 3.1 * t)) * env(n, [(0, 0.8), (d - 0.4, 1), (d, 0)]), S('b8'), 0.34); steps(S('b8'), E('b8') + 1.0, 0.17, 0.06, 105)
-    steps(S('b9'), S('b10') - 0.1, 0.5, 0.045)
+    steps(S('b9'), S('b9b') - 0.1, 0.5, 0.045); paddles(S('b9b') + 0.3, w('b9b', 26), 1.45, 0.045); a.add(plop(520, 0.14), w('b9b', 12), 0.05)
+    a.add(lay(dig() * 0.6, plop(200, 0.2)), w('b10b', 10), 0.1); d = w('b10b', 18) - w('b10b', 14); a.add(crackle(max(0.5, d), 40, 500, 5000), w('b10b', 14), 0.08)
+    for i in range(5): a.add(plop(700 + 60 * i, 0.08), w('b10b', 14) + 0.3 + i * 0.22, 0.03)
+    n = int(1.2 * SR); a.add(hp(noise(n), 3000) * env(n, [(0, 0), (0.2, 1), (0.8, 0.6), (1.2, 0)]), w('b10b', 19), 0.022); a.add(lay(knock(900), knock(520) * 0.8, crunch()), w('b10b', 23) - 0.04, 0.16)
     for i in range(9):
         t = S('b10') + 0.5 + i * 0.62
-        if t < S('b11'): a.add(coin(2300 + 90 * (i % 3)) * 0.6, t, 0.03)
+        if t < S('b10b') - 0.2: a.add(coin(2300 + 90 * (i % 3)) * 0.6, t, 0.03)
     a.add(crackle(S('b11') - S('b10'), 12, 500, 5000), S('b10'), 0.03); a.add(rustle(0.3), w('b11', 15), 0.06); a.add(glint(), w('b11', 18), 0.03); steps(S('b12'), w('b12', 6), 0.6, 0.05)
     # the lake and the king at dawn
     for i in range(6): a.add(plop(900 + 80 * (i % 3), 0.07), S('c1') + 0.6 + i * 0.7, 0.025)
@@ -286,12 +294,18 @@ def fx():
     paddles(S('c4') + 0.4, w('c4', 24), 1.5, 0.05)
     for i in range(16): a.add(plop(380 + 40 * (i % 7), 0.12), w('c5', 3) + 1.05 + i * 0.085, 0.05)
     a.add(splash(0.9), w('c5', 3) + 1.1, 0.12)
+    T0 = w('c5b', 2) - 0.1; a.add(whoosh(0.5, 500, 2000), T0, 0.03); a.add(splash(1.4), T0 + 0.86, 0.22)
+    for i in range(9): a.add(plop(340 + 60 * (i % 4), 0.12), w('c5b', 6) + 0.2 + i * 0.3, 0.03)
+    a.add(splash(0.6), w('c5b', 15) - 0.1, 0.07)
     # Haldor's jump
     JG = E('c7', -0.1); steps(w('c7', 5), JG + 0.9, 0.2, 0.07, 80); a.add(lay(splash(2.0), boom(1.4, 52) * 0.4), JG + 1.58, 0.36); a.add(plop(240, 0.2), S('c8') + 1.0, 0.05)
     # buckets, the cut, mud and sun
+    F0 = w('c10b', 19) - 0.25; n = int(2.8 * SR); a.add(lp(brown(n), 260) * env(n, [(0, 0), (0.3, 1), (1.7, 0.9), (2.8, 0)]), F0 - 0.1, 0.36)
+    for i in range(14): a.add(lay(thump(70 + 6 * (i % 5), 0.3), knock(240 + 40 * (i % 3)) * 0.5), F0 + 0.9 + i * 0.13, 0.1)
+    a.add(coin(2500), S('c10b') + 0.5, 0.03)
     for t in np.arange(S('c9') + 1.0, w('c9', 30), 1.57): a.add(splash(0.3), t, 0.05)
     a.add(coin(2500), w('c9', 34), 0.05)
-    for i, t in enumerate(np.arange(S('c10') + 0.5, S('c11') - 0.1, 0.42)): a.add(dig(), t, 0.05)
+    for i, t in enumerate(np.arange(S('c10') + 0.5, S('c10b') - 0.1, 0.42)): a.add(dig(), t, 0.05)
     for t in np.arange(S('c11') + 0.2, w('c11', 24), 0.46): a.add(lay(thump(70, 0.18), bp(noise(int(0.16 * SR)), 300, 1800) * np.exp(-t_axis(int(0.16 * SR)) * 18) * 0.5), t, 0.06)
     a.add(plop(170, 0.35), w('c11', 23), 0.1); h0 = w('c11', 28)
     for j in range(-1, 6):

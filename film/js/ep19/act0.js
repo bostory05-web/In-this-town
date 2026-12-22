@@ -5,8 +5,10 @@ import { mix } from '../ink/pen.js';
 import { curtain } from './sets2.js';
 import { hand } from '../ink/rig.js';
 import { CAST } from '../ink/cast.js';
-import { pike, helmet, glowHand, rain, kingRaft, march } from './bits.js';
-import { paddle, spyglass, raftBack, raftFront, foam, spray, barrel, handPoint, stick } from './props.js';
+import { bubble } from './props2.js';
+import { goldCity } from './act4.js';
+import { glow, pike, helmet, glowHand, rain, kingRaft, march } from './bits.js';
+import { paddle, spyglass, raftBack, raftFront, foam, spray, barrel, handPoint, stick, twinkle } from './props.js';
 
 // the crew on the raft; a(t) = how wild the water is
 export function raftCrew(K, { who = {}, keys = {}, wild = () => 1 } = {}) {
@@ -39,6 +41,9 @@ export function act0(K) {
   // the promise: who looked for it, who never came home, the real one
   const cT = T.o4[0] - 0.1, col = Array.from({ length: 7 }, (_, i) => actor(i % 3 === 1 ? 'soldier2' : 'soldier', [[0, { face: ['set', 'deadpan', 'sad', 'neutral'][i % 4], nA: { ik: 0 }, lean: 0.06 }]], { base: { turn: 0.75, yaw: 0.55 }, seed: i + 1, walk: (t) => ({ x: (t - cT) * 0.95 + i * 0.37, k: 1, arms: 0.7 }) }));
   add(cT, 'rain', 'soldiers in the mist, long ago', (st, t, k, cam, u) => { st.scroll(u * 0.95); shoot(cam, { p: [-1.6, 1.25, 6.4], l: [-0.4, 1.35, 0], f: 34 }, { p: [1.4, 1.5, 5.4], l: [0.7, 1.4, 0] }, ez.soft(k), { t }); col.forEach((a, i) => st.cel('s' + i, [3.9 - i * 1.32, 0.01, -0.35 - (i % 3) * 0.28], [-1, 1.2, -0.2, 3.1], (pen) => a.draw(pen, t, 0, 0, 1, { mid: (q) => pike(pen, handPoint(q.nA)) }), { hz: 0.06 + 0.05 * (i % 3), haze: '#a9c4b4' })); rain(st, t); });
+  { const DR = actor('soldier', [[0, { face: 'sad', turn: 0.6, yaw: 0.35, lean: 0.04, nA: { ik: 0 } }], [word('o4', 8) + 0.1, { face: 'greedy', yaw: 0.15, pitch: 0.12 }, { d: 0.3 }], [word('o4', 14) + 0.5, { face: 'happy', yaw: 0.3 }]], { seed: 21, lip: null, walk: (t) => ({ x: (t - cT) * 0.8, k: 1, arms: 0.5 }) }), DS = actor('soldier2', [[0, { face: 'set', turn: 0.75, yaw: 0.55 }]], { seed: 23, walk: (t) => ({ x: (t - cT) * 0.8 + 0.4, k: 1, arms: 0.7 }) });
+    add(word('o4', 8) - 0.12, 'rain', 'what they all dream of', (st, t, k, cam, u) => { st.scroll(26 + u * 0.8); shoot(cam, { p: [0.25, 1.9, 3.7], l: [0.3, 1.98, 0], f: 34 }, { p: [0.1, 1.95, 3.1], l: [0.26, 2.05, 0] }, ez.soft(k), { t }); st.cel('ds', [-1.75, 0, -0.7], [-1, 1.2, -0.2, 3.1], (pen) => DS.draw(pen, t, 0, 0, 1, { mid: (q) => pike(pen, handPoint(q.nA)) }), { hz: 0.16, haze: '#a9c4b4' }); st.cel('dr', [-0.2, 0, 0], [-1, 1.2, -0.2, 3.1], (pen) => DR.draw(pen, t, 0, 0, 1, { mid: (q) => pike(pen, handPoint(q.nA)) }));
+      const q = ez.back((u - 0.12) / 0.45); if (q > 0.02) st.cel('dream', [1.12, 2.62, 0.1], [-1.5, 1.5, -1.2, 1.1], (p, g) => { p.push(0, Math.sin(t * 1.8) * 0.02, 0, q, q); p.oval(-0.86, -0.42, 0.045, 0.045, { fill: '#fffdf4', w: 0.8 }); p.oval(-0.72, -0.3, 0.07, 0.065, { fill: '#fffdf4', w: 0.8 }); bubble(p, 0, 0, 0.82, 0.52, t, 4); glow(g, 0, 0, 0.6, '#ffd050', 0.35); p.push(0, -0.27, 0, 1, 1); goldCity(p, 0.62); p.pop(); for (let i = 0; i < 5; i++) twinkle(p, noise1(i * 3.1) * 0.5, 0.05 + noise1(i * 5.7) * 0.25, 0.12, Math.max(0, Math.sin(t * 3 + i * 1.8)) ** 3); p.pop(); }); rain(st, t); }); }
   add(word('o4', 16) - 0.15, 'rain', 'a helmet nobody came back for', (st, t, k, cam, u) => { st.scroll(40); shoot(cam, { p: [0.5, 0.85, 2.9], l: [0.06, 0.32, 0], f: 30 }, { p: [0.15, 0.62, 2.1], l: [0.02, 0.3, 0] }, ez.soft(k), { t }); st.cel('helmet', [0, 0.0, 0], [-0.9, 0.9, -0.1, 1.3], (pen, g) => helmet(pen, t)); rain(st, t); });
   add(word('o4', 22) - 0.15, 'dawn', 'the golden one, far out on the water', (st, t, k, cam, u) => { shoot(cam, { p: [-1.2, 1.5, 9], l: [0, 1.5, -6], f: 40 }, { p: [0.2, 1.25, 4.6], l: [0, 1.7, -6] }, ez.io(k), { t }); kingRaft(st, K, t, { at: [0, 0, -5.5], power: 0.6 }); });
   const h0 = word('o4', 32); add(h0 - 0.25, 'dark', 'it fits in your hand', (st, t, k, cam, u) => { const o = ez.io((u - 0.35) / 0.7); shoot(cam, { p: [0, 1.2, 4.4], l: [0, 1.2, 0], f: 30 }, { p: [0, 1.25, 3.5], l: [0, 1.25, 0] }, ez.soft(k), { t }); st.cel('hand', [0, 0.72, 0], [-2.6, 2.6, -1.2, 2.4], (pen, g) => glowHand(pen, g, t, o)); return { bloom: 0.2 + 0.5 * o }; });
