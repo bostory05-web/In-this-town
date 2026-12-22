@@ -1,6 +1,6 @@
 # Lost Legends Ep19: WE FOUND EL DORADO, THE CITY OF GOLD
 
-Horizontal 1920x1080, 8:17 (`Lost_Legends_Episode_019.mp4`, send copy `Lost_Legends_Episode_019_send.mp4`).
+Horizontal 1920x1080, 8:02 (`Lost_Legends_Episode_019.mp4`, send copy `Lost_Legends_Episode_019_send.mp4`).
 The Kestrel crew in the new thin-line cartoon look: drawn characters that act with their whole body, and a painted world
 of jungle, river, waterfall, tomb, mountains and lake.
 
@@ -27,14 +27,14 @@ Would you have jumped into that lake? Tell us in the comments 👇
 
 Chapters
 0:00 The river with a surprise
-0:35 The map
-1:11 Into the jungle
-2:15 Over the edge
-2:58 Above the clouds
-4:00 The golden one
-5:11 The lake always wins
-6:06 The true story
-6:48 The real El Dorado
+0:32 The map
+1:08 Into the jungle
+2:11 Over the edge
+2:52 Above the clouds
+3:51 The golden one
+4:50 The lake always wins
+5:46 The true story
+6:23 The real El Dorado
 
 True facts in this video:
 • "El Dorado" means "the golden one". In the oldest stories it was a man, not a city.
@@ -72,6 +72,6 @@ They emptied a whole lake for this gold, and the lake won every time. If you wer
 ```
 
 ## Thumbnail
-`Lost_Legends_Episode_019_thumbnail_1280.jpg`: Haldor, huge and shocked, staring at the tiny gold raft in his own hand;
-gold light in a blue night jungle. **THIS IS** (white) / **IT?!** (yellow).
+`Lost_Legends_Episode_019_thumbnail_1280.jpg`: a hand-drawn poster Haldor, huge and shocked, staring at the tiny gold raft in his own hand;
+golden rays into a purple night jungle. **THIS IS** (white) / **IT?!** (yellow).
 For Test & Compare: `Lost_Legends_Episode_019_thumbnail_B_1280.jpg` (the golden king, **IT'S NOT A CITY**).
