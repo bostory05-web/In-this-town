@@ -94,6 +94,20 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   opaque layers, soft shading clipped to its own shape, a real hand with fingers). Small gold things get a dark outline or
   they melt into the glow; check at 168 px wide. Main: THIS IS IT?!; B: IT'S NOT A CITY.
 
+## Ep20 "We Found Medusa's Island" (Dec 2026): the hook the viewer asked for
+- The viewer liked Ep19's animation and asked only for a **better hook for retention**. The rules that came out of it: danger
+  in the first 3 seconds and it hits one of our crew (Haldor looks, his boots turn to stone); no "earlier that day"; one big
+  question stays open until near the end (does he survive?); a clock the viewer can SEE without a timer (the stone climbs
+  boots, knees, belly, neck; the sun goes down); something new about every 30 seconds; the villain turns out not to be one.
+- Same engine as Ep19 (`film/js/ink/`), new parts in `film/js/ep20/`: `stone.js` (any figure redrawn in stone up to a jagged
+  line: `stoned`, `statue`, `inStone`; the black-figure vase look for myth scenes: `inVase`), `kit.js` (shot helpers),
+  `sets.js`/`sets2.js` (beach, road, cave, vase, temple, cistern, Lake Natron, Sicily), acts in `act0..4.js`.
+- Test tools: `render/ink/mv4.sh <name> <cols> from-to ...` (`FPS=2 SW=256` for long parts) checks a minute of film in
+  motion in about 20 s; look at every part of the film this way before the render: stills hid legs that were missing
+  (a foot pose without `y` gives NaN and draws nothing), a sky that ended too soon, and a clock that left the picture.
+- Poster portraits (`film/js/ep20/poster.js`, `THUMBPAGE=thumb20.html`): Haldor half stone (the same drawing turned to grey
+  by brightness, with grain, cracks and a broken edge), Medusa face to face, and `snake()`. DON'T LOOK! / TOO LATE!
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as
