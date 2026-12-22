@@ -4,19 +4,19 @@ const INK = '#2a1318';
 // a smooth path through points; [x, y, 1] is a corner
 export function path(P, closed = true) { const p = new Path2D(), n = P.length, at = (i) => closed ? P[(i + n) % n] : P[Math.max(0, Math.min(n - 1, i))]; p.moveTo(P[0][0], P[0][1]);
   for (let i = 0; i < (closed ? n : n - 1); i++) { const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2), k = 1 / 6; const c1 = b[2] ? [b[0], b[1]] : [b[0] + (c[0] - a[0]) * k, b[1] + (c[1] - a[1]) * k], c2 = c[2] ? [c[0], c[1]] : [c[0] - (d[0] - b[0]) * k, c[1] - (d[1] - b[1]) * k]; p.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], c[0], c[1]); } if (closed) p.closePath(); return p; }
-const oval = (x, y, a, b, r = 0) => { const p = new Path2D(); p.ellipse(x, y, a, b, r, 0, 7); return p; };
-const lin = (g, x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0, y0, x1, y1); s.forEach(([a, c]) => q.addColorStop(a, c)); return q; };
-const rad = (g, x, y, r, ...s) => { const q = g.createRadialGradient(x, y, 0, x, y, r); s.forEach(([a, c]) => q.addColorStop(a, c)); return q; };
-function shape(g, p, fill, { lw = 9, ink = INK, inside } = {}) { g.save(); g.lineJoin = g.lineCap = 'round'; g.fillStyle = fill; g.fill(p); if (inside) { g.save(); g.clip(p); inside(g); g.restore(); } if (lw) { g.strokeStyle = ink; g.lineWidth = lw; g.stroke(p); } g.restore(); }
-const soft = (g, b, fn) => { g.save(); g.filter = b ? `blur(${b}px)` : 'none'; fn(g); g.restore(); };
+export const oval = (x, y, a, b, r = 0) => { const p = new Path2D(); p.ellipse(x, y, a, b, r, 0, 7); return p; };
+export const lin = (g, x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0, y0, x1, y1); s.forEach(([a, c]) => q.addColorStop(a, c)); return q; };
+export const rad = (g, x, y, r, ...s) => { const q = g.createRadialGradient(x, y, 0, x, y, r); s.forEach(([a, c]) => q.addColorStop(a, c)); return q; };
+export function shape(g, p, fill, { lw = 9, ink = INK, inside } = {}) { g.save(); g.lineJoin = g.lineCap = 'round'; g.fillStyle = fill; g.fill(p); if (inside) { g.save(); g.clip(p); inside(g); g.restore(); } if (lw) { g.strokeStyle = ink; g.lineWidth = lw; g.stroke(p); } g.restore(); }
+export const soft = (g, b, fn) => { g.save(); g.filter = b ? `blur(${b}px)` : 'none'; fn(g); g.restore(); };
 // a brush line, thick in the middle, thin at the ends
-function brush(g, P, w, { col = INK, ta = 0.1, tb = 0.1 } = {}) { const S = [], n = P.length, at = (i) => P[Math.max(0, Math.min(n - 1, i))]; for (let i = 0; i < n - 1; i++) for (let j = 0; j < 14; j++) { const t = j / 14, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2), f = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); S.push([f(0), f(1)]); } S.push(P[n - 1]);
+export function brush(g, P, w, { col = INK, ta = 0.1, tb = 0.1 } = {}) { const S = [], n = P.length, at = (i) => P[Math.max(0, Math.min(n - 1, i))]; for (let i = 0; i < n - 1; i++) for (let j = 0; j < 14; j++) { const t = j / 14, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2), f = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); S.push([f(0), f(1)]); } S.push(P[n - 1]);
   const L = [], R = []; S.forEach((s, i) => { const u = i / (S.length - 1), a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, e = u < 0.5 ? ta + (1 - ta) * Math.sin(u * Math.PI) : tb + (1 - tb) * Math.sin(u * Math.PI), h = w / 2 * e; L.push([s[0] - (b[1] - a[1]) / l * h, s[1] + (b[0] - a[0]) / l * h]); R.push([s[0] + (b[1] - a[1]) / l * h, s[1] - (b[0] - a[0]) / l * h]); });
   g.fillStyle = col; g.beginPath(); [...L, ...R.reverse()].forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); }
 const SK = { hi: '#ffd9ae', base: '#f4b488', sh: '#d0815c', deep: '#96503f' };
-const seed = (i) => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5; return s - Math.floor(s); };
+export const seed = (i) => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5; return s - Math.floor(s); };
 
-export function haldor(g) {
+export function haldor(g, { ix = 1440, iy = 640, spark = '#ffd84a' } = {}) { // ix, iy: where he looks; spark: what shines in his eye
   // ---- shirt
   shape(g, path([[1030, 1240, 1], [1070, 1090], [1210, 1000], [1420, 1040], [1620, 985], [1800, 955], [1960, 1030], [2040, 1240, 1]]), '#fdf3e0', { lw: 10, inside: () => { g.strokeStyle = '#2f6fc4'; g.lineWidth = 40; for (let i = 0; i < 4; i++) { const y = 1030 + i * 82; g.stroke(path([[960, y + 90], [1200, y + 30], [1450, y + 70], [1700, y + 5], [2060, y + 60]], false)); } soft(g, 26, () => { g.fillStyle = 'rgba(40,20,80,0.5)'; g.fill(path([[1080, 960], [1330, 1130], [1640, 1090], [1780, 930], [1400, 900]])); }); g.fillStyle = rad(g, 900, 1050, 420, [0, 'rgba(255,200,70,0.6)'], [1, 'rgba(255,200,70,0)']); g.fillRect(900, 900, 1100, 400); } });
   // ---- the ear and its ring, behind the face
@@ -43,9 +43,9 @@ export function haldor(g) {
   // ---- the good eye: wide open, looking down at the gold
   soft(g, 12, () => { g.fillStyle = 'rgba(168,84,60,0.6)'; g.fill(oval(1476, 604, 128, 152)); });
   const E = path([[1366, 610], [1376, 500], [1432, 442], [1500, 440], [1562, 496], [1580, 604], [1556, 698], [1484, 744], [1412, 722]]);
-  shape(g, E, lin(g, 1470, 440, 1470, 740, [0, '#dfe6f4'], [0.35, '#ffffff'], [1, '#fff4dc']), { lw: 11, inside: () => { const ix = 1440, iy = 640;
+  shape(g, E, lin(g, 1470, 440, 1470, 740, [0, '#dfe6f4'], [0.35, '#ffffff'], [1, '#fff4dc']), { lw: 11, inside: () => {
     shape(g, oval(ix, iy, 64, 68), rad(g, ix - 6, iy + 22, 74, [0, '#d98f3a'], [0.55, '#8a4f22'], [1, '#4a2612']), { lw: 8 }); g.strokeStyle = 'rgba(255,200,110,0.55)'; g.lineWidth = 3; for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283; g.beginPath(); g.moveTo(ix + Math.cos(a) * 36, iy + Math.sin(a) * 38); g.lineTo(ix + Math.cos(a) * 55, iy + Math.sin(a) * 58); g.stroke(); }
-    g.fillStyle = '#120608'; g.fill(oval(ix, iy, 30, 32)); g.fillStyle = '#ffd84a'; g.fill(oval(ix - 24, iy + 32, 15, 11, -0.4)); g.fillStyle = '#ffffff'; g.fill(oval(ix + 22, iy - 28, 19, 21)); g.fill(oval(ix - 30, iy - 10, 7, 8));
+    g.fillStyle = '#120608'; g.fill(oval(ix, iy, 30, 32)); g.fillStyle = spark; g.fill(oval(ix - 24, iy + 32, 15, 11, -0.4)); g.fillStyle = '#ffffff'; g.fill(oval(ix + 22, iy - 28, 19, 21)); g.fill(oval(ix - 30, iy - 10, 7, 8));
     soft(g, 9, () => { g.strokeStyle = 'rgba(70,60,110,0.6)'; g.lineWidth = 40; g.stroke(path([[1356, 580], [1374, 492], [1432, 432], [1504, 430], [1568, 488], [1590, 590]], false)); });
     g.strokeStyle = 'rgba(226,84,70,0.55)'; g.lineWidth = 3.5; for (const l of [[[1574, 620], [1548, 612], [1532, 622]], [[1566, 668], [1544, 656], [1536, 640]], [[1572, 560], [1552, 566], [1544, 556]]]) g.stroke(path(l, false)); } });
   brush(g, [[1398, 770], [1470, 792], [1550, 764], [1590, 712]], 9, { col: '#96503f' }); brush(g, [[1580, 520], [1606, 500], [1622, 470]], 8, { col: '#96503f' });
