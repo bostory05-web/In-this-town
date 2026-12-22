@@ -68,7 +68,7 @@ for c in TL["caps"]:
 hot = lambda li, k: W[li][k]["s"]
 put(fx, S["boom"], hot(0, 8), .6); put(fx, S["rush"], SH[2]["t0"] + .2, .45); put(fx, S["boom"], hot(1, 13), .55)
 for k in range(9): put(fx, S["click"], SH[5]["t0"] + k * .13, .35)                                                   # the spin ticks
-put(fx, S["ding"], hot(3, 10), .35); put(fx, S["ding"], hot(4, 5), .35); put(fx, S["boom"], hot(5, 5), .55); put(fx, S["shing"], hot(6, 2), .35)
+put(fx, S["ding"], hot(3, 10), .35); put(fx, S["ding"], hot(4, 5), .35); put(fx, S["boom"], hot(5, 5) - .12, .22); put(fx, S["shing"], hot(6, 2), .35)
 for k in range(13): put(fx, S["click"], END + .3 + k * .054, .3)
 put(fx, S["click"], END + 1.75, .7); put(fx, S["ding"], END + 1.8, .45)
 v, _ = sf.read(B + "/vo/vo.wav"); vo = np.zeros(N); vo[:len(v)] = v[:N]
