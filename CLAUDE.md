@@ -82,6 +82,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   first, then leave the machine to the voices.
 - `audio/ep19_timing.py` caches each take (build/ep19/aud/cache.json) and estimates the lines that have no take yet, so
   shots can be drawn before the voices are finished.
+- In `narration.json`, `hold` is the pause BEFORE its line. `EP=N render.mjs shots` prints browser messages too: keep only
+  the lines that start with a digit (`2>/dev/null | grep -P "^\d"`), or the mix fails on them. Run `voicebank.py report`
+  before the render starts (2.5 min alone, over 25 min next to two renders; `renice 19` the render if both must run). A new
+  year or number in a line goes into `NUM` in `voicebank.py`, or good takes are thrown away ("1965").
+- Ep19 render: 5 parts, about 0.7 s a frame each, 2-3 at a time; then join, sound, and a 5400k `_send.mp4` (338 MB for 8:02).
 - Thumbnails (`film/js/ep19/thumb.js`, `THUMBPAGE=thumb19.html ... render.mjs thumb it man`): one huge face, a cream
   sticker edge, gold rays into a purple night jungle, Luckiest Guy words white then yellow. The first version blew up the
   film's puppet and the viewer said "create the person better, have some z fight" (shading bands, a see-through nose over
