@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script><body style="margin:0"><script type="module">
+const q = new URLSearchParams(location.search);
+try { const m = await import(`./js/${q.get('mod')}`); window.SHEET = { ready: true, render: (...a) => m.default(...a) }; } catch (e) { window.SHEET = { error: String(e && e.stack || e) }; }
+</script>

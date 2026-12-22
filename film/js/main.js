@@ -13,7 +13,7 @@ const W = +(params.get('w') || 1280), H = +(params.get('h') || 720);
 async function loadFonts() {
   const fonts = [['Hand', 'fonts/hand.woff2', {}], ['Fell', 'fonts/fell-italic.woff2', { style: 'italic' }], ['Fell', 'fonts/fell-italic.woff2', {}], ['FellSC', 'fonts/fell-sc.woff2', {}],
     ['Elite', 'fonts/elite.woff2', {}], ['Anton', 'fonts/anton.woff2', {}], ['Aurore', 'fonts/aurore.woff2', {}], ['Apple', 'fonts/apple.woff2', {}],
-    ['Pirata', 'fonts/pirata.woff2', {}], ['Caveat', 'fonts/caveat700.woff2', {}]];
+    ['Pirata', 'fonts/pirata.woff2', {}], ['Luckiest', 'fonts/luckiest.woff2', {}], ['Oswald', 'fonts/oswald700.woff2', {}], ['Caveat', 'fonts/caveat700.woff2', {}]];
   await Promise.all(fonts.map(async ([name, url, desc]) => { const f = new FontFace(name, `url(${url})`, desc); await f.load(); document.fonts.add(f); }));
 }
 
@@ -26,7 +26,7 @@ async function init() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
-  const post = new Post(renderer, W, H);
+  const post = new Post(renderer, W, H, { samples: EPMOD.MSAA ?? 4 });
   const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 1600);
 
   const world = EPMOD.buildWorld ? await EPMOD.buildWorld() : {
@@ -60,7 +60,7 @@ async function init() {
     P.uBloom.value = o.bloom; P.uBloomThresh.value = o.thresh; P.uExposure.value = o.exposure;
     P.uTint.value.setRGB(...o.tint); P.uLift.value.setRGB(...o.lift); P.uSat.value = o.sat; P.uContrast.value = o.contrast;
     P.uVignette.value = o.vignette; P.uGrain.value = QA ? 0 : o.grain; P.uSepia.value = o.sepia; P.uFade.value = o.fade; P.uFlash.value = o.flash;
-    P.uAberration.value = o.aberr; P.uTime.value = t;
+    P.uAces.value = o.aces ?? 1; P.uSplit.value = o.split ?? 1; P.uAberration.value = o.aberr; P.uTime.value = t;
     if (!VERT) P.uBars.value = o.bars ?? 0.1; // letterbox (the cartoon style has none)
     const lines = VERT ? [] : overlay(t);
     const key = JSON.stringify(lines);

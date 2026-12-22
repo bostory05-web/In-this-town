@@ -5,10 +5,10 @@ import * as THREE from 'three';
 const quadVS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
 export class Post {
-  constructor(renderer, w, h) {
+  constructor(renderer, w, h, { samples = 4 } = {}) {
     this.r = renderer; this.w = w; this.h = h;
     const hdr = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-    this.main = new THREE.WebGLRenderTarget(w, h, { ...hdr, samples: 4 });
+    this.main = new THREE.WebGLRenderTarget(w, h, { ...hdr, samples });
     this.main.depthTexture = new THREE.DepthTexture(w, h);
     this.main.depthTexture.type = THREE.FloatType;
     // The multisampled target resolves colour but not depth on some drivers, so use a
@@ -40,7 +40,7 @@ export class Post {
       uBloom: { value: 0.35 }, uBloomThresh: { value: 1.0 }, uExposure: { value: 1.0 },
       uTint: { value: new THREE.Color(1, 1, 1) }, uLift: { value: new THREE.Color(0, 0, 0) }, uSat: { value: 1.0 }, uContrast: { value: 1.0 },
       uVignette: { value: 0.35 }, uGrain: { value: 0.05 }, uTime: { value: 0 }, uFade: { value: 0 }, uFlash: { value: 0 },
-      uShadowTint: { value: new THREE.Color(0.0, 0.018, 0.045) }, uHighTint: { value: new THREE.Color(0.045, 0.025, -0.012) }, uSplit: { value: 1.0 },
+      uShadowTint: { value: new THREE.Color(0.0, 0.018, 0.045) }, uHighTint: { value: new THREE.Color(0.045, 0.025, -0.012) }, uSplit: { value: 1.0 }, uAces: { value: 1.0 },
       uBars: { value: 0.1 }, uLogDepth: { value: renderer.capabilities.logarithmicDepthBuffer ? 1 : 0 }, uTextAlpha: { value: 0 }, uAberration: { value: 0.0015 }, uRes: { value: new THREE.Vector2(w, h) }, uSepia: { value: 0 },
     };
     this.finalMat = new THREE.ShaderMaterial({
@@ -48,7 +48,7 @@ export class Post {
       fragmentShader: /* glsl */`
         uniform sampler2D tColor, tDepth, tHalf, tQuarter, tText;
         uniform float uNear, uFar, uFocus, uAperture, uTilt, uBloom, uBloomThresh, uExposure, uSat, uContrast, uVignette, uGrain, uTime, uFade, uFlash, uBars, uTextAlpha, uAberration, uSepia;
-        uniform vec3 uTint, uLift, uShadowTint, uHighTint; uniform float uSplit; uniform vec2 uRes;
+        uniform vec3 uTint, uLift, uShadowTint, uHighTint; uniform float uSplit, uAces; uniform vec2 uRes;
         varying vec2 vUv;
         uniform float uLogDepth;
         float linDepth(float d){
@@ -69,7 +69,7 @@ export class Post {
           vec3 bl = texture2D(tQuarter, uv).rgb;
           col += max(bl - uBloomThresh, 0.0) * uBloom + bl * uBloom * 0.15;
           col *= uExposure * uTint;
-          col = aces(col);
+          col = uAces > 0.5 ? aces(col) : mix(col, 0.86 + 0.14*(1.0 - exp(-(col - 0.86)/0.14)), step(0.86, col)); // aces 0: the drawn colours as they are, only the highlights roll off
           col = pow(col, vec3(1.0/2.2));
           float l = dot(col, vec3(0.299,0.587,0.114));
           col = mix(vec3(l), col, uSat);

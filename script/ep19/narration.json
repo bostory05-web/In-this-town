@@ -1,0 +1,369 @@
+{
+ "title": "We Found El Dorado, the City of Gold",
+ "about": "Ep19 EL DORADO. Lost Legends with the Kestrel crew in the new thin-ink cartoon look. Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate); Finn is on screen but never speaks; Captain Rook (the rival) and the old Muisca woman never speak. Real facts: Gonzalo Jimenez de Quesada's march up the Magdalena, April 1536: 600 to 800 men (sources differ), about 180 survived; they ate snakes, lizards, frogs and the leather of their harness and sword scabbards; the Muisca, goldsmiths of the high plain near Bogota, traded salt for gold; El Dorado = 'the golden one', the new ruler covered in sticky earth and gold dust, rowed onto Lake Guatavita, offering gold and emeralds (Juan Rodriguez Freyle's account); 1545 Hernan Perez de Quesada, a bucket chain of forced labour, about three months, three metres; 1580 Antonio de Sepulveda's notch in the rim, still visible; about 1904-1912 a company drained it, the mud set hard in the sun; protected since 1965; Lake Parime and Manoa on maps from the 1590s to the early 1800s; Raleigh 1595 and 1617, his son Walter died there, executed 29 October 1618; the Muisca raft found in 1969 in a cave at Pasca, 19.5 cm long, Museo del Oro, Bogota; the Upano Valley (Ecuador), Rostain et al., Science, January 2024: lidar, more than 6,000 platforms, straight roads, about 2,500 years old. The cave, the stone ball, Rook and the woman are fiction.",
+ "tail": 5.0,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "This river ends in a waterfall. The pirates on this raft don't know that yet. They're too busy looking for a city made of gold."
+  },
+  {
+   "id": "o2",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Faster! I can smell the gold!"
+  },
+  {
+   "id": "o3",
+   "who": "ruth",
+   "hold": 0.5,
+   "text": "Haldor. That sound isn't gold. That's a waterfall!"
+  },
+  {
+   "id": "o4",
+   "who": "narrator",
+   "hold": 1.6,
+   "text": "For almost five hundred years, people have searched for El Dorado, the lost city of gold. Some of them never came home. By the end of this video, you'll see the real one. And it fits in your hand."
+  },
+  {
+   "id": "o5",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "This is Lost Legends. Every legend has a true story."
+  },
+  {
+   "id": "a1",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "Three weeks earlier, in a very bad tavern, Captain Crane won a treasure map in a game of cards.",
+   "chapter": "The map"
+  },
+  {
+   "id": "a2",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "El Dorado. The city of gold! Golden streets. Golden roofs. Golden spoons!"
+  },
+  {
+   "id": "a3",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "Golden spoons? Captain, I am already packed."
+  },
+  {
+   "id": "a4",
+   "who": "ruth",
+   "hold": 0.4,
+   "text": "One question. If you had a map to a city of gold, why would you bet it on a card game?"
+  },
+  {
+   "id": "a5",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Good question, Ruth. Remember it. It's going to matter."
+  },
+  {
+   "id": "a6",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "The man who lost the map was Captain Rook. He only bet it because he always cheats. But that night, Haldor was cheating too."
+  },
+  {
+   "id": "a7",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "So now it was a race. Up a brown river as wide as a lake, and into a jungle so thick that noon looked like evening.",
+   "chapter": "Into the jungle"
+  },
+  {
+   "id": "a8",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And they weren't the first. In fifteen thirty-six, about eight hundred Spanish soldiers marched up this same river, looking for gold."
+  },
+  {
+   "id": "a9",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Snakes. Jaguars. Fever. Then the food ran out. So they ate lizards. Then they ate frogs. Then they ate the leather off their own swords."
+  },
+  {
+   "id": "a10",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Eight hundred men went in. Fewer than two hundred walked out."
+  },
+  {
+   "id": "a11",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Nobody is eating my belt."
+  },
+  {
+   "id": "a12",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "That night, they slept beside the river. The fire burned low. And a hand came out of the dark."
+  },
+  {
+   "id": "a13",
+   "who": "ruth",
+   "hold": 1.2,
+   "text": "Captain! Wake up! The map is gone!"
+  },
+  {
+   "id": "a14",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Captain Rook had the map, and the faster boat. So the crew built a raft, jumped on, and never asked one very important question. Why is the river getting louder?"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "And that's how you end up here.",
+   "chapter": "Over the edge"
+  },
+  {
+   "id": "b2",
+   "who": "crane",
+   "hold": 1.0,
+   "text": "Everybody, hold on to Haldor!"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "hold": 2.0,
+   "text": "It turns out that Haldor floats. Nobody knew that. Not even Haldor."
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "But behind the waterfall, where no map had ever looked, there was a cave. And somebody had been here before."
+  },
+  {
+   "id": "b5",
+   "who": "ruth",
+   "hold": 0.6,
+   "text": "There's no city on this wall. It's just a man, standing on a raft."
+  },
+  {
+   "id": "b6",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Then the city must be behind him. Keep walking!"
+  },
+  {
+   "id": "b7",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And then Haldor saw something shiny on the floor. And he picked it up. That was a mistake."
+  },
+  {
+   "id": "b8",
+   "who": "haldor",
+   "hold": 1.6,
+   "text": "I'm putting it back! I'm putting it back!"
+  },
+  {
+   "id": "b9",
+   "who": "narrator",
+   "hold": 1.8,
+   "text": "They came out on the other side of the mountain. No more jungle. Cold, thin air, and the clouds were below their feet.",
+   "chapter": "Above the clouds"
+  },
+  {
+   "id": "b10",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "This is where the Muisca people lived, high in the mountains of Colombia. They were some of the best goldsmiths in the Americas."
+  },
+  {
+   "id": "b11",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But here's the strange part. There's almost no gold in these mountains. They had salt. So they traded their salt for gold, and then they gave the gold away. You'll see why."
+  },
+  {
+   "id": "b12",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "One last ridge. One last step. And there it was, right where the old stories said. A lake, almost perfectly round. No streets. No roofs. No city."
+  },
+  {
+   "id": "b13",
+   "who": "haldor",
+   "hold": 0.8,
+   "text": "Captain. Where are the spoons?"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "An old woman was sitting by the water. She looked at the wet pirates, and she laughed. She had met people like this before.",
+   "chapter": "The golden one"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "El Dorado, she told them, was never a place. It's Spanish. It means the golden one. El Dorado was a man."
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "When the Muisca chose a new king, they brought him here, to this lake. They covered his skin in sticky earth. And then they blew gold dust all over him, until he shone like the sun."
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "He stepped onto a raft, with a pile of gold and emeralds at his feet. They rowed him out to the middle of the lake. Everybody went quiet."
+  },
+  {
+   "id": "c5",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "And he threw it in. All of it. It wasn't lost, and it wasn't hidden. It was a gift to the gods."
+  },
+  {
+   "id": "c6",
+   "who": "crane",
+   "hold": 0.7,
+   "text": "He threw it away? All of it?"
+  },
+  {
+   "id": "c7",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "So the gold is in the lake. The gold is in the lake!"
+  },
+  {
+   "id": "c8",
+   "who": "narrator",
+   "hold": 1.6,
+   "text": "There was just one problem. Haldor floats."
+  },
+  {
+   "id": "c9",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "He wasn't the first to try. In fifteen forty-five, a Spanish captain forced people to empty this lake by hand, with buckets. For three months. The water dropped by three metres. And yes, they found gold.",
+   "chapter": "The lake always wins"
+  },
+  {
+   "id": "c10",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "In fifteen eighty, a merchant cut a giant slice out of the mountain, to let the water out. You can still see that cut today."
+  },
+  {
+   "id": "c11",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And a little over a hundred years ago, a company drained it all the way to the bottom. They found soft, deep mud. Then the sun came out, and the mud baked as hard as cement."
+  },
+  {
+   "id": "c12",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "The rain came back. The lake filled up again. The lake always wins."
+  },
+  {
+   "id": "c13",
+   "who": "ruth",
+   "hold": 0.8,
+   "text": "But if there was never a city, who drew the map?"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Here's the true story. The Spanish heard about a golden man. And every time somebody told the story, it grew. A golden man. A golden town. A golden city. A golden empire.",
+   "chapter": "The true story"
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Then the mapmakers drew it. For two hundred years, maps of South America showed a giant lake, with a golden city beside it. That lake was never there. Nobody had checked."
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And that is the map that Captain Rook stole."
+  },
+  {
+   "id": "d4",
+   "who": "ruth",
+   "hold": 1.2,
+   "text": "Let him keep it."
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "But real people followed those maps too. Sir Walter Raleigh sailed from England to find the golden city. Twice. He lost his son out there. He came home with nothing. And the king cut off his head."
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And then, in nineteen sixty-nine, somebody really found El Dorado. Not a king. Not an explorer. A farmer, in a small cave in Colombia.",
+   "chapter": "The real El Dorado"
+  },
+  {
+   "id": "d7",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "It's a raft, made of gold. It's about as long as your hand. And there in the middle, bigger than everybody else, stands the golden king."
+  },
+  {
+   "id": "d8",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "This is El Dorado. The real one. You can go and see it today, in the Gold Museum in Bogota."
+  },
+  {
+   "id": "d9",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And there's one more thing. A few years ago, scientists flew over the Amazon, and shot lasers down through the trees. Under the leaves, they found real lost cities. Straight roads. Gardens. Thousands of buildings. Two and a half thousand years old."
+  },
+  {
+   "id": "d10",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "There was no gold in them. So the treasure hunters never even noticed."
+  },
+  {
+   "id": "d11",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "Back at the lake, the old woman told the crew the only rule. You don't come here to take. You come here to give."
+  },
+  {
+   "id": "d12",
+   "who": "haldor",
+   "hold": 0.8,
+   "text": "My lucky coin. This hurts. This really hurts."
+  },
+  {
+   "id": "d13",
+   "who": "crane",
+   "hold": 1.4,
+   "text": "We found El Dorado. And we're going home poorer."
+  },
+  {
+   "id": "d14",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "So now you tell me. You're standing at that lake. The gold is right there, and nobody's looking. Do you jump in? Tell me in the comments. And don't go far. The sea has more legends, and every legend has a true story."
+  }
+ ]
+}
