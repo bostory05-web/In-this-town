@@ -63,6 +63,29 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   `beardK 0.3`), his prop is a chest of gold (`film/js/ep14/props.js`); voice actor `host` (VOICE 1: LibriTTS-R reader
   2902, bright and upbeat; NOT his real voice). Photos: `output/Lost_Legends_MrBeast_Photo.png`, `_With_Crew.png`.
 
+## Lost Legends look since Ep19: thin-line cartoon in a painted world (Dec 2026)
+- The viewer asked for "better thin animation ... like cartoons, like doodle cartoons, but not that doodle", the whole
+  world built better, beautiful editing, and to improve on Ep16. Ep19 "We Found El Dorado, the City of Gold"
+  (`film/js/ep19/`, `audio/ep19_*.py`, about 8 min) is the template; the flat stickman cards (`toon.js`) are retired.
+- Engine `film/js/ink/`: `pen.js` (ink line with a swelling width, shade and rim light on every shape), `rig.js` (the
+  figure, hands, faces: `FACES`), `cast.js` (looks: crane, haldor, ruth, finn, rook, soldiers, villagers, king...),
+  `act.js` (`life()`: weight shifts, blinks, talking hands on the loud words, walks), `play.js` (`actor(id, keys)`, eased
+  poses, `shoot` camera), `stage.js` (painted layers at real depths in three.js + `cel()`, a character redrawn every frame
+  at screen resolution), `flora.js` (trees, ferns, leaf ceilings).
+- The talking crew reads as alive because they shift weight and use their hands on the stressed words; a pose held
+  longer than ~1.5 s with no change looks dead. Characters act, the camera moves gently, every shot has one clear action.
+- Traps: a repeating layer (`tile`) runs past its own ends by itself; give leaf ceilings `mat: {up}` and the forest
+  floor `back`, or a sideways camera finds pale gaps. Cels never write depth: z decides who is in front. Rotate a
+  falling thing around its middle, not its foot. A soft glow must fade to its own colour at alpha 0, never to black.
+- Test tools: `render/ink/st.sh <name> <cols> t1 t2 ...` (checked stills on a sheet), `render/ink/mv.sh <name> <cols>
+  from-to ...` (moving clips, 6 frames a second on a sheet). Voice jobs and renders fight for the 4 cores: do the drawing
+  first, then leave the machine to the voices.
+- `audio/ep19_timing.py` caches each take (build/ep19/aud/cache.json) and estimates the lines that have no take yet, so
+  shots can be drawn before the voices are finished.
+- Thumbnails (`film/js/ep19/thumb.js`, `THUMBPAGE=thumb19.html ... render.mjs thumb it man`): the film's drawn characters
+  at poster size with a cream sticker edge over a soft-focus painted set, one huge face, Luckiest Guy words white then
+  yellow. Main: THIS IS IT?! (Haldor and the tiny gold raft in his hand); B: IT'S NOT A CITY (the golden king).
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as

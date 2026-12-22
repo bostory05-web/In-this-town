@@ -1,0 +1,5 @@
+// checks that every import name exists in the module it comes from
+import fs from 'fs'; import path from 'path'; const D = process.argv[2]; let bad = 0; const src = {}; const read = (f) => src[f] ??= fs.readFileSync(f, 'utf8');
+const exps = (f) => { const s = read(f), o = new Set(); for (const m of s.matchAll(/export (?:const|let|function\*?|class|async function) ([\w$]+)/g)) o.add(m[1]); for (const m of s.matchAll(/export (?:const|let) ([^;]*);/g)) for (const q of m[1].matchAll(/(?:^|, )([\w$]+) = /g)) o.add(q[1]); for (const m of s.matchAll(/export \{([^}]*)\}/g)) for (const q of m[1].split(',')) o.add(q.trim().split(/\s+as\s+/).pop()); return o; };
+for (const f of fs.readdirSync(D).filter((x) => x.endsWith('.js'))) { const p = path.join(D, f); for (const m of read(p).matchAll(/import \{([^}]*)\} from '(\.[^']+)'/g)) { const e = exps(path.join(D, m[2])); for (const q of m[1].split(',').map((x) => x.trim().split(/\s+as\s+/)[0]).filter(Boolean)) if (!e.has(q)) { bad++; console.log(f, 'imports missing', q, 'from', m[2]); } } }
+process.exit(bad ? 1 : 0);
