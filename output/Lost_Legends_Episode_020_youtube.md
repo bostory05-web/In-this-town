@@ -1,6 +1,6 @@
 # Lost Legends Ep20: WE FOUND MEDUSA'S ISLAND
 
-Horizontal 1920x1080, 8:26 (`Lost_Legends_Episode_020.mp4`, send copy `Lost_Legends_Episode_020_send.mp4`).
+Horizontal 1920x1080, 8:02 (`Lost_Legends_Episode_020.mp4`, send copy `Lost_Legends_Episode_020_send.mp4`).
 The Kestrel crew in the thin-line cartoon look, on an island full of stone people. The opening is one ticking question:
 Haldor looked at the monster, and he is turning to stone from the boots up, until sunset.
 
@@ -27,15 +27,15 @@ If everybody says there's a monster in the cave, do you run away, or do you take
 
 Chapters
 0:00 Don't look at her
-0:40 How to fix a statue
-0:54 The boy who cut off her head
-2:10 Half a statue rolls very fast
-3:34 Into the cave
-4:17 She's crying
-5:10 Sunset
-6:07 The true story
-7:10 The lake that makes statues
-7:41 The statues wake up
+0:39 How to fix a statue
+0:53 The boy who cut off her head
+2:02 Half a statue rolls very fast
+3:21 Into the cave
+4:01 She's crying
+4:48 Sunset
+5:43 The true story
+6:40 The lake that makes statues
+7:08 The statues wake up
 
 True facts in this video:
 • Serifos is a real Greek island. In the myth, Perseus shows Medusa's head to its king and his guests, and they turn to stone.
