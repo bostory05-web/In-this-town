@@ -105,6 +105,12 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Test tools: `render/ink/mv4.sh <name> <cols> from-to ...` (`FPS=2 SW=256` for long parts) checks a minute of film in
   motion in about 20 s; look at every part of the film this way before the render: stills hid legs that were missing
   (a foot pose without `y` gives NaN and draws nothing), a sky that ended too soon, and a clock that left the picture.
+- Render while the voices are still recording: `ep20_timing.py` estimates the missing lines, so every stretch whose takes exist can
+  be rendered already (parts cut on shot starts, spliced later). `"pin": seconds` on a line in `narration.json` fixes its start, so
+  what follows a line that must be re-recorded can be rendered first. Two `voicebank.py say` jobs plus one render leave ~4 GB: run
+  any other heavy step (mix, ffmpeg with two `trim`s of one 1080p input) after the voices, or with `choom -n 900 --` in front, or the
+  kernel kills a voice job (it happened twice in Ep20). A repeated shout ("Slower! Slower!") sits 3-5 semitones too high for
+  Haldor: write one calm-to-say sentence instead.
 - Poster portraits (`film/js/ep20/poster.js`, `THUMBPAGE=thumb20.html`): Haldor half stone (the same drawing turned to grey
   by brightness, with grain, cracks and a broken edge), Medusa face to face, and `snake()`. DON'T LOOK! / TOO LATE!
 
