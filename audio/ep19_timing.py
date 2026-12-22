@@ -34,7 +34,7 @@ def main():
         from scipy import signal
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lipsync import mouth
         from faster_whisper import WhisperModel
-        asr = WhisperModel('small.en', device='cpu', compute_type='int8'); os.makedirs(AUD, exist_ok=True)
+        os.makedirs(AUD, exist_ok=True); CP = os.path.join(AUD, 'cache.json'); cache = json.load(open(CP)) if os.path.exists(CP) else {}; asr = None  # only new takes are heard again
     t, T, LIP, WT, WHO, lines, words = 0.0, {}, {}, {}, {}, [], []
     missing = []
     for L in cfg['lines']:
@@ -47,20 +47,25 @@ def main():
             for w in ws: k = (d - 0.15) * (len(w) + 2) / n; wt.append([w, round(c, 3), round(c + k, 3)]); c += k
             m = [0.6 if (i // 3) % 2 == 0 else 0.15 for i in range(int(d * 24) + 1)]; r = [0] * len(m)
         else:
-            y, sr = sf.read(os.path.join(VD, src + '.wav'))
-            if y.ndim > 1: y = y.mean(1)
-            y = librosa.resample(y, orig_sr=sr, target_sr=SR) if sr != SR else y
-            y, _ = librosa.effects.trim(y, top_db=40); y = y - y.mean()
-            y = signal.sosfilt(signal.butter(2, 70, 'highpass', fs=SR, output='sos'), y)
-            rr = np.sqrt(np.mean(y[np.abs(y) > 0.02 * np.abs(y).max()] ** 2)); y = y / (rr + 1e-9) * 0.1
-            y = np.concatenate([np.zeros(int(0.02 * SR)), y, np.zeros(int(0.06 * SR))])
-            p = os.path.join(AUD, L['id'] + '.wav'); sf.write(p, y, SR, subtype='PCM_16'); d = round(len(y) / SR, 3)
-            m, r = mouth(y, SR)
-            segs, _ = asr.transcribe(p, word_timestamps=True, language='en'); heard = [w for s in segs for w in s.words]
+            fp = os.path.join(VD, src + '.wav'); key = f"{os.path.getmtime(fp):.2f}|{L['text']}"; p = os.path.join(AUD, L['id'] + '.wav'); hit = cache.get(L['id'])
+            if hit and hit['key'] == key and os.path.exists(p): d, m, r, H = hit['d'], hit['m'], hit['r'], hit['heard']
+            else:
+                y, sr = sf.read(os.path.join(VD, src + '.wav'))
+                if y.ndim > 1: y = y.mean(1)
+                y = librosa.resample(y, orig_sr=sr, target_sr=SR) if sr != SR else y
+                y, _ = librosa.effects.trim(y, top_db=40); y = y - y.mean()
+                y = signal.sosfilt(signal.butter(2, 70, 'highpass', fs=SR, output='sos'), y)
+                rr = np.sqrt(np.mean(y[np.abs(y) > 0.02 * np.abs(y).max()] ** 2)); y = y / (rr + 1e-9) * 0.1
+                y = np.concatenate([np.zeros(int(0.02 * SR)), y, np.zeros(int(0.06 * SR))])
+                p = os.path.join(AUD, L['id'] + '.wav'); sf.write(p, y, SR, subtype='PCM_16'); d = round(len(y) / SR, 3)
+                m, r = mouth(y, SR)
+                asr = asr or WhisperModel('small.en', device='cpu', compute_type='int8')
+                segs, _ = asr.transcribe(p, word_timestamps=True, language='en'); H = [[float(w.start), float(w.end)] for s in segs for w in s.words]
+                cache[L['id']] = {'key': key, 'd': d, 'm': [float(x) for x in m], 'r': [float(x) for x in r], 'heard': H}; json.dump(cache, open(CP, 'w'))
             ws = words_of(L['text'])
-            if heard and len(heard) == len(ws): wt = [[w, round(t + h.start, 3), round(t + h.end, 3)] for w, h in zip(ws, heard)]
+            if H and len(H) == len(ws): wt = [[w, round(t + h[0], 3), round(t + h[1], 3)] for w, h in zip(ws, H)]
             else:  # spread the script's words over the heard span, by length
-                a, b = (heard[0].start, heard[-1].end) if heard else (0.05, d - 0.1); n = sum(len(w) + 2 for w in ws); c = a; wt = []
+                a, b = (H[0][0], H[-1][1]) if H else (0.05, d - 0.1); n = sum(len(w) + 2 for w in ws); c = a; wt = []
                 for w in ws: k = (b - a) * (len(w) + 2) / n; wt.append([w, round(t + c, 3), round(t + c + k, 3)]); c += k
         T[L['id']] = [round(t, 3), d]; WT[L['id']] = wt; WHO[L['id']] = L['who']
         if L['who'] != 'narrator': LIP[L['id']] = {'m': m, 'r': r}

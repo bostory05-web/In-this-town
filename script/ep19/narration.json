@@ -78,6 +78,12 @@
    "chapter": "Into the jungle"
   },
   {
+   "id": "a7b",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Haldor packed only the important things. Two shovels. Four empty sacks. And one very, very big bag, just for the spoons."
+  },
+  {
    "id": "a8",
    "who": "narrator",
    "hold": 0.5,
@@ -176,10 +182,22 @@
    "chapter": "Above the clouds"
   },
   {
+   "id": "b9b",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Far below them, Captain Rook was following the stolen map. It said, turn left at the giant lake. So he was looking for a giant lake. He had been looking for three days."
+  },
+  {
    "id": "b10",
    "who": "narrator",
    "hold": 0.5,
    "text": "This is where the Muisca people lived, high in the mountains of Colombia. They were some of the best goldsmiths in the Americas."
+  },
+  {
+   "id": "b10b",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "First, they made a little figure out of wax. They covered it in clay, melted the wax away, and poured in the gold. One figure, one try."
   },
   {
    "id": "b11",
@@ -231,6 +249,12 @@
    "text": "And he threw it in. All of it. It wasn't lost, and it wasn't hidden. It was a gift to the gods."
   },
   {
+   "id": "c5b",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "Then he jumped in after it. The lake washed the gold off his skin. And when he climbed out, he was the king."
+  },
+  {
    "id": "c6",
    "who": "crane",
    "hold": 0.7,
@@ -260,6 +284,12 @@
    "who": "narrator",
    "hold": 0.4,
    "text": "In fifteen eighty, a merchant cut a giant slice out of the mountain, to let the water out. You can still see that cut today."
+  },
+  {
+   "id": "c10b",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "He found some gold, and he sent it to the king of Spain. Then the walls of the cut fell in on his workers, and the digging stopped."
   },
   {
    "id": "c11",
@@ -322,6 +352,12 @@
    "who": "narrator",
    "hold": 0.6,
    "text": "It's a raft, made of gold. It's about as long as your hand. And there in the middle, bigger than everybody else, stands the golden king."
+  },
+  {
+   "id": "d7b",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And they poured it all in one piece. Every tiny person, all at once."
   },
   {
    "id": "d8",
