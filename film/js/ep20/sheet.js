@@ -1,0 +1,16 @@
+// test pages: the new cast, the stone line, the props (?dbg=sheet1,sheet2,...)
+import { actor, shoot } from '../ink/play.js';
+import { stoned, frozen, inStone, inVase } from './stone.js';
+import { put } from './kit.js';
+import * as Q from './props.js';
+const A = {}; const who = (id, pose = {}, seed = 1) => A[id + seed] ??= actor(id, [[0, pose]], { seed });
+const row = (names, dz = 1.35) => (st, t, k, cam) => { shoot(cam, { p: [0, 1.35, 7.6], l: [0, 1.2, 0], f: 30 }); names.forEach(([id, pose, o = {}], i) => put(st, 'c' + i, [(i - (names.length - 1) / 2) * dz, 0, i * 0.01], who(id, pose, i + 1), t, o)); };
+const S = {
+  1: ['beach', row([['gorgon', { face: 'neutral' }], ['gorgon', { face: 'scared', up: 1, yaw: -0.3 }], ['gorgon', { face: 'sad', sn: 1, tear: 1, yaw: 0.1, turn: 0.2 }], ['gorgon', { face: 'happy', ep: 2, yaw: 0.35 }], ['gorgon', { face: 'grin', ep: 1, yaw: 0.05, turn: 0.1 }]])],
+  2: ['road', row([['hoplite', { face: 'set' }], ['hoplite2', { face: 'angry' }], ['hunter', { face: 'sus' }], ['basileus', { face: 'laugh' }], ['greekm', { face: 'happy' }], ['greekw', { face: 'grin' }]], 1.05)],
+  3: ['road', row([['perseus', { face: 'set' }], ['athena', { face: 'proud' }], ['hermes', { face: 'grin' }], ['girl', { face: 'happy' }], ['rook', { face: 'proud' }]], 1.2)],
+  4: ['beach', (st, t, k, cam) => { shoot(cam, { p: [0, 1.2, 7.2], l: [0, 1.0, 0], f: 30 }); [0.18, 0.42, 0.8, 1.15, 1.33, 2.2].forEach((L, i) => st.cel('h' + i, [(i - 2.5) * 1.12, 0, i * 0.01], [-0.9, 0.9, -0.3, 2.4], (pen, g) => stoned(pen, g, who('haldor', { face: 'scared', nA: { a: 0.1, e: 0.3, h: 'grip' } }, 2), t, 0, 0, 1, L, { arm: L > 0.9 ? 0.7 : 0, puff: 1, hooks: L > 0.9 ? { near: (k) => Q.swordIn(pen, k.nA) } : undefined }))); }],
+  5: ['vase', (st, t, k, cam) => { shoot(cam, { p: [0, 1.5, 6.2], l: [0, 1.5, 0], f: 34 }); const V = [['basileus', { face: 'laugh' }, -2.4, 1], ['perseus', { face: 'set', fA: { a: 1.2, e: 0.3, h: 'grip', front: 1 } }, -0.9, -1], ['gorgon', { face: 'angry' }, 0.8, -1], ['greekw', { face: 'shock' }, 2.2, -1]]; V.forEach(([id, p, x, d], i) => st.cel('v' + i, [x, 0, i * 0.01], [-1, 1, -0.2, 2.9], (pen) => inVase(pen, () => who(id, p, i + 9).draw(pen, t, 0, 0, d), ['#e6b08a', '#a9d49a']))); }],
+  6: ['road', (st, t, k, cam) => { shoot(cam, { p: [0, 1.2, 7.2], l: [0, 1.1, 0], f: 30 }); st.cel('p', [0, 0, 0], [-4, 4, -0.3, 3], (pen, g) => { pen.push(-2.6, 0); Q.cart(pen, t, 'back'); Q.cart(pen, t); pen.pop(); pen.push(-1.0, 0); Q.goat(pen, t, {}); pen.pop(); pen.push(0.4, 0.1); Q.pegasus(pen, t); pen.pop(); pen.push(2.2, 0); Q.flamingo(pen, t); pen.pop(); pen.push(2.9, 0); Q.flamingo(pen, t, { down: 1 }); pen.pop(); pen.push(2.4, 2.1); Q.flamingo(pen, t, { fly: 1 }); pen.pop(); Q.pan(pen, g, -2.8, 2.0, 0.2, 0.3); Q.mirrorP(pen, -1.6, 2.1, 0, 0.3); Q.patchP(pen, -0.9, 2.1, 0, 0.3); Q.bowl(pen, -1.0, 1.4, 0.4, t); Q.pot(pen, -0.3, 2.2, 0); Q.hammer(pen, 0.2, 2.2, 0); Q.bag(pen, -1.9, 1.05, 0.5, t); Q.sword(pen, 1.2, 2.4, 0); Q.sword(pen, 1.2, 2.2, 0, 1, { curved: 0 }); Q.shield(pen, 3.4, 2.0, 0.42); Q.stoneBird(pen, 3.5, 1.2, 0.35); Q.flute2(pen, 1.5, 1.9, 0); }); }],
+};
+export const sheetShot = (n) => { const [set, run] = S[n.slice(5)]; return { set, name: n, run }; };
