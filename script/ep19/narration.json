@@ -1,7 +1,7 @@
 {
  "title": "We Found El Dorado, the City of Gold",
  "about": "Ep19 EL DORADO. Lost Legends with the Kestrel crew in the new thin-ink cartoon look. Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate); Finn is on screen but never speaks; Captain Rook (the rival) and the old Muisca woman never speak. Real facts: Gonzalo Jimenez de Quesada's march up the Magdalena, April 1536: 600 to 800 men (sources differ), about 180 survived; they ate snakes, lizards, frogs and the leather of their harness and sword scabbards; the Muisca, goldsmiths of the high plain near Bogota, traded salt for gold; El Dorado = 'the golden one', the new ruler covered in sticky earth and gold dust, rowed onto Lake Guatavita, offering gold and emeralds (Juan Rodriguez Freyle's account); 1545 Hernan Perez de Quesada, a bucket chain of forced labour, about three months, three metres; 1580 Antonio de Sepulveda's notch in the rim, still visible; about 1904-1912 a company drained it, the mud set hard in the sun; protected since 1965; Lake Parime and Manoa on maps from the 1590s to the early 1800s; Raleigh 1595 and 1617, his son Walter died there, executed 29 October 1618; the Muisca raft found in 1969 in a cave at Pasca, 19.5 cm long, Museo del Oro, Bogota; the Upano Valley (Ecuador), Rostain et al., Science, January 2024: lidar, more than 6,000 platforms, straight roads, about 2,500 years old. The cave, the stone ball, Rook and the woman are fiction.",
- "tail": 5.0,
+ "tail": 8.5,
  "lines": [
   {
    "id": "o1",
@@ -141,7 +141,7 @@
   {
    "id": "b3",
    "who": "narrator",
-   "hold": 2.0,
+   "hold": 2.5,
    "text": "It turns out that Haldor floats. Nobody knew that. Not even Haldor."
   },
   {
@@ -171,7 +171,7 @@
   {
    "id": "b8",
    "who": "haldor",
-   "hold": 1.6,
+   "hold": 1.9,
    "text": "I'm putting it back! I'm putting it back!"
   },
   {
@@ -220,7 +220,7 @@
   {
    "id": "c1",
    "who": "narrator",
-   "hold": 0.9,
+   "hold": 1.1,
    "text": "An old woman was sitting by the water. She looked at the wet pirates, and she laughed. She had met people like this before.",
    "chapter": "The golden one"
   },
@@ -251,7 +251,7 @@
   {
    "id": "c5b",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 0.9,
    "text": "Then he jumped in after it. The lake washed the gold off his skin. And when he climbed out, he was the king."
   },
   {
@@ -304,15 +304,21 @@
    "text": "The rain came back. The lake filled up again. The lake always wins."
   },
   {
+   "id": "c12b",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And in nineteen sixty-five, Colombia finally made it the law. No digging. Whatever is down there, stays down there."
+  },
+  {
    "id": "c13",
    "who": "ruth",
-   "hold": 0.8,
+   "hold": 0.9,
    "text": "But if there was never a city, who drew the map?"
   },
   {
    "id": "d1",
    "who": "narrator",
-   "hold": 0.8,
+   "hold": 1.1,
    "text": "Here's the true story. The Spanish heard about a golden man. And every time somebody told the story, it grew. A golden man. A golden town. A golden city. A golden empire.",
    "chapter": "The true story"
   },
@@ -368,7 +374,7 @@
   {
    "id": "d9",
    "who": "narrator",
-   "hold": 0.6,
+   "hold": 0.8,
    "text": "And there's one more thing. A few years ago, scientists flew over the Amazon, and shot lasers down through the trees. Under the leaves, they found real lost cities. Straight roads. Gardens. Thousands of buildings. Two and a half thousand years old."
   },
   {
@@ -394,6 +400,12 @@
    "who": "crane",
    "hold": 1.4,
    "text": "We found El Dorado. And we're going home poorer."
+  },
+  {
+   "id": "d13b",
+   "who": "narrator",
+   "hold": 1.3,
+   "text": "And Captain Rook? He's still out there, following the stolen map, looking for a lake that was never there."
   },
   {
    "id": "d14",

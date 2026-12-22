@@ -211,7 +211,7 @@ def score():
     tune(m, S('c8') + 0.1, S('c9') - 0.3, 0.3, 0.045, JIG, None, inst=jt)
     drum(m, S('c9') + 0.4, w('c10b', 13), 0.3, 0.1, 'x.o.x.oo'); drum(m, S('c11'), S('c12') - 0.2, 0.3, 0.1, 'x.o.x.oo'); m.add(bell(hz(65), 3.0), w('c5b', 18), 0.05); m.add(stab((53, 60, 65, 69, 77), 0.5), w('c5b', 18), 0.05); tune(m, S('c9') + 0.4, w('c9', 30), 0.3, 0.045, RACE, R_BASS, inst=pizz); m.add(glint((86, 91, 95, 98)), w('c9', 34) - 0.1, 0.045)
     tune(m, S('c10'), w('c10b', 13), 0.3, 0.045, RACE, R_BASS, tr=2, inst=pizz); pad(m, w('c10b', 13), S('c11') + 0.1, (38, 45, 50, 56), 0.05, 800, trem=0.4); tune(m, S('c11'), w('c11', 22), 0.3, 0.045, RACE, R_BASS, tr=3, inst=lambda f, d: lay(pizz(f, d), tuba(f / 2, 0.2) * 0.5)); wah(m, E('c11') - 0.1, 0.05)
-    golden(m, S('c12') - 0.1, S('c13') - 0.2, 0.52, 0.055, major=True); m.add(bell(hz(62), 2.6), w('c13', 8) - 0.05, 0.04); pad(m, w('c13', 8), S('d1') + 0.2, (50, 56, 62), 0.045, 1000, trem=0.4)
+    golden(m, S('c12') - 0.1, S('c12b') - 0.1, 0.52, 0.055, major=True); tune(m, S('c12b'), w('c12b', 10) - 0.2, 0.27, 0.042, JIG, J_BASS, inst=jt); m.add(lay(tuba(hz(38), 0.7), boom(1.0, 50) * 0.5), w('c12b', 10) - 0.12, 0.1); wah(m, w('c12b', 15) + 0.1, 0.045); m.add(bell(hz(62), 2.6), w('c13', 8) - 0.05, 0.04); pad(m, w('c13', 8), S('d1') + 0.2, (50, 56, 62), 0.045, 1000, trem=0.4)
     # --- act 4: the true story grows, and so does the band
     G0 = [w('d1', 20), w('d1', 23), w('d1', 26), w('d1', 29)]
     tune(m, S('d1'), S('d2') - 0.1, 0.24, 0.045, JIG, J_BASS, inst=pizz)
@@ -230,7 +230,7 @@ def score():
     tune(m, S('d10'), S('d11') - 0.4, 0.25, 0.04, JIG, J_BASS, inst=jt); wah(m, E('d10') + 0.02, 0.04)
     golden(m, S('d11'), S('d12') - 0.3, 0.56, 0.05, major=True)
     m.add(tuba(hz(45), 0.35), w('d12', 3) - 0.1, 0.045); m.add(tuba(hz(41), 0.6), w('d12', 5), 0.05); m.add(slide([(0, hz(69)), (0.65, hz(81)), (1.25, hz(65))], 1.25), E('d12') + 0.16, 0.018)
-    golden(m, S('d13') - 0.1, DUR - 0.8, 0.54, 0.055, major=True, dr=0.08); m.add(bell(hz(65), 3.5), DUR - 3.3, 0.04)
+    golden(m, S('d13') - 0.1, S('d13b') - 0.15, 0.54, 0.055, major=True, dr=0.08); tune(m, S('d13b'), w('d13b', 15), 0.27, 0.042, JIG, J_BASS, inst=jt, tr=-2); wah(m, E('d13b') + 0.05, 0.045); golden(m, S('d14') - 0.1, DUR - 0.8, 0.54, 0.055, major=True, dr=0.08); m.add(bell(hz(65), 3.5), DUR - 3.3, 0.04)
     return m.x
 
 
@@ -279,7 +279,7 @@ def fx():
     a.add(crackle(S('b9') - w('b4', 14), 14, 500, 5000), w('b4', 14), 0.04)
     a.add(coin(3200), w('b7', 9), 0.035); a.add(knock(280), w('b7', 13), 0.12); a.add(lp(brown(int(1.6 * SR)), 200) * np.linspace(0, 1, int(1.6 * SR)), S('b8') - 1.6, 0.22)
     d = E('b8') + 1.3 - S('b8'); n = int(d * SR); t = t_axis(n); a.add(lp(brown(n), 240) * (0.75 + 0.25 * np.sin(2 * np.pi * 3.1 * t)) * env(n, [(0, 0.8), (d - 0.4, 1), (d, 0)]), S('b8'), 0.34); steps(S('b8'), E('b8') + 1.0, 0.17, 0.06, 105)
-    steps(S('b9'), S('b9b') - 0.1, 0.5, 0.045); paddles(S('b9b') + 0.3, w('b9b', 26), 1.45, 0.045); a.add(plop(520, 0.14), w('b9b', 12), 0.05)
+    steps(S('b9'), S('b9b') - 0.1, 0.5, 0.045); paddles(S('b9b') + 0.3, w('b9b', 26), 1.45, 0.045); paddles(S('d13b') + 0.2, E('d13b') + 1.0, 1.08, 0.04); a.add(plop(430, 0.14), w('d13b', 17) + 0.45, 0.045); a.add(plop(520, 0.14), w('b9b', 12), 0.05)
     a.add(lay(dig() * 0.6, plop(200, 0.2)), w('b10b', 10), 0.1); d = w('b10b', 18) - w('b10b', 14); a.add(crackle(max(0.5, d), 40, 500, 5000), w('b10b', 14), 0.08)
     for i in range(5): a.add(plop(700 + 60 * i, 0.08), w('b10b', 14) + 0.3 + i * 0.22, 0.03)
     n = int(1.2 * SR); a.add(hp(noise(n), 3000) * env(n, [(0, 0), (0.2, 1), (0.8, 0.6), (1.2, 0)]), w('b10b', 19), 0.022); a.add(lay(knock(900), knock(520) * 0.8, crunch()), w('b10b', 23) - 0.04, 0.16)
@@ -311,6 +311,8 @@ def fx():
     for j in range(-1, 6):
         t = h0 + (j + 0.85) / 1.1
         if w('c11', 25) < t < S('c12') - 0.1: a.add(lay(knock(1900) * 0.6, coin(1700) * 0.5, thump(130, 0.1)), t, 0.13)
+    for t in np.arange(S('c12b') + 0.35, w('c12b', 10) - 0.5, 1 / 0.75): a.add(dig(), t, 0.09)
+    a.add(lay(boom(1.2, 60) * 0.7, thump(80, 0.4), knock(420)), w('c12b', 10) - 0.12, 0.28); a.add(plop(520, 0.12), w('c12b', 15) + 0.12, 0.045)
     n = int(3.2 * SR); a.add(bp(pink(n), 1200, 8500) * env(n, [(0, 0), (0.3, 1), (2.2, 0.8), (3.2, 0)]) * 0.16, S('c12') - 0.1, 0.2)
     # the true story
     for i, k in enumerate((20, 23, 26, 29)): a.add(plop(500 - 60 * i, 0.14), w('d1', k) - 0.1, 0.06)
