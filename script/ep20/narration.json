@@ -1,7 +1,7 @@
 {
  "title": "We Found Medusa's Island",
  "about": "Ep20 MEDUSA. Lost Legends with the Kestrel crew in the thin-ink cartoon look of Ep19. Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate); Finn, Captain Rook and the Gorgon never speak. Hook: Haldor looks at the Gorgon, but he has one eye, so he turns to stone slowly (boots, knees, belly, hand, neck, head), by sunset. Sources: Hesiod, Theogony (Medusa mortal, her sisters Stheno and Euryale immortal); Pindar, Pythian 12 (Euryale's cry, Athena makes the pipes to copy it; Perseus turns the king's feast on Seriphos to stone; Medusa 'fair-cheeked'); Apollodorus 2.4 (winged sandals, cap of Hades, shield, bag); Strabo 10.5.10 (the comic poets joke that the Gorgon made Seriphos rocky); Ovid, Metamorphoses 4 (the punished girl); the Met Museum on gorgoneia (temples, shields; Attic kilns; floor mosaics by the threshold); the Basilica Cistern, Istanbul, 6th century, two reused Medusa heads, one sideways, one upside down, reason not certain; Lake Natron, Tanzania: carcasses dried and hardened by soda and salt, the main African breeding place of the lesser flamingo (more than two million). The living sister in the cave, the slow stone, Rook and the eye patches are fiction.",
- "tail": 11.0,
+ "tail": 13.4,
  "lines": [
   {
    "id": "o1",
@@ -356,25 +356,25 @@
   {
    "id": "d8b",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 1.0,
    "text": "Then they all walked back to the cave, to see Medusa's sister. But this time, nobody brought a sword. Everybody brought soup."
   },
   {
    "id": "d9",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 0.9,
    "text": "Everybody except Captain Rook. He isn't made of stone anymore. He just hasn't finished looking."
   },
   {
    "id": "d10",
    "who": "haldor",
-   "hold": 1.1,
+   "hold": 1.3,
    "text": "She can keep the patches. They look better on her anyway."
   },
   {
    "id": "d11",
    "who": "narrator",
-   "hold": 1.0,
+   "hold": 1.3,
    "text": "So now you tell me. If everybody says that there's a monster in the cave, do you run away? Or do you take a look? Tell me in the comments. And don't go far. The sea has more legends, and every legend has a true story."
   }
  ]
