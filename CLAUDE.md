@@ -82,9 +82,12 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   first, then leave the machine to the voices.
 - `audio/ep19_timing.py` caches each take (build/ep19/aud/cache.json) and estimates the lines that have no take yet, so
   shots can be drawn before the voices are finished.
-- Thumbnails (`film/js/ep19/thumb.js`, `THUMBPAGE=thumb19.html ... render.mjs thumb it man`): the film's drawn characters
-  at poster size with a cream sticker edge over a soft-focus painted set, one huge face, Luckiest Guy words white then
-  yellow. Main: THIS IS IT?! (Haldor and the tiny gold raft in his hand); B: IT'S NOT A CITY (the golden king).
+- Thumbnails (`film/js/ep19/thumb.js`, `THUMBPAGE=thumb19.html ... render.mjs thumb it man`): one huge face, a cream
+  sticker edge, gold rays into a purple night jungle, Luckiest Guy words white then yellow. The first version blew up the
+  film's puppet and the viewer said "create the person better, have some z fight" (shading bands, a see-through nose over
+  the patch). So the hero of a thumbnail is a **hand-drawn poster portrait** (`film/js/ep19/poster.js`: smooth curves,
+  opaque layers, soft shading clipped to its own shape, a real hand with fingers). Small gold things get a dark outline or
+  they melt into the glow; check at 168 px wide. Main: THIS IS IT?!; B: IT'S NOT A CITY.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.

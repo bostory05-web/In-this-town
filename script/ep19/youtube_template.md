@@ -72,6 +72,6 @@ They emptied a whole lake for this gold, and the lake won every time. If you wer
 ```
 
 ## Thumbnail
-`Lost_Legends_Episode_019_thumbnail_1280.jpg`: Haldor, huge and shocked, staring at the tiny gold raft in his own hand;
-gold light in a blue night jungle. **THIS IS** (white) / **IT?!** (yellow).
+`Lost_Legends_Episode_019_thumbnail_1280.jpg`: a hand-drawn poster Haldor, huge and shocked, staring at the tiny gold raft in his own hand;
+golden rays into a purple night jungle. **THIS IS** (white) / **IT?!** (yellow).
 For Test & Compare: `Lost_Legends_Episode_019_thumbnail_B_1280.jpg` (the golden king, **IT'S NOT A CITY**).

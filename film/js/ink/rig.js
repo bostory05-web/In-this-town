@@ -181,7 +181,7 @@ function eye(pen, C, F, a, fc, P, o) {
   const c = pen.ctx, E = []; for (let i = 0; i < 22; i++) { const q = i / 22 * Math.PI * 2; E.push([x + Math.cos(q) * rx, y + Math.sin(q) * ry]); }
   pen.path(E); c.fillStyle = C.scl ?? '#fffaf0'; c.fill(); c.save(); pen.path(E); c.clip();
   const lx = clamp(P.lx, -1, 1), ly = clamp(P.ly, -1, 1), pr = 0.125 * clamp(fc.pup, 0.4, 1.4), ix = x + lx * rx * 0.52 + (1 - sq) * rx * 0.25 * Math.sign(e.x), iy = y + ly * ry * 0.45;
-  c.fillStyle = 'rgba(70,50,110,0.16)'; c.fillRect(x - rx, y + ry * 0.45, rx * 2, ry); // the lid's shadow on the eyeball
+  c.fillStyle = 'rgba(70,50,110,0.18)'; c.beginPath(); c.rect(x - rx * 1.2, y - ry * 1.2, rx * 2.4, ry * 2.4); c.ellipse(x, y - ry * 0.3, rx * 1.22, ry * 1.06, 0, 0, 7); c.fill('evenodd'); // the lid's shadow on the eyeball, a crescent
   if (fc.gold > 0.4) { c.beginPath(); c.ellipse(ix, iy, pr * 1.55 * sq, pr * 1.7, 0, 0, 7); c.fillStyle = '#f7bf2c'; c.fill(); c.lineWidth = pr * 0.24; c.strokeStyle = '#a8641a'; c.stroke(); c.beginPath(); c.ellipse(ix, iy, pr * 0.95 * sq, pr * 1.1, 0, 0, 7); c.lineWidth = pr * 0.14; c.stroke(); pen.dot(ix - pr * 0.5, iy + pr * 0.7, pr * 0.34, '#fffbe0'); }
   else { c.beginPath(); c.ellipse(ix, iy, pr * 1.42 * Math.max(0.55, sq), pr * 1.55, 0, 0, 7); c.fillStyle = C.iris ?? '#5a3a22'; c.fill(); c.beginPath(); c.ellipse(ix, iy, pr * 0.95 * Math.max(0.55, sq), pr * 1.08, 0, 0, 7); c.fillStyle = '#1b1016'; c.fill(); pen.dot(ix - pr * 0.42 * pen.mir, iy + pr * 0.62, pr * 0.42, '#ffffff'); pen.dot(ix + pr * 0.5 * pen.mir, iy - pr * 0.55, pr * 0.18, 'rgba(255,255,255,0.7)'); }
   const sk = C.lidCol ?? mixHex(C.skin, '#7a3a4a', 0.14), tilt = fc.ba * 0.26 * (a > 0 ? 1 : -1) + (a < 0 ? 0 : 0), yl = y + ry - lid * ry * 1.9;
@@ -212,7 +212,7 @@ function mouth(pen, C, F, fc, P) {
 function nose(pen, C, F, H) {
   const n = C.nose, col = mix(C.skin, pen.ink, 0.86), b = F(0, 0.12), t = F(0, n.y ?? -0.14), s = Math.sin(H.th), len = n.len, r = n.r, x = t.x + s * len * 0.8, y = t.y, sd = s >= 0 ? 1 : -1, f = Math.abs(s);
   const under = [t.x + s * 0.06, y - r * 0.9], P = [[b.x + s * 0.04, b.y - 0.02], [lerp(b.x, x, 0.6) + s * 0.05 * (n.hook ?? 0.4), lerp(b.y, y, 0.55) + 0.03], [x + sd * r * f, y + r * 0.35], [x + sd * r * 0.85 * f, y - r * 0.55 - (n.hook ?? 0) * 0.1], [x - sd * r * 0.1, y - r * 0.95 - (n.hook ?? 0) * 0.08], [under[0] - sd * r * 0.5, under[1] + r * 0.1]];
-  const c = pen.ctx; pen.path(spline(P, true, pen.S)); c.fillStyle = n.col ?? C.skin; c.fill(); if (n.blush) { pen.dot(x, y - r * 0.15, r * 0.85, alpha(n.blush, 0.45)); }
+  const c = pen.ctx; pen.path(spline(P, true, pen.S)); c.fillStyle = n.col ?? C.skin; c.fill(); if (n.blush) { c.save(); c.clip(); pen.dot(x, y - r * 0.15, r * 0.85, alpha(n.blush, 0.45)); c.restore(); }
   if (f > 0.25) { pen.line(P, { w: 1.1, col, ta: 0.35, tb: 0.15 }); pen.line([[under[0] - sd * r * 0.2, under[1] + r * 0.3], [under[0] - sd * r * 0.62, under[1] + r * 0.55], [under[0] - sd * r * 0.45, under[1] + r * 1.0]], { w: 0.8, col }); }
   else pen.line([[x - r * 1.0, y + r * 0.1], [x - r * 0.8, y - r * 0.7], [x, y - r * 1.0], [x + r * 0.8, y - r * 0.7], [x + r * 1.0, y + r * 0.1]], { w: 1.1, col });
 }
@@ -226,7 +226,7 @@ export function head(pen, id, k, P, D) {
   const ear = (a) => { const e = F(a, -0.02), front = e.z > 0.12; return { a, e, front }; };
   const ears = [ear(-1.08), ear(1.08)], dEar = (q) => { const s = q.a < 0 ? -1 : 1, x = q.front ? q.e.x : s * 0.93 + yw * 0.1, y = q.e.y; pen.shape([[x - s * 0.06, y + 0.17], [x + s * 0.13, y + 0.2], [x + s * 0.2, y + 0.02], [x + s * 0.1, y - 0.17], [x - s * 0.05, y - 0.16]], { fill: C.skin, col, w: 0.9 }); pen.line([[x + s * 0.02, y + 0.1], [x + s * 0.11, y + 0.06], [x + s * 0.05, y - 0.05]], { w: 0.6, col }); if (C.earring && (q.front || Math.abs(yw) < 0.3)) { const g = pen.ctx, ey = y - 0.27 + D.hy * 0.06, ex = x + s * 0.06 - D.hx * 0.25; g.beginPath(); g.arc(ex, ey, C.earring, 0, 7); g.lineWidth = 0.05; g.strokeStyle = '#7a4a12'; g.stroke(); g.lineWidth = 0.032; g.strokeStyle = '#ffcf4a'; g.stroke(); } };
   if (!C.noEars) for (const q of ears) if (!q.front && q.e.z > -0.75) dEar(q);
-  pen.shape(H.skull, { fill: C.skin, col, shade: 0.75, rim: 0.7, sw: 0.3, rw: 0.09, inside: (c) => { if (C.stubble) { const m = F(0, -0.75); const g = c.createRadialGradient(m.x, m.y - 0.05, 0.1, m.x, m.y, 0.95); g.addColorStop(0, alpha(C.stubble, 0.42)); g.addColorStop(0.7, alpha(C.stubble, 0.3)); g.addColorStop(1, alpha(C.stubble, 0)); c.fillStyle = g; c.fillRect(-1.2, -1.3, 2.4, 1.15); }
+  pen.shape(H.skull, { fill: C.skin, col, shade: 0.75, rim: 0.7, sw: 0.3, rw: 0.09, inside: (c) => { if (C.stubble) { const m = F(0, -0.8); c.save(); c.translate(m.x, m.y - 0.08); c.scale(1.05, 0.74); const g = c.createRadialGradient(0, 0, 0.1, 0, 0, 0.98); g.addColorStop(0, alpha(C.stubble, 0.42)); g.addColorStop(0.62, alpha(C.stubble, 0.3)); g.addColorStop(1, alpha(C.stubble, 0)); c.fillStyle = g; c.fillRect(-1.4, -1.4, 2.8, 2.8); c.restore(); } // soft on every side: never a straight edge across the face
     if (C.cheek) for (const a of [-0.62, 0.62]) { const e = F(a, -0.3); if (e.z > 0.1) { const g = c.createRadialGradient(e.x, e.y, 0.02, e.x, e.y, 0.27); g.addColorStop(0, alpha(C.cheek, 0.55)); g.addColorStop(1, alpha(C.cheek, 0)); c.fillStyle = g; c.fillRect(e.x - 0.3, e.y - 0.3, 0.6, 0.6); } } } });
   if (C.stubble) for (let i = 0; i < 26; i++) { const a = noise1(i * 3.1 + 5) * 0.75, b = -0.62 - Math.abs(noise1(i * 7.7)) * 0.34, e = F(a, b); if (e.z > 0.2 && Math.abs(a) + 0 > 0.1) pen.line([[e.x, e.y], [e.x + 0.012, e.y - 0.035]], { w: 0.55, col: alpha(C.stubble, 0.9), ta: 0, tb: 0.5 }); }
   if (C.freckles) for (const s of [-1, 1]) for (const [a, b] of [[0.42, -0.24], [0.54, -0.3], [0.48, -0.36], [0.62, -0.2]]) { const e = F(a * s, b); if (e.z > 0.15) pen.dot(e.x, e.y, 0.021, alpha('#b0582a', 0.7)); }
@@ -240,7 +240,7 @@ export function head(pen, id, k, P, D) {
   if (C.moustache) C.moustache(X);
   if (C.hairFront) C.hairFront(X);
   if (!C.noEars) for (const q of ears) if (q.front) dEar(q);
-  if (C.patch) { const e = F(pa, 0.1), st = [F(-1.1, 0.3), F(-0.5, 0.36), F(0, 0.4), F(0.5, 0.36), F(1.1, 0.3)].filter((q) => q.z > 0.05).map((q) => [q.x, q.y - (Math.abs(q.x - e.x) < 0.3 ? 0.03 : 0)]); if (st.length > 1) pen.line(st, { w: 1.5, col: '#2a2028', ta: 0, tb: 0 }); }
+  if (C.patch) { const g = Math.sign(pa), st = [[1.12, 0.3], [0.7, 0.36], [0.29, 0.38], [0.02, 0.44], [-0.3, 0.56]].map(([a, b]) => F(a * g, b)).filter((q) => q.z > 0.05).map((q) => [q.x, q.y]); if (st.length > 1) pen.line(st, { w: 1.5, col: '#2a2028', ta: 0, tb: 0 }); } // the strap runs up under the hat, clear of the good eye
   if (C.hat) C.hat(X);
   if (fc.sweat > 0.3) { const q = F(-0.8, 0.45), t = (pen.t * 0.9) % 1; pen.shape([[q.x - 0.1, q.y + 0.22 - t * 0.5, 1], [q.x - 0.03, q.y + 0.04 - t * 0.5], [q.x - 0.1, q.y - 0.04 - t * 0.5], [q.x - 0.17, q.y + 0.04 - t * 0.5]], { fill: '#bfe9ff', w: 0.6, shade: 0 }); }
   pen.S = S0; pen.pop();
