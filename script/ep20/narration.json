@@ -126,7 +126,7 @@
   {
    "id": "b2c",
    "who": "haldor",
-   "hold": 0.5,
+   "hold": 0.36,
    "text": "I take it back! Go slower, please!"
   },
   {
@@ -351,6 +351,12 @@
    "who": "narrator",
    "hold": 0.8,
    "text": "That night, one by one, the statues on the island woke up. They looked at the swords in their hands. And they put them down."
+  },
+  {
+   "id": "d8b",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Then they all walked back to the cave, to see Medusa's sister. But this time, nobody brought a sword. Everybody brought soup."
   },
   {
    "id": "d9",

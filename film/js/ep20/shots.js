@@ -13,7 +13,7 @@ import { act4 } from './act4.js';
 import { sheetShot } from './sheet.js';
 
 export const DURATION = D0, MSAA = 0;
-const B = { beach: () => S1.beach(), beachE: () => S1.beach({ mood: 'eve' }), beachN: () => S1.beach({ mood: 'night' }), road: () => S1.road(), roadA: () => S1.road({ mood: 'aft' }), roadN: () => S1.road({ mood: 'night' }), mouth: () => S1.mouth(), mouthM: () => S1.mouth({ mood: 'morn' }), mouthE: () => S1.mouth({ mood: 'eve' }), den: () => S1.den(), denW: () => S1.den({ warm: 1 }), denE: () => S1.den({ warm: 1, eve: 1 }), vase: () => S1.vase(), ...S2.SETS };
+const B = { beach: () => S1.beach(), beachE: () => S1.beach({ mood: 'eve' }), beachN: () => S1.beach({ mood: 'night' }), road: () => S1.road(), roadA: () => S1.road({ mood: 'aft' }), roadN: () => S1.road({ mood: 'night' }), mouth: () => S1.mouth(), mouthM: () => S1.mouth({ mood: 'morn' }), mouthE: () => S1.mouth({ mood: 'eve' }), den: () => S1.den(), denW: () => S1.den({ warm: 1 }), denE: () => S1.den({ warm: 1, eve: 1 }), denP: () => S1.den({ warm: 1, empty: 1 }), vase: () => S1.vase(), ...S2.SETS };
 export const NEAR = Object.fromEntries(Object.keys(B).map((k) => [k, 0.1]));
 export const buildWorld = () => lazy(B, 3);
 
