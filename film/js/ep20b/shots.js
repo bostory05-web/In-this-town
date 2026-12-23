@@ -15,6 +15,7 @@ import { hall3, tunnel3 } from './places3.js';
 import { clock } from './kit.js';
 import { act0 } from './act0.js';
 import { act1 } from './act1.js';
+import { act2 } from './act2.js';
 
 export const DURATION = D0, MSAA = 4;
 const B = { beach: () => S1.beach(), beachE: () => S1.beach({ mood: 'eve' }), beachN: () => S1.beach({ mood: 'night' }), road: () => S1.road(), roadA: () => S1.road({ mood: 'aft' }), roadN: () => S1.road({ mood: 'night' }), mouth: () => S1.mouth(), mouthM: () => S1.mouth({ mood: 'morn' }), mouthE: () => S1.mouth({ mood: 'eve' }), den: () => S1.den(), denW: () => S1.den({ warm: 1 }), denE: () => S1.den({ warm: 1, eve: 1 }), denP: () => S1.den({ warm: 1, empty: 1 }), vase: () => S1.vase(), ...S2.SETS,
@@ -34,20 +35,22 @@ const ALIAS = { // old line: [new line, {old word: time}] ; words in between are
   o4: ['p4', { 0: T.p4[0], 9: wd('p4', 'and'), 13: wd('p4', 'but'), 19: wd('p4', 'so'), 26: wd('p4', 'and', 1), 32: wd('p4', 'slowly') }],
   o5: ['r1', { 0: T.r1[0] - 6, 3: T.r1[0] - 5, 6: T.r1[0] - 3, 11: wd('r1', 'have'), 17: wd('r1', 'sunset'), 18: wd('r1', 'sunset') + 0.35 }],
   d5: ['n5', { 0: T.n5[0], 9: T.n5[0] + 0.4, 24: wd('n5', 'dead'), 33: wd('n5', 'rock'), 40: after('n5') }],
+  d1: ['t7', { 0: T.t7[0], 11: T.t7[0] + 1.4, 14: wd('t7', 'shields') - 0.4, 26: wd('t7', 'even'), 32: wd('t7', 'baked'), 46: after('t7') }],
+  d2: ['t8', { 0: T.t8[0], 5: wd('t8', 'beware') - 0.35, 6: wd('t8', 'beware') - 0.1, 14: wd('t8', 'she'), 30: after('t8') }],
   a4: ['s5', { 19: wd('s5', 'king'), 27: wd('s5', 'then'), 31: wd('s6', 'turned'), 34: after('s6') }],
   a5: ['s5', { 0: wd('s5', 'medusa') - 0.3, 6: wd('s5', 'head'), 9: wd('s5', 'bag'), 10: after('s5') }],
   a8b: ['s6', { 11: T.s6[0], 15: T.s6[0] + 0.25, 18: wd('s6', 'opened'), 22: wd('s6', 'bag') }],
 };
 const spread = (m, n) => { const k = Object.keys(m).map(Number).sort((a, b) => a - b); if (n <= k[0]) return m[k[0]] + (n - k[0]) * 0.3; for (let i = 1; i < k.length; i++) if (n <= k[i]) return lerp(m[k[i - 1]], m[k[i]], (n - k[i - 1]) / (k[i] - k[i - 1])); const e = k[k.length - 1]; return m[e] + (n - e) * 0.3; };
 const last = (m) => Math.max(...Object.keys(m).map(Number)), AT = (id) => { const a = ALIAS[id]; if (!a) return null; const m = a[1], v = Object.values(m); return [spread(m, 0), Math.max(...v) - spread(m, 0)]; };
-const NW = { o4: 33, o5: 19, d5: 41, a4: 35, a5: 11, a8b: 25 };
+const NW = { d1: 47, d2: 31, o4: 33, o5: 19, d5: 41, a4: 35, a5: 11, a8b: 25 };
 const K0 = { lip, L, T: new Proxy(T, { get: (o, id) => o[id] ?? AT(id) ?? [FAR, 1] }), word: (id, n) => WT[id] ? word(id, n) : ALIAS[id] ? spread(ALIAS[id][1], n < 0 ? NW[id] + n : n) : FAR + n, after: (id) => T[id] ? after(id) : ALIAS[id] ? AT(id)[0] + AT(id)[1] : FAR + 99 };
 const OLD = new Map(); for (const f of [V0.act0, V1.act1, V2.act2, V3.act3, V4.act4]) for (const s of f(K0)) if (!OLD.has(s.name)) OLD.set(s.name, s);
 const S = [];
 function old(name, { t0, set, cam, name: nm, wrap } = {}) { const s = OLD.get(name); if (!s) throw new Error('no old shot ' + name); const at = t0 ?? s.t0; if (at > FAR - 1) throw new Error('old shot without a time: ' + name); S.push({ t0: at, set: set ?? s.set, name: nm ?? name, cam, run: (st, t, k, c, u) => { if (cam) CAM.o = () => {}; try { return wrap ? wrap(s.run, st, t, k, c, u) : s.run(st, t, k, c, u); } finally { CAM.o = null; } } }); }
 
 const K = { T, wd, word, after, lip, L, S, old };
-act0(K); act1(K);
+act0(K); act1(K); act2(K);
 export const SHOTS = S;
 { const G = { aces: 0, split: 0.25, contrast: 1.07, sat: 1.14, vignette: 0.16, grain: 0.012, bloom: 0.16, thresh: 0.92, bars: 0, aberr: 0.0004 };
   SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => { s.t1 = i < SHOTS.length - 1 ? SHOTS[i + 1].t0 : DURATION; const run = s.run; s.run = (w, t, k, cam) => { const st = w[s.set], u = t - s.t0; if (s.cam) s.cam(cam, t, k, u, st); st.tick(t, cam); return { ...G, ...(run(st, t, k, cam, u) || {}) }; }; }); }
