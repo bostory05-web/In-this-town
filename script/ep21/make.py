@@ -47,7 +47,7 @@ a('b10',h,.4,"So the monster's house is full of pictures of the monster. I would
 a('b11',c,.35,"Never fear! I have found the royal throne!")
 a('b12',r,.4,"Captain. That's a toilet.")
 a('b13',n,.35,"Maybe one of the oldest flushing toilets in the world.")
-a('b14',r,2.0,"That was closer. That was a lot closer.",chapter="The second roar")
+a('b14',r,2.0,"That was a lot closer than the last one.",chapter="The second roar")
 a('b15',h,.15,"Then why are we still standing here?")
 # act 3: the jars, the horns
 a('d1',n,.6,"They ran into a room full of jars. Every one of them was taller than a man.",chapter="The room of giant jars")

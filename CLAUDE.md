@@ -141,6 +141,18 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Something held by two figures (the green hand on Finn's wrist): draw the second hand in the first figure's `post`, at `Q.handPoint(arm)`;
   with `dir: -1` the x of that point is mirrored.
 
+## Ep21 "We Got Lost in the Minotaur's Maze" (Dec 2026): real sound, lantern light, a maze from every side
+- The viewer: "do the 3, and the mistakes of the last episode, improve everything, camera, sound effects". What was wrong in Ep20 v2 was measured first
+  (effects at -31 dB under a -18 dB voice, all computer-made; figures always in one row; long static talk) and each point got its own fix.
+- **Sound is real now**: 77 CC0 recordings in `audio/sfx/*.flac` (made by `audio/sfx_make.py`, sources in `audio/sfx/README.md`), one echo per place (`ROOMS`),
+  every step, crash and goat tied to an event time: `render.mjs shots` writes `build/epN/events.json` from `window.EV` (the shots export K.thud, K.corner ...).
+  Effects sit about 7 dB under the voice (they were 13 dB under), music 12 dB under; voices stay dry.
+- **Light**: `film/js/ep21/lamp.js` (up to 3 lamps that light the 3D set and tint the figures: `lamp`, `lanternAt`, `ambient`), sets in `maze3.js`, `rooms3.js`, `out3.js`.
+- **Camera in a maze**: `st.clear(cam, target)` hides every wall between the camera and the target. From above: `st.U.uFar.value = 200...300` and `ambient(st, 1.5)`.
+- YouTube allows mid-roll ads only from 8:00. Real takes run about 12% shorter than the word-count estimate: aim for 8:30 in the estimate.
+- Before the voices: no line that says the same phrase twice ("That was closer. That was a lot closer." failed 12 takes).
+- Posters (`film/js/ep21/poster.js`): the Minotaur's face, Finn with the string, `rope()`. DON'T PULL!! / IT PULLED BACK!!
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as
