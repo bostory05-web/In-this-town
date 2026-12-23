@@ -395,8 +395,8 @@
   {
    "id": "d8",
    "who": "finn",
-   "hold": 3.4,
-   "text": "Haldor, take my hand! I've got you!",
+   "hold": 3.9,
+   "text": "I've got you, Haldor!",
    "chapter": "The fall"
   },
   {
@@ -417,7 +417,7 @@
    "id": "d11",
    "who": "finn",
    "hold": 0.6,
-   "text": "Wait! You were the last cabin boy!"
+   "text": "You're the cabin boy!"
   },
   {
    "id": "d12",
@@ -479,7 +479,7 @@
    "id": "e7",
    "who": "finn",
    "hold": 0.6,
-   "text": "Haldor, they were never pointing at us!"
+   "text": "They're pointing at him!"
   },
   {
    "id": "e8",
