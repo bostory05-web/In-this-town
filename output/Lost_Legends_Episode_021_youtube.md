@@ -1,6 +1,6 @@
 # Lost Legends Ep21: WE GOT LOST IN THE MINOTAUR'S MAZE
 
-Horizontal 1920x1080, @@LEN@@ (`Lost_Legends_Episode_021.mp4`, send copy `Lost_Legends_Episode_021_send.mp4`).
+Horizontal 1920x1080, 8:11 (`Lost_Legends_Episode_021.mp4`, send copy `Lost_Legends_Episode_021_send.mp4`).
 
 ## Title
 **We Got Lost in the Minotaur's Maze**   ← main
@@ -20,7 +20,21 @@ This is Lost Legends. Every legend has a true story. And this one has horns.
 So, who was pulling the string? Tell us in the comments 👇
 
 Chapters
-@@CH@@
+0:00 Who is pulling the string?
+0:38 Follow that belly!
+1:35 The legend of the Labyrinth
+2:16 The trick that beats a maze
+2:34 Somebody's house
+3:22 The room of giant jars
+3:51 It has horns
+4:33 Lost
+4:46 The oldest throne in Europe
+5:06 The coin with one path
+5:43 The heart of the Labyrinth
+6:19 It all comes down
+6:58 What was roaring?
+7:19 Who was pulling the string?
+7:52 Next legend
 
 True facts in this video:
 • Knossos on Crete is a real palace, almost four thousand years old, with hundreds of rooms. Its walls are full of bulls. One famous painting shows a man flying over the back of a charging bull.

@@ -13,13 +13,18 @@ for i, (n, first, frm) in enumerate(P):
     N = len(pk); key = {round(float(t) * 24) for t, f, *_ in pk if 'K' in f}
     assert a >= 0 and k > 0 and a + k <= N, f'{n}: has {N} frames from {first}, asked {frm} to {to}'
     assert a in key and (a + k == N or a + k in key), f'{n}: no key frame at {frm} or {to} (keys {sorted(x + first for x in key)})'
-    if a or k < N:
-        dst = f'{B}/cut/{i:02d}_{n}.mp4'; sp.run(['ffmpeg', '-y', '-loglevel', 'error', *(['-ss', f'{a / 24 + 0.004:.4f}'] if a else []), '-i', src, '-frames:v', str(k), '-c', 'copy', dst], check=True)
+    if a or k < N:  # cut by the segment muxer: seeking with -ss puts the first frame one place early (and marks it as not to be shown)
+        cuts = [x for x in (a, a + k) if 0 < x < N]; tpl = f'{B}/cut/{i:02d}_{n}_%d.mp4'
+        sp.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-c', 'copy', '-f', 'segment', '-segment_frames', ','.join(map(str, cuts)), '-reset_timestamps', '1', '-segment_format', 'mp4', tpl], check=True)
+        dst = tpl % (1 if a else 0); [os.remove(tpl % x) for x in range(len(cuts) + 1) if tpl % x != dst]
         got = int(run('ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', dst).strip().strip(',')); assert got == k, f'{n}: cut gave {got} of {k}'
     else: dst = src
     hashes.add([l for l in run('ffprobe', '-v', 'error', '-show_data_hash', 'md5', '-show_streams', '-select_streams', 'v', dst).split('\n') if 'extradata_hash' in l][0])
-    lst.append(f"file '{os.path.abspath(dst)}'"); total += k; print(f'{n:6s} {frm:6d} - {to:6d}  {k} frames', '(cut)' if dst != src else '')
+    # the exact length: without it a cut part lands one frame early
+    lst.append(f"file '{os.path.abspath(dst)}'\nduration {k / 24:.6f}"); total += k; print(f'{n:6s} {frm:6d} - {to:6d}  {k} frames', '(cut)' if dst != src else '')
 assert len(hashes) == 1, hashes
 open(f'{B}/parts.txt', 'w').write('\n'.join(lst) + '\n'); sp.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/parts.txt', '-c', 'copy', out], check=True)
 n = int(run('ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', out).strip().strip(',')); print('frames', n, 'planned', total); assert n == total == end - P[0][2]
+pts = sorted(float(x.strip(',')) * 24 for x in run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', out).split())
+off = [(i, round(x, 2)) for i, x in enumerate(pts) if abs(x - i) > 0.1]; assert not off, f'frames off their place: {off[:6]}'
 print('SPLICE_OK')

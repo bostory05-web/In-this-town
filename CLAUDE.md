@@ -151,6 +151,12 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - **Camera in a maze**: `st.clear(cam, target)` hides every wall between the camera and the target. From above: `st.U.uFar.value = 200...300` and `ambient(st, 1.5)`.
 - YouTube allows mid-roll ads only from 8:00. Real takes run about 12% shorter than the word-count estimate: aim for 8:30 in the estimate.
 - Before the voices: no line that says the same phrase twice ("That was closer. That was a lot closer." failed 12 takes).
+- **Finishing without re-encoding**: `EP=21 render/splice.py script/ep21/plan.txt` joins the rendered parts and swaps in re-rendered shots (cuts only at shot starts, which
+  are key frames). It cuts with the segment muxer: `-ss` with `-c copy` puts the first frame one place early. Then compare every 8th frame with a small fresh render of the final timing.
+- **The voices are the slow part** (113 lines took about 5 hours, 430+ tries). Write lines that pass quickly: one calm sentence of 6-10 words, no line of two short shouts, no repeated phrase, no
+  question of 3-4 words. A line that fails 12 tries gets NEW WORDS, never a second round of the same words. Decide the length of the script (8:30 estimated) before the first recording.
+  Pin the line after every line that is still missing (`"pin"`), so the rest of the film can be rendered meanwhile. The report's limit is exact: 0.8398 fails 0.84.
+- The full mix needs the voice jobs to be finished (or `PREVIEW=1 MIXW=1` next to one of them): two voice jobs plus the mix run out of memory.
 - Posters (`film/js/ep21/poster.js`): the Minotaur's face, Finn with the string, `rope()`. DON'T PULL!! / IT PULLED BACK!!
 
 ## Characters — consistent
