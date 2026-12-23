@@ -1,6 +1,6 @@
 # Lost Legends Ep22: THE FLYING DUTCHMAN
 
-Horizontal 1920x1080, @LEN@ (`Lost_Legends_Episode_022.mp4`, send copy `Lost_Legends_Episode_022_send.mp4`).
+Horizontal 1920x1080, 8:04 (`Lost_Legends_Episode_022.mp4`, send copy `Lost_Legends_Episode_022_send.mp4`).
 
 ## Title
 **Never Take a Letter From the Flying Dutchman**   ← main
@@ -20,7 +20,23 @@ This is Lost Legends. Every legend has a true story.
 Would YOU have taken the letter? Tell us in the comments 👇
 
 Chapters
-@CH@
+0:00 Never take the letter
+0:30 The ladder
+1:11 The captain who swore
+1:33 The dead crew
+2:04 A ship full of letters
+2:47 Run!
+3:03 The empty hammock
+3:24 The captain's cabin
+4:24 Up the mast
+4:43 A real ship in the sky
+5:16 The fall
+5:28 The last cabin boy
+5:44 The Cape of Storms
+6:30 Who is the letter for?
+7:11 Where is the floor going?
+7:30 Is it real?
+7:43 Next legend
 
 True facts in this video:
 • The Cape of Good Hope really was called the Cape of Storms.
