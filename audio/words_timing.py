@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""The Last Words: lay Adam's take on the film's timeline (extra silence at line ends only) and write timing.js + voice.wav."""
+import json, re, numpy as np, soundfile as sf
+B = 'build/epwords/aud/'
+# id, captions (| = new caption, * = yellow), extra seconds of silence after the line
+L = [l.split(' ;; ') for l in '''rule1 ;; In this town, | you only get | *one hundred words | *a day. ;; 0.15
+rule2 ;; After that, | *no sound* | comes out | until morning. ;; 0.3
+rule3 ;; One man used | his last word | *on soup. ;; 0.35
+rule4 ;; He never got | to say, | *I love you. ;; 0.4
+us1 ;; When I was eight, | I lived with | *my grandma. ;; 0.05
+us2 ;; She never said | *a word to me. ;; 0.1
+us3 ;; Not good morning, | not good night. ;; 0.15
+us4 ;; She just put | her hand | *on my cheek. ;; 0.35
+us5 ;; I thought she | *didn't love me. ;; 0.3
+us6 ;; So that summer, | I decided | *to make her talk. ;; 0.2
+par1 ;; First, | I bought | *a parrot. ;; 0.2
+par2 ;; It repeated | *everything I said. ;; 0.4
+par3 ;; By breakfast, | I had | *no words left. ;; 0.6
+cow1 ;; Next, | I put *a cow* | in her bath. ;; 0.45
+cow2 ;; She washed | *the cow. ;; 0.8
+can1 ;; Then I shot myself | out of *a cannon. ;; 0.75
+can2 ;; She caught me | and gave me | *soup. ;; 0.75
+win1 ;; But then | *she laughed. ;; 0.45
+win2 ;; Laughing is *free* | in this town. ;; 0.1
+win3 ;; I thought | *I had won. ;; 0.4
+nig1 ;; And that night, | like *every night, ;; 0.05
+nig2 ;; she went down | to the cellar | *alone. ;; 0.7
+wint1 ;; Then came winter. ;; 0.35
+wint2 ;; One morning, | her chair | *was empty. ;; 0.9
+wint3 ;; So I went down | to the cellar. ;; 0.6
+jar1 ;; Jars, | *thousands of jars, ;; 0.3
+jar2 ;; and every | single one | had *my name* | on it. ;; 0.55
+jar3 ;; She never | *ran out of words. ;; 0.2
+jar4 ;; She was | *saving them. ;; 0.7
+re1 ;; I opened | the *parrot* day. ;; 0.05
+re2 ;; It said, | good morning, | *my love. ;; 0.4
+re3 ;; I opened | the *cow* day. ;; 0.05
+re4 ;; It said, | *please, | no more cows. ;; 0.4
+re5 ;; I opened | the *cannon* day. ;; 0.05
+re6 ;; It said, | I will always | *catch you. ;; 0.7
+pk1 ;; A hundred words | a day. ;; 0.15
+pk2 ;; And she gave me | *every one. ;; 0.5
+pk3 ;; I cried until | the candle | *went out. ;; 0.4
+pk4 ;; Then I opened | *one more. ;; 0.2
+pk5 ;; It said, | *don't be sad. ;; 0.15
+pk6 ;; There are | *thousands left. ;; 0.7
+now1 ;; I'm thirty-four now. ;; 0.1
+now2 ;; I opened one | on every | *hard day. ;; 0.2
+now3 ;; Yesterday, | *my daughter* | was born ;; 0.15
+now4 ;; and there was | *only one jar | *left. ;; 0.35
+now5 ;; It said, | now it's | *your turn. ;; 0.4
+now6 ;; I used all | *my words* | before breakfast. ;; 0.75'''.split('\n')]
+W = json.load(open(B + 'words.json')); W = [q for w in W for q in ([['one', w[1], (w[1] + w[2]) / 2], ['hundred', (w[1] + w[2]) / 2, w[2]]] if w[0] == '100' else [w])]; x, sr = sf.read(B + 'adam125.wav', dtype='float32')
+norm = lambda s: re.sub(r"[^a-z0-9]", '', s.lower())
+env = np.convolve(np.abs(x), np.ones(480) / 480, 'same')
+i = 0; at = 0.0; T = {}; CAP = []; WT = {}; out = []; spans = []
+for id_, cap, ex in L:
+    chunks = [c.strip() for c in cap.split('|')]; words = [(w.strip('*'), n) for n, c in enumerate(chunks) for w in c.split()]
+    ws = W[i:i + len(words)]
+    for (a, _), b in zip(words, ws): assert norm(a) == norm(b[0]) or b[0].startswith('34'), (id_, a, b)
+    i += len(words); spans.append((id_, chunks, words, ws, float(ex)))
+cuts = [0.0]
+for a, b in zip(spans, spans[1:]):  # cut in the quietest place between two lines
+    lo, hi = a[3][-1][1] + 0.1, b[3][0][2] - 0.05; s = slice(int(lo * sr), int(hi * sr)); q = env[s]; th = max(q.min() * 2, 10 ** (-46 / 20)); z = np.flatnonzero(q <= th)
+    runs = np.split(z, np.flatnonzero(np.diff(z) > 1) + 1); r = max(runs, key=len); cuts.append(lo + (r[0] + r[-1]) / 2 / sr)
+cuts.append(len(x) / sr)
+for n, (id_, chunks, words, ws, ex) in enumerate(spans):
+    seg = x[int(cuts[n] * sr):int(cuts[n + 1] * sr)].copy(); f = 240; seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+    e = np.flatnonzero(np.abs(seg) > 10 ** (-38 / 20)); off = at - cuts[n]; T[id_] = [round(at + e[0] / sr, 3), round((e[-1] - e[0]) / sr, 3)]
+    tw = [[a, round(b[1] + off, 3), round(b[2] + off, 3)] for (a, _), b in zip(words, ws)]; tw[0][1] = min(tw[0][1], T[id_][0] + 0.02) if n else tw[0][1]; WT[id_] = tw
+    for c in range(len(chunks)):
+        idx = [k for k, (_, m) in enumerate(words) if m == c]; hot = '*' in chunks[c]
+        CAP.append([chunks[c].replace('*', '').upper(), tw[idx[0]][1], 0, int(hot)])
+    CAP[-1][2] = round(T[id_][0] + T[id_][1] + 0.35, 3); out += [seg, np.zeros(int(ex * sr), 'float32')]; at += len(seg) / sr + ex
+for a, b in zip(CAP, CAP[1:]): a[2] = b[1] if not a[2] else min(a[2], b[1])
+v = np.concatenate(out); sf.write(B + 'voice.wav', v, sr)
+D = round(len(v) / sr, 2)
+open('film/js/epwords/timing.js', 'w').write(f'// generated by audio/town_timing.py\nexport const DURATION = {D};\nexport const T = {json.dumps(T)};\nexport const WT = {json.dumps(WT)};\nexport const CAP = {json.dumps(CAP)};\n')
+json.dump({'D': D, 'T': T, 'WT': WT}, open(B + 'timing.json', 'w'))
+print(D); print({k: v[0] for k, v in T.items()})

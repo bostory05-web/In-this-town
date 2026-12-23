@@ -16,7 +16,7 @@ One impossible town rule, told in the first person by a grown-up about one day i
 | 0:44-0:53 | 10% | QUIET, then THE TWIST, told by the picture and three tiny lines |
 | 0:54-1:13 | 19% | REPLAY: the same three gags from a new angle, each now meaning the opposite ("Milo's shoes don't have laces") |
 | 1:13-1:25 | 12% | THE PRICE: a real danger, a sacrifice, the other one's gift. The sun goes down |
-| 1:26-1:38 | 13% | YEARS LATER: "I'm thirty now." A last image that proves the gift is still there; hold it with no words, fade |
+| 1:26-1:38 | 13% | YEARS LATER: "I'm thirty now." A last image that proves the gift is still there, then out within ~1.5 s of the last word |
 
 - The clues are in plain sight in the gags. A second watch must work: every replayed fact is really in the first shots.
 - About 295 words for 98 s. Sentences of 3-9 words. Plain words. No jokes in the narration: the picture is funny, the voice is serious.
@@ -57,7 +57,7 @@ Light tells the time and the feeling. Average colours, sky / middle / ground (M)
 - 30 fps, vertical. At least 53 shots: mean 1.9 s, median 1.5 s, shortest 0.3 s (M). Cuts land on the words.
 - Never still: only 0.2% of frames repeat the one before (M). Every shot has a slow push, drift or orbit, even on a talking face.
 - Rotation of sizes (S): wide, face, hands, from straight above (for the rule's own object), low angle looking up at the danger.
-- Longer holds only on the twist (5.8 s) and the last image (about 5 s): that is what makes them heavy.
+- A longer hold only on the twist. **The ending closes FAST** (the viewer, Dec 2026: "this one stayed 5 sec in the end"): the film is over at most ~1.5 s after the last word.
 - Acting: one clear pose per line, anticipation, a fast move, overshoot, settle. Real running with bent knees, the little one half a step behind.
 - Gags: threat from below, reaction, impact on the cut, white puff balls + flying pieces, camera shake, then a deadpan face.
 - Lips do NOT follow the narrator. Characters react; they do not talk.

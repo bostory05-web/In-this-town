@@ -286,6 +286,17 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   (after the camera is set) so no drop falls right in front of the lens.
   Code `film/js/town/` (`people.js`, `props.js`), cast sheet: `PAGE=townsheet.html EP=town W=2000 H=1300 node render/render.mjs stills 0` (0-4).
 
+- **The viewer cut the Rain Cloud's ending themself (it held about 5 s): every film of this series now ends within 1 to 1.5 s of the last word**, and the next ones
+  must not all use the "it wasn't his, it was mine" twist. They asked for more detail in homes, streets, characters and backgrounds.
+- Second video: **The Last Words** (`script/town/words/`, `EP=words`, `film/js/epwords/shots.js`, 72 shots, 95 s): 100 words a day; Nora, 8 (red braids, teal pinafore), and
+  Grandma, who never says a word because she saves all 100 every night in jars for Nora. Picture idea: everyone wears a brass **badge with the words left**, spoken words
+  are golden bubbles; Grandma's badge is always 0 by day (the clue); the last image is grown Nora at 0 with her baby.
+  Detailed world to reuse: `film/js/town/world2.js` (`buildStreet2({lit, snow, bare, n})`: houses, trees, cafe, stalls, bikes, cats, balloons, clock tower),
+  `rooms.js` (kitchen/bedroom by day, night, snow; bathroom; the jar cellar; cow, parrot, cannon...), `people.js` (`fine: 2` characters, `P.badge`, new faces).
+  Order: `audio/town_voice.sh`, `audio/words_timing.py`, motion sheets, `zfight`, `render/words_parts.sh`, `audio/words_audio.py`. Cover: `EXTRA=cover=1 EP=words ... stills 75.4`.
+  Traps: a lathe profile runs from the bottom up, or its ink outline turns inside out (black slits); in shots facing a shelf the frame needs `shelf: 1` (moves the near plane, or the
+  opposite shelf blocks the camera); bubbles over a face need `fan`; keep the badge out of the caption band (0.75 to 0.82) and never behind a jar or a baby when its number matters.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
