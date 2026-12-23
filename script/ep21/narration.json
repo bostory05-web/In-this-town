@@ -64,7 +64,7 @@
    "id": "a2",
    "who": "haldor",
    "hold": 0.45,
-   "text": "Oh no. Not another corner!"
+   "text": "Captain, I can see another corner coming."
   },
   {
    "id": "a3",
@@ -268,7 +268,7 @@
    "id": "b14",
    "who": "ruth",
    "hold": 2.0,
-   "text": "Captain, that one was a lot closer.",
+   "text": "That one sounded a lot closer, Captain.",
    "chapter": "The second roar"
   },
   {
@@ -406,7 +406,7 @@
    "id": "e4",
    "who": "ruth",
    "hold": 0.3,
-   "text": "Well, this one has your hat on."
+   "text": "You left your hat on this one, Captain."
   },
   {
    "id": "e5",
@@ -470,7 +470,7 @@
    "who": "haldor",
    "hold": 0.35,
    "text": "I knew it. It's always the middle.",
-   "pin": 322.05
+   "pin": 322.215
   },
   {
    "id": "e14",
@@ -712,7 +712,7 @@
    "id": "g14",
    "who": "haldor",
    "hold": 0.45,
-   "text": "Captain? Where is Finn?"
+   "text": "Captain, where did Finn go?"
   }
  ]
 }
