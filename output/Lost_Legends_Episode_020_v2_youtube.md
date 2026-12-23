@@ -1,6 +1,6 @@
 # Lost Legends Ep20, second version: WE FOUND MEDUSA'S ISLAND
 
-Horizontal 1920x1080, @LEN@ (`Lost_Legends_Episode_020_v2.mp4`, send copy `Lost_Legends_Episode_020_v2_send.mp4`).
+Horizontal 1920x1080, 8:37 (`Lost_Legends_Episode_020_v2.mp4`, send copy `Lost_Legends_Episode_020_v2_send.mp4`).
 Use this one instead of the first version. What is new: Haldor's life hangs on it until the last minute, the crew talks a lot more,
 there is a big action scene in every act (the runaway cart, the cliff, the falling floor, the river, the blind sword fight, the run
 along the edge), a 3D island seen from every side with drone moves, and a short ending that opens the next legend.
@@ -23,7 +23,21 @@ This is Lost Legends. Every legend has a true story. And in this one, the monste
 So, would you have looked? Tell us in the comments 👇
 
 Chapters
-@CHAPTERS@
+0:00 Haldor looked
+0:37 How do you fix a statue?
+1:08 The village on the mountain
+2:03 Who is holding the cart?
+2:37 Hanging off the cliff
+3:07 The face on the door
+3:31 The floor is three thousand years old
+4:27 Something in the water
+4:42 The cave of statues
+5:23 Behind a frying pan
+6:13 Not Medusa
+6:44 One more sword
+7:20 A present for the monster
+7:40 Her right hand
+8:26 The ship that glows
 
 True facts in this video:
 • Serifos is a real Greek island. In the myth, Perseus shows Medusa's head to its king and his guests, and they turn to stone.
