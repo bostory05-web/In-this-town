@@ -1,0 +1,109 @@
+{
+ "title": "One Lie",
+ "about": "written by script/town_shorts.py: change the words there",
+ "speed": 1.25,
+ "voice_dir": "voice_adam",
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "a1",
+   "who": "adam",
+   "hold": 0.05,
+   "text": "In this town, every time you lie, somebody forgets you."
+  },
+  {
+   "id": "a2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I told my teacher the dog ate my homework."
+  },
+  {
+   "id": "a3",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "The next day, she asked me my name."
+  },
+  {
+   "id": "a4",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "I told my best friend I loved his haircut."
+  },
+  {
+   "id": "a5",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "He gave my seat away."
+  },
+  {
+   "id": "b1",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "So I stopped lying. One whole year."
+  },
+  {
+   "id": "b2",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "Then the doctor came out, and nobody was smiling."
+  },
+  {
+   "id": "b3",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "My little sister held my sleeve. She was five."
+  },
+  {
+   "id": "b4",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "She said, are you going to be okay?"
+  },
+  {
+   "id": "c1",
+   "who": "adam",
+   "hold": 0.55,
+   "text": "So I told one last lie."
+  },
+  {
+   "id": "c2",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "I'm going to be fine."
+  },
+  {
+   "id": "c3",
+   "who": "adam",
+   "hold": 0.6,
+   "text": "She smiled. Then she looked up at me, and said: who are you?",
+   "beat": {
+    "2": 0.5,
+    "10": 0.45
+   }
+  },
+  {
+   "id": "d1",
+   "who": "adam",
+   "hold": 0.9,
+   "text": "She doesn't cry at night. She doesn't miss me."
+  },
+  {
+   "id": "d2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "In all her pictures, there is just an empty space."
+  },
+  {
+   "id": "d3",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "But every day, she breaks her cookie in half."
+  },
+  {
+   "id": "d4",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "And she doesn't know why."
+  }
+ ]
+}

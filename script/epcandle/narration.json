@@ -1,0 +1,108 @@
+{
+ "title": "The Candle",
+ "about": "written by script/town_shorts.py: change the words there",
+ "speed": 1.25,
+ "voice_dir": "voice_adam",
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "a1",
+   "who": "adam",
+   "hold": 0.05,
+   "text": "In this town, everyone has a candle. When it burns out, so do you."
+  },
+  {
+   "id": "a2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "Mine was tiny. The doctor said I wouldn't see the snow."
+  },
+  {
+   "id": "b1",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "Every night, I was scared to sleep."
+  },
+  {
+   "id": "b2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "But every morning, my candle was still there."
+  },
+  {
+   "id": "b3",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "The snow came. Then the flowers. Then my tenth birthday."
+  },
+  {
+   "id": "b4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "Mom always had bandages on her fingers."
+  },
+  {
+   "id": "b5",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "She said, I burned them cooking."
+  },
+  {
+   "id": "c1",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "One night, I stayed awake."
+  },
+  {
+   "id": "c2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I saw her tip her candle over mine. Drop by drop.",
+   "beat": {
+    "8": 0.3
+   }
+  },
+  {
+   "id": "c3",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "Hers was almost gone."
+  },
+  {
+   "id": "c4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I cried, stop. She said, shh. It's what moms do.",
+   "beat": {
+    "3": 0.3
+   }
+  },
+  {
+   "id": "d1",
+   "who": "adam",
+   "hold": 0.6,
+   "text": "That winter, her light went out. Mine didn't.",
+   "beat": {
+    "6": 0.4
+   }
+  },
+  {
+   "id": "e1",
+   "who": "adam",
+   "hold": 1.0,
+   "text": "I'm forty now. My daughter was born with a tiny candle."
+  },
+  {
+   "id": "e2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "The doctors call it a miracle."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "And I always have bandages on my fingers."
+  }
+ ]
+}

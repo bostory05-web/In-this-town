@@ -1,0 +1,126 @@
+{
+ "title": "The Knock",
+ "about": "written by script/town_shorts.py: change the words there",
+ "speed": 1.25,
+ "voice_dir": "voice_adam",
+ "tail": 1.6,
+ "lines": [
+  {
+   "id": "a1",
+   "who": "adam",
+   "hold": 0.05,
+   "text": "In this town, if your mom knocks at night, you never open the door."
+  },
+  {
+   "id": "a2",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "Because Mom is already home."
+  },
+  {
+   "id": "b1",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I was nine. Mom was making dinner."
+  },
+  {
+   "id": "b2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "Then, three knocks."
+  },
+  {
+   "id": "b3",
+   "who": "adam",
+   "hold": 1.0,
+   "text": "Sweetie? It's Mom. I forgot my key."
+  },
+  {
+   "id": "b4",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "It was her voice. But Mom was right behind me.",
+   "beat": {
+    "4": 0.35
+   }
+  },
+  {
+   "id": "b5",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "Don't open it, she said. And she smiled.",
+   "beat": {
+    "5": 0.3
+   }
+  },
+  {
+   "id": "c1",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "The knocking got louder. Please, baby. It's so cold.",
+   "beat": {
+    "4": 0.4
+   }
+  },
+  {
+   "id": "c2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "So I locked the second lock."
+  },
+  {
+   "id": "c3",
+   "who": "adam",
+   "hold": 0.55,
+   "text": "She cried all night. Then, nothing.",
+   "beat": {
+    "4": 0.4
+   }
+  },
+  {
+   "id": "d1",
+   "who": "adam",
+   "hold": 0.6,
+   "text": "In the morning, there was a cake on the step."
+  },
+  {
+   "id": "d2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "It was my birthday. Mom had gone out to get it."
+  },
+  {
+   "id": "e1",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "The dog knew. He never went near the kitchen."
+  },
+  {
+   "id": "e2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "And the thing at the stove never blinked."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I locked out the wrong one."
+  },
+  {
+   "id": "f1",
+   "who": "adam",
+   "hold": 0.45,
+   "text": "Then, right behind me, she said:"
+  },
+  {
+   "id": "f2",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "Close the door, sweetie. It's cold.",
+   "beat": {
+    "4": 0.3
+   }
+  }
+ ]
+}

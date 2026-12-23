@@ -1,0 +1,33 @@
+{
+ "voice": "Adam",
+ "voice_id": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "similarity_boost": 0.8,
+ "scenes": {
+  "rule": {
+   "a1": "[mysterious, low] In this town, the dead get one phone call.",
+   "a2": "[quiet, heavy] My dad drove the snow plow. One night, he didn't come home.",
+   "a3": "[hopeful, soft] So I sat by the phone, and I waited."
+  },
+  "wait": {
+   "b1": "[hurt, quiet] Mom didn't talk to me. She didn't even look at me.",
+   "b2": "[hurt] My little brother took my chair.",
+   "b3": "[small, sad] And nobody put out my plate.",
+   "b4": "[understanding, sad] I thought they were just sad."
+  },
+  "ring": {
+   "c1": "[determined, soft] The phone never rang. So I picked it up myself.",
+   "c2": "[puzzled, low] And in the kitchen, Mom's phone rang.",
+   "c3": "[softly, like a child] I said, Mom? It's me.",
+   "c4": "[voice trembling] She fell on her knees. She said, my baby."
+  },
+  "snow": {
+   "d1": "[stunned, slowly realizing] Dad wasn't alone in the truck that night.",
+   "d2": "[whispers, voice breaking] I was sitting next to him.",
+   "e1": "[softly, in awe] Then somebody took my hand. He smelled like snow.",
+   "e2": "[tenderly, warm, like a father] Dad said, I didn't call, kiddo.",
+   "e3": "[whispers, tender, holding back tears] I was waiting for you."
+  }
+ }
+}

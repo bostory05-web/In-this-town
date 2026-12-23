@@ -1,0 +1,33 @@
+{
+ "voice": "Adam",
+ "voice_id": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "similarity_boost": 0.8,
+ "scenes": {
+  "rule": {
+   "a1": "[mysterious, quick] In this town, your reflection is ten seconds ahead of you.",
+   "a2": "[playful] If it ducks, you duck.",
+   "a3": "[playful, faster] If it jumps, you jump.",
+   "a4": "[confident] I was twelve, and nothing could ever hurt me."
+  },
+  "shop": {
+   "b1": "[warm] Then I walked past the toy shop with my little brother.",
+   "b2": "[frozen, whispering] And in the window, I was alone."
+  },
+  "count": {
+   "c1": "[tense, low voice, fast] Ten seconds. I looked at him. I looked at the street.",
+   "c2": "[tense, faster] Five seconds. Nothing. Nobody.",
+   "c3": "[breathless] Then I looked up.",
+   "c4": "[urgent] I pushed him as hard as I could.",
+   "c5": "[out of breath, relieved] The sign missed him."
+  },
+  "end": {
+   "d1": "[relieved, half laughing] He laughed. He thought it was a game.",
+   "d2": "[warm, relieved] So I looked at the window again.",
+   "d3": "[softly, smiling] And there he was. My brother. Safe.",
+   "d4": "[confused, quiet] He was crying.",
+   "d5": "[whispers, horrified] And in the window, he was alone."
+  }
+ }
+}

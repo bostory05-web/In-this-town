@@ -1,0 +1,32 @@
+{
+ "voice": "Adam",
+ "voice_id": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "similarity_boost": 0.8,
+ "scenes": {
+  "rule": {
+   "a1": "[hushed, ominous] In this town, you always leave one chair empty at dinner.",
+   "a2": "[low] Nobody tells you who it's for.",
+   "a3": "[warm, remembering] We were Mom, Dad, my brother, and me."
+  },
+  "plate": {
+   "b1": "[quiet, uneasy] Every night, Dad put food on that plate.",
+   "b2": "[whispering] Every morning, the plate was clean.",
+   "b3": "[light, then worried] Then Grandma came to visit, and sat down in it."
+  },
+  "count": {
+   "c1": "[tense, low voice] Dad turned white. He whispered, nobody count.",
+   "c2": "[hushed, scared] So I counted. Five of us.",
+   "c3": "[whispers, horrified] But six forks were moving."
+  },
+  "girl": {
+   "d1": "[puzzled, like an old woman] Grandma pointed, and said: who's the little girl?",
+   "d2": "[laughing softly] I laughed. That's my sister.",
+   "d3": "[sure, warm] She had always been there. Every dinner. Every birthday.",
+   "d4": "[low, trembling, like a frightened father] Dad said, son. You don't have a sister.",
+   "e1": "[whispers, terrified] Then she looked at me, and smiled.",
+   "e2": "[low, chilling] Go back to the start. She was there the whole time."
+  }
+ }
+}

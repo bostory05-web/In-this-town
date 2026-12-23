@@ -1,0 +1,111 @@
+{
+ "title": "Ten Seconds Early",
+ "about": "written by script/town_shorts.py: change the words there",
+ "speed": 1.25,
+ "voice_dir": "voice_adam",
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "a1",
+   "who": "adam",
+   "hold": 0.05,
+   "text": "In this town, your reflection is ten seconds ahead of you."
+  },
+  {
+   "id": "a2",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "If it ducks, you duck."
+  },
+  {
+   "id": "a3",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "If it jumps, you jump."
+  },
+  {
+   "id": "a4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I was twelve, and nothing could ever hurt me."
+  },
+  {
+   "id": "b1",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "Then I walked past the toy shop with my little brother."
+  },
+  {
+   "id": "b2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "And in the window, I was alone.",
+   "beat": {
+    "4": 0.3
+   }
+  },
+  {
+   "id": "c1",
+   "who": "adam",
+   "hold": 0.45,
+   "text": "Ten seconds. I looked at him. I looked at the street."
+  },
+  {
+   "id": "c2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "Five seconds. Nothing. Nobody."
+  },
+  {
+   "id": "c3",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "Then I looked up."
+  },
+  {
+   "id": "c4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I pushed him as hard as I could."
+  },
+  {
+   "id": "c5",
+   "who": "adam",
+   "hold": 0.9,
+   "text": "The sign missed him."
+  },
+  {
+   "id": "d1",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "He laughed. He thought it was a game."
+  },
+  {
+   "id": "d2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "So I looked at the window again."
+  },
+  {
+   "id": "d3",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "And there he was. My brother. Safe."
+  },
+  {
+   "id": "d4",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "He was crying."
+  },
+  {
+   "id": "d5",
+   "who": "adam",
+   "hold": 0.55,
+   "text": "And in the window, he was alone.",
+   "beat": {
+    "4": 0.35
+   }
+  }
+ ]
+}

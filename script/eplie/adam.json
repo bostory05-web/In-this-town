@@ -1,0 +1,33 @@
+{
+ "voice": "Adam",
+ "voice_id": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "similarity_boost": 0.8,
+ "scenes": {
+  "rule": {
+   "a1": "[mysterious, low] In this town, every time you lie, somebody forgets you.",
+   "a2": "[light, a little guilty] I told my teacher the dog ate my homework.",
+   "a3": "[uneasy] The next day, she asked me my name.",
+   "a4": "[light] I told my best friend I loved his haircut.",
+   "a5": "[hurt, quiet] He gave my seat away."
+  },
+  "truth": {
+   "b1": "[firm] So I stopped lying. One whole year.",
+   "b2": "[low, heavy] Then the doctor came out, and nobody was smiling.",
+   "b3": "[tenderly] My little sister held my sleeve. She was five.",
+   "b4": "[softly, like a small worried child] She said, are you going to be okay?"
+  },
+  "last": {
+   "c1": "[quietly, holding back tears] So I told one last lie.",
+   "c2": "[gently, brave, voice trembling] I'm going to be fine.",
+   "c3": "[softly] She smiled. Then she looked up at me, and said: who are you?"
+  },
+  "after": {
+   "d1": "[calm, sad] She doesn't cry at night. She doesn't miss me.",
+   "d2": "[quietly] In all her pictures, there is just an empty space.",
+   "d3": "[warm, moved] But every day, she breaks her cookie in half.",
+   "d4": "[whispers, moved to tears] And she doesn't know why."
+  }
+ }
+}

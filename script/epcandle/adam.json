@@ -1,0 +1,32 @@
+{
+ "voice": "Adam",
+ "voice_id": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "similarity_boost": 0.8,
+ "scenes": {
+  "rule": {
+   "a1": "[mysterious, low] In this town, everyone has a candle. When it burns out, so do you.",
+   "a2": "[quiet, serious] Mine was tiny. The doctor said I wouldn't see the snow."
+  },
+  "nights": {
+   "b1": "[hushed, scared] Every night, I was scared to sleep.",
+   "b2": "[softly, surprised] But every morning, my candle was still there.",
+   "b3": "[warm, happier with each one] The snow came. Then the flowers. Then my tenth birthday.",
+   "b4": "[puzzled, tender] Mom always had bandages on her fingers.",
+   "b5": "[light, amused] She said, I burned them cooking."
+  },
+  "wax": {
+   "c1": "[hushed] One night, I stayed awake.",
+   "c2": "[in awe, whispering] I saw her tip her candle over mine. Drop by drop.",
+   "c3": "[voice trembling] Hers was almost gone.",
+   "c4": "[holding back tears] I cried, stop. [tenderly, soothing] She said, shh. It's what moms do."
+  },
+  "after": {
+   "d1": "[quiet, grieving] That winter, her light went out. Mine didn't.",
+   "e1": "[calm, warm] I'm forty now. My daughter was born with a tiny candle.",
+   "e2": "[smiling, soft] The doctors call it a miracle.",
+   "e3": "[whispers, tender, moved to tears] And I always have bandages on my fingers."
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "title": "The Last Call",
+ "about": "written by script/town_shorts.py: change the words there",
+ "speed": 1.25,
+ "voice_dir": "voice_adam",
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "a1",
+   "who": "adam",
+   "hold": 0.05,
+   "text": "In this town, the dead get one phone call."
+  },
+  {
+   "id": "a2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "My dad drove the snow plow. One night, he didn't come home."
+  },
+  {
+   "id": "a3",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "So I sat by the phone, and I waited."
+  },
+  {
+   "id": "b1",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "Mom didn't talk to me. She didn't even look at me."
+  },
+  {
+   "id": "b2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "My little brother took my chair."
+  },
+  {
+   "id": "b3",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "And nobody put out my plate."
+  },
+  {
+   "id": "b4",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I thought they were just sad."
+  },
+  {
+   "id": "c1",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "The phone never rang. So I picked it up myself."
+  },
+  {
+   "id": "c2",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "And in the kitchen, Mom's phone rang.",
+   "beat": {
+    "4": 0.9
+   }
+  },
+  {
+   "id": "c3",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "I said, Mom? It's me."
+  },
+  {
+   "id": "c4",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "She fell on her knees. She said, my baby.",
+   "beat": {
+    "5": 0.3
+   }
+  },
+  {
+   "id": "d1",
+   "who": "adam",
+   "hold": 0.6,
+   "text": "Dad wasn't alone in the truck that night."
+  },
+  {
+   "id": "d2",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "I was sitting next to him."
+  },
+  {
+   "id": "e1",
+   "who": "adam",
+   "hold": 0.8,
+   "text": "Then somebody took my hand. He smelled like snow."
+  },
+  {
+   "id": "e2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "Dad said, I didn't call, kiddo."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "I was waiting for you."
+  }
+ ]
+}

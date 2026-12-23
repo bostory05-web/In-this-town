@@ -1,0 +1,34 @@
+{
+ "voice": "Adam",
+ "voice_id": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "similarity_boost": 0.8,
+ "scenes": {
+  "rule": {
+   "a1": "[hushed, ominous] In this town, if your mom knocks at night, you never open the door.",
+   "a2": "[low, serious] Because Mom is already home."
+  },
+  "night": {
+   "b1": "[remembering, warm] I was nine. Mom was making dinner.",
+   "b2": "[tense, low voice] Then, three knocks.",
+   "b3": "[softly, pleading, like a mother through a door] Sweetie? It's Mom. I forgot my key.",
+   "b4": "[scared, whispering] It was her voice. But Mom was right behind me.",
+   "b5": "[quiet, uneasy] Don't open it, she said. And she smiled."
+  },
+  "lock": {
+   "c1": "[tense] The knocking got louder. [pleading, trembling] Please, baby. It's so cold.",
+   "c2": "[frightened, low voice] So I locked the second lock.",
+   "c3": "[quietly, sad] She cried all night. Then, nothing."
+  },
+  "morning": {
+   "d1": "[softly, puzzled] In the morning, there was a cake on the step.",
+   "d2": "[slowly realizing, voice trembling] It was my birthday. Mom had gone out to get it.",
+   "e1": "[stunned, low voice] The dog knew. He never went near the kitchen.",
+   "e2": "[whispers, horrified] And the thing at the stove never blinked.",
+   "e3": "[heartbroken, holding back tears] I locked out the wrong one.",
+   "f1": "[whispers, terrified] Then, right behind me, she said:",
+   "f2": "[calm, sweet, chilling] Close the door, sweetie. It's cold."
+  }
+ }
+}
