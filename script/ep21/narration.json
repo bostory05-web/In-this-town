@@ -1,7 +1,7 @@
 {
  "title": "We Got Lost in the Minotaur's Maze",
  "about": "Ep21 MINOTAUR. The question is 'who is pulling the string?': it opens the film, stays open until the last minute, and gets a second, better question at the very end (the string only ever pulled them OUT; a horned figure on the ridge winds it up under the stars). Running gags with a payoff: Finn never speaks and keeps making little horns with his fingers ('Yes, Finn, we know!'): he means the goat at the front door, which can be seen chewing the string in the flashback; Haldor's boots; the captain's 'throne'. A danger that grows: four roars, each closer and stronger (dust, cracks, a column, everything). True facts are clues inside the adventure: the hand-on-the-wall rule; Knossos, a palace of hundreds of rooms; the bull-leaping painting; the flushing toilet; honey for the Lady of the Labyrinth (tablet KN Gg 702); the bull's-head cup (Heraklion museum); the throne with griffins; the coins of Knossos with a labyrinth that has one single path; Asterion/Asterius, the Minotaur's own name (Apollodorus 3.1.4, Pausanias 2.31.1); Daedalus hardly found the way out (Ovid, Met. 8); the 1926 earthquake 'like the muffled roar of an angry bull' (Arthur Evans, Palace of Minos II, 1928). Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate). Finn, the goat and the horned figure never speak.",
- "tail": 3.4,
+ "tail": 6.3,
  "lines": [
   {
    "id": "o1",
@@ -424,6 +424,12 @@
    "text": "It's still standing there today. People call it the oldest throne in Europe."
   },
   {
+   "id": "e7b",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And nobody knows who sat on it. Maybe a king. Maybe a priestess."
+  },
+  {
    "id": "e8",
    "who": "crane",
    "hold": 0.3,
@@ -467,6 +473,24 @@
    "text": "So they stopped looking for the way out, and walked all the way in."
   },
   {
+   "id": "e14b",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "If it's asleep, nobody wakes it up."
+  },
+  {
+   "id": "e14c",
+   "who": "ruth",
+   "hold": 0.3,
+   "text": "And if it's hungry, nobody says the word honey."
+  },
+  {
+   "id": "e14d",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Ruth, I am covered in honey."
+  },
+  {
    "id": "e15",
    "who": "crane",
    "hold": 0.8,
@@ -502,6 +526,18 @@
    "who": "ruth",
    "hold": 0.5,
    "text": "He was named after the stars, and he never saw a single one."
+  },
+  {
+   "id": "e20b",
+   "who": "crane",
+   "hold": 0.6,
+   "text": "What are all these little stars on the wall?"
+  },
+  {
+   "id": "e20c",
+   "who": "ruth",
+   "hold": 0.35,
+   "text": "One for every night he was down here, Captain."
   },
   {
    "id": "e21",
@@ -551,6 +587,18 @@
    "who": "narrator",
    "hold": 0.4,
    "text": "Behind them, four floors of palace came down like a house of cards."
+  },
+  {
+   "id": "f7b",
+   "who": "ruth",
+   "hold": 0.15,
+   "text": "Don't look back, Captain! Whatever you do, don't look back!"
+  },
+  {
+   "id": "f7c",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "I looked back! Why did I look back?"
   },
   {
    "id": "f8",
@@ -638,6 +686,18 @@
    "who": "narrator",
    "hold": 0.3,
    "text": "And this time, somebody had let the ladder down."
+  },
+  {
+   "id": "g13",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Nobody climbs that ladder. That is an order!"
+  },
+  {
+   "id": "g14",
+   "who": "haldor",
+   "hold": 0.45,
+   "text": "Captain? Where is Finn?"
   }
  ]
 }

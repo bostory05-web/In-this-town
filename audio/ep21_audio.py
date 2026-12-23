@@ -256,7 +256,7 @@ def fx():
     a, bd = Fx(), Bus(); runs = []; r = np.random.default_rng(21)
     for t0, t1, st, name in SHOTS:  # beds from the shot list; neighbours with the same bed are one bed
         k, g = SETBED.get(st, ('room', 0.1))
-        if name in ('they had followed a glowing ship', 'the glowing ship is back', 'somebody had let the ladder down'): k, g = 'sea', 0.24
+        if name in ('they had followed a glowing ship', 'the glowing ship is back', 'somebody had let the ladder down', 'on the ladder'): k, g = 'sea', 0.24
         if runs and runs[-1][2] == k and abs(runs[-1][3] - g) < 0.05: runs[-1][1] = t1
         else: runs.append([t0, t1, k, g])
     for q in runs: bed(bd, *q)
@@ -331,7 +331,7 @@ def fx():
     # a goat
     Gt = E('g5') + 0.12; a.add(X('chew', 1.0, 0, 1.0), w('g5', 'string') - 0.2, 0.3); a.add(X('bell'), Gt, 0.16); a.add(X('goat1'), Gt + 0.12, 0.6); a.add(X('chew2', 1.0, 0, 1.6), S('g6') + 0.9, 0.2); a.add(X('goat3', 0.95), E('g6') - 0.02, 0.4); a.add(X('bell', 1.05), shot('little horns') + 0.5, 0.1); a.add(X('chew', 0.95, 0, 1.4), S('g7') + 0.5, 0.2)
     a.add(X('goat4'), S('g8') - 0.3, 0.45); a.add(X('bell', 0.95), S('g8') + 0.1, 0.14); a.add(X('goat2', 1.05), E('g8') + 0.1, 0.5); a.add(X('paper', 0.8, 0.2, 1.2), w('g9', 'pulled') - 0.3, 0.12); a.add(X('twang', 0.6), E('g9') + 0.35, 0.3); a.add(X('scrape2', 1.1, 0, 0.9), E('g10') - 0.7, 0.12)
-    l = EV['ladder']; a.add(X('zip', 0.7), l, 0.35); [a.add(knock(620 - 40 * i), l + 0.1 + i * 0.075, 0.16) for i in range(6)]; a.add(X('drip2', 0.6), l + 0.58, 0.5); e = EV['endShot']; [a.add(X('twang', 1.9 + 0.1 * (i % 2)), e + 0.25 + i * 0.45, 0.09) for i in range(3)]; a.add(X('snort2', 0.8), e + 1.75, 0.22)
+    l = EV['ladder']; a.add(X('zip', 0.7), l, 0.35); [a.add(knock(620 - 40 * i), l + 0.1 + i * 0.075, 0.16) for i in range(6)]; a.add(X('drip2', 0.6), l + 0.58, 0.5); u = EV['finnUp']; [a.add(knock(560 + 30 * (i % 2)), u + 0.04 + i * 0.17, 0.26) for i in range(5)]; a.add(X('strain', 0.8), u + 0.1, 0.12); a.add(X('drip1', 0.5), u + 0.5, 0.35); a.add(X('drip3', 0.6), u + 1.2, 0.3); e = EV['endShot']; [a.add(X('twang', 1.9 + 0.1 * (i % 2)), e + 0.25 + i * 0.45, 0.09) for i in range(3)]; a.add(X('snort2', 0.8), e + 1.75, 0.22)
     return a.out(), bd.x
 
 
