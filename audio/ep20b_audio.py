@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Ep20 "We Found Medusa's Island": soundtrack. Every cue sits on the voice timeline (build/ep20b/timeline.json and
+"""Ep20 "We Found Medusa's Island", second version: soundtrack. Every cue sits on the voice timeline (build/ep20b/timeline.json and
 film/js/ep20b/timing.js from audio/ep20b_timing.py), the same numbers the picture uses; the beds follow the shot list
-(build/ep20b/shots.txt: EP=20 node render/render.mjs shots).
+(build/ep20b/shots.txt: EP=20b node render/render.mjs shots).
 
 Voices (LOCKED, audio/voices/cast.json): dry and close. Sound stays calm: steady, low beds (no swells, nothing panned or
 moving), few soft whooshes. Music: three ideas. ISLE, a quick tune on a small lyre in an old Greek colour (D, E flat, F sharp);
 STONE, two low notes a half step apart with a dry crackle, whenever the stone climbs; and the sister's SONG on the double pipes:
 sad and alone in the vase and the cave, then in the major when Finn gives her the present, and at the end.
-Usage: cbenv python audio/ep20b_timing.py && EP=20 node render/render.mjs shots && python3 audio/ep20b_audio.py"""
+Usage: cbenv python audio/ep20b_timing.py && EP=20b node render/render.mjs shots && python3 audio/ep20b_audio.py"""
 import json, os, re, subprocess, sys, wave
-os.environ['EP'] = '20'
+os.environ['EP'] = '20b'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy import signal
@@ -120,9 +120,8 @@ def bed(a, t0, t1, kind, gain):  # one steady bed between t0 and t1; neighbours 
     f = min(0.33, (t1 - t0) / 2.2); src = BEDS[kind]; i = int(rng.integers(0, max(1, len(src) - n)))
     a.add(src[i:i + n] * env(min(n, len(src)), [(0, 0), (f, 1), (t1 - t0 - f, 1), (t1 - t0, 0)]), t0, gain)
 
-SETBED = {'den': ('cave', 0.15), 'denW': ('cave', 0.12), 'denE': ('cave', 0.12), 'beach': ('lake', 0.15), 'beachE': ('lake', 0.13), 'beachN': ('night', 0.12), 'road': ('wind', 0.12), 'roadA': ('wind', 0.12), 'roadN': ('night', 0.14),
-          'mouth': ('wind', 0.12), 'mouthM': ('wind', 0.12), 'mouthE': ('wind', 0.1), 'vase': ('room', 0.08), 'page': ('room', 0.09), 'isle': ('lake', 0.17), 'isleN': ('lake', 0.16), 'isleE': ('lake', 0.15), 'isleX': ('night', 0.12),
-          'temple': ('wind', 0.11), 'templeE': ('lake', 0.1), 'templeN': ('night', 0.12), 'house': ('wind', 0.09), 'houseN': ('night', 0.14), 'kiln': ('room', 0.13), 'sicily': ('lake', 0.13), 'cistern': ('cave', 0.18), 'heads': ('cave', 0.18), 'natron': ('wind', 0.13)}
+SETBED = {'den': ('cave', 0.15), 'beach': ('lake', 0.15), 'vase': ('room', 0.08), 'page': ('room', 0.09), 'natron': ('wind', 0.13), 'temple': ('wind', 0.11), 'kiln': ('room', 0.13), 'cistern': ('cave', 0.18), 'heads': ('cave', 0.18),
+          'mouthM': ('wind', 0.12), 'road': ('wind', 0.12), 'i3m': ('wind', 0.11), 'i3a': ('wind', 0.12), 'i3e': ('wind', 0.12), 'i3n': ('night', 0.12), 'hall': ('cave', 0.13), 'tun': ('river', 0.15), 'cave': ('cave', 0.16), 'caveW': ('cave', 0.13), 'caveE': ('cave', 0.13)}
 
 
 # ------------------------------------------------------------------ music
@@ -174,98 +173,115 @@ def wah(m, t, gain=0.06): m.add(bone(hz(53), 0.28), t, gain); m.add(bone(hz(50),
 def stone(m, t, gain=0.09, dur=1.4):  # the stone climbs: two low notes a half step apart
     m.add(lay(tuba(hz(38), 0.5), boom(1.2, 48) * 0.6), t, gain); m.add(lay(tuba(hz(39), 0.8), boom(1.4, 46) * 0.5), t + 0.45, gain * 0.9); pad(m, t, t + dur + 0.6, (38, 45, 51), gain * 0.4, 700, trem=0.4, att=0.3)
 
+def shot(name): return next(q[0] for q in SHOTS if q[3] == name)  # start of the shot with this name
+def shot1(name): return next(q[1] for q in SHOTS if q[3] == name)  # and its end
+
 def score():
-    m = Bus(); jt = lambda f, d: lay(tuba(f / 2, max(0.18, d * 0.7)) * 0.7, xylo(f, max(d, 0.35)) * 0.5); jx = lambda f, d: lay(xylo(f, max(d, 0.35)) * 0.6, chara(f, d) * 0.8)
+    m = Bus(); jt = lambda f, d: lay(tuba(f / 2, max(0.18, d * 0.7)) * 0.7, xylo(f, max(d, 0.35)) * 0.5); jx = lambda f, d: lay(xylo(f, max(d, 0.35)) * 0.6, chara(f, d) * 0.8); br = lambda f, d: bone(f, max(0.14, d), wah=False)
+    def chase(a_, b_, tr, g=0.06, u=0.125):  # everybody runs
+        tune(m, a_, b_, u, g, ISLE, I_BASS, tr=tr, fade=0.12); drum(m, a_, b_, u, g * 2, 'xoxoxxox', fade=0.12); tune(m, a_, b_, u, g * 0.5, ISLE, inst=br, tr=tr, fade=0.12)
+    def rise(t0, t1, ch=(50, 57, 63, 66), g=0.045): d = t1 - t0; m.add(strings([hz(k) for k in ch], d, att=d * 0.85, rel=0.1, bright=1900, trem=0.7), t0, g)
+    def hit(t, g=0.08, low=True):
+        m.add(stab((38, 50, 57, 63), 0.45), t, g)
+        if low: m.add(boom(2.2, 43), t, g * 1.6)
     # --- the hook: whispering strings, one note at a time; then they run
-    d = S('o2') - 0.2; pad(m, 0.0, d, (38, 45, 51, 57), 0.055, 900, trem=0.6, att=0.4); m.add(boom(2.4, 42), 0.05, 0.14)
+    pad(m, 0.0, S('o2') - 0.2, (38, 45, 51, 57), 0.055, 900, trem=0.6, att=0.4); m.add(boom(2.4, 42), 0.05, 0.14)
     for i, n_ in enumerate((3, 7, 9, 10)): m.add(bell(hz((74, 75, 78, 81)[i]), 1.6), w('o1', n_), 0.022)
-    d = S('o2') - 0.25 - w('o1', 8); m.add(strings([hz(k) for k in (57, 63, 66, 69)], d + 0.1, att=d * 0.85, rel=0.1, bright=2200, trem=0.8), w('o1', 8), 0.04)
+    rise(w('o1', 8), S('o2') - 0.2, (57, 63, 66, 69), 0.04)
     m.add(stab((38, 50, 57, 63), 0.35), S('o2') - 0.2, 0.09); tune(m, S('o2') - 0.05, S('o3') - 0.35, 0.15, 0.06, ISLE, I_BASS, tr=2); drum(m, S('o2') - 0.05, S('o3') - 0.35, 0.15, 0.11, 'x.oxx.ox')
-    m.add(tuba(hz(45), 0.3), S('o3') + 0.05, 0.05); stone(m, w('o3', -2) - 0.05, 0.1); m.add(stab((50, 57, 63, 66), 0.3), S('o4') - 0.27, 0.06)
-    # every statue used to be a person
-    pad(m, S('o4') - 0.2, w('o4', 10), (38, 50, 57, 62), 0.05, 900, trem=0.2); tune(m, S('o4') + 0.2, w('o4', 13), 0.34, 0.035, SNEAK, inst=pizz); m.add(lay(tuba(hz(39), 0.5), boom(1.4, 46) * 0.7), w('o4', 13) - 0.02, 0.1)
-    tune(m, w('o4', 14), w('o4', 33), 0.24, 0.045, SNEAK, None, inst=jt); stone(m, w('o4', 33), 0.09, 1.2)
-    for i, (n_, k) in enumerate(((0, 50), (3, 51), (6, 54))): m.add(lay(tuba(hz(k - 12), 0.4), pizz(hz(k), 0.3)), w('o5', n_), 0.075); m.add(strings([hz(k), hz(k + 7)], 1.6, att=0.4, rel=0.4, bright=900), w('o5', n_), 0.03)
-    d = w('o5', 17) - w('o5', 11); m.add(strings([hz(k) for k in (50, 57, 63, 66)], d, att=d * 0.8, rel=0.12, bright=1700, trem=0.6), w('o5', 11), 0.045); m.add(lay(boom(1.6, 44), tuba(hz(38), 0.8)), w('o5', 17), 0.12); pad(m, w('o5', 19), S('o6'), (38, 45, 50, 53), 0.05, 900)
-    # the promise
-    tune(m, S('o6') - 0.3, w('o6', 10) - 0.1, 0.2, 0.06, ISLE, I_BASS, tr=0); drum(m, S('o6') - 0.3, w('o6', 10) - 0.1, 0.2, 0.09); m.add(glint((74, 78, 81, 86)), w('o6', 3), 0.035)
+    m.add(tuba(hz(45), 0.3), S('o3') + 0.05, 0.05); stone(m, w('o3', -2) - 0.05, 0.1); m.add(stab((50, 57, 63, 66), 0.3), S('p4') - 0.27, 0.06)
+    pad(m, S('p4') - 0.2, w('p4', 14), (38, 50, 57, 62), 0.05, 900, trem=0.2); tune(m, S('p4') + 0.2, w('p4', 10), 0.34, 0.035, SNEAK, inst=pizz); m.add(lay(tuba(hz(39), 0.5), boom(1.4, 46) * 0.7), w('p4', 13) - 0.02, 0.1)
+    tune(m, w('p4', 14), w('p4', 27), 0.24, 0.045, SNEAK, None, inst=jt); stone(m, w('p4', 33), 0.09, 1.2)
+    tune(m, S('h1') + 0.2, E('h1'), 0.2, 0.04, SNEAK, inst=lambda f, d: lay(pizz(f, d), pizz(f * 2, d) * 0.5), tr=1); pad(m, S('r1') - 0.2, S('o6') - 0.2, (38, 45, 51, 57), 0.05, 900, trem=0.3); m.add(bell(hz(74), 2.4), w('r1', 4), 0.028); m.add(lay(boom(2.4, 42), tuba(hz(38), 0.7)), w('r1', 8), 0.12)
+    tune(m, S('o6') - 0.3, w('o6', 10) - 0.1, 0.2, 0.06, ISLE, I_BASS); drum(m, S('o6') - 0.3, w('o6', 10) - 0.1, 0.2, 0.09); m.add(glint((74, 78, 81, 86)), w('o6', 3), 0.035)
     pad(m, w('o6', 10) - 0.15, S('a1') - 0.1, (50, 57, 62, 65), 0.045, 900); tune(m, w('o6', 10), S('a1') - 0.2, 0.42, 0.045, SONG, inst=aulos)
-    # --- act 1: soup, pulling, a hammer
-    tune(m, S('a1') - 0.05, E('a1') + 0.3, 0.2, 0.045, ISLE, I_BASS, inst=jt); tune(m, S('a2') + 0.1, w('a2', 10), 0.2, 0.05, ISLE, I_BASS, inst=jx, tr=2); d = w('a2', 15) - w('a2', 10); m.add(roll(d, 0.05, 0.5), w('a2', 10), 0.04); wah(m, E('a3') + 0.0, 0.05)
-    # Serifos and the king's party
-    tune(m, S('a4') - 0.1, w('a4', 19) - 0.5, 0.42, 0.045, SONG, inst=flute, tr=12, sus=1.0); pad(m, S('a4') - 0.1, w('a4', 19) - 0.4, (50, 57, 62, 66), 0.04, 1300)
-    tune(m, w('a4', 19) - 0.35, w('a4', -3) - 0.1, 0.17, 0.06, ISLE, I_BASS, inst=chara); drum(m, w('a4', 19) - 0.35, w('a4', -3) - 0.1, 0.17, 0.12, 'x.oxx.oo'); tune(m, w('a4', 28), w('a4', -3) - 0.1, 0.17, 0.028, ISLE, inst=aulos)
-    m.add(stab((38, 50, 57, 63), 0.6), w('a4', -3) - 0.04, 0.09); m.add(boom(2.6, 42), w('a4', -3) - 0.04, 0.16); pad(m, w('a4', -3), S('a5') + 0.2, (38, 45, 51), 0.05, 700, trem=0.5, att=0.2)
-    tune(m, S('a5'), w('a5', 7), 0.3, 0.04, SNEAK, inst=pizz); m.add(lay(tuba(hz(38), 0.6), boom(1.0, 50) * 0.5), w('a5', 10) - 0.02, 0.1); m.add(stab((62, 66, 69), 0.25), E('a5') + 0.2, 0.03)
-    pad(m, S('a6') - 0.1, w('a6', 14), (38, 50, 57, 63), 0.045, 1000, trem=0.4); m.add(stab((50, 57, 63, 66), 0.4), w('a6', 5), 0.06)
-    tune(m, w('a6', 14), w('a6', 34), 0.24, 0.045, ISLE, I_BASS, inst=jt, tr=-2); tune(m, w('a6', 34), S('a7') - 0.2, 0.24, 0.035, SNEAK, inst=lambda f, d: lay(pizz(f, d), tuba(f / 2, 0.16) * 0.6)); m.add(bone(hz(50), 0.6), E('a6') + 0.0, 0.04)
-    # the gifts: each one gets its own little sparkle
-    tune(m, S('a7') - 0.1, w('a7', 24) - 0.1, 0.22, 0.05, ISLE, I_BASS, inst=chara, tr=0); drum(m, w('a7', 5), w('a7', 24) - 0.1, 0.22, 0.08)
-    for i, n_ in enumerate((8, 11, 18)): m.add(glint([(74, 78, 81), (78, 81, 86), (81, 86, 90)][i]), w('a7', n_), 0.045)
-    tune(m, w('a7', 24), S('a8') - 0.3, 0.26, 0.045, SNEAK, inst=pizz); pad(m, w('a7', 24), S('a8') - 0.25, (38, 45, 51, 57), 0.045, 1100, trem=0.6)
-    m.add(stab((38, 50, 57, 62, 66), 0.5), w('a8', 1) + 0.02, 0.08); m.add(crash(1.6), w('a8', 1) + 0.02, 0.035)
-    tune(m, w('a8', 3), w('a8', 16) - 0.1, 0.19, 0.055, SMAJ, [50, 57, 45, 52, 50, 57, 43, 50], inst=flute, tr=12, step_=2, sus=1.0); drum(m, w('a8', 3), w('a8', 16) - 0.1, 0.19, 0.1, 'x.xx.xx.'); m.add(tuba(hz(50), 0.25), w('a8', 21), 0.05); m.add(tuba(hz(49), 0.25), w('a8', 22), 0.05); m.add(tuba(hz(45), 0.5), w('a8', 23), 0.055)
-    tune(m, S('a8b') - 0.1, w('a8b', 14) - 0.1, 0.17, 0.055, ISLE, I_BASS, inst=chara, tr=2); drum(m, S('a8b') - 0.1, w('a8b', 14) - 0.1, 0.17, 0.1); tune(m, w('a8b', 14), w('a8b', 19), 0.22, 0.045, ISLE, None, inst=jt, tr=-2)
-    f0 = E('a8b', -0.15); d = f0 - w('a8b', 19); m.add(strings([hz(k) for k in (50, 57, 63, 66)], d, att=d * 0.85, rel=0.1, bright=1900, trem=0.6), w('a8b', 19), 0.045); m.add(stab((38, 50, 57, 63), 0.6), f0 + 0.04, 0.09); m.add(boom(2.4, 42), f0 + 0.04, 0.16)
-    tune(m, S('a9') + 0.6, E('a9') + 0.2, 0.3, 0.035, SNEAK, inst=pizz); m.add(stab((50, 56, 62, 66), 0.35), w('a9', -1) + 0.35, 0.045)
-    pad(m, S('a10') - 0.1, S('b1') - 0.4, (38, 45, 51, 57), 0.05, 800, trem=0.3); m.add(bell(hz(62), 2.6), w('a10', 11), 0.035); m.add(aulos(hz(69), 1.0), w('a10', 11) + 0.4, 0.03); m.add(aulos(hz(70), 1.4), w('a10', 11) + 1.3, 0.026)
-    # --- act 2: on wheels
-    stone(m, w('b1', 2), 0.085); m.add(slide([(0, hz(74)), (0.55, hz(50))], 0.55), w('b1', 10) + 0.1, 0.022); m.add(lay(tuba(hz(38), 0.5), thump(60, 0.4)), w('b1', 11) + 0.12, 0.07)
-    tune(m, w('b1', 13), S('b2b') - 0.1, 0.19, 0.055, ISLE, I_BASS, inst=jx); drum(m, w('b1', 13), S('b2b') - 0.1, 0.19, 0.09, 'x.o.x.oo'); tune(m, S('b2b'), w('b2b', 12), 0.26, 0.042, ISLE, I_BASS, inst=chara, tr=2)
-    d = w('b2b', 19) - w('b2b', 13); tune(m, w('b2b', 13), w('b2b', 19) - 0.1, 0.24, 0.035, SNEAK, inst=pizz)
-    for a_, b_, tr in ((w('b2b', 19), S('b2c') - 0.1, 0), (S('b2c') - 0.1, S('b2d') - 0.1, 2), (S('b2d') - 0.1, w('b2d', 7), 4), (w('b2d', 12), w('b2d', 15) + 0.1, 5)): tune(m, a_, b_, 0.125, 0.06, ISLE, I_BASS, tr=tr, fade=0.12); drum(m, a_, b_, 0.125, 0.12, 'xoxoxxox', fade=0.12); tune(m, a_, b_, 0.125, 0.03, ISLE, inst=lambda f, d: bone(f, max(0.13, d), wah=False), tr=tr, fade=0.12)
-    tune(m, w('b2d', 7), w('b2d', 10) - 0.1, 0.22, 0.04, [(74, 1), (0, 1), (70, 1), (0, 1)], inst=pizz); wah(m, w('b2d', 19), 0.055)
-    pad(m, S('b3') - 0.1, S('b4') - 0.2, (38, 45, 50, 57), 0.05, 900, trem=0.2); tune(m, S('b3') + 0.3, w('b3', 14), 0.4, 0.035, SNEAK, inst=flute, tr=12)
-    for i, n_ in enumerate((15, 16, 17)): m.add(stab([(50, 57, 62), (51, 58, 63), (54, 62, 66)][i], 0.35), w('b3', n_) - 0.04, 0.055)
-    tune(m, w('b3', 18), S('b4') - 0.1, 0.2, 0.045, ISLE, I_BASS, inst=jt, tr=3); m.add(tuba(hz(45), 0.25), S('b4') + 0.05, 0.045); m.add(stab((53, 60, 65, 69), 0.4), w('b4', 7), 0.055)
-    rkt = lambda f, d: lay(bone(f / 2, max(0.18, d * 0.8), wah=False) * 0.6, pizz(f, d)); tune(m, S('b5') - 0.1, w('b5', 23), 0.23, 0.045, ISLE, I_BASS, inst=rkt, tr=-2); tune(m, w('b5', 23), w('b5', 30), 0.36, 0.045, SMAJ, [50, 57, 45, 52], inst=flute, tr=12, sus=1.0); m.add(glint((78, 81, 86, 90)), w('b5', 28), 0.045)
+    # --- act 1: soup, pulling, a hammer; the lake of salt
+    tune(m, S('a1') - 0.05, E('a1') + 0.3, 0.2, 0.045, ISLE, I_BASS, inst=jt); tune(m, S('a2') + 0.1, w('a2', 10), 0.2, 0.05, ISLE, I_BASS, inst=jx, tr=2); d = w('a2', 15) - w('a2', 10); m.add(roll(d, 0.05, 0.5), w('a2', 10), 0.04); wah(m, E('a3'), 0.05)
+    tune(m, S('h2') + 0.1, E('h2'), 0.3, 0.035, SNEAK, inst=pizz); m.add(stab((50, 56, 62), 0.3), S('n5') - 0.03, 0.045)
+    lament(m, S('n5') + 0.7, w('n5', 26) - 0.1, 0.56, 0.04, lead=False); tune(m, S('n5') + 0.8, w('n5', 26) - 0.2, 0.56, 0.036, SONG, inst=flute, tr=12, sus=1.0); stone(m, w('n5', 30) - 0.1, 0.09, 1.0); m.add(tuba(hz(45), 0.25), E('h3') + 0.05, 0.045); m.add(tuba(hz(43), 0.5), E('h3') + 0.33, 0.05)
+    # up the mountain
+    tune(m, S('s1') - 0.2, S('s2') - 0.25, 0.2, 0.055, ISLE, I_BASS); drum(m, w('s1', 3), S('s2') - 0.25, 0.2, 0.09); m.add(glint((74, 78, 81, 86, 90)), w('s1', 4), 0.045)
+    tune(m, S('s2') - 0.1, w('s2', 4), 0.2, 0.055, ISLE, I_BASS, inst=br, tr=2); m.add(stab((50, 57, 62, 66), 0.35), w('s2', 9) - 0.03, 0.055); tune(m, S('s3') - 0.1, E('s3'), 0.24, 0.045, SNEAK, [38, 45, 39, 45], inst=jt)
+    tune(m, S('s4') - 0.1, w('s4', 9), 0.23, 0.045, ISLE, I_BASS, inst=lambda f, d: lay(br(f / 2, d) * 0.6, pizz(f, d)), tr=-2); tune(m, w('s4', 9), S('b2') - 0.1, 0.19, 0.05, ISLE, I_BASS, inst=jx, tr=0); tune(m, S('b2') - 0.05, S('s5') - 0.4, 0.15, 0.055, ISLE, I_BASS, inst=jx, tr=3); drum(m, S('b2') - 0.05, S('s5') - 0.4, 0.15, 0.1, 'x.oxx.ox')
+    lament(m, S('s5') - 0.35, w('s5', 17) - 0.3, 0.5, 0.055, major=True, inst=flute, dr=0.06)
+    P0, P1 = w('s5', 17) - 0.2, w('s5', 25) - 0.1; tune(m, P0, P1, 0.17, 0.06, ISLE, I_BASS); drum(m, P0, P1, 0.17, 0.12, 'x.oxx.oo'); m.add(stab((38, 50, 57, 63), 0.4), w('s5', 25) - 0.05, 0.05); tune(m, w('s5', 25), S('s6') - 0.1, 0.32, 0.04, SNEAK, [38, 45, 39, 45], inst=pizz)
+    pad(m, S('s6') - 0.1, w('s6', 9), (38, 45, 51), 0.045, 800, trem=0.4); rise(w('s6', 4), w('s6', 9) - 0.1); hit(w('s6', 9) - 0.04, 0.09); pad(m, w('s6', 9), S('a9') - 0.1, (38, 45, 51, 57), 0.05, 700, trem=0.5, att=0.2); stone(m, w('s6', 15) - 0.1, 0.08, 1.0)
+    # --- act 2: the cart runs away
+    tune(m, S('a9') + 0.5, E('a9') + 0.2, 0.3, 0.035, SNEAK, inst=pizz); m.add(bell(hz(69), 2.0), w('a9', -1), 0.025)
+    lament(m, S('s9') - 0.1, S('s10') - 0.25, 0.44, 0.06, major=True, inst=flute, dr=0.07); m.add(crash(1.4), w('s9', 7), 0.02)
+    m.add(tuba(hz(45), 0.25), w('s10', 1) + 0.05, 0.05); m.add(tuba(hz(38), 0.5), E('s10') + 0.02, 0.07); m.add(stab((50, 56, 62, 66), 0.3), E('s10') + 0.35, 0.05); tune(m, S('s11'), w('s11', 6) - 0.1, 0.24, 0.035, SNEAK, inst=pizz)
+    chase(w('s11', 6) - 0.1, S('b2c') - 0.1, 0); chase(S('b2c') - 0.1, S('s12') - 0.1, 2); chase(S('s12') - 0.1, S('s13') - 0.1, 3); tune(m, S('s13'), E('s13'), 0.19, 0.045, SNEAK, inst=jt, tr=5); chase(S('s14') - 0.1, w('s14', 8), 5, 0.055); tune(m, w('s14', 8), w('s14', 11), 0.22, 0.04, [(74, 1), (0, 1), (70, 1), (0, 1)], inst=pizz)
+    chase(w('s14', 12) - 0.1, w('s14', 18) - 0.05, 7, 0.055); rise(w('s14', 17), w('s14', 21), (57, 63, 66, 69), 0.05); hit(w('s14', 21) + 0.05, 0.08)
+    chase(S('s15') - 0.15, w('s15', 7) - 0.05, 5, 0.05); m.add(tuba(hz(50), 0.25), w('s15', 7), 0.055); m.add(tuba(hz(49), 0.25), w('s15', 8), 0.055); m.add(tuba(hz(45), 0.6), w('s15', 9), 0.06); m.add(roll(S('s16') - 0.1 - E('s15'), 0.06, 0.7), E('s15'), 0.045)
+    lament(m, S('s16') - 0.1, S('t1') - 0.35, 0.42, 0.06, major=True, inst=flute); m.add(slide([(0, hz(86)), (0.9, hz(57))], 0.9), w('s16', 7) + 0.1, 0.02)
+    tune(m, S('t1') - 0.2, w('t1', 7) - 0.15, 0.14, 0.05, ISLE, I_BASS, inst=pizz, tr=3); rise(w('t1', 4), w('t1', 9) - 0.05); hit(w('t1', 9), 0.075); pad(m, w('t1', 10), S('t2') - 0.1, (45, 52, 57, 60), 0.04, 1000, trem=0.2); tune(m, w('t1', 10), E('t1') + 0.2, 0.36, 0.035, SNEAK, inst=flute, tr=12); m.add(tuba(hz(38), 0.4), w('t1', 20), 0.055)
+    pad(m, S('t2') - 0.1, S('t4') - 0.2, (62, 69, 75), 0.022, 1600, trem=0.7); m.add(pizz(hz(74), 0.3), E('t2') + 0.05, 0.05); m.add(pizz(hz(75), 0.3), E('t2') + 0.45, 0.05)
+    m.add(glint((74, 78, 81)), w('t4', 3), 0.04); rise(w('t4', 6), w('t4', 11)); hit(w('t4', 11) + 0.02, 0.07); hit(w('t5', 1) - 0.03, 0.075); tune(m, w('t5', 2), E('t5'), 0.15, 0.045, SNEAK, [38, 38, 39, 38], inst=jt)
+    pad(m, S('t6') - 0.1, S('t7') - 0.2, (38, 50, 57, 62), 0.045, 900); tune(m, S('t6') + 0.2, w('t6', 11), 0.34, 0.032, SNEAK, inst=pizz, tr=12); m.add(bell(hz(74), 2.4), w('t6', 11), 0.025); m.add(bell(hz(69), 2.8), w('t6', 19), 0.03)
+    m.add(glint((69, 74, 78, 81), 0.09), w('t7', 3), 0.035); tune(m, S('t7') - 0.1, S('t8') - 0.3, 0.22, 0.05, ISLE, I_BASS); drum(m, w('t7', 7), S('t8') - 0.3, 0.22, 0.09)
+    for i, n_ in enumerate((15, 18, 23)): m.add(stab([(50, 57, 62, 66), (54, 62, 66, 69), (57, 62, 66, 69, 74)][i], 0.35), w('t7', n_) - 0.04, 0.05)
+    tune(m, S('t8') - 0.1, w('t8', 10) - 0.1, 0.26, 0.042, SNEAK, inst=jt, tr=0); lament(m, w('t8', 10) - 0.1, S('t9') - 0.25, 0.55, 0.05, major=True, inst=flute)
+    stone(m, w('t9', 5) - 0.1, 0.09, 1.2); tune(m, w('t9', 10), S('t10') - 0.3, 0.2, 0.045, ISLE, I_BASS, inst=jt, tr=-2)
+    # the floor
+    tune(m, S('t10') - 0.1, w('t10', 5) - 0.1, 0.3, 0.04, SNEAK, inst=pizz); tune(m, w('t10', 5), w('t10', 17) - 0.1, 0.28, 0.05, [(50, 1), (51, 1), (54, 1), (51, 1)], inst=lambda f, d: tuba(f / 2, 0.22)); pad(m, w('t10', 17) - 0.1, S('t11'), (38, 45, 51, 57), 0.05, 900, trem=0.4); m.add(lay(tuba(hz(39), 0.5), boom(1.4, 46) * 0.7), w('t10', 21), 0.09)
+    F0 = shot('the floor falls'); pad(m, S('t11'), F0 - 0.1, (62, 69, 75), 0.025, 1600, trem=0.8); m.add(pizz(hz(74), 0.3), E('t11') + 0.15, 0.05); m.add(pizz(hz(75), 0.3), E('t11') + 0.6, 0.05); m.add(slide([(0, hz(81)), (1.2, hz(50))], 1.2), F0 + 0.1, 0.03); m.add(stab((38, 50, 56, 62, 66), 0.6), F0, 0.09); m.add(crash(1.8), F0, 0.03)
+    # --- under the temple
+    pad(m, S('t12') - 0.2, w('t12', 13), (38, 50, 57, 62), 0.05, 800); tune(m, S('t12') + 0.3, w('t12', 12), 0.44, 0.035, SNEAK, inst=flute, tr=12, sus=1.0); m.add(boom(3.0, 42), w('t12', 14) - 0.05, 0.15); m.add(bell(hz(63), 3.0), w('t12', 14) - 0.05, 0.04); pad(m, w('t12', 13), S('t13') + 0.4, (38, 45, 51, 57), 0.05, 900, trem=0.5, att=0.2)
+    tune(m, S('t13'), S('t14') - 0.2, 0.3, 0.038, SNEAK, [38, 45, 39, 45], inst=pizz); m.add(tuba(hz(45), 0.35), w('t13', 9), 0.05); m.add(slide([(0, hz(62)), (0.6, hz(81))], 0.6), w('t13', 15) - 0.2, 0.018)
+    tune(m, S('t14') - 0.1, w('t14', 15) - 0.1, 0.23, 0.045, ISLE, I_BASS); pad(m, w('t14', 15) - 0.1, S('t15') - 0.1, (43, 50, 55, 58), 0.042, 1000, trem=0.2); tune(m, w('t14', 15), S('t15') - 0.2, 0.4, 0.032, SNEAK, inst=flute, tr=12); m.add(tuba(hz(45), 0.25), E('t15') + 0.0, 0.05); m.add(tuba(hz(50), 0.3), E('t15') + 0.25, 0.05)
+    pad(m, S('t16') - 0.1, S('t17') - 0.2, (38, 50, 57, 62), 0.045, 900); m.add(lay(tuba(hz(39), 0.6), boom(1.4, 46) * 0.6), w('t16', 8), 0.09); m.add(stab((50, 56, 62, 65), 0.35), w('t16', 11), 0.045); m.add(glint((74, 78, 81, 86, 90)), w('t16', 18), 0.05); lament(m, w('t16', 13) - 0.1, S('t17') - 0.2, 0.5, 0.045, major=True, lead=True, inst=flute)
+    tune(m, S('t17') - 0.1, S('t18') - 0.1, 0.22, 0.048, ISLE, I_BASS); lament(m, S('t18'), S('t19') - 0.2, 0.5, 0.045, major=True, harp=True, lead=False)
+    pad(m, S('t19') - 0.1, S('t20') - 0.1, (38, 45, 51), 0.05, 800, trem=0.6)
+    for i, n_ in enumerate((4, 9)): m.add(lay(tuba(hz(38 + i), 0.5), boom(1.4, 46) * 0.7), w('t19', n_), 0.09)
+    rise(w('t19', 10), S('t20') - 0.12); WET = shot('the water spits them out'); chase(S('t20') - 0.12, S('t21') - 0.1, 2); tune(m, S('t21') - 0.1, E('t21'), 0.125, 0.045, ISLE, I_BASS, inst=pizz, tr=4, fade=0.12); drum(m, S('t21') - 0.1, E('t21'), 0.125, 0.09, 'xoxoxxox', fade=0.12); chase(E('t21'), WET, 5)
+    # --- act 3: the cave
+    m.add(stab((38, 50, 57, 62, 66), 0.6), WET + 0.02, 0.09); m.add(crash(2.0), WET + 0.02, 0.04); m.add(slide([(0, hz(81)), (0.7, hz(57))], 0.7), WET + 0.25, 0.02); pad(m, w('u1', 9), S('b4') - 0.2, (38, 45, 51, 57), 0.05, 900, trem=0.4); m.add(boom(2.6, 42), w('u1', 12), 0.12)
+    m.add(tuba(hz(45), 0.25), S('b4') + 0.05, 0.045); m.add(stab((53, 60, 65, 69), 0.4), w('b4', 7), 0.055)
+    rkt = lambda f, d: lay(br(f / 2, d * 0.8) * 0.6, pizz(f, d)); tune(m, S('b5') - 0.1, w('b5', 23), 0.23, 0.045, ISLE, I_BASS, inst=rkt, tr=-2); tune(m, w('b5', 23), w('b5', 30), 0.36, 0.045, SMAJ, [50, 57, 45, 52], inst=flute, tr=12, sus=1.0); m.add(glint((78, 81, 86, 90)), w('b5', 28), 0.045)
     tune(m, w('b5', 30), w('b5', 41), 0.23, 0.045, ISLE, I_BASS, inst=rkt, tr=-2); bump = w('b5', 41) + 0.25; m.add(tuba(hz(38), 0.25), bump, 0.07); m.add(stab((38, 50, 57, 63), 0.5), bump + 0.85, 0.08)
-    # the swords: the most important thing
-    m.add(stab((50, 57, 62), 0.3), S('b6') - 0.05, 0.045); pad(m, w('b6', 4), S('b7') - 0.1, (38, 45, 50, 57), 0.05, 900); m.add(lay(tuba(hz(39), 0.6), boom(1.2, 46) * 0.5), w('b6', 12), 0.09); tune(m, S('b7') - 0.05, E('b7'), 0.2, 0.05, ISLE, I_BASS, inst=lambda f, d: bone(f, max(0.16, d), wah=False), tr=0)
-    pad(m, S('b8') - 0.1, S('b9') - 0.2, (38, 50, 57, 62), 0.045, 1000); m.add(bell(hz(74), 2.4), w('b8', 6), 0.03); m.add(glint((69, 74, 78, 81), 0.09), w('b8', 9), 0.03); stone(m, S('b9') - 0.1, 0.09, 1.8)
-    d = w('b9', 8) + 0.3 - S('b9'); m.add(strings([hz(k) for k in (50, 57, 63)], d, att=d * 0.8, rel=0.2, bright=1500, trem=0.5), S('b9'), 0.04); tune(m, w('b9', 9), S('b10') - 0.4, 0.27, 0.05, ISLE, I_BASS, inst=jt, tr=-5)
-    pad(m, S('b10') - 0.2, w('b10', 16), (38, 45, 51, 57), 0.055, 800, trem=0.4); m.add(boom(2.6, 42), w('b10', 6), 0.13); tune(m, w('b10', 16), S('b11') - 0.2, 0.17, 0.035, [(74, 1), (75, 1)], inst=pizz)
+    m.add(stab((50, 57, 62), 0.3), S('b6') - 0.05, 0.045); pad(m, w('b6', 4), S('b7') - 0.1, (38, 45, 50, 57), 0.05, 900); m.add(lay(tuba(hz(39), 0.6), boom(1.2, 46) * 0.5), w('b6', 12), 0.09); tune(m, S('b7') - 0.05, E('b7'), 0.2, 0.05, ISLE, I_BASS, inst=br)
     tune(m, S('b11') - 0.1, S('b12') - 0.1, 0.24, 0.05, ISLE, I_BASS); drum(m, S('b11') - 0.1, S('b12') - 0.1, 0.24, 0.1, 'x...x.o.'); m.add(tuba(hz(45), 0.3), w('b12', 4), 0.05); m.add(tuba(hz(43), 0.5), w('b12', 9), 0.05)
-    m.add(stab((57, 62, 66, 69, 74), 0.5), w('b12', 12) + 0.1, 0.055); m.add(glint((74, 78, 81, 86, 90)), w('b12', 12) + 0.35, 0.05); tune(m, S('b13') - 0.1, w('b13', 16) - 0.1, 0.24, 0.045, SNEAK, [38, 45, 39, 45], inst=lambda f, d: lay(pizz(f * 2, d), tuba(f / 2, 0.16) * 0.6))
-    for n_ in (16, 17, 18, 19): m.add(lay(pizz(hz(50 + (n_ - 16)), 0.3), thump(80, 0.2)), w('b13', n_), 0.07)
-    d = w('b13', 26) - w('b13', 20); m.add(strings([hz(k) for k in (50, 56, 62, 65)], d + 1.2, att=d * 0.8, rel=0.8, bright=1700, trem=0.7), w('b13', 20), 0.045); m.add(boom(3.0, 42), w('b13', 24) - 0.08, 0.17); m.add(bell(hz(63), 3.0), w('b13', 24) - 0.08, 0.04)
-    # --- act 3: she is crying
-    m.add(stab((50, 57, 63, 66), 0.3), S('c1') - 0.06, 0.07); d = S('c2') - w('c1', 2); pad(m, w('c1', 2), S('c2'), (38, 45, 51, 57), 0.05, 1200, trem=0.6)
-    d = S('c3') - S('c2') - 0.15; m.add(roll(d, 0.08, 0.8), S('c2'), 0.045); tune(m, S('c2'), S('c3') - 0.2, 0.22, 0.045, [(50, 1), (50, 1), (51, 1), (50, 1)], inst=lambda f, d: tuba(f / 2, 0.2)); m.add(stab((38, 50, 57, 63), 0.3), w('c2', 11), 0.06); m.add(stab((39, 51, 58, 64), 0.3), w('c2', 12), 0.07)
-    lament(m, w('c3', 2) - 0.1, S('c4') - 0.2, 0.62, 0.042, harp=False)
+    m.add(stab((57, 62, 66, 69, 74), 0.5), w('b12', 12) + 0.1, 0.055); m.add(glint((74, 78, 81, 86, 90)), w('b12', 12) + 0.35, 0.05); tune(m, S('u2') - 0.1, w('u2', 13) - 0.1, 0.24, 0.045, SNEAK, [38, 45, 39, 45], inst=lambda f, d: lay(pizz(f * 2, d), tuba(f / 2, 0.16) * 0.6))
+    for i, n_ in enumerate((13, 14, 15, 16)): m.add(lay(pizz(hz(50 + i), 0.3), thump(80, 0.2)), w('u2', n_), 0.07)
+    d = w('u2', 24) - w('u2', 17); m.add(strings([hz(k) for k in (50, 56, 62, 65)], d + 1.0, att=d * 0.8, rel=0.8, bright=1700, trem=0.7), w('u2', 17), 0.045); m.add(boom(3.0, 42), w('u2', 22) - 0.08, 0.17); m.add(bell(hz(63), 3.0), w('u2', 22) - 0.08, 0.04)
+    # the blind sword fight
+    m.add(stab((50, 57, 63, 66), 0.3), S('c1') - 0.06, 0.07); pad(m, w('c1', 2), S('v1'), (38, 45, 51, 57), 0.05, 1200, trem=0.6)
+    d = w('v1', 4) - S('v1'); m.add(roll(d, 0.06, 0.7), S('v1'), 0.045); tune(m, w('v1', 4) - 0.05, S('v2') - 0.1, 0.18, 0.055, ISLE, I_BASS, inst=br, tr=2); m.add(stab((40, 52, 59, 65), 0.3), w('v1', 4) - 0.05, 0.06)
+    tune(m, S('v2') - 0.1, S('v3') - 0.1, 0.16, 0.05, ISLE, I_BASS, inst=jx, tr=0); drum(m, S('v2') - 0.1, S('v3') - 0.1, 0.16, 0.1, 'x.xox.oo'); chase(S('v3') - 0.1, S('v4') - 0.25, 3, 0.055, 0.14); wah(m, E('v4') + 0.02, 0.05); tune(m, S('v4') + 0.1, E('v4'), 0.3, 0.035, SNEAK, inst=pizz)
+    m.add(stab((38, 50, 57, 63), 0.3), S('c3') - 0.1, 0.06); lament(m, w('c3', 2) - 0.1, S('c4') - 0.2, 0.62, 0.042, harp=False)
     lament(m, S('c4') - 0.1, w('c4', 23) - 0.1, 0.5, 0.042, lead=False); tune(m, S('c4') + 0.3, w('c4', 23) - 0.2, 0.5, 0.04, SONG, inst=flute, tr=12, sus=1.0)
     tune(m, w('c4', 23) - 0.05, w('c4', 31), 0.17, 0.045, ISLE, I_BASS); m.add(aulos(hz(81), 1.9), w('c4', 34) - 0.05, 0.05); m.add(aulos(hz(80), 1.1), w('c4', 34) + 1.2, 0.035); lament(m, w('c4', 38) - 0.1, S('c5') + 0.2, 0.5, 0.062, harp=True)
-    lament(m, S('c5') + 0.1, w('c5', 19) - 0.1, 0.56, 0.045)
+    lament(m, S('c5') + 0.1, w('c5', 19) - 0.1, 0.56, 0.045); pad(m, w('c5', 28), S('v5'), (38, 45, 50, 53), 0.05, 800)
     for i in range(3): m.add(stab([(50, 57, 62), (51, 58, 63), (50, 57, 63, 66)][i], 0.3), w('c5', 20) + 0.5 + i * 0.95, 0.05)
-    pad(m, w('c5', 28), S('c6'), (38, 45, 50, 53), 0.05, 800); lament(m, S('c6'), S('c7') - 0.2, 0.55, 0.036, harp=False)
+    lament(m, S('v5') - 0.1, w('v5', 15) - 0.1, 0.52, 0.042, harp=True, lead=False); tune(m, S('v5') + 0.2, w('v5', 15) - 0.2, 0.52, 0.036, SONG, inst=flute, tr=12, sus=1.0); m.add(bell(hz(74), 2.6), w('v5', 7), 0.03); pad(m, w('v5', 15) - 0.1, S('c7') + 0.2, (38, 45, 50, 53), 0.05, 800); m.add(boom(2.6, 42), w('v5', 20), 0.1)
     # swords down
-    tune(m, w('c7', 6), w('c7', 20) - 0.1, 0.25, 0.05, ISLE, I_BASS, inst=jt, tr=0); m.add(tuba(hz(38), 0.8), w('c7', 25), 0.07); pad(m, w('c7', 20), S('c9') - 0.2, (38, 45, 50, 56), 0.05, 800, trem=0.35); stone(m, w('c8', 11) - 0.05, 0.09)
-    pad(m, S('c9') - 0.2, w('c9', 7), (43, 50, 55, 58), 0.05, 1200); tune(m, S('c9'), w('c9', 7), 0.5, 0.045, SONG, inst=flute, tr=12, sus=1.0)
-    for i, n_ in enumerate((7, 12, 17)): stone(m, w('c9', n_), 0.085, 1.0)
-    pad(m, w('c9', 18) - 0.1, S('c11') - 0.5, (46, 53, 58, 62, 65), 0.045, 1000); tune(m, w('c9', 18), S('c11') - 0.8, 0.66, 0.042, SONG, inst=chara, tr=0, sus=1.6); m.add(lay(boom(3.0, 40), tuba(hz(38), 1.0) * 0.6), S('c11') - 0.22, 0.16)
-    m.add(bell(hz(62), 4.0), w('c11', 5), 0.04)                                                          # then it is very quiet
-    m.add(bell(hz(57), 4.0), w('c11', 10), 0.035); pad(m, w('c12', 5) - 0.1, w('c12', 16), (50, 57, 62), 0.035, 900)
-    lament(m, w('c12', 16) - 0.1, S('c14') - 0.2, 0.54, 0.045, major=True, inst=lambda f, d: flute(f, d), lead=True, tr=0); m.add(tuba(hz(45), 0.3), w('c13', 5), 0.04); m.add(tuba(hz(50), 0.4), w('c13', 7), 0.045)
-    lament(m, S('c14') - 0.1, S('c15') - 0.2, 0.56, 0.062, major=True, dr=0.07); m.add(glint((74, 78, 81, 86, 90, 93), 0.08), w('c14', 25), 0.05)
-    pad(m, S('c15') - 0.1, w('c15', 10), (50, 57, 62, 66), 0.045, 1100); m.add(chara(hz(74), 1.2), w('c15', 9), 0.05); d = S('c16') - 0.22 - w('c15', 13); m.add(roll(d, 0.05, 1.0), w('c15', 13), 0.06); m.add(strings([hz(k) for k in (57, 61, 64, 69)], d, att=d * 0.85, rel=0.06, bright=2600, trem=0.7), w('c15', 13), 0.05)
-    bk = S('c16') - 0.22; m.add(stab((38, 50, 57, 62, 66, 69, 74), 0.8), bk, 0.09); m.add(crash(2.4), bk, 0.05); wah(m, E('c16') - 0.05, 0.035); tune(m, E('c16') + 0.15, S('d1') - 0.5, 0.15, 0.06, SMAJ, [50, 57, 45, 52], inst=jx, tr=0)
-    # --- act 4: the true story
-    tune(m, S('d1') - 0.4, S('d2') - 0.2, 0.22, 0.05, ISLE, I_BASS); drum(m, w('d1', 11), w('d1', 35) - 0.1, 0.22, 0.09)
-    for i, n_ in enumerate((13, 16, 19, 29)): m.add(stab([(50, 57, 62, 66), (51, 58, 63, 67), (54, 62, 66, 69), (57, 62, 66, 69, 74)][i], 0.35), w('d1', n_) - 0.04, 0.045)
-    tune(m, S('d2') - 0.1, w('d2', 13), 0.24, 0.045, ISLE, I_BASS, inst=jt, tr=-2); m.add(tuba(hz(38), 0.4), w('d2', 13), 0.06); tune(m, w('d2', 14) - 0.1, w('d2', 18) - 0.2, 0.2, 0.05, SNEAK, inst=pizz, tr=12); m.add(stab((50, 56, 62, 66), 0.35), w('d2', 18) - 0.08, 0.075)
-    tune(m, w('d2', 18) + 0.35, w('d2', 23) - 0.1, 0.12, 0.05, ISLE, I_BASS, inst=jx, tr=4, fade=0.2); lament(m, w('d2', 23) - 0.1, S('d2b') - 0.2, 0.5, 0.05, major=True, inst=flute)
-    tune(m, S('d2b') - 0.15, S('d3') - 0.3, 0.2, 0.055, SMAJ, [50, 57, 45, 52, 50, 57, 43, 50], inst=chara, tr=0); drum(m, S('d2b') - 0.15, S('d3') - 0.3, 0.2, 0.09, 'x.oox.o.')
-    lament(m, S('d3') - 0.2, w('d3', 19) - 0.1, 0.55, 0.042, major=True, inst=flute); pad(m, w('d3', 19) - 0.1, w('d3', 23), (38, 45, 51, 56), 0.06, 700, trem=0.5, att=0.6); m.add(boom(3.0, 40), w('d3', 21), 0.12); lament(m, w('d3', 23) - 0.1, S('d4') - 0.3, 0.6, 0.045, harp=False)
-    pad(m, S('d4') - 0.2, w('d4', 26), (38, 50, 57, 62), 0.045, 800); tune(m, S('d4') + 0.2, w('d4', 14), 0.44, 0.035, SNEAK, inst=flute, tr=12, sus=1.0); m.add(boom(3.0, 42), w('d4', 18), 0.12); m.add(bell(hz(62), 3.4), w('d4', 20), 0.04)
-    m.add(tuba(hz(45), 0.4), w('d4', 32), 0.05); m.add(slide([(0, hz(62)), (0.6, hz(81))], 0.6), w('d4', 38) - 0.2, 0.02); m.add(tuba(hz(50), 0.25), w('d4', 39), 0.05); tune(m, w('d4', 40) - 0.1, S('d5') - 0.2, 0.26, 0.04, SNEAK, inst=jt)
-    tune(m, S('d5') - 0.1, w('d5', 7), 0.26, 0.045, SNEAK, inst=pizz, tr=12); m.add(stab((50, 57, 63), 0.35), w('d5', 8) - 0.03, 0.06); pad(m, w('d5', 9) - 0.1, S('d6') - 0.1, (43, 50, 55, 58, 62), 0.045, 1100); tune(m, w('d5', 9), w('d5', 34), 0.5, 0.036, SONG, inst=flute, tr=12, sus=1.0); m.add(tuba(hz(39), 0.6), w('d5', 38), 0.06)
-    tune(m, S('d6') - 0.1, S('d7') - 0.3, 0.17, 0.05, SMAJ, [50, 57, 45, 52, 50, 57, 43, 50], inst=jx, tr=5); drum(m, S('d6') - 0.1, S('d7') - 0.3, 0.17, 0.08, 'x.o.xxo.')
-    tune(m, S('d7') - 0.15, S('d8') - 0.4, 0.22, 0.05, ISLE, I_BASS); drum(m, w('d7', 8), S('d8') - 0.4, 0.22, 0.07); wah(m, E('d7') - 0.1, 0.035)
-    lament(m, S('d8') - 0.25, S('d9') - 0.2, 0.52, 0.062, major=True); m.add(glint((78, 81, 86, 90)), w('d8b', 21) + 0.1, 0.05); [m.add(glint([(74, 78, 81), (76, 79, 83), (78, 81, 86), (81, 86, 90)][i], 0.07), t, 0.035) for i, t in enumerate((w('d8', 1) + 0.1, w('d8', 3), w('d8', 6), w('d8', 10)))]
-    tune(m, S('d9') - 0.1, S('d10') - 0.3, 0.23, 0.05, ISLE, I_BASS, inst=lambda f, d: lay(bone(f / 2, max(0.18, d * 0.8), wah=False) * 0.6, pizz(f, d)), tr=-2); m.add(glint((78, 81, 86, 90)), w('d9', 14) + 0.3, 0.04)
-    tune(m, S('d10') - 0.15, S('d11') - 0.3, 0.3, 0.045, SMAJ, [50, 57, 45, 52, 50, 57, 43, 50], inst=chara, sus=1.6); wah(m, E('d10') + 0.05, 0.03)
-    tune(m, S('d11') - 0.1, w('d11', 5), 0.24, 0.045, ISLE, I_BASS); pad(m, w('d11', 5) - 0.1, w('d11', 25), (50, 57, 62, 65), 0.042, 900, trem=0.2); tune(m, w('d11', 5), w('d11', 25) - 0.2, 0.36, 0.032, SNEAK, inst=pizz, tr=12)
-    tune(m, w('d11', 25) - 0.1, w('d11', 30) + 0.1, 0.16, 0.055, SMAJ, [50, 57, 45, 52], inst=jx); lament(m, w('d11', 30) - 0.1, DUR - 0.9, 0.56, 0.062, major=True, dr=0.06); m.add(bell(hz(74), 3.5), DUR - 3.2, 0.03)
+    tune(m, w('c7', 6), w('c7', 20) - 0.1, 0.25, 0.05, ISLE, I_BASS, inst=jt); m.add(tuba(hz(38), 0.8), w('c7', 25), 0.07); pad(m, w('c7', 20), S('w1') - 0.1, (38, 45, 50, 56), 0.05, 800, trem=0.35); stone(m, w('c8', 11) - 0.05, 0.09)
+    m.add(stab((38, 50, 56, 62), 0.4), w('w1', 4) - 0.03, 0.07); pad(m, w('w1', 5) - 0.1, S('w2'), (43, 50, 55, 58), 0.05, 1200, trem=0.5, att=0.2)
+    # --- act 4: against the sun
+    pul = [(50, 1), (50, 1), (57, 1), (50, 1), (51, 1), (50, 1), (58, 1), (57, 1)]; tune(m, S('w2') - 0.1, w('w2', 8) - 0.05, 0.17, 0.045, pul, [38, 38, 39, 38], inst=pizz); drum(m, S('w2') - 0.1, w('w2', 8), 0.17, 0.08, 'x...x...'); FALL = S('w4') - 1.02
+    chase(w('w2', 8) - 0.05, S('w3') - 0.2, 0, 0.045, 0.14); chase(S('w3') - 0.2, w('w3', 9) - 0.1, 3, 0.055, 0.13); rise(w('w3', 9) - 0.1, FALL + 0.05, (57, 63, 66, 69), 0.05); m.add(slide([(0, hz(84)), (0.6, hz(60))], 0.6), FALL + 0.42, 0.03)
+    m.add(stab((43, 50, 55, 59, 62), 0.6), S('w4') - 0.05, 0.075); m.add(boom(2.0, 46), S('w4') - 0.05, 0.12); pad(m, S('w4'), S('w5') - 0.1, (43, 50, 55, 58, 62), 0.05, 1200); m.add(glint((74, 77, 81, 86), 0.08), w('w4', 8), 0.05)
+    stone(m, w('w5', 4) - 0.05, 0.09, 1.2); pad(m, S('w5') - 0.1, S('w6') - 0.1, (43, 50, 55, 58), 0.05, 1100); tune(m, S('w5'), S('w6') - 0.2, 0.55, 0.036, SONG, inst=flute, tr=12, sus=1.0)
+    rise(S('w6') - 0.1, w('w6', 6), (46, 53, 58, 62), 0.05); m.add(lay(tuba(hz(39), 0.6), boom(1.2, 46) * 0.5), w('w6', 7), 0.08); pad(m, w('w6', 6) - 0.1, S('c11') - 0.5, (46, 53, 58, 62, 65), 0.045, 1000); tune(m, w('w6', 7), S('c11') - 0.8, 0.66, 0.042, SONG, inst=chara, sus=1.6); m.add(lay(boom(3.0, 40), tuba(hz(38), 1.0) * 0.6), S('c11') - 0.22, 0.16)
+    m.add(bell(hz(62), 4.0), w('c11', 5), 0.04); m.add(bell(hz(57), 4.0), w('c11', 10), 0.035)                    # then it is very quiet
+    # the present
+    pad(m, S('w7') - 0.3, w('w7', 14), (50, 57, 62), 0.035, 900); tune(m, w('w7', 4), w('w7', 14) - 0.2, 0.54, 0.035, SONG, inst=aulos)
+    lament(m, w('w7', 14) - 0.1, S('c14') - 0.2, 0.54, 0.045, major=True, inst=flute); m.add(tuba(hz(45), 0.3), w('c13', 5), 0.04); m.add(tuba(hz(50), 0.4), w('c13', 7), 0.045)
+    lament(m, S('c14') - 0.1, S('w8') - 0.3, 0.56, 0.062, major=True, dr=0.07); m.add(glint((74, 78, 81, 86, 90, 93), 0.08), w('c14', 25), 0.05)
+    # the last touch
+    pad(m, S('w8') - 0.2, S('w9') - 0.1, (43, 50, 55, 58, 62), 0.045, 1000); m.add(chara(hz(74), 1.2), w('w8', 4), 0.045); m.add(chara(hz(69), 1.2), w('w8', 8), 0.045)
+    d = w('w9', 9) + 0.3 - S('w9'); m.add(strings([hz(k) for k in (57, 61, 64, 69)], d, att=d * 0.85, rel=0.5, bright=2000, trem=0.4), S('w9'), 0.05); m.add(chara(hz(62), 1.6), w('w9', 11), 0.05); m.add(chara(hz(61), 1.8), w('w9', 12) + 0.35, 0.045)
+    lament(m, S('w10') - 0.1, E('w10') + 0.6, 0.7, 0.045, harp=False, inst=flute); m.add(boom(3.0, 40), S('w10') - 0.1, 0.1); m.add(bell(hz(57), 4.0), S('w11') - 1.0, 0.03)
+    ck, bk = w('w11', 6), S('c16') - 0.22; d = bk - ck; m.add(roll(d, 0.05, 1.0), ck, 0.06); m.add(strings([hz(k) for k in (57, 61, 64, 69)], d, att=d * 0.85, rel=0.06, bright=2600, trem=0.7), ck, 0.05)
+    m.add(stab((38, 50, 57, 62, 66, 69, 74), 0.8), bk, 0.09); m.add(crash(2.4), bk, 0.05); wah(m, E('c16') - 0.05, 0.035); tune(m, E('c16') + 0.1, S('x1') - 0.3, 0.15, 0.06, SMAJ, [50, 57, 45, 52], inst=jx)
+    # --- that night
+    lament(m, S('x1') - 0.3, w('x1', 12) - 0.1, 0.5, 0.058, major=True); [m.add(glint([(74, 78, 81), (76, 79, 83), (78, 81, 86), (81, 86, 90), (83, 88, 91)][i], 0.07), S('x1') + 0.1 + i * 0.75, 0.032) for i in range(5)]
+    tune(m, w('x1', 12) - 0.05, S('d9') - 0.2, 0.19, 0.05, SMAJ, [50, 57, 45, 52, 50, 57, 43, 50], inst=jx); drum(m, w('x1', 12) - 0.05, S('d9') - 0.2, 0.19, 0.08, 'x.oox.o.'); m.add(glint((78, 81, 86, 90)), w('x1', 21), 0.05)
+    tune(m, S('d9') - 0.1, S('d10') - 0.3, 0.23, 0.05, ISLE, I_BASS, inst=rkt, tr=-2); m.add(glint((78, 81, 86, 90)), w('d9', 14) + 0.3, 0.04)
+    tune(m, S('d10') - 0.15, S('x2') - 0.3, 0.3, 0.045, SMAJ, [50, 57, 45, 52, 50, 57, 43, 50], inst=chara, sus=1.6); wah(m, E('d10') + 0.05, 0.03)
+    tune(m, S('x2') - 0.1, w('x2', 4) - 0.1, 0.24, 0.04, SNEAK, inst=pizz, tr=12); stone(m, w('x2', 4), 0.09, 1.2); m.add(glint((74, 78, 81, 86)), w('x2', 9) + 0.15, 0.04)
+    pad(m, S('x3') - 0.2, S('x4'), (38, 45, 51, 57), 0.05, 900, trem=0.4); m.add(bell(hz(63), 3.0), w('x3', 7), 0.04); tune(m, S('x3') + 0.4, S('x4') - 0.1, 0.42, 0.03, SNEAK, inst=flute, tr=12)
+    G0 = shot('that ship sank two hundred years ago'); m.add(boom(3.2, 40), G0, 0.17); pad(m, G0 - 0.1, DUR - 0.2, (38, 45, 50, 53, 57), 0.065, 1100, trem=0.3, att=0.3); tune(m, G0 + 0.3, DUR - 0.8, 0.5, 0.06, SONG, inst=aulos); drum(m, G0 + 0.3, DUR - 1.0, 0.25, 0.08, 'x...x.x.'); m.add(stab((38, 50, 57, 62, 65), 0.8), DUR - 1.3, 0.09); m.add(boom(2.6, 40), DUR - 1.3, 0.16)
     return m.x
 
 
@@ -277,8 +293,6 @@ def fx():
         if runs and runs[-1][2] == k and abs(runs[-1][3] - g) < 0.06: runs[-1][1] = t1
         else: runs.append([t0, t1, k, g])
     for r in runs: bed(a, *r)
-    def shot(name):  # start of the shot with this name
-        return next(q[0] for q in SHOTS if q[3] == name)
     def steps(t0, t1, per=0.46, g=0.05, f=95):
         t, i = t0, 0
         while t < t1: a.add(step(f + (i % 2) * 8), t, g); t += per; i += 1
@@ -286,76 +300,75 @@ def fx():
     def roll_cart(t0, t1, per0, per1, g=0.07):  # wooden wheels on a stony road
         n = int((t1 - t0) * SR); a.add(lp(brown(n), 300) * env(n, [(0, 0), (0.15, 1), ((t1 - t0) - 0.1, 1), (t1 - t0, 0)]), t0, g * 1.6); t = t0
         while t < t1: q = (t - t0) / (t1 - t0); a.add(lay(knock(300), thump(85, 0.1)), t, g); t += per0 + (per1 - per0) * q
+    def water(t, d, g, lo=1800, att=0.1): n = int(d * SR); a.add(lp(pink(n), lo) * env(n, [(0, 0), (att, 1), (d * 0.6, 0.7), (d, 0)]), t, g)
     # the hook
     hiss(0.25, 1.4, 0.05); hiss(w('o1', 7), 0.9, 0.04)
     for t in (0.9, 2.3, 3.9): a.add(drip(900 + 90 * (t % 1)), t, 0.03)
     steps(shot('I looked! Everybody runs'), shot('what is happening to your boots'), 0.15, 0.08, 105)
-    a.add(cracks(1.2, 14, 1), shot('the boots turn to stone') + 0.1, 0.28); a.add(cracks(0.9, 9, 2), w('o4', 26), 0.2); hiss(w('o4', 24), 0.5, 0.02)
-    a.add(rustle(0.4), S('o5') - 0.15, 0.05)
-    for i, (n_, d) in enumerate(((3, 0.5), (9, 0.6), (15, 0.6), (18, 0.6))): a.add(cracks(d, 8 + 2 * i, 10 + i), w('o5', n_) - 0.05, 0.2)
-    a.add(plop(420, 0.14), w('o5', 23) + 0.5, 0.03); hiss(w('o6', 17), 0.7, 0.025); a.add(drip(), w('o6', 13), 0.03)
+    a.add(cracks(1.2, 14, 1), shot('the boots turn to stone') + 0.1, 0.28); a.add(cracks(0.9, 9, 2), w('p4', 32), 0.2); hiss(w('p4', 26), 0.5, 0.02); a.add(cracks(0.5, 8, 10), E('h1') + 0.05, 0.16)
+    a.add(rustle(0.35), w('r1', 3), 0.05); a.add(rustle(0.25), w('r1', 5), 0.04); hiss(w('o6', 17), 0.7, 0.025); a.add(drip(), w('o6', 13), 0.03)
     # soup, pulling, a hammer
     p = w('a2', 4); n = int(1.0 * SR); a.add(lp(pink(n), 2400) * env(n, [(0, 0), (0.25, 1), (0.8, 0.8), (1.0, 0)]), p, 0.08); a.add(hp(noise(n), 3500) * env(n, [(0, 0), (0.3, 1), (1.0, 0)]), p + 0.25, 0.018)
     a.add(creak(0.7), w('a2', 7), 0.08); a.add(creak(0.6), w('a2', 8) + 0.4, 0.07)
     for t in (w('a2', 15) - 0.05, S('a3') - 0.12): a.add(lay(clang(1900) * 0.6, knock(700), thump(110, 0.2)), t, 0.2)
+    a.add(cracks(0.6, 10, 11), w('n5', 25) - 0.1, 0.16); a.add(knock(900), w('n5', 30) + 0.35, 0.07); a.add(knock(960), w('n5', 30) + 0.6, 0.06)
+    # up the mountain
+    a.add(lay(creak(0.6), thump(80, 0.2)), w('s2', 5) + 0.2, 0.07); a.add(cracks(0.6, 8, 12), w('s3', -1) - 0.3, 0.14); steps(shot('partly a building'), shot('Finn found a cart'), 0.5, 0.05); steps(shot('as far as the first tree') + 0.6, shot('Finn found a cart'), 0.45, 0.04, 80)
+    a.add(lay(thump(62, 0.35), knock(300)), w('s4', 8) + 0.25, 0.12); roll_cart(shot('Finn found a cart'), shot('faster, my bottom'), 0.34, 0.26, 0.045); roll_cart(shot('faster, my bottom'), shot('this is Serifos') + 0.8, 0.2, 0.2, 0.055); steps(shot('faster, my bottom'), shot('this is Serifos'), 0.24, 0.045, 105)
     # the king's party, and the head in the bag
-    t0, t1 = shot('the king gave a party'), w('a4', -3)
-    for t in np.arange(t0 + 0.3, t1 - 0.3, 0.83): a.add(lay(coin(1700) * 0.4, knock(1500) * 0.3), t, 0.03)
-    a.add(cracks(0.9, 18, 3), t1 - 0.02, 0.3); hiss(w('a5', -3), 0.8, 0.045); a.add(rustle(0.3), w('a5', 8), 0.05); hiss(S('a6'), 0.9, 0.035)
-    for i in range(2): a.add(cracks(0.35, 6, 20 + i), w('a6', 9) + 0.25 + i * 0.25, 0.2)
-    a.add(shing(), w('a6', 5) - 0.2, 0.05); a.add(splash(0.8), w('a6', 30), 0.05); a.add(creak(0.8), w('a6', 34), 0.05)
-    a.add(rustle(0.4), w('a7', 8), 0.05); a.add(knock(500), w('a7', 11) + 0.25, 0.06); a.add(clang(1300) * 0.6, w('a7', 18) + 0.2, 0.05)
-    for t in np.arange(w('a7', 24), S('a8') - 0.4, 0.52): a.add(rustle(0.14), t, 0.03)
-    a.add(whoosh(0.3, 700, 3200), w('a8', 1) - 0.1, 0.06); a.add(shing(3000), w('a8', 1) + 0.03, 0.09); a.add(whoosh(0.5, 400, 1800), w('a8', 3) - 0.05, 0.03)
-    for i in range(6): a.add(lay(thump(100, 0.12), knock(600) * 0.4), w('a8', 7) + i * 0.17, 0.07)
-    for t in np.arange(S('a8b') - 0.1, w('a8b', 11), 0.24): a.add(rustle(0.12), t, 0.03)
-    hiss(w('a8b', 25) + 0.2, 0.9, 0.05); a.add(cracks(0.9, 18, 4), E('a8b', -0.12), 0.3); hiss(w('a10', 7), 0.9, 0.03); a.add(drip(), w('a10', 8), 0.035); a.add(drip(760), w('a10', 11) + 0.9, 0.03)
-    # wheels
-    a.add(cracks(1.0, 10, 5), S('b1') - 0.1, 0.18); a.add(lay(thump(60, 0.4), knock(300)), w('b1', 11) + 0.12, 0.14)
-    a.add(whoosh(0.4, 900, 300), w('b1', 10) + 0.1, 0.02); roll_cart(shot('they put him on wheels'), S('b2b') - 0.4, 0.33, 0.27, 0.05); steps(shot('they put him on wheels'), S('b2b') - 0.4, 0.48, 0.045)
-    roll_cart(w('b2b', 7), shot('they learned something'), 0.5, 0.22, 0.05); roll_cart(shot('half a statue rolls very fast'), shot('a very surprised goat'), 0.13, 0.085, 0.085)
-    G = w('b2d', 10) - 0.15; roll_cart(G - 0.35, G + 0.6, 0.09, 0.09, 0.07); a.add(baa(), G + 0.08, 0.09); a.add(thump(110, 0.12), G + 0.45, 0.06)
-    H = w('b2d', 14) + 0.1; roll_cart(H - 0.55, H, 0.085, 0.085, 0.09); a.add(lay(boom(1.0, 60) * 0.7, knock(260), clang(900) * 0.5, cracks(0.4, 8, 6) * 0.6), H, 0.34); a.add(plop(300, 0.12), H + 0.9, 0.02)
-    for i in range(5): a.add(knock(380 - 30 * i), H + 0.18 + i * 0.13, 0.05)
+    T0, T1 = shot('the king gave a party'), w('s6', 9)
+    for t in np.arange(T0 + 0.3, w('s5', 25) - 0.2, 0.83): a.add(lay(coin(1700) * 0.4, knock(1500) * 0.3), t, 0.03)
+    a.add(knock(420), w('s5', 30), 0.06); a.add(knock(440), w('s5', 31), 0.06); a.add(rustle(0.4), w('s6', 6), 0.05); hiss(w('s6', 8) - 0.1, 0.8, 0.045); a.add(cracks(0.9, 18, 3), T1 + 0.05, 0.3); a.add(cracks(0.6, 12, 4), w('s6', 14), 0.18)
+    # the cart runs away
+    G0 = E('s10') + 0.1; a.add(creak(0.5), G0, 0.07); roll_cart(G0 + 0.2, w('s11', 6), 0.5, 0.2, 0.05); roll_cart(w('s11', 6), w('s14', 8), 0.13, 0.09, 0.075); G = shot('a very surprised goat'); a.add(baa(), G + 0.3, 0.09); a.add(baa(0.35), G + 1.0, 0.05); roll_cart(w('s14', 12), w('s14', 21), 0.09, 0.085, 0.08)
+    a.add(lay(knock(260), thump(70, 0.2)), w('s14', 21) + 0.1, 0.12); steps(S('s15') - 0.1, w('s15', 7), 0.17, 0.055, 100); a.add(creak(0.6), w('s15', 9), 0.06); a.add(lay(boom(0.9, 60) * 0.6, knock(260), cracks(0.4, 9, 6) * 0.5), shot('Haldor learned to fly') - 0.02, 0.24)
+    a.add(whoosh(0.6, 400, 1600), shot('Haldor learned to fly') + 0.15, 0.035)
+    a.add(whoosh(0.3, 700, 2400), w('t1', 1), 0.03); a.add(lay(creak(0.5), thump(80, 0.25)), w('t1', 9) - 0.02, 0.13); a.add(creak(0.9), w('t1', 12), 0.05); a.add(creak(0.8), E('t2') + 0.3, 0.05); a.add(knock(520), w('t4', 3) + 0.1, 0.06)
+    # the clue, the temple floor, the fall
+    a.add(knock(420), w('t6', 19) + 0.2, 0.06); a.add(crackle(1.8, 16, 500, 5000), w('t7', 22), 0.05); a.add(cracks(1.0, 9, 13), w('t9', 6), 0.16); a.add(lay(creak(0.8), thump(60, 0.3)), w('t10', 11), 0.08)
+    for i, t in enumerate((w('t10', 21), w('t10', 23) + 0.2, S('t11') - 0.1, E('t11') + 0.1, shot('one more crack') + 0.1)): a.add(cracks(0.45, 8 + i, 70 + i), t, 0.2 + 0.02 * i)
+    F0 = shot('the floor falls'); a.add(lay(boom(1.8, 48), cracks(1.0, 34, 80), crunch()), F0 + 0.02, 0.42)
+    for i in range(7): a.add(lay(knock(300 + 40 * (i % 4)), thump(100, 0.1)), F0 + 0.25 + 0.11 * i, 0.06)
+    a.add(splash(1.2), F0 + 1.35, 0.12); a.add(splash(0.7), F0 + 1.6, 0.07)
+    for i, t in enumerate(np.arange(S('t12') + 0.4, S('t19') - 0.3, 1.55)): a.add(drip((880, 760, 990, 820)[i % 4]), t, 0.04)
+    a.add(splash(0.4), w('t19', 4), 0.05); a.add(splash(0.6), w('t19', 9), 0.06); hiss(w('t19', 11), 1.0, 0.045); R0, WET = S('t20') - 0.2, shot('the water spits them out')
+    for i, t in enumerate(np.arange(R0 + 0.3, WET - 0.2, 0.62)): a.add(splash(0.35), t, 0.05); a.add(knock(280), t + 0.1, 0.03)
+    for t in (w('t20', 5), S('t21') + 0.4, E('t21') + 0.3): hiss(t, 0.7, 0.045)
+    water(WET - 0.9, 3.0, 0.16, 2600, 0.9); a.add(splash(1.4), WET + 0.02, 0.13)
+    for i in range(4): a.add(lay(thump(90, 0.2), splash(0.3) * 0.5), WET + 0.55 + i * 0.22, 0.09)
+    a.add(clang(1200) * 0.6, WET + 1.6, 0.05)
+    # Rook
     steps(shot('Rook got here first') + 0.1, shot('he brought a mirror'), 0.5, 0.05); a.add(coin(2300) * 0.6, w('b5', 11), 0.035); steps(w('b5', 30), w('b5', 41) + 0.2, 0.5, 0.045)
-    bump = w('b5', 41) + 0.25; a.add(thump(85, 0.2), bump, 0.12); hiss(bump + 0.2, 0.7, 0.05); a.add(cracks(0.4, 14, 7), bump + 0.85, 0.3)
-    a.add(shing(2600), w('b6', 12), 0.05); a.add(shing(2900), w('b8', 6), 0.045); a.add(cracks(1.7, 18, 8), S('b9') - 0.05, 0.26)
-    for i in range(4): a.add(lay(knock(240), thump(120, 0.1)), w('b9', 17) + i * 0.45, 0.06)
-    # the hundred kettles
-    d = S('b11') - 0.3 - w('b10', 13); n = int(d * SR); t = t_axis(n); a.add((hp(noise(n), 3200) * 0.5 + bp(noise(n), 1800, 3000) * 0.5) * env(n, [(0, 0), (0.8, 0.6), (d * 0.75, 1), (d, 0)]), w('b10', 13), 0.05)
-    a.add(clang(1200), w('b12', 12) + 0.3, 0.09); a.add(creak(0.5), S('b13'), 0.05); steps(S('b13') - 0.2, w('b13', 15), 0.62, 0.05, 80)
-    for n_ in (16, 17, 18, 19): a.add(step(84), w('b13', n_) + 0.02, 0.09)
-    a.add(drip(), w('b13', 20) + 0.2, 0.04); hiss(w('b13', 24), 1.3, 0.05)
-    # she cries; the visitors; the pile of swords
-    a.add(clang(1100), S('c1') + 0.35, 0.05); a.add(shing(), w('c2', 0) - 0.15, 0.06); a.add(whoosh(0.2, 800, 2200), w('c2', 8) + 0.1, 0.03); a.add(shing(2900), w('c2', 11) - 0.1, 0.05); a.add(shing(3100), w('c2', 12) - 0.1, 0.055)
-    a.add(plop(980, 0.08), w('c3', 5) + 0.4, 0.035); a.add(plop(880, 0.08), w('c3', 5) + 1.1, 0.03); a.add(whoosh(0.5, 500, 1500), w('c4', 26), 0.02)
+    bump = w('b5', 41) + 0.25; a.add(thump(85, 0.2), bump, 0.12); hiss(bump + 0.2, 0.7, 0.05); a.add(cracks(0.4, 14, 7), bump + 0.85, 0.3); a.add(shing(2600), w('b6', 12), 0.05)
+    a.add(clang(1200), w('b12', 12) + 0.3, 0.09); steps(S('u2') - 0.2, w('u2', 12), 0.62, 0.05, 80)
+    for n_ in (13, 14, 15, 16): a.add(step(84), w('u2', n_) + 0.02, 0.09)
+    a.add(drip(), w('u2', 17) + 0.2, 0.04); hiss(w('u2', 22), 1.3, 0.05)
+    # the blind sword fight
+    a.add(clang(1100), S('c1') + 0.35, 0.05); a.add(shing(), w('v1', 4) - 0.1, 0.07); W1, W2, K0, K1, K2 = shot('round and round'), shot('he cuts a rock in half'), shot('clang'), shot("I've got her"), shot('Captain, please stop')
+    steps(shot('the wrong way') + 0.2, W1, 0.2, 0.05, 100)
+    for t in np.arange(W1 + 0.2, W2 - 0.2, 0.62): a.add(whoosh(0.28, 700, 2600), t, 0.03)
+    a.add(lay(shing(3000), cracks(0.4, 14, 90), thump(80, 0.25)), W2 + 0.35, 0.16); a.add(lay(knock(300), thump(75, 0.2)), W2 + 0.8, 0.1); a.add(lay(clang(1500), shing(2500) * 0.5), K0 + 0.2, 0.15); steps(K1, K2 - 0.2, 0.22, 0.05, 95); a.add(clang(1650) * 0.6, w('v3', 4), 0.05)
+    a.add(clang(1300) * 0.7, E('v4') + 0.25, 0.07); a.add(plop(980, 0.08), w('c3', 5) + 0.4, 0.035); a.add(plop(880, 0.08), w('c3', 5) + 1.1, 0.03); a.add(whoosh(0.5, 500, 1500), w('c4', 26), 0.02)
     n = int(1.0 * SR); a.add(lp(pink(n), 2400) * env(n, [(0, 0), (0.2, 1), (0.8, 0.7), (1.0, 0)]), w('c5', 10), 0.035)
-    for i in range(3): a.add(lay(knock(1500) * 0.4, crunch() * 0.6), w('c5', 15) + 0.1 + i * 0.35, 0.05)
     for i in range(3): T = w('c5', 20) - 0.35 + i * 0.95; steps(T, T + 0.7, 0.2, 0.06); a.add(shing(2600 + 200 * i), T + 0.1, 0.035); a.add(cracks(0.3, 9, 30 + i), T + 0.85, 0.24)
-    for i, (t, f, g) in enumerate(((w('c7', 2) + 0.35, 1100, 0.16), (w('c7', 7) + 0.25, 1350, 0.13), (w('c7', 13) - 0.05, 1900, 0.1), (w('c7', 16) - 0.05, 2050, 0.1), (w('c7', 19) - 0.05, 2700, 0.08))): a.add(clang(f), t + 0.24, g)
-    a.add(cracks(1.2, 10, 9), w('c8', 6), 0.2)
-    for i, n_ in enumerate((8, 13, 17)): a.add(cracks(0.9, 12 + 3 * i, 40 + i), w('c9', n_) - 0.05, 0.24)
-    a.add(cracks(0.5, 10, 45), E('c10', 0.0), 0.22); a.add(lay(cracks(0.6, 26, 46), boom(1.2, 50) * 0.4), S('c11') - 0.28, 0.36)
-    for t in (w('c11', 5) + 0.5, w('c12', 4) + 0.35): a.add(drip(820), t, 0.045)
-    W0, W1 = w('c12', 16) - 0.2, w('c12', 26) + 0.1; steps(W0 + 0.4, W1 - 0.2, 0.5, 0.05, 110); hiss(W0 + 0.8, 0.8, 0.025); a.add(rustle(0.25), w('c12', 28), 0.05); a.add(rustle(0.2), w('c14', 5), 0.05); a.add(rustle(0.2), w('c14', 9), 0.05)
-    bk = S('c16') - 0.22; a.add(knock(900), w('c15', 13) - 0.04, 0.22); a.add(cracks(max(0.5, bk - w('c15', 13)), 24, 50), w('c15', 13), 0.34); a.add(lay(boom(1.8, 48), cracks(0.9, 40, 51), crunch()), bk, 0.5)
+    for t, f, g in ((w('c7', 2) + 0.35, 1100, 0.16), (w('c7', 7) + 0.25, 1350, 0.13), (w('c7', 13) - 0.05, 1900, 0.1), (w('c7', 16) - 0.05, 2050, 0.1), (w('c7', 19) - 0.05, 2700, 0.08)): a.add(clang(f), t + 0.24, g)
+    a.add(cracks(1.2, 10, 9), w('c8', 6), 0.2); steps(w('w1', 6), S('w2') - 0.2, 0.19, 0.055, 110)
+    # along the cliff
+    RUN, FALL = w('w2', 8) + 0.3, S('w4') - 1.02; steps(RUN, S('w3') - 0.3, 0.21, 0.05, 105); steps(S('w3') - 0.2, FALL, 0.2, 0.065, 105)
+    for i in range(6): a.add(knock(520 + 70 * (i % 3)), FALL + 0.1 + i * 0.1, 0.045)
+    a.add(whoosh(0.45, 1200, 400), FALL + 0.45, 0.035); a.add(lay(thump(95, 0.2), rustle(0.15) * 0.6), S('w4') - 0.08, 0.16); hiss(w('w4', 6), 0.8, 0.025); a.add(knock(600), S('w4') + 0.8, 0.03)
+    # the stone closes
+    a.add(cracks(1.3, 15, 41), S('w5') + 0.1, 0.22); a.add(cracks(0.8, 10, 42), w('w5', 7), 0.18); a.add(lay(thump(90, 0.15), rustle(0.2) * 0.5), S('w6') - 0.02, 0.08); a.add(cracks(0.5, 10, 45), E('c10'), 0.22); a.add(lay(cracks(0.6, 26, 46), boom(1.2, 50) * 0.4), S('c11') - 0.28, 0.36); a.add(drip(820), w('c11', 5) + 0.5, 0.045)
+    P1, P2 = shot('he walks to her with his eyes shut'), shot('a present'); steps(P1, P2 - 0.3, 0.5, 0.045, 110); hiss(P1 + 0.3, 0.8, 0.025); a.add(rustle(0.25), w('w7', 19), 0.05); a.add(rustle(0.2), w('c14', 5), 0.05); a.add(rustle(0.2), w('c14', 9), 0.05)
+    a.add(rustle(0.2), w('w9', 4), 0.03); a.add(drip(760), w('w9', 12) + 0.7, 0.045); a.add(drip(820), S('w11') - 1.3, 0.04)
+    ck, bk = w('w11', 6), S('c16') - 0.22; a.add(knock(900), ck - 0.04, 0.22); a.add(cracks(max(0.5, bk - ck), 24, 50), ck, 0.34); a.add(lay(boom(1.8, 48), cracks(0.9, 40, 51), crunch()), bk, 0.5)
     for i in range(10): a.add(lay(knock(420 + 60 * (i % 4)), thump(130, 0.08)), bk + 0.5 + i * 0.09 + 0.02 * (i % 3), 0.07)
-    # the true story
-    for i in range(3): a.add(clang(900 + 120 * i) * 0.6, w('d1', 14) + i * 0.3, 0.05)
-    a.add(crackle(max(1.0, w('d1', 35) - w('d1', 26)), 16, 500, 5000), w('d1', 26), 0.05); a.add(knock(420), w('d2', 6) - 0.05, 0.08); a.add(growl(0.8), w('d2', 13) - 0.1, 0.12)
-    see = w('d2', 18) - 0.1; steps(w('d2', 14) - 0.1, see - 0.2, 0.42, 0.045, 80); a.add(lay(thump(62, 0.4), rustle(0.3) * 0.5), see + 0.25, 0.14); steps(see + 0.5, see + 2.0, 0.13, 0.06, 105); a.add(knock(300), w('d2', 29) + 0.2, 0.05)
-    for t in np.arange(S('d2b') - 0.1, S('d3') - 0.4, 0.75): a.add(lp(rustle(0.4), 2600), t, 0.05)
-    n = int(3.0 * SR); a.add(lp(pink(n), 800) * env(n, [(0, 0), (1.6, 1), (3.0, 0)]), w('d3', 19) - 0.2, 0.12)
-    for i, t in enumerate(np.arange(S('d4') + 0.4, S('d5') - 0.5, 1.35)): a.add(drip((880, 760, 990, 820)[i % 4]), t, 0.045)
-    for t in np.arange(S('d4') + 0.2, w('d4', 14), 1.5): a.add(splash(0.3), t, 0.03)
-    a.add(knock(900), w('d5', 34) + 0.35, 0.09); a.add(knock(980), w('d5', 34) + 0.6, 0.08)
-    for i, t in enumerate(np.arange(S('d6') + 0.2, S('d7') - 0.4, 0.62)): a.add(bp(signal.sawtooth(2 * np.pi * (250 + 20 * (i % 3)) * t_axis(int(0.16 * SR))), 500, 1600) * env(int(0.16 * SR), [(0, 0), (0.03, 1), (0.16, 0)]), t, 0.02)
-    a.add(splash(0.5), S('d7') + 0.5, 0.04)
-    for i, t in enumerate((w('d8', 1) + 0.1, w('d8', 3), w('d8', 6), w('d8', 10))): a.add(cracks(0.8, 14, 60 + i), t, 0.24)
-    for i in range(4): a.add(clang(1000 + 170 * i), E('d8', -0.15) + i * 0.07, 0.07)
-    steps(S('d8b') - 0.2, w('d8b', 8) - 0.2, 0.31, 0.045, 95); steps(w('d8b', 12), w('d8b', 18) + 0.2, 0.24, 0.05, 105); hiss(w('d8b', 12) + 0.05, 0.6, 0.02); [a.add(knock(620 + 90 * i), w('d8b', 21) + 0.1 * i, 0.035) for i in range(3)]
-    steps(S('d9') - 0.1, E('d9'), 0.5, 0.035); a.add(crackle(S('d11') - 0.3 - S('d10'), 18, 500, 5000), S('d10') - 0.1, 0.07); a.add(knock(700), w('d10', 3), 0.035)
-    hiss(w('d11', 12), 0.9, 0.025); a.add(rustle(0.3), w('d11', 25) - 0.1, 0.04); a.add(creak(1.0), w('d11', 34), 0.04); a.add(creak(0.9), E('d11') + 3.2, 0.03)
+    # that night
+    for i in range(14): a.add(cracks(0.35, 8, 60 + i), S('x1') + i * 0.24, 0.1)
+    steps(w('x1', 15), S('d9') - 0.2, 0.29, 0.045, 95); hiss(shot('she hears somebody coming') + 0.5, 0.6, 0.02); [a.add(knock(620 + 90 * i), w('x1', 21) + 0.1 * i, 0.035) for i in range(3)]
+    steps(S('d9') - 0.1, E('d9') - 0.8, 0.5, 0.035); a.add(crackle(S('x2') - 0.3 - S('d10'), 18, 500, 5000), S('d10') - 0.1, 0.07)
+    a.add(rustle(0.25), w('x2', 4) - 0.15, 0.05); hiss(w('x2', 4) + 0.1, 0.9, 0.04); a.add(cracks(1.4, 20, 91), w('x2', 4) + 0.2, 0.26); a.add(cracks(0.5, 10, 92), E('x2') + 0.3, 0.14)
+    G1 = shot('that ship sank two hundred years ago'); a.add(creak(1.2), G1 + 0.6, 0.07); a.add(creak(1.0), G1 + 2.6, 0.08); a.add(creak(0.9), DUR - 1.7, 0.08); n = int((DUR - G1) * SR); a.add(lp(brown(n), 160) * env(n, [(0, 0), (1.5, 1), (DUR - G1 - 0.8, 1), (DUR - G1, 0)]), G1, 0.12)
     return a.x
 
 

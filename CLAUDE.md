@@ -117,6 +117,26 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Poster portraits (`film/js/ep20/poster.js`, `THUMBPAGE=thumb20.html`): Haldor half stone (the same drawing turned to grey
   by brightness, with grain, cracks and a broken edge), Medusa face to face, and `snake()`. DON'T LOOK! / TOO LATE!
 
+## Ep20 second version (Dec 2026): the five rules for every new long episode
+- The viewer asked "what would you improve for the next video" and then: "do all these 5 to the last episode", plus **camera movement in
+  every direction** ("not only forward ... some drone zoom-ins"). So from now on, for every long episode:
+  1. **The big question stays open until the last minute** (v1 answered it at 5:38 of 8:02). True facts go inside the adventure as clues
+     the crew finds; there is no separate "true story" act after the answer.
+  2. **The crew talks about 40% of the time** (v1: 16%): arguing, joking, panicking; the narrator links.
+  3. **One big action scene in every act** (runaway cart, hanging off the cliff, the floor falls, the river, the blind sword fight, the run).
+  4. **A new place or a big change about every 40 seconds.**
+  5. **A short ending that opens the next legend** (the glowing ship that sank two hundred years ago).
+- Code: `film/js/ep20b/` (`EP=20b`), `audio/ep20b_*.py`, `script/ep20b/`. The world is real 3D now: `isle3.js` (a whole island with a
+  road, village, cliff, beach; moods day / late / sunset / night) and `places3.js` (temple hall, tunnel, cave), with the ink figures
+  standing in it as depth-tested cels (`put3`, `putH3`, `cel3` in `kit.js`).
+- Camera: `drone(cam,t,k,{tg,yaw,pitch,dist,f,floor})` orbits, cranes and pulls back round a target (each value may be [from, to]);
+  `fly(cam,t,k,points,looks)` follows a path. Mix directions from shot to shot (down from above, sideways, round, back, up), always eased.
+- Figures always stand upright on the screen: never roll the camera with a figure in the shot (the set turns, the figure doesn't).
+- A v1 shot is reused by name with `old(name, {set, cam, wrap})`; `frame(x, z, yaw)` + `onF(F)` in `act4.js` sets a flat shot down anywhere in
+  the 3D world. Trees and walls near the camera fold away (`uFoc` in `isle3.js`); that is switched off indoors, or the floor goes too.
+- Something held by two figures (the green hand on Finn's wrist): draw the second hand in the first figure's `post`, at `Q.handPoint(arm)`;
+  with `dir: -1` the x of that point is mirrored.
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as
