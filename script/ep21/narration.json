@@ -413,15 +413,16 @@
    "id": "e5",
    "who": "crane",
    "hold": 0.7,
-   "text": "Ruth, is this one also a toilet?",
+   "text": "Ruth, please tell me this is not another toilet.",
    "chapter": "The oldest throne in Europe",
-   "pin": 287.1
+   "pin": 286.4
   },
   {
    "id": "e6",
    "who": "ruth",
    "hold": 0.3,
-   "text": "No, Captain. That one is a throne."
+   "text": "No, Captain. That one is a throne.",
+   "pin": 289.656
   },
   {
    "id": "e7",
@@ -572,7 +573,7 @@
    "who": "haldor",
    "hold": 0.5,
    "text": "Actually, Captain, we do have it.",
-   "pin": 386.0
+   "pin": 385.4
   },
   {
    "id": "f4",
