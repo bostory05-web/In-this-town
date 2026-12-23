@@ -1,0 +1,553 @@
+{
+ "title": "We Found Medusa's Island",
+ "about": "Ep20 MEDUSA, second version (20b), after the viewer's yes to five fixes: Haldor's fate stays open until the last ~40 s, the true facts are clues inside the adventure, the crew talks ~40% of the time, real action in every act, a new place about every 40 s, a short end that teases the next legend; and a drone camera (up, down, sideways, round, and dives from the sky). Takes whose text did not change come from script/ep20. Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate); Finn, Captain Rook and the Gorgon never speak. Sources as in Ep20, plus Apollodorus, Library 3.10.3 (the Gorgon's blood: from the left side it destroys, from the right side it heals and raises the dead).",
+ "tail": 3.6,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Don't look at her. One look at Medusa, and you turn to stone."
+  },
+  {
+   "id": "o2",
+   "who": "haldor",
+   "hold": 0.55,
+   "text": "I looked. I'm sorry, I looked!"
+  },
+  {
+   "id": "o3",
+   "who": "ruth",
+   "hold": 0.3,
+   "text": "Haldor... what is happening to your boots?"
+  },
+  {
+   "id": "p4",
+   "who": "narrator",
+   "text": "Every statue on this island used to be a person. And Haldor is next. But he only has one eye, so he only got half a look. And that means he's turning to stone slowly.",
+   "hold": 0.5
+  },
+  {
+   "id": "h1",
+   "who": "haldor",
+   "text": "Slowly? How slowly? Ruth, tell me how slowly.",
+   "hold": 0.3
+  },
+  {
+   "id": "r1",
+   "who": "ruth",
+   "text": "It's in the old book. You have until sunset.",
+   "hold": 0.3
+  },
+  {
+   "id": "o6",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "This is Lost Legends. Every legend has a true story. And in this one, the monster isn't who you think."
+  },
+  {
+   "id": "a1",
+   "who": "crane",
+   "hold": 0.7,
+   "text": "Nobody panic! Has anybody here ever fixed a statue?"
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Nobody had. So they tried hot soup. They tried pulling. And then they tried a hammer."
+  },
+  {
+   "id": "a3",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "Ow! Stop it! That's my good foot!"
+  },
+  {
+   "id": "h2",
+   "who": "haldor",
+   "text": "People can't really turn to stone. That's not a real thing. Is it?",
+   "hold": 0.6
+  },
+  {
+   "id": "n5",
+   "who": "narrator",
+   "text": "Almost. There's a lake in Tanzania with so much salt and soda in the water that dead birds dry out, and go as hard as rock. They look exactly like statues.",
+   "hold": 0.4
+  },
+  {
+   "id": "h3",
+   "who": "haldor",
+   "text": "I didn't want to know that.",
+   "hold": 0.4
+  },
+  {
+   "id": "s1",
+   "who": "ruth",
+   "text": "Look up there. A village, right on top of the mountain. Somebody must know how to fix this.",
+   "hold": 0.4
+  },
+  {
+   "id": "s2",
+   "who": "crane",
+   "text": "Then we carry him! Everybody grab a piece of Haldor!",
+   "hold": 0.3
+  },
+  {
+   "id": "s3",
+   "who": "haldor",
+   "text": "Careful with me. I'm not heavy. I'm just partly a building.",
+   "hold": 0.7
+  },
+  {
+   "id": "s4",
+   "who": "narrator",
+   "text": "They got him as far as the first tree. So Finn went and found a cart.",
+   "hold": 0.7
+  },
+  {
+   "id": "b2",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Faster! My bottom is turning into marble!"
+  },
+  {
+   "id": "s5",
+   "who": "narrator",
+   "text": "This is Serifos. It's a real island in Greece. And the old story says that one night, the king had a big party up here. Then a boy called Perseus walked in, with Medusa's head in a bag.",
+   "hold": 0.6
+  },
+  {
+   "id": "s6",
+   "who": "narrator",
+   "text": "He closed his eyes, and he opened the bag. And the whole party turned to stone.",
+   "hold": 0.4
+  },
+  {
+   "id": "a9",
+   "who": "ruth",
+   "hold": 1.2,
+   "text": "Wait. If Perseus cut off Medusa's head, then who did Haldor look at?"
+  },
+  {
+   "id": "s9",
+   "who": "crane",
+   "text": "Good question! But first, look at that view! You can see the whole island from up here.",
+   "hold": 0.4
+  },
+  {
+   "id": "s10",
+   "who": "ruth",
+   "text": "Captain? Who is holding the cart?",
+   "hold": 0.7
+  },
+  {
+   "id": "s11",
+   "who": "narrator",
+   "text": "And they all learned something new. Half a statue rolls very, very fast.",
+   "hold": 0.9
+  },
+  {
+   "id": "b2c",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "I take it back! Go slower, please!"
+  },
+  {
+   "id": "s12",
+   "who": "crane",
+   "text": "Haldor, you have to jump off the cart!",
+   "hold": 0.4
+  },
+  {
+   "id": "s13",
+   "who": "haldor",
+   "text": "Jump? What do you want me to jump with?",
+   "hold": 0.25
+  },
+  {
+   "id": "s14",
+   "who": "narrator",
+   "text": "He went past two soldiers, a king, and a very surprised goat. And right in front of him, the road just stopped.",
+   "hold": 0.4
+  },
+  {
+   "id": "s15",
+   "who": "crane",
+   "text": "I've got him, everybody! I've got him! No, wait. He's got me.",
+   "hold": 0.5
+  },
+  {
+   "id": "s16",
+   "who": "narrator",
+   "text": "And that is how Haldor learned to fly.",
+   "hold": 0.8
+  },
+  {
+   "id": "t1",
+   "who": "narrator",
+   "text": "Ruth threw a rope around a statue. The statue held. And Haldor hung over the sea, like a very big fish.",
+   "hold": 1.0
+  },
+  {
+   "id": "t2",
+   "who": "haldor",
+   "text": "Nobody sneeze, please. Nobody even think about sneezing.",
+   "hold": 0.5
+  },
+  {
+   "id": "t4",
+   "who": "haldor",
+   "text": "Hey! There's a door down here! And the door has a face!",
+   "hold": 0.9
+  },
+  {
+   "id": "t5",
+   "who": "crane",
+   "text": "That's Medusa! Cover your eyes, everybody! Cover them right now!",
+   "hold": 1.0
+  },
+  {
+   "id": "t6",
+   "who": "ruth",
+   "text": "It's just a picture, Captain. But if she was a monster, why would you put her on your front door?",
+   "hold": 0.5
+  },
+  {
+   "id": "t7",
+   "who": "narrator",
+   "text": "That's the first clue. And it's true. The Greeks put Medusa's face everywhere. On their temples, on their shields, and even on the ovens where they baked their pots.",
+   "hold": 0.5
+  },
+  {
+   "id": "t8",
+   "who": "ruth",
+   "text": "It's like a sign that says, beware of the dog. She wasn't there to get you. She was there to guard you.",
+   "hold": 0.4
+  },
+  {
+   "id": "t9",
+   "who": "haldor",
+   "text": "That's a lovely story. But my belly is a rock now. Can we please hurry up?",
+   "hold": 0.5
+  },
+  {
+   "id": "t10",
+   "who": "narrator",
+   "text": "There was one small problem. A man who is half stone weighs as much as a horse. And that floor was three thousand years old.",
+   "hold": 0.5
+  },
+  {
+   "id": "t11",
+   "who": "crane",
+   "text": "Nobody move. Nobody move one single muscle.",
+   "hold": 1.0
+  },
+  {
+   "id": "t12",
+   "who": "narrator",
+   "text": "Under the temple, there was a giant water tank. And in the dark, two huge faces were looking at them.",
+   "hold": 2.0
+  },
+  {
+   "id": "t13",
+   "who": "ruth",
+   "text": "It's Medusa again. One of them is on its side. And one of them is upside down.",
+   "hold": 0.5
+  },
+  {
+   "id": "t14",
+   "who": "narrator",
+   "text": "That's real, too. There's one just like it under the streets of Istanbul. And nobody knows exactly why one of the heads is upside down.",
+   "hold": 0.4
+  },
+  {
+   "id": "t15",
+   "who": "crane",
+   "text": "Maybe the man who built it was upside down.",
+   "hold": 0.4
+  },
+  {
+   "id": "t16",
+   "who": "ruth",
+   "text": "Look, there's writing here. The blood from her left side can kill you. But the blood from her right side can bring back the dead.",
+   "hold": 0.6
+  },
+  {
+   "id": "t17",
+   "who": "narrator",
+   "text": "That's the second clue. And the Greeks really told that story.",
+   "hold": 0.4
+  },
+  {
+   "id": "t18",
+   "who": "haldor",
+   "text": "So the monster who broke me can also fix me?",
+   "hold": 0.4
+  },
+  {
+   "id": "t19",
+   "who": "narrator",
+   "text": "And right then, something moved in the water. Something long. And then ten more.",
+   "hold": 0.7
+  },
+  {
+   "id": "t20",
+   "who": "crane",
+   "text": "Row, Finn! Row this cart like you have never rowed a cart before!",
+   "hold": 0.5
+  },
+  {
+   "id": "t21",
+   "who": "haldor",
+   "text": "Why am I always the one in the front?",
+   "hold": 0.8
+  },
+  {
+   "id": "u1",
+   "who": "narrator",
+   "text": "The water spat them out, right into the cave. And they weren't alone in there.",
+   "hold": 1.3
+  },
+  {
+   "id": "b4",
+   "who": "crane",
+   "hold": 0.6,
+   "text": "Hold on. I know that nose. That's Captain Rook!"
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Captain Rook got here first. And he was clever. He brought a mirror, so he would never have to look at the monster. But then he saw himself in it. And he was so busy looking at Captain Rook that he walked right into her."
+  },
+  {
+   "id": "b6",
+   "who": "ruth",
+   "hold": 0.6,
+   "text": "Look at their hands. Every single one of them is holding a sword."
+  },
+  {
+   "id": "b7",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "Of course they are. They were very brave men!"
+  },
+  {
+   "id": "b11",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "We do it the way Perseus did it. Nobody looks at her. We only look at the reflection."
+  },
+  {
+   "id": "b12",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "There was just one problem. Nobody had a shiny shield. But Haldor had a frying pan."
+  },
+  {
+   "id": "u2",
+   "who": "narrator",
+   "text": "So the bravest pirates in the world walked backwards, behind a frying pan. One step. Two steps. And then, in the pan, somebody looked back.",
+   "hold": 0.5
+  },
+  {
+   "id": "c1",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "That's her! That's the one I looked at!"
+  },
+  {
+   "id": "v1",
+   "who": "crane",
+   "text": "Close your eyes, everybody! I'm going to fight her!",
+   "hold": 0.4
+  },
+  {
+   "id": "v2",
+   "who": "narrator",
+   "text": "Now, fighting with a sword is hard. With your eyes shut, it's a lot harder.",
+   "hold": 0.5
+  },
+  {
+   "id": "v3",
+   "who": "crane",
+   "text": "I've got her! She's very strong! And her nose is very cold!",
+   "hold": 0.5
+  },
+  {
+   "id": "v4",
+   "who": "haldor",
+   "text": "Captain, please stop. You're fighting Captain Rook.",
+   "hold": 0.6
+  },
+  {
+   "id": "c3",
+   "who": "ruth",
+   "hold": 0.8,
+   "text": "Captain, stop! Listen to her. She's crying."
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "And that's in the old story, too. Medusa had two sisters. Medusa was the only one who could die. Her sisters live forever. And when Perseus flew away with the head, one of them cried so loudly that a goddess made a new kind of flute, just to copy the sound."
+  },
+  {
+   "id": "c5",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "So this wasn't Medusa. This was her sister. She had been alone in this cave for almost three thousand years. And every visitor she ever had came in with a sword."
+  },
+  {
+   "id": "v5",
+   "who": "ruth",
+   "text": "That's why her face was on the door. She isn't the hunter. She's the guard. And we came in with swords.",
+   "hold": 0.5
+  },
+  {
+   "id": "c7",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "The captain put down his sword. Finn put down his sword. And a knife. And another knife. And a fork. And then everybody looked at Haldor."
+  },
+  {
+   "id": "c8",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "I can't let go of it. My hand is made of stone."
+  },
+  {
+   "id": "w1",
+   "who": "narrator",
+   "text": "She saw one more sword. And she ran.",
+   "hold": 0.5
+  },
+  {
+   "id": "w2",
+   "who": "ruth",
+   "text": "Finn, you're the fastest. Go and find her, before the sun goes down!",
+   "hold": 0.4
+  },
+  {
+   "id": "w3",
+   "who": "narrator",
+   "text": "So Finn ran. Along the edge of a cliff. With his eyes shut.",
+   "hold": 0.4
+  },
+  {
+   "id": "w4",
+   "who": "narrator",
+   "text": "But somebody caught him. And her hand was green.",
+   "hold": 1.6
+  },
+  {
+   "id": "w5",
+   "who": "haldor",
+   "text": "Captain, it's at my neck now. I can't feel my beard.",
+   "hold": 0.5
+  },
+  {
+   "id": "w6",
+   "who": "crane",
+   "text": "Don't you dare turn to stone, Haldor. That's an order!",
+   "hold": 0.4
+  },
+  {
+   "id": "c10",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "Somebody please finish my soup."
+  },
+  {
+   "id": "c11",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "And then it was very quiet. And Haldor was a statue."
+  },
+  {
+   "id": "w7",
+   "who": "narrator",
+   "text": "Up on the cliff, Finn did something that nobody had done in three thousand years. He gave the monster a present.",
+   "hold": 1.2
+  },
+  {
+   "id": "c13",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Two eye patches. Haldor always carries a spare."
+  },
+  {
+   "id": "c14",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "She put them on. First one, and then the other. And for the first time in three thousand years, somebody could stand in front of her, and look at her face."
+  },
+  {
+   "id": "w8",
+   "who": "ruth",
+   "text": "The right side heals. Please. Give him your right hand.",
+   "hold": 0.9
+  },
+  {
+   "id": "w9",
+   "who": "narrator",
+   "text": "She put her right hand on his cold stone cheek. And nothing happened.",
+   "hold": 0.8
+  },
+  {
+   "id": "w10",
+   "who": "crane",
+   "text": "The sun is gone. We're too late.",
+   "hold": 1.2
+  },
+  {
+   "id": "w11",
+   "who": "narrator",
+   "text": "And then, very quietly, something went crack.",
+   "hold": 2.0
+  },
+  {
+   "id": "c16",
+   "who": "haldor",
+   "hold": 1.6,
+   "text": "I'm so hungry. Is there any soup left?"
+  },
+  {
+   "id": "x1",
+   "who": "narrator",
+   "text": "That night, one by one, every statue on the island woke up. And this time, nobody brought a sword. Everybody brought soup.",
+   "hold": 0.8
+  },
+  {
+   "id": "d9",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Everybody except Captain Rook. He isn't made of stone anymore. He just hasn't finished looking."
+  },
+  {
+   "id": "d10",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "She can keep the patches. They look better on her anyway."
+  },
+  {
+   "id": "x2",
+   "who": "narrator",
+   "text": "So, would you have looked? Tell me in the comments.",
+   "hold": 0.7
+  },
+  {
+   "id": "x3",
+   "who": "crane",
+   "text": "Ruth, why is that ship over there glowing?",
+   "hold": 0.6
+  },
+  {
+   "id": "x4",
+   "who": "ruth",
+   "text": "Captain, that ship sank two hundred years ago.",
+   "hold": 0.4
+  }
+ ]
+}
