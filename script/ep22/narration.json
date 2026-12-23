@@ -321,12 +321,12 @@
    "id": "c10",
    "who": "finn",
    "hold": 0.2,
-   "text": "I tried it once, sir, and I broke the bucket."
+   "text": "I broke the bucket, sir."
   },
   {
    "id": "c11",
    "who": "dutch",
-   "hold": 0.5,
+   "hold": 1.5,
    "text": "He took the letter. When the sun comes up, he is mine."
   },
   {
@@ -415,7 +415,7 @@
    "id": "d11",
    "who": "finn",
    "hold": 0.6,
-   "text": "You are the last cabin boy, aren't you?"
+   "text": "You're the last cabin boy!"
   },
   {
    "id": "d12",
