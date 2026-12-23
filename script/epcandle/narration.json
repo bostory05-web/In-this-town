@@ -17,6 +17,13 @@
    "text": "Mom's candle was the tallest on our street. Mine was tiny."
   },
   {
+   "id": "a2b",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "She said, the small ones burn the brightest.",
+   "feel": "warm"
+  },
+  {
    "id": "a3",
    "who": "adam",
    "hold": 0.25,
@@ -29,6 +36,12 @@
    "text": "So we closed every window. I never ran. I never even sneezed."
   },
   {
+   "id": "a4b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "My friends played outside. I waved at them through the glass."
+  },
+  {
    "id": "b1",
    "who": "adam",
    "hold": 0.3,
@@ -39,6 +52,12 @@
    "who": "adam",
    "hold": 0.15,
    "text": "But every morning, my candle was still there."
+  },
+  {
+   "id": "b2b",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "It never got smaller. Not even a little."
   },
   {
    "id": "b3",
@@ -71,6 +90,12 @@
    "text": "But Mom never cooked. We had cereal every night."
   },
   {
+   "id": "c3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "She started to walk slower. She said, it's just the stairs."
+  },
+  {
    "id": "c4",
    "who": "adam",
    "hold": 0.3,
@@ -96,6 +121,12 @@
    "text": "Hers was almost gone."
   },
   {
+   "id": "d3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "That's when I looked at her fingers."
+  },
+  {
    "id": "d4",
    "who": "adam",
    "hold": 0.3,
@@ -106,6 +137,13 @@
    "who": "adam",
    "hold": 0.4,
    "text": "She said, shh. It's what moms do.",
+   "feel": "warm"
+  },
+  {
+   "id": "d6",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "She said, do you know how many mornings you gave me?",
    "feel": "warm"
   },
   {
@@ -120,6 +158,12 @@
    "who": "adam",
    "hold": 0.5,
    "text": "It burned for thirty years. And not one of those days was mine."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "I saw the sea. I fell in love. I danced at my wedding, next to an empty chair."
   },
   {
    "id": "f1",

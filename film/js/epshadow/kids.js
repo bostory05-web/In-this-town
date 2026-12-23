@@ -302,7 +302,7 @@ function pose(P, p) {
     const wr = p.wrist?.[s]; if (wr) { A.hand.rotateY(wr[0] || 0); A.hand.rotateX(wr[1] || 0); A.hand.rotateZ(wr[2] || 0); }
     if (p.cross?.[s]) A.hand.cross(p.cross[s]); else A.hand.curl(p.curl?.[s] ?? 0.35, p.spread?.[s] ?? 0.12);
     const hip = V((p.sway || 0) + s * L.sh * 0.48, hy - 0.02, p.hipZ || 0), f = p.foot?.[s] || [s * L.sh * 0.55, 0, 0, 0];
-    const ank = V(f[0], (f[1] || 0) + L.leg * 1.35, f[2] || 0), r = ik2(hip, ank, lens.th, lens.sn, V(...(p.knee?.[s] || [s * 0.12, 0.1, 1])).normalize());
+    const ank = V(f[0], (f[1] || 0) + L.leg * 1.35, f[2] || 0), q = p.foot?.[s] ? 1 : (L.hip + 0.01 - L.leg * 1.35) / L.hip / 0.992, r = ik2(hip, ank, lens.th * q, lens.sn * q, V(...(p.knee?.[s] || [s * 0.12, 0.1, 1])).normalize());
     cap(legs[s].th, hip, r.elbow); cap(legs[s].sh, r.elbow, r.end);
     legs[s].foot.position.set(r.end.x, r.end.y - L.leg * 1.35 + 0.005, r.end.z); legs[s].foot.rotation.set(f[3] || 0, f[4] ?? s * 0.12, 0, 'YXZ');
   }

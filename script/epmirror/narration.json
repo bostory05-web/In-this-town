@@ -23,6 +23,12 @@
    "text": "When it jumps, you jump."
   },
   {
+   "id": "a3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "When it opens an umbrella, you wait for the rain."
+  },
+  {
    "id": "a4",
    "who": "adam",
    "hold": 0.3,
@@ -33,6 +39,12 @@
    "who": "adam",
    "hold": 0.2,
    "text": "Ten seconds later, so did I."
+  },
+  {
+   "id": "a5b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "If it has a black eye, you stay in bed."
   },
   {
    "id": "a6",
@@ -60,16 +72,35 @@
    "text": "I was twelve. I walked past the toy shop with my little brother."
   },
   {
+   "id": "b1b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "He was six. He never looked at mirrors. So I looked for both of us."
+  },
+  {
    "id": "b2",
    "who": "adam",
    "hold": 0.2,
    "text": "He loved the big robot over the door."
   },
   {
+   "id": "b2b",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "He said, one day it's going to wink at me.",
+   "feel": "warm"
+  },
+  {
    "id": "b3",
    "who": "adam",
    "hold": 0.3,
    "text": "And in the window, I was alone."
+  },
+  {
+   "id": "b3b",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "Just me, holding nobody's hand."
   },
   {
    "id": "c1",
@@ -106,6 +137,12 @@
    "who": "adam",
    "hold": 1.0,
    "text": "The sign missed him."
+  },
+  {
+   "id": "c6b",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "By one second."
   },
   {
    "id": "d1",
@@ -158,6 +195,12 @@
    "text": "Ten seconds."
   },
   {
+   "id": "e1b",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "And then I understood. You can't beat the mirror. You can only choose who it takes."
+  },
+  {
    "id": "e2",
    "who": "adam",
    "hold": 0.3,
@@ -170,11 +213,23 @@
    "text": "I put my hat on his head. I told him to stand by the door."
   },
   {
+   "id": "e3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "It was too big for him."
+  },
+  {
    "id": "e4",
    "who": "adam",
    "hold": 0.25,
    "text": "I said, close your eyes, and count to ten.",
    "feel": "warm"
+  },
+  {
+   "id": "e4b",
+   "who": "adam",
+   "hold": 0.7,
+   "text": "He counted slowly. I was glad."
   },
   {
    "id": "e5",

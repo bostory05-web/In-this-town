@@ -17,6 +17,12 @@
    "text": "Nobody tells you who it's for."
   },
   {
+   "id": "a2b",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "If you ask, they just pass you the bread."
+  },
+  {
    "id": "a3",
    "who": "adam",
    "hold": 0.2,
@@ -27,6 +33,12 @@
    "who": "adam",
    "hold": 0.3,
    "text": "We were Mom, Dad, my big brother, and me."
+  },
+  {
+   "id": "b1b",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "Four people. Five plates."
   },
   {
    "id": "b2",
@@ -53,10 +65,22 @@
    "text": "Sometimes my milk was half gone. My brother said, it's the wind."
   },
   {
+   "id": "b6",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "And at night, somebody washed the dishes."
+  },
+  {
    "id": "c1",
    "who": "adam",
    "hold": 0.4,
    "text": "Then Grandma came to visit. And she sat down in it."
+  },
+  {
+   "id": "c1b",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "Everybody stopped chewing."
   },
   {
    "id": "c2",
@@ -78,6 +102,12 @@
    "text": "But six forks were moving."
   },
   {
+   "id": "c4b",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "I looked at Mom. She was staring at her plate. Everybody was."
+  },
+  {
    "id": "d1",
    "who": "adam",
    "hold": 0.5,
@@ -96,6 +126,12 @@
    "text": "She had always been there. Every dinner. Every birthday."
   },
   {
+   "id": "d3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "She sat next to me. She always stole my milk."
+  },
+  {
    "id": "d4",
    "who": "adam",
    "hold": 0.35,
@@ -107,6 +143,12 @@
    "who": "adam",
    "hold": 0.4,
    "text": "I tried to say her name. I couldn't find it."
+  },
+  {
+   "id": "d6",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "She looked at me, and put one finger on her lips."
   },
   {
    "id": "e1",
@@ -131,6 +173,12 @@
    "who": "adam",
    "hold": 0.35,
    "text": "I said, where is he? Mom said, where is who?"
+  },
+  {
+   "id": "e5",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "I ran upstairs. His room was a closet. It had always been a closet."
   },
   {
    "id": "f1",

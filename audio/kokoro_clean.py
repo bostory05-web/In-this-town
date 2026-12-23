@@ -13,6 +13,9 @@ FEEL = {None: (1.0, 0.0), 'warm': (.96, .5), 'low': (.93, -.7)}  # speed, melody
 PAUSE = {',': .17, ';': .22, ':': .24, '—': .24, '.': .34, '?': .36, '!': .34, '…': .4}  # seconds of silence (before the 1.25x)
 
 
+FLOOR = float(os.environ.get('FLOOR', 1))  # Hz: at the end of a phrase he sinks into a creak at 65-80 Hz, which breaks up (the last of the glitches); a soft floor keeps the voice whole
+
+
 class Adam:
     def __init__(s):
         s.m = KModel(repo_id='hexgrad/Kokoro-82M', config=K + 'config.json', model=K + 'kokoro-v1_0.pth').eval(); s.p = KPipeline('a', repo_id='hexgrad/Kokoro-82M', model=False); s.v = torch.load(K + 'voices/am_adam.pt', weights_only=True)
@@ -24,7 +27,7 @@ class Adam:
             m, q = s.m, s.m.predictor; ids = [(c, m.vocab[c]) for c in r.phonemes if c in m.vocab]; X = torch.LongTensor([[0, *[i for _, i in ids], 0]]); v = s.v[min(len(ids), len(s.v)) - 1]; man, snd = v[:, 128:], v[:, :128]
             L = torch.LongTensor([X.shape[1]]); mask = torch.zeros(1, X.shape[1], dtype=torch.bool); d_en = m.bert_encoder(m.bert(X, attention_mask=(~mask).int())).transpose(-1, -2); d = q.text_encoder(d_en, man, L, mask); x, _ = q.lstm(d)
             du = torch.round(torch.sigmoid(q.duration_proj(x)).sum(-1).squeeze() / speed).clamp(min=1).long(); n = int(du.sum()); al = torch.zeros(1, X.shape[1], n); al[0, torch.repeat_interleave(torch.arange(X.shape[1]), du), torch.arange(n)] = 1
-            f, e = q.F0Ntrain(d.transpose(-1, -2) @ al, man); y = m.decoder(m.text_encoder(X, L, mask) @ al, f * 2 ** (st / 12), e, snd).squeeze().numpy()
+            f, e = q.F0Ntrain(d.transpose(-1, -2) @ al, man); f = f * 2 ** (st / 12); fl = FLOOR; f = torch.where(f > 40, (f ** 6 + fl ** 6) ** (1 / 6), f); y = m.decoder(m.text_encoder(X, L, mask) @ al, f, e, snd).squeeze().numpy()
             out.append(s.pauses(y, [c for c, _ in ids], du.numpy()))
         return np.concatenate(out)
 
@@ -57,7 +60,7 @@ if __name__ == '__main__':  # PART=0of4: every fourth line; takes that exist are
     SPEEDS = [float(x) for x in os.environ.get('SPEEDS', '1.0 1.05').split()]
     for L in json.load(open(f'{ROOT}/script/ep{ep}/narration.json'))['lines'][a::b]:
         if only and L['id'] not in only: continue
-        if 'NEW' not in os.environ and sum(f.startswith(L['id'] + '_') for f in os.listdir(D)) >= 4: continue
+        if 'NEW' not in os.environ and sum(f.startswith(L['id'] + '_') and f.endswith('.wav') for f in os.listdir(D)) >= 4: continue
         sp, st = FEEL[L.get('feel')]; tx = L['text']; sen = [x.strip() for x in re.findall(r'[^.?!]+[.?!]+', tx)]
         for w in ('w', 's'):  # the whole line in one breath / sentence by sentence
             if w == 's' and len(sen) < 2: continue

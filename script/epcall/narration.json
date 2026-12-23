@@ -29,10 +29,22 @@
    "text": "Old Mr. Finch called his dog. The dog listened the whole minute."
   },
   {
+   "id": "a4b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "My uncle called his boss. He just laughed, for one whole minute."
+  },
+  {
    "id": "b1",
    "who": "adam",
    "hold": 0.4,
    "text": "My dad drove the snow plow. One night, he didn't come home."
+  },
+  {
+   "id": "b1b",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "They found the truck. They didn't say anything else to me."
   },
   {
    "id": "b2",
@@ -47,6 +59,12 @@
    "text": "One day. Two days. Three."
   },
   {
+   "id": "b3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I never fell asleep. I never even got tired."
+  },
+  {
    "id": "c1",
    "who": "adam",
    "hold": 0.35,
@@ -57,6 +75,12 @@
    "who": "adam",
    "hold": 0.2,
    "text": "My little brother took my chair."
+  },
+  {
+   "id": "c2b",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I told him to move. He shivered, and pulled up his blanket."
   },
   {
    "id": "c3",
@@ -75,6 +99,12 @@
    "who": "adam",
    "hold": 0.25,
    "text": "I wasn't hungry anyway. I wasn't even cold."
+  },
+  {
+   "id": "c6",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "At night, I sat on Mom's bed. She kept turning up the heater."
   },
   {
    "id": "d1",
@@ -115,6 +145,12 @@
    "feel": "low"
   },
   {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "He told me to close my eyes. He said, we're almost home."
+  },
+  {
    "id": "f1",
    "who": "adam",
    "hold": 0.6,
@@ -131,6 +167,12 @@
    "who": "adam",
    "hold": 0.25,
    "text": "I told her where I hid her birthday present."
+  },
+  {
+   "id": "f3b",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "She was crying, and she laughed."
   },
   {
    "id": "f4",
