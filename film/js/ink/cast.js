@@ -8,7 +8,7 @@ const body = (hw, w, ch, sh, nk, depth = 0.8, bellyF = 0) => { const f = [hw, le
 const base = { neck: 0.06, armU: 0.29, armL: 0.27, armW: 0.05, legW: 0.066, foot: 0.17, ankle: 0.075, hand: 0.115, headR: 0.2, shV: 0.86 };
 
 // ---- hats and hair --------------------------------------------------------------------------------------------------
-function tricorne(col, trim, feather) { return ({ pen, H, D, C, yw }) => {
+export function tricorne(col, trim, feather) { return ({ pen, H, D, C, yw }) => {
   const x = yw * 0.16, dy = D.hy * 0.05, dk = mixHex(col, '#000000', 0.35);
   pen.push(x, 0.56 + dy, -D.hx * 0.05, 0.9, 0.95); 
   pen.shape([[-1.0, 0.12], [-0.86, 0.62], [-0.45, 0.96], [0.1, 1.02], [0.6, 0.86], [0.92, 0.5], [1.0, 0.1]], { fill: dk, w: 1 });
@@ -18,11 +18,11 @@ function tricorne(col, trim, feather) { return ({ pen, H, D, C, yw }) => {
   pen.line(T, { raw: true, w: 3.4, col: trim, ta: 0.04, tb: 0.04 });
   if (feather) { const q = -D.hx * 0.6; pen.shape([[-0.85, 0.45, 1], [-1.3 + q * 0.4, 0.95], [-2.0 + q, 1.25 + D.hy * 0.1], [-2.55 + q * 1.4, 1.05, 1], [-2.0 + q, 0.92], [-1.4 + q * 0.4, 0.6], [-0.75, 0.3, 1]], { fill: feather }); pen.line([[-0.85, 0.42], [-1.5 + q * 0.6, 0.86], [-2.4 + q * 1.3, 1.06]], { w: 0.7, col: mix(feather, pen.ink, 0.6) }); }
   pen.pop(); }; }
-const curls = (n, rx, ry, cy, seed, amp = 0.24) => (X, col, o = {}) => { const { pen, D, yw } = X; pen.push(-yw * 0.2 - D.hx * 0.14, cy - D.hy * 0.07, D.hx * 0.04); pen.shape(cloud(0, 0, rx, ry, n, amp, seed), { fill: col, sw: 0.34, rw: 0.08, ...o }); pen.pop(); };
-const squig = (X, L, col, w = 0.75) => { for (const [x, y, r, a] of L) { const p = []; for (let i = 0; i <= 5; i++) { const q = a + i / 5 * 3.6; p.push([x + Math.cos(q) * r, y + Math.sin(q) * r * 0.9]); } X.pen.line(p, { w, col }); } };
+export const curls = (n, rx, ry, cy, seed, amp = 0.24) => (X, col, o = {}) => { const { pen, D, yw } = X; pen.push(-yw * 0.2 - D.hx * 0.14, cy - D.hy * 0.07, D.hx * 0.04); pen.shape(cloud(0, 0, rx, ry, n, amp, seed), { fill: col, sw: 0.34, rw: 0.08, ...o }); pen.pop(); };
+export const squig = (X, L, col, w = 0.75) => { for (const [x, y, r, a] of L) { const p = []; for (let i = 0; i <= 5; i++) { const q = a + i / 5 * 3.6; p.push([x + Math.cos(q) * r, y + Math.sin(q) * r * 0.9]); } X.pen.line(p, { w, col }); } };
 
 // the skull behind the hairline, whatever way the head turns (never a bald patch): silhouette bumps on top, a fringe in front
-function hairCap(X, col, { fringe, top, low = -0.62, o = {} }) { const { pen, yw, F, D } = X, a = F(-0.88, 0.1), b = F(0.88, 0.1), sL = smooth(0.05, 0.5, yw), sR = smooth(0.05, 0.5, -yw), w = -D.hx * 0.08;
+export function hairCap(X, col, { fringe, top, low = -0.62, o = {} }) { const { pen, yw, F, D } = X, a = F(-0.88, 0.1), b = F(0.88, 0.1), sL = smooth(0.05, 0.5, yw), sR = smooth(0.05, 0.5, -yw), w = -D.hx * 0.08;
   const l = a.z > 0 ? a.x : -0.97, r = b.z > 0 ? b.x : 0.97, bl = -1.02 - sL * 0.06, br = 1.02 + sR * 0.06, m = (t) => lerp(l, r, t), P = [];
   P.push([l, 0.0, 1]); P.push([lerp(l, l - 0.04, sL), lerp(0.02, -0.3, sL)], [lerp(l - 0.03, lerp(l, -0.74, 0.55), sL), lerp(0.03, low, sL)], [lerp(l - 0.05, -0.8, sL), lerp(0.05, low + 0.08, sL), 1], [lerp(bl, -1.02, sL), lerp(0.1, -0.2, sL)], [bl - 0.06, 0.24, 1]);
   for (const [x, y, c] of top) P.push([x < 0 ? x * lerp(1, 1.08, sL) : x * lerp(1, 1.08, sR) - sL * 0.05 * x, y, c].map((v, i) => i === 0 && !c ? v + w : v));
@@ -31,12 +31,12 @@ function hairCap(X, col, { fringe, top, low = -0.62, o = {} }) { const { pen, yw
   pen.shape(P.map((p) => p[2] ? [p[0], p[1], 1] : [p[0], p[1]]), { fill: col, rim: 0.8, rw: 0.07, sw: 0.2, ...o }); return m; }
 
 // Crane's beard and moustache; the mouth is drawn over the beard
-function bigBeard(col, len = 1.72, pt = 0.16) { return ({ pen, F, H, D, yw, P }) => {
+export function bigBeard(col, len = 1.72, pt = 0.16) { return ({ pen, F, H, D, yw, P }) => {
   const y = yw, sx = (x) => { const s = clamp(y), a = Math.abs(y); return x * lerp(1, x * y > 0 ? 0.98 : 0.62, a) + y * 0.12; }, o = Math.max(P.mo, 0) * 0.1 , dx = -D.hx * 0.2;
   const e1 = F(-0.98, 0.0), e2 = F(0.98, 0.0), l = e1.z > 0.1 ? e1.x : sx(-0.95), r = e2.z > 0.1 ? e2.x : sx(0.95);
   pen.shape([[l, 0.1, 1], [sx(-1.02), -0.42], [sx(-0.92) + dx * 0.4, -0.95 - o], [sx(-0.5) + dx * 0.8, -1.36 - o], [sx(-pt) + dx, -len - o, 1], [sx(pt * 0.4) + dx, -len + 0.07 - o], [sx(pt * 1.4) + dx, -len + 0.02 - o, 1], [sx(0.56) + dx * 0.8, -1.34 - o], [sx(0.92) + dx * 0.4, -0.92 - o], [sx(1.0), -0.42], [r, 0.1, 1], [F(0.78, -0.3).x, -0.34], [F(0.5, -0.4).x, -0.42], [F(0, -0.3).x, -0.36], [F(-0.5, -0.4).x, -0.42], [F(-0.78, -0.3).x, -0.34]], { fill: col, rim: 0.9, rw: 0.07, sw: 0.24 });
   const c = mixHex(col, '#8a90b8', 0.32); for (const [a, b, d] of [[-0.62, -0.7, 0.4], [-0.3, -1.0, 0.42], [0.25, -1.02, 0.42], [0.62, -0.68, 0.4]]) pen.line([[sx(a), b], [sx(a * 0.92) + dx * 0.3, b - d * 0.5], [sx(a * 0.66) + dx * 0.7, b - d]], { w: 0.75, col: c }); }; }
-function moustache(col, w = 0.62, droop = 0.18, up = 0) { return ({ pen, F, P, D }) => { const m = F(0, -0.38), sq = 0.5 + 0.5 * m.z, o = P.mo * 0.03, x = m.x, y = m.y + o + 0.02; for (const s of [-1, 1]) { const W = w * sq * (s * m.x > 0 && Math.abs(m.x) > 0.3 ? 0.8 : 1); pen.shape([[x, y + 0.06, 1], [x + s * W * 0.45, y + 0.07], [x + s * W, y - droop + up, 1], [x + s * W * 0.5, y - 0.12], [x + s * 0.02, y - 0.07, 1]], { fill: col, w: 0.85, rim: 0.8 }); } }; }
+export function moustache(col, w = 0.62, droop = 0.18, up = 0) { return ({ pen, F, P, D }) => { const m = F(0, -0.38), sq = 0.5 + 0.5 * m.z, o = P.mo * 0.03, x = m.x, y = m.y + o + 0.02; for (const s of [-1, 1]) { const W = w * sq * (s * m.x > 0 && Math.abs(m.x) > 0.3 ? 0.8 : 1); pen.shape([[x, y + 0.06, 1], [x + s * W * 0.45, y + 0.07], [x + s * W, y - droop + up, 1], [x + s * W * 0.5, y - 0.12], [x + s * 0.02, y - 0.07, 1]], { fill: col, w: 0.85, rim: 0.8 }); } }; }
 
 export const CAST = {
   crane: { ...base, skin: '#e8ae84', hair: '#1f1a22', brow: '#1f1a22', browT: 0.085, browL: 0.27, iris: '#3a5a70', hip: 0.9, torso: 0.56, neck: 0.05, headR: 0.195, hipW: 0.13, foot: 0.19, armU: 0.3, armL: 0.28, armW: 0.054, legW: 0.066,
@@ -96,10 +96,10 @@ export const CAST = {
       pen.shape([[-1.0 - yw * 0.08, 0.3, 1], [-0.98 - yw * 0.08, 0.72, 1], [yw * 0.3, 0.86], [0.96 - yw * 0.06, 0.72, 1], [0.96 - yw * 0.08, 0.3, 1], [yw * 0.35, 0.46]], { fill: '#ffd95a', rim: 1.6 }); pen.oval(yw * 0.5, 0.65, 0.12, 0.12, { fill: '#2fae7a', w: 0.8 }); } },
 };
 // people around the legend
-const plain = (o) => ({ ...base, hip: 0.84, torso: 0.52, headR: 0.18, hipW: 0.125, body: body(0.14, 0.14, 0.175, 0.18, 0.055, 0.8), nose: { len: 0.3, r: 0.15, y: -0.15, hook: 0.6 }, ...o });
+export const plain = (o) => ({ ...base, hip: 0.84, torso: 0.52, headR: 0.18, hipW: 0.125, body: body(0.14, 0.14, 0.175, 0.18, 0.055, 0.8), nose: { len: 0.3, r: 0.15, y: -0.15, hook: 0.6 }, ...o });
 const feathers = (cols, band) => (X) => { const { pen, D, yw } = X; cols.forEach((c, j) => { const i = j - (cols.length - 1) / 2, a = i * 0.3, x = Math.sin(a), y = Math.cos(a), bx = x * 0.4 + yw * 0.1, by = 0.7; const ex = bx + x * 0.8 - D.hx * 0.3, ey = by + y * 0.9; pen.shape([[bx - 0.07, by, 1], [lerp(bx, ex, 0.6) - 0.13 * y, lerp(by, ey, 0.6) + 0.1 * x], [ex, ey, 1], [lerp(bx, ex, 0.6) + 0.13 * y, lerp(by, ey, 0.6) - 0.1 * x], [bx + 0.07, by, 1]], { fill: c, w: 0.8 }); }); pen.shape([[-0.98 - yw * 0.08, 0.34, 1], [-0.95 - yw * 0.08, 0.64, 1], [yw * 0.3, 0.76], [0.94 - yw * 0.06, 0.64, 1], [0.95 - yw * 0.08, 0.34, 1], [yw * 0.35, 0.48]], { fill: band, w: 0.9 }); };
-const longHair = (col) => (X) => { const { pen, D, yw } = X; pen.shape([[-0.6 - yw * 0.1, 1.02], [-1.0 - yw * 0.12, 0.5], [-1.06 - yw * 0.12, 0], [-1.04 - yw * 0.14 - D.hx * 0.2, -0.85, 1], [-0.3, -0.85, 1], [0.4, -0.2], [0.95 - yw * 0.4, 0.1], [0.94, 0.5], [0.6, 1.0], [0, 1.14]], { fill: col }); };
-const fringe = (col) => (X) => { hairCap(X, col, { low: -0.8, top: [[-1.02, 0.5], [-0.62, 1.04], [0, 1.16], [0.62, 1.04], [1.02, 0.5]], fringe: [[0.03, 0.3], [0.12, 0.44], [0.5, 0.5], [0.88, 0.44], [0.97, 0.3]] }); };
+export const longHair = (col) => (X) => { const { pen, D, yw } = X; pen.shape([[-0.6 - yw * 0.1, 1.02], [-1.0 - yw * 0.12, 0.5], [-1.06 - yw * 0.12, 0], [-1.04 - yw * 0.14 - D.hx * 0.2, -0.85, 1], [-0.3, -0.85, 1], [0.4, -0.2], [0.95 - yw * 0.4, 0.1], [0.94, 0.5], [0.6, 1.0], [0, 1.14]], { fill: col }); };
+export const fringe = (col) => (X) => { hairCap(X, col, { low: -0.8, top: [[-1.02, 0.5], [-0.62, 1.04], [0, 1.16], [0.62, 1.04], [1.02, 0.5]], fringe: [[0.03, 0.3], [0.12, 0.44], [0.5, 0.5], [0.88, 0.44], [0.97, 0.3]] }); };
 const robe = (col, band) => (pen, k, P, D) => { const b = k.T(-1.1, 0.12), f = k.T(1.1, 0.12), y = k.H[1] - 0.52, d = -D.bx * 0.8; pen.shape([[...b, 1], [b[0] - 0.05 + d, y, 1], [(b[0] + f[0]) / 2 + d, y - 0.03], [f[0] + 0.05 + d, y, 1], [...f, 1]], { fill: col, inside: (c) => { c.fillStyle = band; c.fillRect(-1, y + 0.03, 2, 0.05); c.fillRect(-1, y + 0.11, 2, 0.015); } }); };
 CAST.priest = plain({ skin: '#a9683f', hair: '#1c1418', iris: '#3a2416', bareFoot: 1, bareArm: 1, top: 'bare', sleeve: '#a9683f', trousers: '#e9dcc0', boot: { col: '#a9683f' }, wrist: '#ffd95a', skirtF: robe('#f0e3c4', '#a83a2a'), hairBack: longHair('#1c1418'), hairFront: fringe('#1c1418'), hat: feathers(['#d8452e', '#f0b030', '#2f9a8a', '#f0b030', '#d8452e'], '#ffd95a') });
 CAST.villager = plain({ skin: '#b0703f', hair: '#1c1418', iris: '#3a2416', bareFoot: 1, bareArm: 1, top: 'vest', shirt: '#e9d6ac', sleeve: '#e9d6ac', trousers: '#e9dcc0', boot: { col: '#a9683f' }, skirtF: robe('#e9d6ac', '#2f5f7a'), hairBack: longHair('#1c1418'), hairFront: fringe('#1c1418') });
