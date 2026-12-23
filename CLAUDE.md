@@ -307,6 +307,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   size and averaged down, the hull sits a little behind its shape (`uBias`, `inkBack` for hair) and far lines fade. **Things that lie flat on a wall (notes, posters, labels, stair treads) get no ink hull: draw the border in the texture.**
   Test before the render: a clip at 3000 fps (`EP=x W=1080 H=1920 node render/render.mjs video 3000 t t+0.004 slow/x.mp4`, 12 frames) and `python render/slow_flicker.py clip.mp4`: patches that go A-B-A
   are flicker, magenta in the heatmap. Still or slow shots must be under ~1 (video 2 had 10); 2 to 8 is normal only where thin things really move fast (falling paper, a run).
+- The second half of the flicker is **strobing**: thin street lines jump several pixels a frame when the camera moves. Slow the camera (4 degrees and 10 % distance a shot in front of the street), blur the
+  background (`ap` 0.3 to 0.45), and render street shots, runs and pull-backs with **`BLUR=3`** (`render.mjs video`: each frame averages 3 moments, 3x the render time; `render/forgets_blur.sh`).
+  Next time put BLUR=3 on the notes room and the portrait shots too. `render.mjs` cuts are not always key frames: join different parts with one `concat` filter pass at crf 15.
 - Traps: things on the room's walls use `abs0`, not the shot's frame; a camera above a stair looks down at least 40 degrees or the steps hide everybody; a text line on a wall needs the whole width
   (dist ~3.5 for 1.35 m at fov 40); steam balls and near specks cover faces; two heads in a hug need 0.5 m between the bodies.
 
