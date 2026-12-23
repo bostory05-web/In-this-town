@@ -134,6 +134,10 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Figures always stand upright on the screen: never roll the camera with a figure in the shot (the set turns, the figure doesn't).
 - A v1 shot is reused by name with `old(name, {set, cam, wrap})`; `frame(x, z, yaw)` + `onF(F)` in `act4.js` sets a flat shot down anywhere in
   the 3D world. Trees and walls near the camera fold away (`uFoc` in `isle3.js`); that is switched off indoors, or the floor goes too.
+- Rendering while voices record: two voice jobs + ONE render at a time (two renders got ffmpeg killed twice, and the dead part's node process
+  then hangs for ever and leaves an unreadable mp4). `render/queue.sh` takes the parts one by one from `build/ep20b/queue.txt`, counts the frames
+  of each and tries a broken one again. A line that is only just under the pair limit: record again whichever of the two comes later in the film.
+- Check where everybody is before reusing a v1 shot: Finn stood next to Haldor in the cave while Finn was on the cliff (`K.finnAway`).
 - Something held by two figures (the green hand on Finn's wrist): draw the second hand in the first figure's `post`, at `Q.handPoint(arm)`;
   with `dir: -1` the x of that point is mirrored.
 
