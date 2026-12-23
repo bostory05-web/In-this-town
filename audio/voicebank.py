@@ -255,6 +255,7 @@ def say(cfg_path, out_dir, ids=None):
             score = sim if pmin == 1.0 else 0.5 * (sim + pmin)
             tried.append({'k': k, 'wer': round(wer, 3), 'sim': round(sim, 3), 'pair_min': round(pmin, 3), 'f0': round(fz, 1), 'dev': round(dev, 2), 'dur': round(len(y) / SR, 2), 'good': good,
                           'gaps_closed': gaps})
+            tried[-1]['heard'] = norm(hyp); print(f"  {L['id']} try {k}: heard '{norm(hyp)}' sim {sim:.3f} pair {pmin:.3f} dev {dev:.2f} {'PASS' if good else ''}", flush=True)
             if good and (best is None or score > best[1]): best = (k, score)
             k += 1
         if best is None:  # nothing passed every test: keep the closest voice among those with the right words
