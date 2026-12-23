@@ -1,7 +1,7 @@
 {
  "title": "Ten Seconds Early",
  "speed": 1.25,
- "tail": 2.6,
+ "tail": 3.6,
  "voice_dir": "voice_clean",
  "lines": [
   {
@@ -13,62 +13,62 @@
   {
    "id": "a2",
    "who": "adam",
-   "hold": 0.15,
+   "hold": 0.35,
    "text": "When it ducks, you duck."
   },
   {
    "id": "a3",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.5,
    "text": "When it jumps, you jump."
   },
   {
    "id": "a3b",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.45,
    "text": "When it opens an umbrella, you wait for the rain."
   },
   {
    "id": "a4",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.45,
    "text": "One morning, my reflection had toothpaste all over its shirt."
   },
   {
    "id": "a5",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.45,
    "text": "Ten seconds later, so did I."
   },
   {
    "id": "a5b",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.5,
    "text": "If it has a black eye, you stay in bed."
   },
   {
    "id": "a6",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.5,
    "text": "So nobody here ever gets hurt. You just look at the glass."
   },
   {
    "id": "a7",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.5,
    "text": "There is only one rule."
   },
   {
    "id": "a8",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.45,
    "text": "If somebody is missing in the mirror, you have ten seconds.",
    "feel": "low"
   },
   {
    "id": "b1",
    "who": "adam",
-   "hold": 0.4,
+   "hold": 0.7,
    "text": "I was twelve. I walked past the toy shop with my little brother."
   },
   {
@@ -80,161 +80,161 @@
   {
    "id": "b2",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.35,
    "text": "He loved the big robot over the door."
   },
   {
    "id": "b2b",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.35,
    "text": "He said, one day it's going to wink at me.",
    "feel": "warm"
   },
   {
    "id": "b3",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.6,
    "text": "And in the window, I was alone."
   },
   {
    "id": "b3b",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.45,
    "text": "Just me, holding nobody's hand."
   },
   {
    "id": "c1",
    "who": "adam",
-   "hold": 0.5,
+   "hold": 0.7,
    "text": "Ten seconds. I looked at him. I looked at the street."
   },
   {
    "id": "c2",
    "who": "adam",
-   "hold": 0.15,
+   "hold": 0.3,
    "text": "No cars. No bikes. Nothing."
   },
   {
    "id": "c3",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.35,
    "text": "Five seconds. Four. Three."
   },
   {
    "id": "c4",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.4,
    "text": "Then I looked up."
   },
   {
    "id": "c5",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.35,
    "text": "I pushed him as hard as I could."
   },
   {
    "id": "c6",
    "who": "adam",
-   "hold": 1.0,
+   "hold": 1.2,
    "text": "The sign missed him."
   },
   {
    "id": "c6b",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.5,
    "text": "By one second."
   },
   {
    "id": "d1",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.6,
    "text": "He laughed. He thought it was a game."
   },
   {
    "id": "d2",
    "who": "adam",
-   "hold": 0.15,
+   "hold": 0.3,
    "text": "He said, do it again!",
    "feel": "warm"
   },
   {
    "id": "d3",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.4,
    "text": "My hands were shaking. I had beaten the mirror."
   },
   {
    "id": "d4",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.45,
    "text": "So I looked at the window one more time."
   },
   {
    "id": "d5",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.5,
    "text": "And there he was. My brother. Safe."
   },
   {
    "id": "d6",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.5,
    "text": "He was wearing my hat. He was crying."
   },
   {
    "id": "d7",
    "who": "adam",
-   "hold": 0.45,
+   "hold": 0.6,
    "text": "And in the window, he was alone.",
    "feel": "low"
   },
   {
    "id": "e1",
    "who": "adam",
-   "hold": 0.7,
+   "hold": 0.8,
    "text": "Ten seconds."
   },
   {
    "id": "e1b",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.5,
    "text": "And then I understood. You can't beat the mirror. You can only choose who."
   },
   {
    "id": "e2",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.5,
    "text": "I didn't look up this time."
   },
   {
    "id": "e3",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.4,
    "text": "I put my hat on his head. I told him to stand by the door."
   },
   {
    "id": "e3b",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.5,
    "text": "It was too big for him."
   },
   {
    "id": "e4",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.4,
    "text": "I said, close your eyes, and count to ten.",
    "feel": "warm"
   },
   {
    "id": "e4b",
    "who": "adam",
-   "hold": 0.7,
+   "hold": 0.9,
    "text": "He counted slowly. I was glad."
   },
   {
    "id": "e5",
    "who": "adam",
-   "hold": 1.0,
+   "hold": 1.3,
    "text": "He got to nine.",
    "feel": "low"
   }

@@ -45,6 +45,30 @@ def ring(k=2, f=(1180, 1460)):  # an old telephone: two small bells hit by a ham
 def tick_(f=1500): return wood(f)
 def fade_out(a, t0, t1): i, j = int(t0 * SR), min(int(t1 * SR), a.x.shape[1]); a.x[:, i:j] *= np.linspace(1, 0, j - i); a.x[:, j:] = 0
 
+def motor(d, f0, f1):  # an old engine: a growl whose turns climb or fall
+    n = int(d * SR); t = t_axis(n); ph = 2 * np.pi * np.cumsum(np.interp(t, (0, d), (f0, f1))) / SR; x = lp(signal.sawtooth(ph) + .7 * signal.sawtooth(ph * 2.01) + .5 * signal.square(ph * .5), 520) + lp(noise(n), 300) * .5; return x * np.minimum(1, np.minimum(t / .06, (d - t) / .16).clip(0))
+def squeal(d): n = int(d * SR); t = t_axis(n); return bp(np.sin(2 * np.pi * np.cumsum(np.interp(t, (0, d), (1900, 1450)) * (1 + .01 * np.sin(2 * np.pi * 31 * t))) / SR) + noise(n) * .5, 1200, 2600) * np.hanning(n)
+def hiss(d): n = int(d * SR); return bp(noise(n), 2500, 8000) * env(n, [(0, 0), (.02, 1), (.2, .5), (d, 0)])
+def splash_(): n = int(.9 * SR); return flat(lay(bp(noise(n), 700, 6500) * env(n, [(0, 0), (.02, 1), (.25, .45), (.9, 0)]), lp(noise(n), 500) * env(n, [(0, 0), (.01, 1), (.15, .2), (.9, 0)]) * 1.2), 1.4)
+def horn_(): n = int(.5 * SR); t = t_axis(n); return lp(signal.sawtooth(2 * np.pi * 349 * t) + signal.sawtooth(2 * np.pi * 440 * t), 1800) * env(n, [(0, 0), (.03, 1), (.4, .9), (.5, 0)])
+def gulp_(): n = int(.16 * SR); t = t_axis(n); return np.sin(2 * np.pi * np.cumsum(np.interp(t, (0, .06, .16), (190, 420, 150))) / SR) * np.hanning(n)
+def hum_(d, f0, f1): n = int(d * SR); t = t_axis(n); return lp(signal.sawtooth(2 * np.pi * np.cumsum(np.interp(t, (0, d), (f0, f1))) / SR), 700) * np.hanning(n)
+def sigh_(): n = int(.8 * SR); return bp(noise(n), 400, 1700) * env(n, [(0, 0), (.12, 1), (.8, 0)])
+def gasp_(): n = int(.38 * SR); return bp(noise(n), 900, 3800) * env(n, [(0, 0), (.3, 1), (.38, 0)])
+def whisper_(d): n = int(d * SR); x = bp(noise(n), 1800, 6000); return x * (.35 + .65 * np.abs(lp(noise(n), 7)) / (np.abs(lp(noise(n), 7)).max() + 1e-9) * 1.4) * env(n, [(0, 0), (.05, 1), (max(.06, d - .1), 1), (d, 0)])
+def chalk_(d): n = int(d * SR); t = t_axis(n); return bp(noise(n), 1500, 5200) * np.hanning(n) * (.55 + .45 * np.sin(2 * np.pi * 47 * t)) + np.sin(2 * np.pi * 2350 * t) * np.hanning(n) * .03
+def poof_(): n = int(.5 * SR); return flat(lay(bp(noise(n), 250, 2400) * env(n, [(0, 0), (.015, 1), (.14, .4), (.5, 0)]), thump(120, .16) * .6), 1.4)
+def crunch_(): return flat(lay(*[(knock(1500 + 1500 * rng.random()) * rng.random(), .16 * rng.random()) for _ in range(9)]), 1.5)
+def giggle(k=1.0):  # a child's laugh, no words
+    out = np.zeros(int(.75 * SR))
+    for i in range(5):
+        d = .075; n = int(d * SR); t = t_axis(n); f = (520 - 32 * i) * k; s = signal.sawtooth(2 * np.pi * np.cumsum(f * (1 + .18 * np.sin(np.pi * t / d))) / SR); x = (bp(s, 700, 1500) + bp(s, 2300, 3300) * .4 + bp(noise(n), 900, 4000) * .15) * np.hanning(n); j = int(i * .125 * SR); out[j:j + n] += x * (1 - .12 * i)
+    return out
+def crack_(): return flat(lay(crack(.25) * .8, knock(1500), (rattle(5, .25, 1800, 3400) * .35, .03)), 1.5)  # a cookie in two
+def still_(d): x = np.asarray(still_wind(d), float); return x.mean(0) if x.ndim > 1 else x
+def heart(): return lay(thump(56, .28), (thump(52, .24) * .7, .17))
+def breath(): n = int(.9 * SR); return bp(noise(n), 300, 1300) * np.hanning(n)
+
 def main(score, fx, music=.9, margin=11.0):
     m, P, a = Bus(), Bus(), Bus(); score(m, P); fx(a); mus = m.x + wet(P.x, reverb_ir(1.5, 0.012, 4200), 0.16); amb = a.x
     if '--demo' in sys.argv: write(os.path.join(BUILD, 'demo.wav'), np.tanh(mus + amb)); return

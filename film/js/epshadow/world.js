@@ -37,7 +37,7 @@ export const MOODS = {
 };
 MOODS.night = { night: 1.2, top: 0x0b1233, mid: 0x1d2a63, hor: 0x3d4f96, sun: 0x9fb8ff, sunI: 1.15, hs: 0x5a70c8, hg: 0x2a2a5a, hI: 1.25, fog: 0x2a3a78, cloud: 0x33437e, cloud2: 0x1c2754, disc: 0xf2f4ff };
 MOODS.snow = { night: 0.1, top: 0x8fa9cc, mid: 0xc3d4ea, hor: 0xe9f0fa, sun: 0xfff4e6, sunI: 1.7, hs: 0xc4d2f4, hg: 0x9aa2c8, hI: 2.0, fog: 0xdbe6f4, cloud: 0xf4f8ff, cloud2: 0xc6d3e8, disc: 0xffffff };
-let SNOW = false; const white = (c, k = 0.86) => (SNOW ? '#' + new THREE.Color(c).lerp(new THREE.Color(0xf3f7ff), k).getHexString() : c); // a snowy town (buildTown({ snow: true }))
+let SNOW = false; export const setSnow = (v) => { SNOW = !!v; }; const white = (c, k = 0.86) => (SNOW ? '#' + new THREE.Color(c).lerp(new THREE.Color(0xf3f7ff), k).getHexString() : c); // a snowy town (buildTown({ snow: true }))
 export function makeLight(scene) {
   const sun = new THREE.DirectionalLight(0xffffff, 2.6), hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1.6); scene.add(sun, sun.target, hemi);
   sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; sun.shadow.radius = 1.6;

@@ -252,7 +252,7 @@ export function makePerson(id, over = {}) {
     const up = M(new THREE.CapsuleGeometry(L.armR, ua, 8, 24), sleeve, { parent: root }), fo = M(new THREE.CapsuleGeometry(L.armR * 0.95, fa * 0.82, 8, 24), sleeve, { parent: root });
     const hk = L.R / 0.2 * 1.18, hand = buildHand(skin, s, hk); root.add(hand);
     M(new THREE.TorusGeometry(L.armR * 0.82, L.armR * 0.3, 8, 18), sleeve, { parent: hand, pos: [0, 0.045 * hk, 0], rot: [Math.PI / 2, 0, 0], ink: 0.7 });
-    P.arms[s] = { up, fo, hand }; if (L.bandage) for (const f of hand.children) if (f.isGroup && f.children[0]?.geometry?.type === 'CapsuleGeometry') M(new THREE.CylinderGeometry(0.0162 * hk, 0.0162 * hk, 0.026 * hk, 14), mat(0xfffaf0), { parent: f, pos: [0, -0.022 * hk, 0], ink: 0.6 });
+    P.arms[s] = { up, fo, hand }; if (L.bandage) for (const f of hand.children) if (f.isGroup && f.children[0]?.geometry?.type === 'CapsuleGeometry') (P.bands ||= []).push(M(new THREE.CylinderGeometry(0.0162 * hk, 0.0162 * hk, 0.026 * hk, 14), mat(0xfffaf0), { parent: f, pos: [0, -0.022 * hk, 0], ink: 0.6 }));
     const thg = M(new THREE.CapsuleGeometry(L.leg * 1.12, th, 8, 24), pants, { parent: root }), shn = M(new THREE.CapsuleGeometry(L.leg * (L.shorts ? 0.78 : 0.98), sn * 0.86, 8, 24), L.shorts ? skin : pants, { parent: root });
     const foot = new THREE.Group(); root.add(foot); const fk = L.leg / 0.06;
     if (L.shorts) M(new THREE.CylinderGeometry(L.leg * 0.86, L.leg * 0.86, 0.05, 14), mat(0xffffff), { parent: foot, pos: [0, 0.085 * fk, -0.005], ink: 0.6 });
