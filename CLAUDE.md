@@ -159,6 +159,25 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - The full mix needs the voice jobs to be finished (or `PREVIEW=1 MIXW=1` next to one of them): two voice jobs plus the mix run out of memory.
 - Posters (`film/js/ep21/poster.js`): the Minotaur's face, Finn with the string, `rope()`. DON'T PULL!! / IT PULLED BACK!!
 
+## Ep22 "The Flying Dutchman" (Dec 2026): no flicker at all, the crew talks while it acts
+- The viewer: "fix all these mistakes and too much z fight, improve the new episode as much as possible". The mistakes list of Ep21 (start stays in one
+  place, monster never met, slow end, Finn silent, talk standing side by side, a story stop at 0:45, small captions, slow voices) is the checklist for every
+  new episode: three places in the first 90 seconds, the legend met face to face, Finn talks, talk while climbing / running / falling / fighting.
+- **Flicker test, always before the render**: `EP=22 W=640 H=360 NOLOG=1 node render/render.mjs zfight <from> <to> <step> [tag]` draws each frame twice with a
+  tiny camera nudge and counts patches that jump (single edge pixels don't count); heatmaps in `build/epN/zfight/`. `lint <t>` lists surfaces that lie in one
+  plane, `pick <t> <u> <v>` names what is at a point. Causes found: two faces in one plane (give every layer its own depth level), a near plane of 0.1 in far
+  views of the ship (`shots.js`: `cam.near` grows with the distance), a tinted figure shaded with the light of the figure before it (`lamp.js`: call `litAt`
+  first), hanging lamps one frame late (`st.late` callbacks run after the shot), black outlines left over in a dissolve (`uDis`: outlines go first).
+- Code: `film/js/ep22/` (ship3, below3, cape3, ghosts, act0..6), `audio/ep22_audio.py`, 101 CC0 sounds in `audio/sfx/`. The ghost captain uses the locked
+  `villain` voice (character `dutch`); he and Doctor Doom never share an episode. Test sheets: `X= bash render/ink/lk.sh <name> <cols> t1 t2 ...` (stills),
+  `EP=22 FPS=2 SW=230 bash render/ink/mv4.sh <name> 10 from-to` (motion).
+- Captions: at least 4 % of the picture height, 2-5 words, broken only between phrases.
+- Timing: the word-count estimate is scaled per speaker now (`estimate` in `ep22_timing.py`, measured on 40 takes), because real takes run ~12 % short and the
+  film would have ended at 7:38. Check the length after the first 10 takes, and keep a few spare jokes ready with their own shots.
+- Voice lines that never pass: Finn with "!" ("my whole life!" failed 12 takes); the same words as a calm sentence pass in 2.
+- Memory: the full mix needs ~3 GB. Run it with `MIXW=1` after the voice jobs.
+- Posters (`film/js/ep22/poster.js`): DON'T TAKE IT! (the ghost captain holds out a letter "to: YOU") / HE TOOK IT! (Finn, half ghost).
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as
