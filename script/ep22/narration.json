@@ -321,7 +321,7 @@
    "id": "c10",
    "who": "finn",
    "hold": 0.2,
-   "text": "It's true, sir. I am really very bad at it."
+   "text": "I tried it once, sir, and I broke the bucket."
   },
   {
    "id": "c11",
@@ -489,7 +489,7 @@
    "id": "e9",
    "who": "finn",
    "hold": 2.0,
-   "text": "Excuse me, sir. This letter is for you."
+   "text": "Captain? I think this letter is for you."
   },
   {
    "id": "e10",
