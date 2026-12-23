@@ -189,7 +189,7 @@ shot('last', w('now6', 5) - 0.02, 'home', 'morning', { ...KIT, x: -0.95 }, (s) =
 // ---- run ---------------------------------------------------------------------------------------------------------------------------
 S.sort((a, b) => a.t0 - b.t0); S.forEach((s) => { s.t0 = Math.round(Math.max(0, s.t0) * 30) / 30; }); S.forEach((s, i) => { s.t1 = S[i + 1] ? S[i + 1].t0 : DURATION; });
 export async function buildWorld() {
-  await Promise.all([document.fonts.load('40px "Luckiest Guy"'), document.fonts.load('40px Anton')]).catch(() => 0); setInk(5, 4.2);
+  await Promise.all([document.fonts.load('40px "Luckiest Guy"'), document.fonts.load('40px Anton')]).catch(() => 0); setInk(5, 4.2, +(new URLSearchParams(location.search).get('bias') || 0));
   const mk = (k, f) => { const s = W.makeStage(); s.build = f; s.pt = new THREE.PointLight(0xffb050, 0, 5, 1.4); s.scene.add(s.pt); ST[k] = s; }; // each place is built the first time a shot needs it
   mk('street', () => buildStreet2()); mk('nstreet', () => buildStreet2({ lit: 1, n: 5 })); mk('snow', () => buildStreet2({ snow: 1, bare: 1, n: 5 })); mk('home', () => R.buildHome()); mk('homen', () => R.buildHome({ view: 1, open: 1 })); mk('homew', () => R.buildHome({ view: 2 })); mk('bath', () => R.buildBath()); mk('cellar', () => (O.cellar = R.buildCellar()));
   O.bubs = R.makeBubbles(); return ST;

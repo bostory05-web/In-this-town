@@ -297,6 +297,19 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   Traps: a lathe profile runs from the bottom up, or its ink outline turns inside out (black slits); in shots facing a shelf the frame needs `shelf: 1` (moves the near plane, or the
   opposite shelf blocks the camera); bubbles over a face need `fan`; keep the badge out of the caption band (0.75 to 0.82) and never behind a jar or a baby when its number matters.
 
+- Third video: **The Town That Forgets** (`script/town/forgets/`, `EP=forgets`, `film/js/epforgets/shots.js`, 76 shots, 93 s): every night you forget one person, the one you love most.
+  Sam, 9 (dark mop, blue jacket, bear Otto), Mom (bob, red bow, mustard cardigan, heart apron, **badge NEW**), the "soup man" couple again. Pictures: a glowing bubble with a face leaves every head at
+  night; the wall under the notes says "The pancake lady is Mom." 400 times; the writing on her arm; one word on his.
+  Places `film/js/town/forget.js` (lemon kitchen by day / snow / night, staircase with a live creaking step, Sam's room full of notes that can fall, writing arms, orbs, props). Sheet: `townforgets.html` 0-6.
+  Order: `audio/town_voice.sh`, `audio/forgets_timing.py`, motion sheets, slow-motion flicker test, `render/forgets_parts.sh`, `audio/forgets_audio.py`. Cover: `EXTRA=cover=1 EP=forgets ... stills 27.5`.
+- **No flicker (the viewer: "the last episode had too much z fight")**. Every new film: `export const MSAA = 0, SS = 2, LOG = false` and `setInk(5, 4.2, 0.003)`. What the flicker really was: thin ink lines
+  averaged in raw light (broke up and crawled), the logarithmic depth (switches edge smoothing off where shapes cross), ink hulls lying right on a wall, far street lines too sharp. The picture is now drawn at double
+  size and averaged down, the hull sits a little behind its shape (`uBias`, `inkBack` for hair) and far lines fade. **Things that lie flat on a wall (notes, posters, labels, stair treads) get no ink hull: draw the border in the texture.**
+  Test before the render: a clip at 3000 fps (`EP=x W=1080 H=1920 node render/render.mjs video 3000 t t+0.004 slow/x.mp4`, 12 frames) and `python render/slow_flicker.py clip.mp4`: patches that go A-B-A
+  are flicker, magenta in the heatmap. Still or slow shots must be under ~1 (video 2 had 10); 2 to 8 is normal only where thin things really move fast (falling paper, a run).
+- Traps: things on the room's walls use `abs0`, not the shot's frame; a camera above a stair looks down at least 40 degrees or the steps hide everybody; a text line on a wall needs the whole width
+  (dist ~3.5 for 1.35 m at fov 40); steam balls and near specks cover faces; two heads in a hug need 0.5 m between the bodies.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:

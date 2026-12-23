@@ -5,11 +5,11 @@ import * as THREE from 'three';
 const quadVS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
 export class Post {
-  constructor(renderer, w, h, { samples = 4 } = {}) {
+  constructor(renderer, w, h, { samples = 4, ss = 1 } = {}) {
     this.r = renderer; this.w = w; this.h = h;
     const hdr = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-    this.main = new THREE.WebGLRenderTarget(w, h, { ...hdr, samples });
-    this.main.depthTexture = new THREE.DepthTexture(w, h);
+    this.main = new THREE.WebGLRenderTarget(w * ss, h * ss, { ...hdr, samples }); this.res = ss > 1 ? new THREE.WebGLRenderTarget(w, h, hdr) : null; // ss 2: drawn at double size, then averaged down (no crawling edges)
+    this.main.depthTexture = new THREE.DepthTexture(w * ss, h * ss);
     this.main.depthTexture.type = THREE.FloatType;
     // The multisampled target resolves colour but not depth on some drivers, so use a
     // non-MSAA target as the source of truth when depth is needed.
@@ -22,6 +22,12 @@ export class Post {
     this.copyMat = new THREE.ShaderMaterial({
       uniforms: { tSrc: { value: null } }, vertexShader: quadVS,
       fragmentShader: `uniform sampler2D tSrc; varying vec2 vUv; void main(){ gl_FragColor = texture2D(tSrc, vUv); }`,
+    });
+    // Averages the big picture as the eye sees it (gamma space, highlights capped): averaged as raw light, a thin dark line on a bright wall breaks up and crawls.
+    this.resMat = new THREE.ShaderMaterial({
+      uniforms: { tSrc: { value: null }, uPx: { value: new THREE.Vector2(1 / (w * ss), 1 / (h * ss)) } }, vertexShader: quadVS,
+      fragmentShader: `uniform sampler2D tSrc; uniform vec2 uPx; varying vec2 vUv; vec3 g(vec2 o){ return pow(clamp(texture2D(tSrc, vUv + o * uPx).rgb, 0.0, 1.15), vec3(1.0 / 2.2)); }
+        void main(){ vec3 c = (g(vec2(-0.5)) + g(vec2(0.5, -0.5)) + g(vec2(-0.5, 0.5)) + g(vec2(0.5))) * 0.19 + (g(vec2(-1.5, 0.0)) + g(vec2(1.5, 0.0)) + g(vec2(0.0, -1.5)) + g(vec2(0.0, 1.5))) * 0.06; gl_FragColor = vec4(pow(c, vec3(2.2)), 1.0); }`,
     });
     this.blurMat = new THREE.ShaderMaterial({
       uniforms: { tSrc: { value: null }, uDir: { value: new THREE.Vector2() } }, vertexShader: quadVS,
@@ -101,14 +107,15 @@ export class Post {
   render(scene, camera) {
     const r = this.r;
     r.setRenderTarget(this.main); r.clear(); r.render(scene, camera);
+    const src = this.res || this.main; if (this.res) { this.resMat.uniforms.tSrc.value = this.main.texture; this.pass(this.resMat, this.res); }
     const [h0, h1] = this.half, [q0, q1] = this.quarter;
-    this.copyMat.uniforms.tSrc.value = this.main.texture; this.pass(this.copyMat, h0);
+    this.copyMat.uniforms.tSrc.value = src.texture; this.pass(this.copyMat, h0);
     this.blur(h0, h1, h0, this.w / 2, this.h / 2, 1.6);
     this.blur(h0, h1, h0, this.w / 2, this.h / 2, 2.6);
     this.copyMat.uniforms.tSrc.value = h0.texture; this.pass(this.copyMat, q0);
     this.blur(q0, q1, q0, this.w / 4, this.h / 4, 2.0);
     this.blur(q0, q1, q0, this.w / 4, this.h / 4, 4.0);
-    this.U.tColor.value = this.main.texture; this.U.tDepth.value = this.main.depthTexture;
+    this.U.tColor.value = src.texture; this.U.tDepth.value = this.main.depthTexture;
     this.U.tHalf.value = h0.texture; this.U.tQuarter.value = q0.texture;
     this.U.uNear.value = camera.near; this.U.uFar.value = camera.far;
     this.pass(this.finalMat, null);

@@ -20,13 +20,13 @@ async function loadFonts() {
 async function init() {
   await loadFonts();
   const canvas = document.getElementById('c');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, logarithmicDepthBuffer: !params.has('nolog'), powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, logarithmicDepthBuffer: !(params.has('nolog') || EPMOD.LOG === false) /* log depth is written per pixel, which switches off the smoothing where two shapes cross */, powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
   renderer.setPixelRatio(1);
   renderer.setSize(W, H, false);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
-  const post = new Post(renderer, W, H, { samples: EPMOD.MSAA ?? 4 });
+  const post = new Post(renderer, W, H, { samples: +(params.get('msaa') ?? EPMOD.MSAA ?? 4), ss: +(params.get('ss') || EPMOD.SS || 1) });
   const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 1600);
 
   const world = EPMOD.buildWorld ? await EPMOD.buildWorld() : {

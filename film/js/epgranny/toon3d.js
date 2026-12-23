@@ -18,21 +18,26 @@ export function toon(color, o = {}) {
 
 // One shared set of outline uniforms: uPx is the line width in pixels at full strength, uNear the camera
 // distance under which the line is full width (farther things get thinner lines, down to 35%).
-export const INK = { uPx: { value: 6 }, uRes: { value: new THREE.Vector2(1080, 1920) }, uNear: { value: 4 } };
+export const INK = { uBias: { value: 0 }, uPx: { value: 6 }, uRes: { value: new THREE.Vector2(1080, 1920) }, uNear: { value: 4 } };
 const inkMats = new Map();
-export function inkMat(w = 1, color = 0x1b1022) {
-  const key = `${w}|${color}`;
+export function inkMat(w = 1, color = 0x1b1022, b = 1) {
+  const key = `${w}|${color}|${b}`;
   if (inkMats.has(key)) return inkMats.get(key);
   const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, INK, { uW: { value: w } });
-    s.vertexShader = 'uniform float uPx, uNear, uW; uniform vec2 uRes;\n' + s.vertexShader.replace('#include <project_vertex>', /* glsl */`#include <project_vertex>
+    s.vertexShader = 'uniform float uPx, uNear, uW, uBias; uniform vec2 uRes; varying float vFar;\n' + s.vertexShader.replace('#include <project_vertex>', /* glsl */`#include <project_vertex>
       { vec3 vn = normalize(normalMatrix * normal); vec4 cn = projectionMatrix * vec4(vn, 0.0);
-        float l = length(cn.xy);
+        float l = length(cn.xy); vFar = smoothstep(7.0, 26.0, gl_Position.w) * min(1.0, uBias * 1000.0);
         float k = clamp(uNear / max(gl_Position.w, 1e-3), 0.35, 1.0);
-        if (l > 1e-5) gl_Position.xy += cn.xy / l * (uPx * uW * k) * 2.0 / uRes * gl_Position.w; }`);
+        if (l > 1e-5) gl_Position.xy += cn.xy / l * (uPx * uW * k) * 2.0 / uRes * gl_Position.w;
+        #ifndef USE_LOGDEPTHBUF
+        if (uBias > 0.0) { float vz = mvPosition.z - uBias * ${(b || 1).toFixed(2)} * (1.0 + 0.12 * gl_Position.w); gl_Position.z = (projectionMatrix[2][2] * vz + projectionMatrix[3][2]) / -vz * gl_Position.w; } // the line sits a little behind its shape: no slivers where shapes cross
+        #endif
+      }`);
+    s.fragmentShader = 'varying float vFar;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.22, 0.40), vFar * 0.75);'); // far lines soften, so they do not sparkle
   };
-  m.customProgramCacheKey = () => `ink${w}`;
+  m.customProgramCacheKey = () => `ink${w}|${b}`;
   inkMats.set(key, m);
   return m;
 }
@@ -44,7 +49,7 @@ export function M(geo, mat, o = {}) {
   if (o.rot) m.rotation.set(...o.rot);
   if (o.scale !== undefined) Array.isArray(o.scale) ? m.scale.set(...o.scale) : m.scale.setScalar(o.scale);
   m.castShadow = o.shadow ?? true; m.receiveShadow = o.receive ?? true;
-  if (o.ink !== 0) { const h = new THREE.Mesh(geo, inkMat(o.ink ?? 1, o.inkColor)); h.castShadow = false; h.receiveShadow = false; m.add(h); }
+  if (o.ink !== 0) { const h = new THREE.Mesh(geo, inkMat(o.ink ?? 1, o.inkColor, o.inkBack)); h.castShadow = false; h.receiveShadow = false; m.add(h); }
   if (o.parent) o.parent.add(m);
   return m;
 }
@@ -53,7 +58,7 @@ export function M(geo, mat, o = {}) {
 export function canvasTex(w, h, fn, o = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   fn(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
   if (o.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...o.repeat); }
   return t;
 }
@@ -87,4 +92,4 @@ export function lathe(pts, seg = 40) {
 
 // Call once per frame from a shot: line width in real pixels, scaled with the render size (6 px at 1080 wide).
 const QS = new URLSearchParams(location.search), RW = +(QS.get('w') || 1080), RH = +(QS.get('h') || 1920);
-export function setInk(px = 6, near = 4) { INK.uRes.value.set(RW, RH); INK.uPx.value = px * RW / 1080; INK.uNear.value = near; }
+export function setInk(px = 6, near = 4, bias = 0) { INK.uBias.value = bias; INK.uRes.value.set(RW, RH); INK.uPx.value = px * RW / 1080; INK.uNear.value = near; }
