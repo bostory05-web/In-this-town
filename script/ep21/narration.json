@@ -266,14 +266,15 @@
    "id": "b14",
    "who": "ruth",
    "hold": 2.0,
-   "text": "That was a lot closer than the last one.",
+   "text": "Captain, that one was a lot closer.",
    "chapter": "The second roar"
   },
   {
    "id": "b15",
    "who": "haldor",
    "hold": 0.15,
-   "text": "Then why are we still standing here?"
+   "text": "Then why are we still standing here?",
+   "pin": 199.833
   },
   {
    "id": "d1",
