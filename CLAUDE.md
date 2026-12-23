@@ -229,6 +229,29 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - **Memory:** each `voicebank.py say` process takes ~4.8 GB. Run at most 2 at once (Ep17: a third one for a single
   re-take got both big jobs OOM-killed). Queue extra lines after the running jobs instead.
 
+## "In this town..." story Shorts (Dec 2026, from a reference Short the viewer sent)
+- The viewer sent a 2:14 vertical story ("In this town, everyone has a guardian angel", Roblox-like block figures, one narrator)
+  and said "study this as much as possible, give me ideas, then do the short better than this". What works in it: a strange RULE in
+  the first 2 seconds, clues hidden as normal moments, a twist that replays every clue, one last hit after the ending. What ours
+  beats: danger from the first line, real acting, light that tells the time of day, and **the clue is on screen the whole time**
+  (nobody says it), so people watch it again. Ignore the TikTok end card and watermark of such downloads.
+- First one: **"One Shadow"** ("In this town, your shadow disappears on the day you die"; `film/js/epshadow/`, `EP=shadow`,
+  `script/epshadow/`, `audio/epshadow_*.py`, output `In_This_Town_Short_001_One_Shadow*`). Ideas offered for the next ones: The
+  Candle, The Last Call, The Empty Chair.
+- Look: cel-shaded 3D with ink outlines (`epgranny/toon3d.js`), a whole town (`world.js`: `buildTown`, `buildBridge`, `MOODS` from dawn
+  to dusk), figures with IK and canvas faces (`kids.js`: `LOOKS`, `makePerson`, `makeShade` = an invisible figure that only throws a
+  shadow, `P.shade(false)` = a figure without one), shots timed on words (`shots.js`: `S`, `E`, `Wd`), captions of 1-3 words drawn in
+  the film. 1080x1920 at 30 fps. Only the channel narrator speaks.
+- A story shadow must read as a person: sun almost behind the figure and 19-31 degrees high, the figure turned to face along the shadow,
+  the camera high (pitch 45-70), arms held away from the body. From the side it is a blob. Lamps and trees near it must not throw one.
+- `"beat": {"7": 0.6}` on a line in `narration.json` = 0.6 s more silence before word 7 (`epshadow_timing.py` cuts in the quietest
+  spot): a crash gets its own moment instead of being ducked under the words. Hits sit in those gaps (`TC`, `TP`, `TD` in shots.js and
+  in the soundtrack: change both).
+- Test tools: `render/shadow_look.sh <name> <cols> t1 t2 ...` (stills, stops at a syntax error instead of hanging) and
+  `render/shadow_move.sh <name> <cols> from to` (5 frames a second on a sheet). Not while `voicebank.py say` runs: previews made the
+  voices 6 times slower. `EXTRA=cover=1` renders the cover ("2 KIDS. 1 SHADOW."), `EXTRA=nocap=1` the film without captions.
+- `CANDS=4 voicebank.py say` (best of 4 instead of 6) keeps every check and saves a third of the time.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:

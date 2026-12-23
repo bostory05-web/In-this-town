@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Short ONE SHADOW: put every take on the timeline (the holds in script/epshadow/narration.json are the pauses before
+each line: action, a laugh, music), trim and level the takes, and write
+  film/js/epshadow/timing.js   T[id] = [at, dur], LIP[id] = {m, r} (24 a second), WT[id] = [[word, t0, t1], ...], DURATION
+  build/epshadow/timeline.json lines + words (captions), build/epshadow/aud/<id>.wav (the trimmed, levelled takes)
+Takes come from audio/voicebank.py (locked voices). A line with "same" reuses that line's take (a callback).
+
+  /tmp/claude-0/cbenv/bin/python audio/epshadow_timing.py            # from the takes in build/epshadow/voice
+  python3 audio/epshadow_timing.py --estimate                        # before the takes exist: lengths from word counts"""
+import json, os, re, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.path.join(ROOT, 'script/epshadow/narration.json')
+VD = os.path.join(ROOT, 'build/epshadow/voice'); AUD = os.path.join(ROOT, 'build/epshadow/aud')
+SR = 48000
+NARR = ('narrator', 'teller')  # off-screen storytellers: no lip-sync
+SHOW = {}  # how numbers read in the captions
+
+
+def words_of(text):
+    s = text
+    for k, v in SHOW.items(): s = s.replace(k, v)
+    return s.split()
+
+
+def estimate(L):
+    n = len(L['text'].split()); return round(0.35 + n / (3.05 if L['who'] in NARR else 2.7) + 0.25 * L['text'].count('...'), 2)
+
+
+def align(ws, heard, d):
+    """time every script word: the words the recogniser heard the same keep their times, the rest are spread in between"""
+    import difflib
+    key = lambda w: re.sub(r'[^a-z0-9]', '', w.lower()); A = [key(w) for w in ws]; H = [key(h.word) for h in heard]; at = [None] * len(ws)
+    if len(A) == len(H): return [[w, h.start, h.end] for w, h in zip(ws, heard)]
+    for a, b, n in difflib.SequenceMatcher(None, A, H, autojunk=False).get_matching_blocks():
+        for j in range(n): at[a + j] = (heard[b + j].start, heard[b + j].end)
+    i = 0
+    while i < len(ws):
+        if at[i] is None:
+            j = i
+            while j < len(ws) and at[j] is None: j += 1
+            a = at[i - 1][1] if i else 0.03; b = at[j][0] if j < len(ws) else d - 0.08; n = sum(len(w) + 2 for w in ws[i:j]); c = a
+            for q in range(i, j): k = max(0.05, b - a) * (len(ws[q]) + 2) / n; at[q] = (c, c + k); c += k
+            i = j
+        else: i += 1
+    return [[w, a, b] for w, (a, b) in zip(ws, at)]
+
+
+def beats(y, wt, L):
+    """"beat": {"7": 0.6} = 0.6 s more silence before word 7 (counted from 0): the cut is made in the quietest spot between the
+    two words, so the voice itself is untouched"""
+    fr = int(0.01 * SR)
+    for k, add in sorted(((int(a), b) for a, b in L.get('beat', {}).items()), reverse=True):
+        q = np.sqrt(np.convolve(y ** 2, np.ones(4 * fr) / (4 * fr), 'same')); a = int(max(wt[k - 1][1] + 0.05, wt[k - 1][2] - 0.25) * SR); b = int(min(wt[k][2] - 0.05, wt[k][1] + 0.3) * SR)
+        i = a + int(np.argmin(q[a:b])); lim = 0.12 * q.max(); on = i
+        while on < len(y) - 1 and q[on] < lim: on += fr
+        off = i
+        while off > 0 and q[off] < lim: off -= fr
+        if q[i] > 0.1 * q.max(): print(f"   !! {L['id']}: no silence before word {k} ({wt[k][0]}): beat left out"); continue
+        f = int(0.01 * SR); h = y[:i].copy(); g = y[i:].copy(); h[-f:] *= np.linspace(1, 0, f); g[:f] *= np.linspace(0, 1, f)
+        y = np.concatenate([h, np.zeros(int(add * SR)), g]); wt[k - 1][2] = off / SR; wt[k][1] = on / SR
+        for w in wt[k:]: w[1] += add; w[2] += add
+    return y, wt
+
+
+def main():
+    cfg = json.load(open(CFG)); est = '--estimate' in sys.argv
+    if not est:
+        import soundfile as sf, librosa
+        from scipy import signal
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lipsync import mouth
+        from faster_whisper import WhisperModel
+        asr = WhisperModel('small.en', device='cpu', compute_type='int8'); os.makedirs(AUD, exist_ok=True)
+    t, T, LIP, WT, WHO, lines, words = 0.0, {}, {}, {}, {}, [], []
+    missing = []
+    for L in cfg['lines']:
+        src = L.get('same', L['id'])
+        t += L.get('hold', 0.3)
+        gone = not est and not os.path.exists(os.path.join(VD, src + '.wav'))  # a take still being redone: estimate it
+        if gone: missing.append(L['id'])
+        if est or gone:
+            d = estimate(L); ws = words_of(L['text']); n = sum(len(w) + 2 for w in ws); c = t + 0.05; wt = []
+            for i, w in enumerate(ws): c += L.get('beat', {}).get(str(i), 0); k = (d - 0.15) * (len(w) + 2) / n; wt.append([w, round(c, 3), round(c + k, 3)]); c += k
+            d = round(d + sum(L.get('beat', {}).values()), 3)
+            m = [0.6 if (i // 3) % 2 == 0 else 0.15 for i in range(int(d * 24) + 1)]; r = [0] * len(m)
+        else:
+            y, sr = sf.read(os.path.join(VD, src + '.wav'))
+            if y.ndim > 1: y = y.mean(1)
+            y = librosa.resample(y, orig_sr=sr, target_sr=SR) if sr != SR else y
+            y, _ = librosa.effects.trim(y, top_db=40); y = y - y.mean()
+            y = signal.sosfilt(signal.butter(2, 70, 'highpass', fs=SR, output='sos'), y)
+            rr = np.sqrt(np.mean(y[np.abs(y) > 0.02 * np.abs(y).max()] ** 2)); y = y / (rr + 1e-9) * 0.1
+            y = np.concatenate([np.zeros(int(0.02 * SR)), y, np.zeros(int(0.06 * SR))])
+            p = os.path.join(AUD, L['id'] + '.wav'); sf.write(p, y, SR, subtype='PCM_16')
+            segs, _ = asr.transcribe(p, word_timestamps=True, language='en'); heard = [w for g in segs for w in g.words]
+            wt = align(words_of(L['text']), heard, len(y) / SR); y, wt = beats(y, wt, L); sf.write(p, y, SR, subtype='PCM_16')
+            d = round(len(y) / SR, 3); m, r = mouth(y, SR); wt = [[w, round(t + a, 3), round(t + b, 3)] for w, a, b in wt]
+        T[L['id']] = [round(t, 3), d]; WT[L['id']] = wt; WHO[L['id']] = L['who']
+        if L['who'] not in NARR: LIP[L['id']] = {'m': m, 'r': r}
+        lines.append({'id': L['id'], 'who': L['who'], 'at': round(t, 3), 'dur': d, 'text': L['text'], 'chapter': L.get('chapter')})
+        words += [{'w': w, 't0': a, 't1': b, 'who': 'n' if L['who'] in NARR else 'd'} for w, a, b in wt]
+        print(f"{L['id']:5s} {L['who']:9s} {t:7.2f} + {d:5.2f}", flush=True)
+        t += d
+    dur = round(t + cfg.get('tail', 3.0), 2)
+    os.makedirs(os.path.join(ROOT, 'build/epshadow'), exist_ok=True)
+    json.dump({'lines': lines, 'words': words, 'duration': dur, 'estimate': est or missing}, open(os.path.join(ROOT, 'build/epshadow/timeline.json'), 'w'), indent=1)
+    os.makedirs(os.path.join(ROOT, 'film/js/epshadow'), exist_ok=True)
+    open(os.path.join(ROOT, 'film/js/epshadow/timing.js'), 'w').write(
+        f"// generated by audio/epshadow_timing.py{' (ESTIMATE: no takes yet)' if est else ''}{' (estimated lines: ' + ' '.join(missing) + ')' if missing else ''}: [at, dur] per line, mouth shapes (24/s), word times\n"
+        f"export const DURATION = {dur};\nexport const WHO = {json.dumps(WHO)};\nexport const T = {json.dumps(T)};\nexport const WT = {json.dumps(WT)};\nexport const LIP = {json.dumps(LIP)};\n")
+    print('duration', dur, '| ESTIMATED (no take yet):', ' '.join(missing) if missing else 'none')
+
+
+if __name__ == '__main__':
+    main()
