@@ -25,6 +25,10 @@ const kilt = (col, band) => (pen, k, P, D) => { const b = k.T(-1.12, 0.14), f = 
 const B0 = CAST.crane;
 CAST.mino = { ...CAST.villager, skin: '#8a5236', legSkin: '#8a5236', hair: '#3a2018', hip: 1.06, torso: 0.76, neck: 0.02, neckW: 0.12, headR: 0.215, hipW: 0.19, hand: 0.15, foot: 0.24, ankle: 0.1, armU: 0.4, armL: 0.37, armW: 0.085, legW: 0.1, body: { f: [0.21, 0.24, 0.27, 0.34, 0.33, 0.13], pf: [0.2, 0.24, 0.28, 0.33, 0.26, 0.12], pb: [0.2, 0.22, 0.26, 0.3, 0.27, 0.12] }, top: 'bare', sleeve: '#8a5236', trousers: '#8a5236', boot: { col: '#5a3424' }, bareFoot: 1, bareArm: 1, skirtF: kilt('#2f5f8a', '#f0c860'), hairBack: null, hairFront: null, noEars: 1, wrist: '#f0b840', hat: (X) => bullHead(X, { col: '#7a4630' }) };
 CAST.haldorB = { ...CAST.haldor, noEars: 1, earring: 0, patch: 0, hat: (X) => bullHead(X, { cup: 1 }) };
+// the captain without his hat: flat black hair with one tuft
+CAST.craneN = { ...CAST.crane, hat: (X) => { const { pen, D, yw } = X, d = D.hx * 0.05; pen.push(0, 0, d); pen.shape([[-1.05, 0.0, 1], [-1.08, 0.5], [-0.78, 0.98], [-0.2, 1.2], [0.35, 1.18], [0.85, 0.92], [1.08, 0.48], [1.04, 0.0, 1], [0.9, 0.42], [0.55 + yw * 0.2, 0.66], [0.1 + yw * 0.2, 0.58], [-0.35 + yw * 0.2, 0.7], [-0.88, 0.42]], { fill: '#2a2430', sw: 0.2 }); for (const [a, l] of [[0.35, 0.5], [0.0, 0.62], [-0.4, 0.45]]) pen.shape([[-0.1 + a * 0.2, 1.08, 1], [0.05 - a * 0.9, 1.15 + l], [0.14 + a * 0.2, 1.08, 1]], { fill: '#2a2430', w: 0.9 }); pen.pop(); } };
+// his hat on its own, on top of a jar or in the air
+export const hatProp = (pen, x, y, s = 0.23, r = 0) => { const S0 = pen.S; pen.push(x, y, r, s, s); pen.S *= s; CAST.crane.hat({ pen, D: { hx: 0, hy: 0 }, yw: 0.2, F: {}, fc: { l: 1, r: 1 }, P: { still: 1 } }); pen.S = S0; pen.pop(); };
 CAST.haldorF = { ...CAST.haldor, bareFoot: 1, legSkin: CAST.haldor.trousers, foot: 0.22 };
 CAST.theseus = { ...CAST.perseus, skin: '#c47a52', legSkin: '#c47a52', trousers: '#c47a52', boot: { col: '#c47a52' }, shirt: '#3f7fae', sleeve: '#3f7fae' };
 void B0;

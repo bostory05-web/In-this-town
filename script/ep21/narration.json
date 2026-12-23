@@ -290,7 +290,7 @@
   {
    "id": "d3",
    "who": "ruth",
-   "hold": 0.9,
+   "hold": 1.35,
    "text": "Mine is full of dust."
   },
   {
@@ -357,7 +357,7 @@
   {
    "id": "d14",
    "who": "narrator",
-   "hold": 2.2,
+   "hold": 2.9,
    "text": "It was only Haldor, with a bull's head stuck on his own. They really made cups like this. The real one is in a museum on Crete."
   },
   {
@@ -382,7 +382,7 @@
   {
    "id": "e1",
    "who": "narrator",
-   "hold": 1.0,
+   "hold": 2.3,
    "text": "They ran left. They ran right. They ran left again.",
    "chapter": "Lost"
   },

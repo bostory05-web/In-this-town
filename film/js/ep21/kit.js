@@ -13,7 +13,7 @@ import './looks.js';
 export { clamp, lerp, noise1, smooth, handPoint, drone, fly, side, ez, span, rush, lantern, dust, glow, lamp, litAt, man, thing, yarn, sag, crumbs, occ, C, cell, ambient, HANDS };
 
 export const GRIP = [0.86, 0.88, 0.9, 0, 0.5], PI = Math.PI;
-const LIPID = { haldorF: 'haldor', haldorB: 'haldor', haldorN: 'haldor' };
+const LIPID = { craneN: 'crane', haldorF: 'haldor', haldorB: 'haldor', haldorN: 'haldor' };
 export const kit = (K) => { const { S } = K; return { ...K, A: (id, keys, o = {}) => actor(id, keys, { lip: (i, t) => K.lip(LIPID[i] ?? i, t), ...o }), add: (t0, set, name, cam, run) => S.push({ t0, set, name, cam, run }), W: (id) => (w, n) => K.wd(id, w, n) }; };
 // cameras: D orbits, cranes and pulls; FL flies along points
 export const D = (o, e = 'soft') => (cam, t, k, u, st) => drone(cam, t, ez[e](k), typeof o === 'function' ? o(t, k, u, st) : o);
@@ -56,9 +56,16 @@ export { stairY };
 // several people on the same way: L = [{n, A, s, sd, hooks, up, dir}], going towards the door (m = -1) or away from it (m = 1)
 export function pack(st, cam, t, L, { track = RT, m = -1, y } = {}) { return L.map((q) => { const o = track.at(q.s, q.sd ?? 0), p = [o.p[0], (y ? y(q.s) : 0) + (q.up ?? 0), o.p[2]], d = [o.d[0] * m, o.d[1] * m], sh = q.dir ?? side(cam, d); return { ...q, p, d, sh }; }).map((q) => { if (q.lamp) lanternAt(st, q.p, q.sh, q.lamp === 1 ? {} : q.lamp); return q; }).map((q) => { q.k = man(st, q.n, q.p, q.A, t, { dir: q.sh, ext: [-1.8, 1.8, -0.5, 2.8], hooks: q.hooks, sh: q.shadow, n: q.o ?? 0, post: q.post }); return q; }); }
 // the painted-wall people
-import { inWall, bull, PIG } from './looks.js';
-export { inWall, bull, PIG };
+import { inWall, bull, PIG, bullHead, hatProp } from './looks.js';
+export { inWall, bull, PIG, hatProp };
 export const FR = (st, n, A, t, x, { y = 0, z = 0, dir = 1, w = 0, ext = [-1.5, 1.5, -0.3, 3.2], hooks, pre, post, order, s = 1 } = {}) => st.cel(n, [x, y, z], ext.map((v) => v * s), (pen, g) => inWall(pen, () => { pen.push(0, 0, 0, s, s); if (pre) pre(pen, g); const k = A.draw(pen, t, 0, 0, dir, hooks ? hooks(pen, g) : undefined); if (post) post(pen, g, k); pen.pop(); }, w), { nod: 1, order });
 export const FD = (st, n, x, ext, fn, o = {}) => st.cel(n, [x, o.y ?? 0, o.z ?? 0], ext, (pen, g) => { if (o.raw) fn(pen, g); else inWall(pen, () => fn(pen, g), o.w); }, { nod: 1, order: o.order });
 // a ball of red string
 export const ball = (pen, x, y, r, a = 0) => { pen.oval(x, y, r, r, { fill: '#e23a30' }); pen.push(x, y, a); for (const [u, v, w] of [[-0.4, 0.9, 0.3], [0, 1, 0.1], [0.4, 0.9, -0.2]]) pen.line([[u * r, -v * r * 0.8], [u * r + w * r, 0], [u * r, v * r * 0.8]], { w: 0.8, col: '#7a1420' }); pen.pop(); };
+
+// the shadow of something with horns, on a wall
+export const hornShadow = (st, name, at, { s = 1, x = 0, sw = 0, a = 0.9, col = '#170b2c' } = {}) => thing(st, name, at, [-3, 3, -0.1, 3.9], (pen, g) => { g.globalAlpha = a; pen.push(x, 0, sw, s, s); const o = { fill: col, col, shade: 0, rim: 0, w: 0.4 }; for (const q of [-1, 1]) { pen.shape([[q * 0.16, 2.2], [q * 0.55, 2.28], [q * 0.85, 2.55], [q * 0.84, 3.15, 1], [q * 1.12, 2.62], [q * 0.86, 2.12], [q * 0.3, 1.98]], o); pen.shape([[q * 0.36, 2.12, 1], [q * 0.74, 1.98], [q * 0.4, 1.86, 1]], o); } pen.shape([[-1.15, -0.1, 1], [-1.05, 0.9], [-0.6, 1.4], [-0.3, 1.62], [-0.36, 2.05], [-0.22, 2.36], [0.22, 2.36], [0.36, 2.05], [0.3, 1.62], [0.6, 1.4], [1.05, 0.9], [1.15, -0.1, 1]], o); pen.pop(); g.globalAlpha = 1; }, { tint: '#ffffff', n: -5 });
+// the bull's-head cup in somebody's hands or on a shelf: black stone, gold horns
+export const cupProp = (pen, x, y, s = 0.22, r = 0, yw = 0.25) => { const S0 = pen.S; pen.push(x, y, r, s, s); pen.S *= s; bullHead({ pen, D: { hx: 0, hy: 0 }, yw, fc: { l: 1, r: 1 }, P: { still: 1 } }, { cup: 1 }); pen.S = S0; pen.pop(); };
+// a way through points [t, x, z, dir?]: where somebody is, which way they look and how far they have run
+export const route = (P) => { const D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2])); return (t) => { if (t <= P[0][0]) return { x: P[0][1], z: P[0][2], len: 0, mv: 0, dir: P[0][3] ?? 1 }; let i = 0; while (i < P.length - 1 && t >= P[i + 1][0]) i++; const a = P[i], b = P[i + 1]; let dir = 1; for (let j = Math.min(i + 1, P.length - 1); j > 0; j--) { if (P[j][3]) { dir = P[j][3]; break; } const d = P[j][1] - P[j - 1][1]; if (Math.abs(d) > 0.2) { dir = Math.sign(d); break; } } if (!b) return { x: a[1], z: a[2], len: D[i], mv: 0, dir }; const k = clamp((t - a[0]) / (b[0] - a[0])), sp = (D[i + 1] - D[i]) / (b[0] - a[0]); return { x: lerp(a[1], b[1], k), z: lerp(a[2], b[2], k), len: lerp(D[i], D[i + 1], k), mv: clamp(sp / 1.5), sp, dir }; }; };
