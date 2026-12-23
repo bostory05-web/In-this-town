@@ -296,13 +296,13 @@
   {
    "id": "c6",
    "who": "dutch",
-   "hold": 1.1,
+   "hold": 1.5,
    "text": "Because I gave my word, boy."
   },
   {
    "id": "c7",
    "who": "narrator",
-   "hold": 0.6,
+   "hold": 0.9,
    "text": "And there he was. The Flying Dutchman himself."
   },
   {
@@ -426,7 +426,7 @@
   {
    "id": "e1",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 1.1,
    "text": "And then the ship put its nose down. Because every single night, wherever it has been, the Flying Dutchman goes back to the same storm.",
    "chapter": "The Cape of Storms"
   },
@@ -488,19 +488,19 @@
   {
    "id": "e9",
    "who": "finn",
-   "hold": 1.6,
+   "hold": 2.0,
    "text": "Excuse me, sir. This letter is for you."
   },
   {
    "id": "e10",
    "who": "narrator",
-   "hold": 0.9,
+   "hold": 1.3,
    "text": "For hundreds of years, his crew had begged strangers to take that letter. They were too afraid to give it to him themselves."
   },
   {
    "id": "e11",
    "who": "dutch",
-   "hold": 1.3,
+   "hold": 1.7,
    "text": "It is from my daughter."
   },
   {
@@ -512,19 +512,19 @@
   {
    "id": "e13",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 1.1,
    "text": "He had sworn to fight that storm until the end of the world. And in all that time, nobody had ever told him that he could stop."
   },
   {
    "id": "e14",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 1.1,
    "text": "So the Flying Dutchman turned his ship around."
   },
   {
    "id": "e15",
    "who": "haldor",
-   "hold": 3.0,
+   "hold": 3.6,
    "text": "That was beautiful. Captain, where is the floor going?",
    "chapter": "Where is the floor going?"
   },
@@ -537,13 +537,13 @@
   {
    "id": "e17",
    "who": "finn",
-   "hold": 6.2,
+   "hold": 6.8,
    "text": "Captain, this slide was even better than the first one!"
   },
   {
    "id": "f1",
    "who": "narrator",
-   "hold": 0.7,
+   "hold": 1.2,
    "text": "So is there a real Flying Dutchman? Many real ships were lost on that route, and so were their letters. And on some cold mornings, there really is a ship in the sky.",
    "chapter": "Is it real?"
   },
@@ -556,7 +556,7 @@
   {
    "id": "f3",
    "who": "crane",
-   "hold": 0.7,
+   "hold": 1.1,
    "text": "Finn, what is that in your pocket?",
    "chapter": "Next legend"
   },
