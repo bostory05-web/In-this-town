@@ -352,7 +352,7 @@ def voices():
     vo = np.zeros((2, N)); act = np.zeros(N)
     for L in CFG['lines']:
         x = norm(ffmpeg_to_48k(os.path.join(BUILD, 'aud', L['id'] + '.wav'), NARR_FX), 1.0); i = int(round(L['at'] * SR))
-        fr = 1024; r = np.sqrt((x[:len(x) // fr * fr].reshape(-1, fr) ** 2).mean(1)); x = x * (0.115 / np.sqrt((r[r > r.max() * 0.15] ** 2).mean()))  # every line equally loud (speech only, pauses left out)
+        fr = 1024; r = np.sqrt((x[:len(x) // fr * fr].reshape(-1, fr) ** 2).mean(1)); x = x * (0.115 * 10 ** (L.get('lev', 0) / 20) / np.sqrt((r[r > r.max() * 0.15] ** 2).mean()))  # every line equally loud (speech only, pauses left out), but for the acted lines' own "lev"
         m = min(len(x), N - i); vo[:, i:i + m] += x[:m]; act[i:i + int((L['dur'] + 0.15) * SR)] = 1
     return vo, np.clip(signal.sosfiltfilt(B.sos('lowpass', 3), act), 0, 1)
 

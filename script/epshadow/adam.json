@@ -1,0 +1,50 @@
+{
+ "about": "How ElevenLabs' Adam acts ONE SHADOW (the viewer asked for the original Adam, with emotions, Dec 2026). He is the big brother, thirty now, telling it. The words are the ones in narration.json (the captions stay right); only [directions] and punctuation are added. Each scene is recorded in one go, so the feeling runs on from line to line, and is then cut into lines. One setting for the whole Short: the emotion comes from the directions, never from other settings per line.",
+ "voice": "Adam", "voice_id": "pNInz6obpgDQGcFmaJgB", "model": "eleven_v4", "stability": 0.4, "similarity_boost": 0.8,
+ "scenes": {
+  "hook": {
+   "h1": "[mysterious, low and serious] In this town, your shadow disappears... on the day you die.",
+   "h2": "[ominous] When the sun goes down, you go with it.",
+   "h3": "[warm, remembering] One morning, my little brother and I walked out the front door.",
+   "h4": "[uneasy] Two kids. [chilled] One shadow.",
+   "h5": "[softly] I was eleven. Milo was five.",
+   "h6": "[fear creeping in] The shadow was long. So I knew it was mine.",
+   "h7": "[voice trembling] My little brother had until sunset.",
+   "h8": "[urgent] So I grabbed his hand, and I RAN!"},
+  "run": {
+   "a1": "[breathless, tense] First, it was a piano!",
+   "a2": "[out of breath] Milo had stopped to pet a cat. [shaken, relieved] It missed us by an inch!",
+   "b1": "[alarmed] Then, an ice cream truck with NO brakes!",
+   "b2": "[out of breath] Milo had stopped to tie his shoe. [shaken] It missed us by a hair!",
+   "c1": "[in disbelief] Then the giant DONUT fell off the bakery!",
+   "c2": "[tenderly] Milo said, stand right here. [amused, relieved] So we did."},
+  "bridge": {
+   "m1": "[proud, tired] Three times that day, I saved his life.",
+   "m2": "[tenderly] He never let go of my hand.",
+   "m3": "[quietly, touched] And he never asked me what we were running from.",
+   "t1": "[hopeful, exhausted] At the old bridge, the sun was almost gone. We had almost made it.",
+   "t2": "[smiling] Milo waved at a duck. The shadow waved too.",
+   "t3": "[happy] So I waved.",
+   "t4": "[whispers, horrified] The shadow didn't."},
+  "twist": {
+   "r1": "[stunned, slowly realizing] In the morning, every shadow is long. Even a five year old's.",
+   "r2": "[voice breaking] It was never mine.",
+   "r3": "[shocked] And Milo KNEW. He had known since the front door.",
+   "r4": "[putting it together] The cat? He was pulling me back.",
+   "r5": "[faster, overwhelmed] His shoe? Milo's shoes don't HAVE laces.",
+   "r6": "[softly] Stand right here, he said.",
+   "r7": "[crying, voice breaking] I wasn't saving him. He was saving ME."},
+  "crack": {
+   "k1": "[frightened, loud] Then the bridge CRACKED!",
+   "k2": "[desperate] I pushed him to the other side. [determined, through tears] I was not taking him with me.",
+   "k3": "[anguished] He couldn't reach me.",
+   "k4": "[in awe, hopeful] But his shadow could.",
+   "k5": "[tenderly, tearful] He said, you can have half of mine.",
+   "k6": "[whispers] And the sun went down."},
+  "end": {
+   "e1": "[calm, warm] I'm thirty now.",
+   "e2": "[smiling, warm] Milo lives far away. We talk every Sunday.",
+   "e3": "[softly, mysterious] But every evening, when the sun gets low, look at my shadow.",
+   "e4": "[whispers, moved to tears] It's still holding his hand."}
+ }
+}

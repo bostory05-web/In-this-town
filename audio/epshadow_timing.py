@@ -15,9 +15,10 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.path.join(ROOT, 'script/epshadow/narration.json')
-VD = os.path.join(ROOT, 'build/epshadow/voice'); AUD = os.path.join(ROOT, 'build/epshadow/aud')
+# "voice_dir": "voice_adam" in narration.json = Adam's takes (audio/elevenlabs_say.py). Their lines keep part of their own loudness ("lev", dB): a whisper stays softer, a shout louder.
+VD = os.path.join(ROOT, 'build/epshadow', json.load(open(CFG)).get('voice_dir', 'voice')); AUD = os.path.join(ROOT, 'build/epshadow/aud')
 SR = 48000
-NARR = ('narrator', 'teller')  # off-screen storytellers: no lip-sync
+NARR = ('narrator', 'teller', 'adam')  # off-screen storytellers: no lip-sync
 SHOW = {}  # how numbers read in the captions
 
 
@@ -77,7 +78,12 @@ def main():
         from faster_whisper import WhisperModel
         asr = None; os.makedirs(AUD, exist_ok=True)
     t, T, LIP, WT, WHO, lines, words = 0.0, {}, {}, {}, {}, [], []
-    missing = []
+    missing = []; LEV = {}
+    if not est and cfg.get('voice_dir'):
+        for L in cfg['lines']:
+            q = os.path.join(VD, L.get('same', L['id']) + '.wav')
+            if os.path.exists(q): x = sf.read(q)[0]; LEV[L['id']] = 20 * np.log10(np.sqrt(np.mean(x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2)) + 1e-9)
+        md = float(np.median(list(LEV.values()) or [0])); LEV = {k: round(float(np.clip(0.5 * (v - md), -4, 2)), 1) for k, v in LEV.items()}
     for L in cfg['lines']:
         src = L.get('same', L['id'])
         t += L.get('hold', 0.3)
@@ -108,7 +114,7 @@ def main():
             d = round(len(y) / SR, 3); m, r = mouth(y, SR); wt = [[w, round(t + a, 3), round(t + b, 3)] for w, a, b in wt]
         T[L['id']] = [round(t, 3), d]; WT[L['id']] = wt; WHO[L['id']] = L['who']
         if L['who'] not in NARR: LIP[L['id']] = {'m': m, 'r': r}
-        lines.append({'id': L['id'], 'who': L['who'], 'at': round(t, 3), 'dur': d, 'text': L['text'], 'chapter': L.get('chapter')})
+        lines.append({'id': L['id'], 'who': L['who'], 'at': round(t, 3), 'dur': d, 'lev': LEV.get(L['id'], 0), 'text': L['text'], 'chapter': L.get('chapter')})
         words += [{'w': w, 't0': a, 't1': b, 'who': 'n' if L['who'] in NARR else 'd'} for w, a, b in wt]
         print(f"{L['id']:5s} {L['who']:9s} {t:7.2f} + {d:5.2f}", flush=True)
         t += d
