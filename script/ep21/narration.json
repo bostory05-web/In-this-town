@@ -315,7 +315,7 @@
    "id": "d7",
    "who": "crane",
    "hold": 0.7,
-   "text": "Quiet! Something is coming."
+   "text": "Everybody quiet. Something is coming this way."
   },
   {
    "id": "d8",
@@ -346,7 +346,7 @@
    "id": "d12",
    "who": "haldor",
    "hold": 0.3,
-   "text": "What? Something ate me?"
+   "text": "Something ate me? When did that happen?"
   },
   {
    "id": "d13",
