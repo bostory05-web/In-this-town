@@ -48,7 +48,7 @@ def align(ws, heard, d):
 
 
 def beats(y, wt, L):
-    """"beat": {"7": 0.6} = 0.6 s more silence before word 7 (counted from 0): the cut is made in the quietest spot between the
+    """"beat": {"7": 0.7} = at least 0.7 s of silence in all before word 7 (counted from 0): what is missing is put in in the quietest spot between the
     two words, so the voice itself is untouched"""
     fr = int(0.01 * SR)
     for k, add in sorted(((int(a), b) for a, b in L.get('beat', {}).items()), reverse=True):
@@ -58,7 +58,7 @@ def beats(y, wt, L):
         off = i
         while off > 0 and q[off] < lim: off -= fr
         if q[i] > 0.1 * q.max(): print(f"   !! {L['id']}: no silence before word {k} ({wt[k][0]}): beat left out"); continue
-        f = int(0.01 * SR); h = y[:i].copy(); g = y[i:].copy(); h[-f:] *= np.linspace(1, 0, f); g[:f] *= np.linspace(0, 1, f)
+        add = max(0.0, add - (on - off) / SR); f = int(0.01 * SR); h = y[:i].copy(); g = y[i:].copy(); h[-f:] *= np.linspace(1, 0, f); g[:f] *= np.linspace(0, 1, f)
         y = np.concatenate([h, np.zeros(int(add * SR)), g]); wt[k - 1][2] = off / SR; wt[k][1] = on / SR
         for w in wt[k:]: w[1] += add; w[2] += add
     return y, wt
@@ -81,8 +81,8 @@ def main():
         if gone: missing.append(L['id'])
         if est or gone:
             d = estimate(L); ws = words_of(L['text']); n = sum(len(w) + 2 for w in ws); c = t + 0.05; wt = []
-            for i, w in enumerate(ws): c += L.get('beat', {}).get(str(i), 0); k = (d - 0.15) * (len(w) + 2) / n; wt.append([w, round(c, 3), round(c + k, 3)]); c += k
-            d = round(d + sum(L.get('beat', {}).values()), 3)
+            for i, w in enumerate(ws): c += max(0, L.get('beat', {}).get(str(i), 0) - 0.15); k = (d - 0.15) * (len(w) + 2) / n; wt.append([w, round(c, 3), round(c + k, 3)]); c += k
+            d = round(d + sum(max(0, b - 0.15) for b in L.get('beat', {}).values()), 3)
             m = [0.6 if (i // 3) % 2 == 0 else 0.15 for i in range(int(d * 24) + 1)]; r = [0] * len(m)
         else:
             y, sr = sf.read(os.path.join(VD, src + '.wav'))

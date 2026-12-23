@@ -244,8 +244,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   the film. 1080x1920 at 30 fps. Only the channel narrator speaks.
 - A story shadow must read as a person: sun almost behind the figure and 19-31 degrees high, the figure turned to face along the shadow,
   the camera high (pitch 45-70), arms held away from the body. From the side it is a blob. Lamps and trees near it must not throw one.
-- `"beat": {"7": 0.6}` on a line in `narration.json` = 0.6 s more silence before word 7 (`epshadow_timing.py` cuts in the quietest
-  spot): a crash gets its own moment instead of being ducked under the words. Hits sit in those gaps (`TC`, `TP`, `TD` in shots.js and
+- `"beat": {"7": 0.75}` on a line in `narration.json` = 0.75 s of silence in all before word 7 (`epshadow_timing.py` fills up the
+  quietest spot): a crash gets its own moment instead of being ducked under the words. Hits sit in those gaps (`TC`, `TP`, `TD` in shots.js and
   in the soundtrack: change both).
 - Test tools: `render/shadow_look.sh <name> <cols> t1 t2 ...` (stills, stops at a syntax error instead of hanging) and
   `render/shadow_move.sh <name> <cols> from to` (5 frames a second on a sheet). Not while `voicebank.py say` runs: previews made the

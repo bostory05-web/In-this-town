@@ -165,7 +165,8 @@ shot(S('h2') - 0.08, 'town', 'he goes with the sun', (w, t, k, cam) => {
 // 2. two kids, one shadow
 shot(S('h3') - 0.1, 'town', 'out of the front door', (w, t, k, cam) => {
   use(w, 'town', [big, milo]); dawnLight(w, V(-7.6, 0, 0.8), 4.5); const u = Math.max(0, t - S('h3') + 0.1) * 0.82;
-  doorDuo(w, t, u, { mhead: [-0.15, -0.5 * smooth(1, 1.6, u), 0], bhead: [0.1, 0.35 * smooth(0.8, 1.5, u), 0] });
+  const q = smooth(-1.25, -0.95, t - E('h3')), q2 = smooth(-0.35, -0.05, t - E('h3')); // the clue: he glances down at the shadow, then up at his brother
+  doorDuo(w, t, u, { mhead: [lerp(-0.15 + 0.52 * q, -0.3, q2), lerp(-0.5 * smooth(1, 1.6, u) * (1 - 0.5 * q), -0.6, q2), 0], bhead: [0.1, 0.35 * smooth(0.8, 1.5, u) * (1 - q), 0], ...(q > 0.35 ? { mface: { mouth: q2 > 0.5 ? 'soft' : 'o', brow: -0.5 * q, look: [-0.3 * q, lerp(-0.9 * q, 0.6, q2)], noblink: 1 } } : {}) });
   cm(cam, k, { tg: [-8.6, 1.0, 0], tg2: [-6.4, 0.72, 0.1], yaw: [PI / 2 - 0.5, PI / 2 + 0.22], pitch: [12, 5], dist: [5.2, 3.6], fov: 44, e: (x) => smooth(0, 1, x) }); hand(cam, t);
 });
 shot(S('h4') - 0.12, 'town', 'two kids', (w, t, k, cam) => {
