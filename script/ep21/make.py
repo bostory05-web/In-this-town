@@ -66,7 +66,7 @@ a('d13',n,1.4,"What came next was not their finest hour.")
 a('d14',n,2.9,"It was only Haldor, with a bull's head stuck on his own. They really made cups like this. The real one is in a museum on Crete.")
 a('d15',h,.35,"There was honey at the bottom.")
 a('d16',c,1.3,"Haldor, stop making that noise.",chapter="The third roar")
-a('d17',h,.3,"Captain, that wasn't me.")
+a('d17',h,.3,"Captain, that wasn't me.",pin=268.961)
 # act 4: the only path
 a('e1',n,2.3,"They ran left. They ran right. They ran left again.",chapter="Lost")
 a('e2',r,.35,"Stop. We've passed this jar before.")
@@ -121,7 +121,7 @@ a('g10',n,1.2,"So who was pulling the string? Tell me in the comments.")
 a('g11',r,.6,"Captain, the glowing ship is back.",chapter="Next legend")
 a('g12',n,.3,"And this time, somebody had let the ladder down.",pin=475.200)
 a('g13',c,.5,"Nobody climbs that ladder. That is an order!")
-a('g14',h,.45,"Captain, where did Finn go?")
+a('g14',h,.45,"Captain, Finn is not here anymore.")
 about="""Ep21 MINOTAUR. The question is 'who is pulling the string?': it opens the film, stays open until the last minute, and gets a second, better question at the very end (the string only ever pulled them OUT; a horned figure on the ridge winds it up under the stars). Running gags with a payoff: Finn never speaks and keeps making little horns with his fingers ('Yes, Finn, we know!'): he means the goat at the front door, which can be seen chewing the string in the flashback; Haldor's boots; the captain's 'throne'. A danger that grows: four roars, each closer and stronger (dust, cracks, a column, everything). True facts are clues inside the adventure: the hand-on-the-wall rule; Knossos, a palace of hundreds of rooms; the bull-leaping painting; the flushing toilet; honey for the Lady of the Labyrinth (tablet KN Gg 702); the bull's-head cup (Heraklion museum); the throne with griffins; the coins of Knossos with a labyrinth that has one single path; Asterion/Asterius, the Minotaur's own name (Apollodorus 3.1.4, Pausanias 2.31.1); Daedalus hardly found the way out (Ovid, Met. 8); the 1926 earthquake 'like the muffled roar of an angry bull' (Arthur Evans, Palace of Minos II, 1928). Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate). Finn, the goat and the horned figure never speak."""
 json.dump({"title":"We Got Lost in the Minotaur's Maze","about":about,"tail":6.3,"lines":L},open('script/ep21/narration.json','w'),indent=1,ensure_ascii=False)
 W={}

@@ -381,7 +381,8 @@
    "id": "d17",
    "who": "haldor",
    "hold": 0.3,
-   "text": "Captain, that wasn't me."
+   "text": "Captain, that wasn't me.",
+   "pin": 268.961
   },
   {
    "id": "e1",
@@ -712,7 +713,7 @@
    "id": "g14",
    "who": "haldor",
    "hold": 0.45,
-   "text": "Captain, where did Finn go?"
+   "text": "Captain, Finn is not here anymore."
   }
  ]
 }
