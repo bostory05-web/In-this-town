@@ -1,12 +1,14 @@
 // "In this town..." people: chunky cel-shaded toys (script/town/STYLE.md). Origin on the ground between the feet, +z forward.
 import * as THREE from 'three';
-import { toon, M, canvasTex, ik2, lathe, between } from '../epgranny/toon3d.js';
+import { M, canvasTex, ik2, lathe, between } from '../epgranny/toon3d.js';
+import { toon, bake } from './bake.js';
 
 const V = (...a) => new THREE.Vector3(...a);
 const css = (n) => '#' + n.toString(16).padStart(6, '0');
 const INKC = '#24121f', FW = 2048, FH = 1024, PX = FW / 360, X = (a) => FW / 2 + a * PX, Y = (e) => FH / 2 - e * PX;
 
 export const FACES = {
+  sad: { sad: 1.1, mouth: 'wobble', lid: 0.1, look: [0, -3] }, brave: { angry: 1, mouth: 'smile' }, sleep: { closed: 'calm', mouth: 'smile', sad: 0.5 }, sob: { closed: 'calm', sad: 1.3, mouth: 'O', tears: true }, hush: { closed: 'calm', sad: 0.9, mouth: 'smile', tears: true },
   calm: { mouth: 'smile' }, happy: { closed: 'happy', mouth: 'grin' }, proud: { closed: 'happy', mouth: 'smile', browUp: 3 },
   flat: { lid: 0.42, mouth: 'flat' }, shock: { tiny: true, wide: 1.1, browUp: 6, mouth: 'O' }, worry: { sad: 1, mouth: 'wobble', look: [0, 3] },
   fine: { sad: 0.7, mouth: 'smile', wet: true }, cry: { sad: 1.2, mouth: 'wobble', wet: true, tears: true }, love: { sad: 0.5, lid: 0.12, mouth: 'smile', wet: true }, up: { mouth: 'o', look: [0, 6], browUp: 3 },
@@ -33,7 +35,7 @@ function drawFace(c, e, P) {
   for (const s of [-1, 1]) {
     eye(c, s, e, P.iris || '#5b3218', css(P.skinD));
     c.strokeStyle = '#38202a'; c.lineWidth = (P.brow || 3.6) * PX; c.lineCap = 'round';
-    const b = 19 + (e.browUp || 0), sd = (e.sad || 0) * 5;
+    const b = 19 + (e.browUp || 0), sd = ((e.sad || 0) - (e.angry || 0)) * 5;
     c.beginPath(); c.moveTo(X(s * 13), Y(b + sd)); c.quadraticCurveTo(X(s * 21), Y(b + 4 + sd * 0.4), X(s * 30), Y(b - sd * 0.6)); c.stroke();
   }
   const cx = X(0), cy = Y(P.mouthY || -33); c.strokeStyle = INKC; c.fillStyle = '#5a1226'; c.lineWidth = 2.2 * PX; c.lineJoin = 'round'; c.beginPath();
@@ -51,6 +53,13 @@ export const CAST = {
   theo: { ...SK, H: 1.06, R: 0.2, leg: 0.3, torso: 0.31, w: 0.125, arm: 0.28, limb: 0.05, hairDo: 'curls', curl: 0.066, coat: 0xe0453a, shirt: 0xfff0d2, pants: 0x3c5a9a, shoe: 0xffc62e, boots: true, brow: 3.2 },
   dad: { ...SK, H: 1.74, R: 0.205, leg: 0.68, torso: 0.52, w: 0.17, arm: 0.56, limb: 0.058, hairDo: 'curls', curl: 0.045, coat: 0x3f8f6b, shirt: 0xf7ead0, tie: 0xe39a2c, pants: 0x6b4a3c, shoe: 0x3a2430, glasses: 0x2a1a2a, stache: true, hat: 0x8a5a3a, brow: 4, mouthY: -39 },
   theo32: { ...SK, H: 1.74, R: 0.205, leg: 0.68, torso: 0.52, w: 0.175, arm: 0.56, limb: 0.06, hairDo: 'curls', curl: 0.05, coat: 0xe0453a, shirt: 0xfff0d2, pants: 0x34466f, shoe: 0x7a4526, hat: 0x8a5a3a, brow: 4 },
+  man: { skin: 0xf0bd96, skinD: 0xdba27c, hair: 0x9a94a8, H: 1.7, R: 0.205, leg: 0.64, torso: 0.52, w: 0.19, arm: 0.54, limb: 0.06, hairDo: 'curls', curl: 0.045, coat: 0x4a6f9e, shirt: 0xf7ead0, pants: 0x4a3f55, shoe: 0x33222c, hat: 0x5a3f7a, band: 0xf7ead0, brow: 4, iris: '#3f6f8f' },
+  mom: { ...SK, hair: 0x43262e, H: 1.62, R: 0.2, leg: 0.62, torso: 0.47, w: 0.145, arm: 0.5, limb: 0.05, hairDo: 'curls', curl: 0.085, coat: 0xffc62e, shirt: 0xfff0d2, pants: 0x2f8f92, shoe: 0xe0453a, brow: 3 },
+  baker: { skin: 0xf3c7a6, skinD: 0xe0aa86, hair: 0x7a4a2c, H: 1.7, R: 0.215, leg: 0.55, torso: 0.56, w: 0.24, arm: 0.54, limb: 0.066, hairDo: 'curls', curl: 0.045, coat: 0xfff6ea, shirt: 0xff9db4, pants: 0x6b4a5c, shoe: 0x33222c, chef: true, hat: 0xffffff, stache: true, brow: 4, mouthY: -39 },
+  tuba: { skin: 0xe9b08a, skinD: 0xd2946e, hair: 0x33222c, H: 1.7, R: 0.205, leg: 0.62, torso: 0.52, w: 0.21, arm: 0.54, limb: 0.06, hairDo: 'curls', curl: 0.045, coat: 0x3557b0, shirt: 0xffc62e, pants: 0xfff0dc, shoe: 0x33222c, shako: true, hat: 0x3557b0, brow: 4 },
+  drum: { skin: 0x9a6242, skinD: 0x82502f, hair: 0x2c1a20, H: 1.62, R: 0.2, leg: 0.6, torso: 0.48, w: 0.16, arm: 0.5, limb: 0.054, hairDo: 'curls', curl: 0.045, coat: 0x3557b0, shirt: 0xffc62e, pants: 0xfff0dc, shoe: 0x33222c, shako: true, hat: 0x3557b0, brow: 3 },
+  horn: { skin: 0xf6cda8, skinD: 0xe3b08a, hair: 0xc9682c, H: 1.66, R: 0.2, leg: 0.62, torso: 0.49, w: 0.155, arm: 0.52, limb: 0.054, hairDo: 'curls', curl: 0.05, coat: 0x3557b0, shirt: 0xffc62e, pants: 0xfff0dc, shoe: 0x33222c, shako: true, hat: 0x3557b0, brow: 3, iris: '#3c7a4a' },
+  lady: { skin: 0xf0c3a4, skinD: 0xd9a586, hair: 0xd9d6e6, H: 1.52, R: 0.2, leg: 0.52, torso: 0.46, w: 0.17, arm: 0.48, limb: 0.054, hairDo: 'bun', curl: 0.06, coat: 0xe57f9a, shirt: 0xfff0d2, pants: 0x7a5aa0, shoe: 0x5a3a4a, brow: 3 },
   june: { ...SK, H: 0.98, R: 0.195, leg: 0.27, torso: 0.29, w: 0.12, arm: 0.26, limb: 0.047, hairDo: 'puffs', curl: 0.052, coat: 0x8d6bd1, shirt: 0xffd9e4, pants: 0x8d6bd1, shoe: 0xff8fb0, boots: true, brow: 3 },
 };
 
@@ -67,6 +76,7 @@ function addHair(head, P, mat) {
     out.push(d);
   }
   out.forEach((d, i) => M(curlGeo, mat, { parent: head, pos: d.clone().multiplyScalar(P.R * 1.05).toArray(), scale: P.curl * (0.92 + 0.16 * ((i * 7) % 5) / 4), ink: 0.75 }));
+  if (P.hairDo === 'bun') for (let i = 0; i < 14; i++) { const a = i * 2.4, y = 1 - 2 * (i + 0.5) / 14, q = Math.sqrt(1 - y * y); M(curlGeo, mat, { parent: head, pos: [Math.cos(a) * q * 0.05, P.R * 1.22 + y * 0.05, Math.sin(a) * q * 0.05 - 0.05], scale: 0.045, ink: 0.7 }); }
   if (P.hairDo === 'puffs') for (const s of [-1, 1]) {
     const c = V(s * P.R * 0.98, P.R * 0.82, -0.02), k = new THREE.Group(); k.position.copy(c); head.add(k);
     M(curlGeo, mat, { parent: k, scale: 0.088 });
@@ -74,10 +84,14 @@ function addHair(head, P, mat) {
     M(new THREE.TorusGeometry(0.045, 0.017, 10, 24), toon(0xffc62e), { parent: head, pos: [s * P.R * 0.74, P.R * 0.68, -0.012], rot: [0, 0, 0], ink: 0.6 }).quaternion.setFromUnitVectors(V(0, 0, 1), V(s, 0.85, 0).normalize());
   }
 }
-export function makeHat(color = 0x8a5a3a, R = 0.205) { // Dad's hat: a soft bucket hat with a yellow band. Later Theo wears it.
+const tall = (R, chef, color) => { const g = new THREE.Group();
+  if (chef) { M(new THREE.CylinderGeometry(R * 0.98, R * 0.98, R * 0.62, 40), toon(0xfffaf0), { parent: g, pos: [0, R * 0.2, 0] }); for (let i = 0; i < 7; i++) M(new THREE.SphereGeometry(R * 0.55, 24, 16), toon(0xfffaf0), { parent: g, pos: i < 6 ? [Math.cos(i * 1.047) * R * 0.62, R * 0.85, Math.sin(i * 1.047) * R * 0.62] : [0, R * 1.05, 0] }); }
+  else { M(new THREE.CylinderGeometry(R * 1.06, R * 1.02, R * 1.35, 40), toon(color), { parent: g, pos: [0, R * 0.55, 0] }); M(new THREE.CylinderGeometry(R * 1.09, R * 1.08, R * 0.2, 40), toon(0xffc62e), { parent: g, pos: [0, R * 0.02, 0], ink: 0.6 }); M(new THREE.CylinderGeometry(R * 1.12, R * 1.12, R * 0.07, 40), toon(0x24121f), { parent: g, pos: [0, R * -0.08, R * 0.24], ink: 0.5 }); M(new THREE.SphereGeometry(R * 0.26, 18, 12), toon(0xfff4e2), { parent: g, pos: [0, R * 1.42, R * 0.5], scale: [0.8, 1.5, 0.8] }); M(new THREE.SphereGeometry(R * 0.2, 18, 12), toon(0xffc62e), { parent: g, pos: [0, R * 0.7, R * 1.02], scale: [1, 1.1, 0.35], ink: 0.6 }); }
+  return g; };
+export function makeHat(color = 0x8a5a3a, R = 0.205, band = 0xffc62e) { // Dad's hat: a soft bucket hat with a yellow band. Later Theo wears it.
   const g = new THREE.Group(), m = toon(color, { side: THREE.DoubleSide });
   M(lathe([[0.001, R * 0.95], [R * 0.55, R * 0.92], [R * 0.86, R * 0.78], [R * 1.03, R * 0.32], [R * 1.1, 0], [R * 1.62, -R * 0.3], [R * 1.66, -R * 0.37], [R * 1.58, -R * 0.36], [R * 1.06, -R * 0.08]], 64), m, { parent: g });
-  M(lathe([[R * 1.115, 0], [R * 1.13, R * 0.02], [R * 1.085, R * 0.24], [R * 1.05, R * 0.25]], 64), toon(0xffc62e), { parent: g, ink: 0.4 });
+  M(lathe([[R * 1.115, 0], [R * 1.13, R * 0.02], [R * 1.085, R * 0.24], [R * 1.05, R * 0.25]], 64), toon(band), { parent: g, ink: 0.4 });
   return g;
 }
 
@@ -99,12 +113,12 @@ export function makePerson(id) {
   M(new THREE.TorusGeometry(0.066, 0.024, 10, 28), coat, { parent: body, pos: [0, P.torso + 0.008, 0], rot: [Math.PI / 2, 0, 0], ink: 0.7 }); // collar
   const neck = new THREE.Group(); neck.position.set(0, P.torso + 0.05, 0); body.add(neck);
   const head = new THREE.Group(); head.position.set(0, P.R * 0.9, 0.012); neck.add(head);
-  const faceMat = toon(0xffffff), cache = new Map();
+  const faceMat = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: toon(0xffffff).gradientMap }), cache = new Map();
   M(new THREE.SphereGeometry(P.R, 72, 48, -Math.PI / 2), faceMat, { parent: head, scale: [1.05, 0.97, 0.98] });
   M(new THREE.SphereGeometry(P.R * 0.13, 20, 14), toon(P.skinD), { parent: head, pos: [0, -P.R * 0.24, P.R * 0.97], scale: [1.15, 0.9, 0.9], ink: 0.55 });
   for (const s of [-1, 1]) M(new THREE.SphereGeometry(P.R * 0.2, 18, 14), skin, { parent: head, pos: [s * P.R * 1.03, -P.R * 0.12, -0.005], scale: [0.6, 1, 0.75], ink: 0.7 });
   addHair(head, P, hair);
-  let hat = null; if (P.hat) { hat = makeHat(P.hat, P.R); hat.position.set(0, P.R * 0.53, -0.012); hat.rotation.x = -0.1; head.add(hat); }
+  let hat = null; if (P.hat) { hat = P.chef || P.shako ? tall(P.R, P.chef, P.hat) : makeHat(P.hat, P.R, P.band); hat.position.set(0, P.R * 0.53, -0.012); hat.rotation.x = -0.1; head.add(hat); }
   if (P.glasses) {
     const gm = toon(P.glasses), at = (a, e, k) => V(Math.sin(a) * Math.cos(e) * 1.05, Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(P.R * k), ro = V(0, 0, 1);
     for (const s of [-1, 1]) {
@@ -114,6 +128,7 @@ export function makePerson(id) {
     const b = M(new THREE.CylinderGeometry(P.R * 0.028, P.R * 0.028, 1, 8), gm, { parent: head, ink: 0, shadow: false }); between(b, V(-P.R * 0.12, 0.004, P.R * 1.07), V(P.R * 0.12, 0.004, P.R * 1.07));
   }
   if (P.stache) for (const s of [-1, 1]) M(new THREE.SphereGeometry(1, 24, 16), hair, { parent: head, pos: [s * P.R * 0.17, -P.R * 0.44, P.R * 0.9], scale: [P.R * 0.23, P.R * 0.095, P.R * 0.1], rot: [0.25, s * 0.25, -s * 0.3], ink: 0.7 });
+  if (hat) { bake(hat); hat.userData.live = 1; } bake(head); for (const o of [...body.children]) if (o !== neck) o.userData.k = 1;
   // limbs: two tubes with a round joint, fixed lengths (IK keeps them)
   const LU = P.arm / 2, LT = P.leg / 2 - 0.002, tube = (r, l, m) => { const g = new THREE.Group(); M(new THREE.CapsuleGeometry(r, l, 8, 20), m, { parent: g }); root.add(g); return g; };
   const arms = {}, legs = {};
@@ -133,7 +148,7 @@ export function makePerson(id) {
   root.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); // no blotchy self-shadow on a toy
   const place = (m, a, b) => { m.position.addVectors(a, b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), V().subVectors(b, a).normalize()); };
   const Q = { id, P, root, body, neck, head, hat, arms, legs };
-  Q.face = (name, look) => { const k = name + (look || ''); if (!cache.has(k)) cache.set(k, canvasTex(FW, FH, (c) => drawFace(c, { ...FACES[name], ...(look ? { look } : {}) }, P))); faceMat.map = cache.get(k); faceMat.needsUpdate = true; };
+  Q.face = (name, look, blink) => { const k = name + (look || '') + (blink ? 'b' : ''); if (!cache.has(k)) { if (cache.size > 9) { const o = cache.keys().next().value; cache.get(o).dispose(); cache.delete(o); } cache.set(k, canvasTex(FW, FH, (c) => drawFace(c, { ...FACES[name], ...(look ? { look } : {}), ...(blink ? { closed: 'calm' } : {}) }, P))); } const m = cache.get(k); if (faceMat.map !== m) { const f = !faceMat.map; faceMat.map = m; if (f) faceMat.needsUpdate = true; } };
   // p: hip [x,y,z] offset, lean, twist, tilt, head [pitch,yaw,roll], hand {-1|1: [x,y,z]}, foot {..}, wrist {..}, grip {-1|1: 0..1}; -1 = screen left when facing us
   Q.pose = (p = {}) => {
     const hipY = P.leg + 0.075, h = p.hip || [0, 0, 0]; body.position.set(h[0], hipY + h[1], h[2]); body.rotation.set(p.lean || 0, p.twist || 0, p.tilt || 0, 'YXZ');

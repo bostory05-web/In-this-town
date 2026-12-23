@@ -279,6 +279,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   (`audio/town_voice.sh`). This overrides the no-pitch-shift rule for this series only.
 - First video: **The Rain Cloud** (`script/town/rain/`): Theo, 7 (curls, red jacket, yellow boots), Dad (green jacket, orange tie, round glasses, moustache,
   brown hat), Theo at 32 (red jacket, Dad's hat), his daughter June (two puffs, purple). The yellow umbrella and the violet cloud are the picture of the video.
+  Film: `film/js/eptown/shots.js` (`EP=town`, 61 shots, local frame per shot: +x right, +z to the camera), places and weather `film/js/town/world.js`, `bake.js` merges
+  static sets (a 1080x1920 frame takes ~1 s with 3 renders at once). Order: `audio/town_voice.sh`, `audio/town_timing.py` (pauses added at line ends only, writes `timing.js`),
+  motion sheets, `zfight`, `render/town_parts.sh`, `audio/town_audio.py`. Cover: `EXTRA=cover=1 EP=town W=1080 H=1920 node render/render.mjs stills 8`.
+  Traps: captions sit at 0.785 (higher hides the kid's face); overlay colours come out darker, so yellow is `#FFEA58`; in a hug turn both faces to the camera; hanging rain needs `late`
+  (after the camera is set) so no drop falls right in front of the lens.
   Code `film/js/town/` (`people.js`, `props.js`), cast sheet: `PAGE=townsheet.html EP=town W=2000 H=1300 node render/render.mjs stills 0` (0-4).
 
 ## Granny & Biscuit (long form, Dec 2026)

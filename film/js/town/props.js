@@ -1,6 +1,7 @@
 // The Rain Cloud: umbrella, cloud, rain, and a first piece of the pastel street.
 import * as THREE from 'three';
-import { toon, M, canvasTex, lathe } from '../epgranny/toon3d.js';
+import { M, canvasTex, lathe } from '../epgranny/toon3d.js';
+import { toon, bake } from './bake.js';
 
 export function makeUmbrella(R = 0.62) { // origin at the grip; the pole runs up +y
   const g = new THREE.Group(), top = 0.98, geo = new THREE.SphereGeometry(R, 96, 20, 0, Math.PI * 2, 0, 1.18), p = geo.attributes.position;
@@ -11,12 +12,12 @@ export function makeUmbrella(R = 0.62) { // origin at the grip; the pole runs up
   M(new THREE.CylinderGeometry(0.011, 0.011, top + 0.09, 12), toon(0x5a3a3a), { parent: g, pos: [0, top / 2 - 0.01, 0], ink: 0.5 });
   M(new THREE.SphereGeometry(0.022, 14, 10), toon(0xe0453a), { parent: g, pos: [0, top + 0.03, 0], ink: 0.6 });
   M(new THREE.TorusGeometry(0.042, 0.015, 10, 24, Math.PI), toon(0xe0453a), { parent: g, pos: [0.042, -0.055, 0], rot: [0, 0, Math.PI], ink: 0.6 });
-  g.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); return g;
+  g.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); return bake(g);
 }
 export function makeCloud() {
-  const g = new THREE.Group(), m = toon(0x9d97c9);
-  for (const [x, y, z, r] of [[0, 0.06, 0, 0.27], [-0.27, 0, 0.03, 0.2], [0.28, 0.01, 0.02, 0.21], [-0.45, -0.05, 0, 0.13], [0.47, -0.05, 0, 0.14], [0.12, 0.17, -0.04, 0.2], [-0.13, 0.14, -0.05, 0.19], [0.1, -0.05, 0.13, 0.2], [-0.14, -0.06, 0.12, 0.18]]) M(new THREE.SphereGeometry(r, 36, 24), m, { parent: g, pos: [x, y, z], receive: false });
-  return g;
+  const g = new THREE.Group(), m = toon(0x9d97c9, {}); g.userData.mat = m;
+  for (const [x, y, z, r] of [[0, 0.06, 0, 0.27], [-0.27, 0, 0.03, 0.2], [0.28, 0.01, 0.02, 0.21], [-0.45, -0.05, 0, 0.13], [0.47, -0.05, 0, 0.14], [0.12, 0.17, -0.04, 0.2], [-0.13, 0.14, -0.05, 0.19], [0.1, -0.05, 0.13, 0.2], [-0.14, -0.06, 0.12, 0.18]]) M(new THREE.SphereGeometry(r, 36, 24), m, { parent: g, pos: [x, y, z], receive: false, shadow: false });
+  return bake(g);
 }
 const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 export function makeRain(n = 90, W = 0.95, D = 0.6, top = 2.2) { // drops fall from the cloud; `dry(x, z)` gives the height where one stops
