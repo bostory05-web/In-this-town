@@ -137,7 +137,8 @@
    "who": "narrator",
    "hold": 0.8,
    "text": "This is the Labyrinth. In the legend, even the man who built it could hardly find his way back out.",
-   "chapter": "The legend of the Labyrinth"
+   "chapter": "The legend of the Labyrinth",
+   "pin": 95.657
   },
   {
    "id": "a15",
@@ -402,13 +403,13 @@
    "id": "e4",
    "who": "ruth",
    "hold": 0.3,
-   "text": "This one is wearing your hat."
+   "text": "Because this one is wearing your hat, Captain."
   },
   {
    "id": "e5",
    "who": "crane",
    "hold": 0.7,
-   "text": "Ruth. Is this one a toilet?",
+   "text": "Ruth, is this one also a toilet?",
    "chapter": "The oldest throne in Europe"
   },
   {
@@ -507,7 +508,7 @@
    "id": "e17",
    "who": "haldor",
    "hold": 0.4,
-   "text": "That is a very, very big bed."
+   "text": "Whoever sleeps in that bed is very big."
   },
   {
    "id": "e18",
