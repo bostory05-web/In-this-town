@@ -174,7 +174,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Captions: at least 4 % of the picture height, 2-5 words, broken only between phrases.
 - Timing: the word-count estimate is scaled per speaker now (`estimate` in `ep22_timing.py`, measured on 40 takes), because real takes run ~12 % short and the
   film would have ended at 7:38. Check the length after the first 10 takes, and keep a few spare jokes ready with their own shots.
-- Voice lines that never pass: Finn with "!" ("my whole life!" failed 12 takes); the same words as a calm sentence pass in 2.
+- Voice lines: Finn's locked pitch is high (258 Hz). A flat, calm statement ("This one only asks his mother for more socks.") comes out 2-4 semitones too low and failed 8 takes;
+  start his lines with a name ("Look, Captain. ..."), that keeps the pitch up. `CANDS=1` stops at the first take that passes every test.
 - Memory: the full mix needs ~3 GB. Run it with `MIXW=1` after the voice jobs.
 - Posters (`film/js/ep22/poster.js`): DON'T TAKE IT! (the ghost captain holds out a letter "to: YOU") / HE TOOK IT! (Finn, half ghost).
 

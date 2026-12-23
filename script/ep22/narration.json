@@ -186,7 +186,7 @@
    "id": "b5b",
    "who": "finn",
    "hold": 0.35,
-   "text": "This one only asks his mother for more socks."
+   "text": "Look, Captain. This one only wants more socks."
   },
   {
    "id": "b6",
@@ -235,7 +235,7 @@
    "id": "b12",
    "who": "finn",
    "hold": 5.0,
-   "text": "That was the best slide I have ever been on."
+   "text": "Captain, that was the best slide of my life!"
   },
   {
    "id": "b13",
@@ -291,7 +291,7 @@
    "id": "c5",
    "who": "finn",
    "hold": 0.4,
-   "text": "Why doesn't he just turn around and go home?"
+   "text": "But Captain, why doesn't he just go home?"
   },
   {
    "id": "c6",
@@ -538,7 +538,7 @@
    "id": "e17",
    "who": "finn",
    "hold": 6.2,
-   "text": "This slide was even better than the first one, Captain."
+   "text": "Captain, this slide was even better than the first one!"
   },
   {
    "id": "f1",
@@ -576,7 +576,7 @@
    "id": "f6",
    "who": "finn",
    "hold": 0.5,
-   "text": "It's from a place called Atlantis. It says, please hurry."
+   "text": "It's from a place called Atlantis, Captain. It says, please hurry."
   }
  ]
 }
