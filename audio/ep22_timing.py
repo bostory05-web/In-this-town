@@ -24,7 +24,7 @@ def words_of(text):
 
 
 def estimate(L):
-    n = len(L['text'].split()); return round(0.35 + n / (3.05 if L['who'] == 'narrator' else 2.7) + 0.25 * L['text'].count('...'), 2)
+    n = len(L['text'].split()); return round({'narrator': 0.88, 'finn': 0.87, 'crane': 0.83, 'haldor': 0.92, 'dutch': 0.95}.get(L['who'], 0.88) * (0.35 + n / (3.05 if L['who'] == 'narrator' else 2.7)), 2)  # measured on the first 40 takes
 
 
 def main():

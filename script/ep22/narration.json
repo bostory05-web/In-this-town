@@ -72,6 +72,12 @@
    "text": "I looked down, and I can see the top of our own ship."
   },
   {
+   "id": "a4b",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "What did I just tell you about looking down?"
+  },
+  {
    "id": "a5",
    "who": "narrator",
    "hold": 0.4,
@@ -177,6 +183,12 @@
    "text": "Letters to wives, to mothers, to children. There were thousands of them. And not one of them ever got home."
   },
   {
+   "id": "b5b",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "This one only asks his mother for more socks."
+  },
+  {
    "id": "b6",
    "who": "narrator",
    "hold": 0.4,
@@ -214,10 +226,16 @@
    "chapter": "Run!"
   },
   {
+   "id": "b11b",
+   "who": "haldor",
+   "hold": 1.2,
+   "text": "Why does it always have to roll after me?"
+  },
+  {
    "id": "b12",
    "who": "finn",
-   "hold": 4.6,
-   "text": "That was the best slide of my whole life!"
+   "hold": 5.0,
+   "text": "That was the best slide I have ever been on."
   },
   {
    "id": "b13",
@@ -262,6 +280,12 @@
    "who": "crane",
    "hold": 0.3,
    "text": "Those are not circles, Haldor. That is his course. He has been sailing around the same storm, over and over again."
+  },
+  {
+   "id": "c4b",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "He could have asked somebody for directions."
   },
   {
    "id": "c5",
@@ -320,9 +344,15 @@
   {
    "id": "d1",
    "who": "narrator",
-   "hold": 3.0,
+   "hold": 3.4,
    "text": "There was only one place left to go. Up.",
    "chapter": "Up the mast"
+  },
+  {
+   "id": "d1b",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "Why do we always have to go up, Captain?"
   },
   {
    "id": "d2",
@@ -364,7 +394,7 @@
   {
    "id": "d8",
    "who": "finn",
-   "hold": 2.6,
+   "hold": 3.0,
    "text": "Give me your hand, Haldor! I've got you!",
    "chapter": "The fall"
   },
@@ -377,7 +407,7 @@
   {
    "id": "d10",
    "who": "narrator",
-   "hold": 3.4,
+   "hold": 4.0,
    "text": "The letter flew out of Finn's pocket, and over the side. And then a small, cold hand gave it back to him.",
    "chapter": "The last cabin boy"
   },
@@ -403,7 +433,7 @@
   {
    "id": "e2",
    "who": "haldor",
-   "hold": 2.0,
+   "hold": 2.6,
    "text": "Captain, I would like to go back to the sky."
   },
   {
@@ -419,9 +449,21 @@
    "text": "You will have to get past me first, sir."
   },
   {
+   "id": "e4b",
+   "who": "crane",
+   "hold": 3.0,
+   "text": "You are very good with that sword, sir."
+  },
+  {
+   "id": "e4c",
+   "who": "dutch",
+   "hold": 0.4,
+   "text": "I have had four hundred years to practice."
+  },
+  {
    "id": "e5",
    "who": "narrator",
-   "hold": 2.4,
+   "hold": 2.6,
    "text": "Captain Crane was good with a sword. But how do you beat a man who is already dead?"
   },
   {
@@ -482,7 +524,7 @@
   {
    "id": "e15",
    "who": "haldor",
-   "hold": 2.6,
+   "hold": 3.0,
    "text": "That was beautiful. Captain, where is the floor going?",
    "chapter": "Where is the floor going?"
   },
@@ -495,8 +537,8 @@
   {
    "id": "e17",
    "who": "finn",
-   "hold": 5.0,
-   "text": "No, that was the best slide of my whole life!"
+   "hold": 6.2,
+   "text": "This slide was even better than the first one, Captain."
   },
   {
    "id": "f1",
