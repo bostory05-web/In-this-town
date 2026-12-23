@@ -1,0 +1,643 @@
+{
+ "title": "We Got Lost in the Minotaur's Maze",
+ "about": "Ep21 MINOTAUR. The question is 'who is pulling the string?': it opens the film, stays open until the last minute, and gets a second, better question at the very end (the string only ever pulled them OUT; a horned figure on the ridge winds it up under the stars). Running gags with a payoff: Finn never speaks and keeps making little horns with his fingers ('Yes, Finn, we know!'): he means the goat at the front door, which can be seen chewing the string in the flashback; Haldor's boots; the captain's 'throne'. A danger that grows: four roars, each closer and stronger (dust, cracks, a column, everything). True facts are clues inside the adventure: the hand-on-the-wall rule; Knossos, a palace of hundreds of rooms; the bull-leaping painting; the flushing toilet; honey for the Lady of the Labyrinth (tablet KN Gg 702); the bull's-head cup (Heraklion museum); the throne with griffins; the coins of Knossos with a labyrinth that has one single path; Asterion/Asterius, the Minotaur's own name (Apollodorus 3.1.4, Pausanias 2.31.1); Daedalus hardly found the way out (Ovid, Met. 8); the 1926 earthquake 'like the muffled roar of an angry bull' (Arthur Evans, Palace of Minos II, 1928). Speakers (locked voices): narrator, crane (captain), haldor (bosun), ruth (mate). Finn, the goat and the horned figure never speak.",
+ "tail": 3.4,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "There are four people in this maze. All four of them are standing right here.",
+   "chapter": "Who is pulling the string?"
+  },
+  {
+   "id": "o2",
+   "who": "narrator",
+   "hold": 0.2,
+   "text": "So who is pulling the string?"
+  },
+  {
+   "id": "o3",
+   "who": "haldor",
+   "hold": 0.75,
+   "text": "Captain? Something just pulled me."
+  },
+  {
+   "id": "o4",
+   "who": "crane",
+   "hold": 0.12,
+   "text": "Nonsense, Haldor. We tied that string to the front door ourselves."
+  },
+  {
+   "id": "o5",
+   "who": "ruth",
+   "hold": 0.15,
+   "text": "Then what's at the front door?"
+  },
+  {
+   "id": "o6",
+   "who": "haldor",
+   "hold": 1.25,
+   "text": "Somebody grab my legs! Not my boots! My legs!"
+  },
+  {
+   "id": "o7",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "That string is their only way out. Now something in the dark has the other end. And it is very, very strong."
+  },
+  {
+   "id": "o8",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "This is Lost Legends. Every legend has a true story. And this one has horns."
+  },
+  {
+   "id": "a1",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "Follow that belly! Before we lose him!",
+   "chapter": "Follow that belly!"
+  },
+  {
+   "id": "a2",
+   "who": "haldor",
+   "hold": 0.45,
+   "text": "Oh no. Not another corner!"
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "They had followed a glowing ship to the island of Crete, and lost it in the night. Then the captain found a little door in the side of a hill."
+  },
+  {
+   "id": "a4",
+   "who": "ruth",
+   "hold": 0.25,
+   "text": "I told you not to go in there! I told you twice!"
+  },
+  {
+   "id": "a5",
+   "who": "crane",
+   "hold": 0.1,
+   "text": "It was a tiny little door! Who keeps a monster behind a tiny little door?"
+  },
+  {
+   "id": "a6",
+   "who": "ruth",
+   "hold": 0.3,
+   "text": "Yes, Finn, we know! It has horns!"
+  },
+  {
+   "id": "a7",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "What saved Haldor was the size of the next doorway. And the size of Haldor."
+  },
+  {
+   "id": "a8",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "I'm stuck. I have never been so happy to be stuck."
+  },
+  {
+   "id": "a9",
+   "who": "ruth",
+   "hold": 0.35,
+   "text": "Hold very still. If that string breaks, we will never find the..."
+  },
+  {
+   "id": "a10",
+   "who": "crane",
+   "hold": 1.0,
+   "text": "Never find the what, Ruth?"
+  },
+  {
+   "id": "a11",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "The way out. The end of the string slid off into the dark, and it was gone."
+  },
+  {
+   "id": "a12",
+   "who": "haldor",
+   "hold": 1.1,
+   "text": "Please tell me that was my stomach.",
+   "chapter": "The first roar"
+  },
+  {
+   "id": "a13",
+   "who": "ruth",
+   "hold": 0.2,
+   "text": "That was not your stomach, Haldor."
+  },
+  {
+   "id": "a14",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "This is the Labyrinth. In the legend, even the man who built it could hardly find his way back out.",
+   "chapter": "The legend of the Labyrinth"
+  },
+  {
+   "id": "a15",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And in the middle of it lived the Minotaur. Half man, half bull, and always hungry."
+  },
+  {
+   "id": "a16",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "Again and again, King Minos sent seven boys and seven girls into the dark. They never came back."
+  },
+  {
+   "id": "a17",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Boys and girls? So it only eats children. Then we're perfectly safe."
+  },
+  {
+   "id": "a18",
+   "who": "ruth",
+   "hold": 0.2,
+   "text": "Captain. Finn is twelve."
+  },
+  {
+   "id": "a19",
+   "who": "narrator",
+   "hold": 0.55,
+   "text": "Only one hero beat it. A princess gave him a ball of string. He tied it to the door, killed the monster, and followed the string back out."
+  },
+  {
+   "id": "a20",
+   "who": "haldor",
+   "hold": 0.25,
+   "text": "That's a very good plan. Where is our string?"
+  },
+  {
+   "id": "a21",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "We are not talking about the string."
+  },
+  {
+   "id": "b1",
+   "who": "ruth",
+   "hold": 0.55,
+   "text": "There's a trick for mazes. Put one hand on the wall, and never let go.",
+   "chapter": "The trick that beats a maze"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "It's a real trick. If all the walls are joined together, one hand on the wall will always bring you back to the door."
+  },
+  {
+   "id": "b3",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "My wall is soft. And it has a beard."
+  },
+  {
+   "id": "b4",
+   "who": "crane",
+   "hold": 0.25,
+   "text": "That is my face, Haldor."
+  },
+  {
+   "id": "b5",
+   "who": "ruth",
+   "hold": 0.8,
+   "text": "Captain, this isn't a maze. This is somebody's house.",
+   "chapter": "Somebody's house"
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "She's right. There really was a palace here, almost four thousand years old, with hundreds of rooms. It's called Knossos."
+  },
+  {
+   "id": "b7",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Walk in as a stranger, and you would think it was a maze."
+  },
+  {
+   "id": "b8",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "Why is that man jumping over a cow?"
+  },
+  {
+   "id": "b9",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "That's a bull. And they really did paint this. A man, flying over the back of a charging bull."
+  },
+  {
+   "id": "b10",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "So the monster's house is full of pictures of the monster. I would like to go home now."
+  },
+  {
+   "id": "b11",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "Never fear! I have found the royal throne!"
+  },
+  {
+   "id": "b12",
+   "who": "ruth",
+   "hold": 0.4,
+   "text": "Captain. That's a toilet."
+  },
+  {
+   "id": "b13",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "Maybe one of the oldest flushing toilets in the world."
+  },
+  {
+   "id": "b14",
+   "who": "ruth",
+   "hold": 2.0,
+   "text": "That was closer. That was a lot closer.",
+   "chapter": "The second roar"
+  },
+  {
+   "id": "b15",
+   "who": "haldor",
+   "hold": 0.15,
+   "text": "Then why are we still standing here?"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "They ran into a room full of jars. Every one of them was taller than a man.",
+   "chapter": "The room of giant jars"
+  },
+  {
+   "id": "d2",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "Everybody into a jar! That's an order!"
+  },
+  {
+   "id": "d3",
+   "who": "ruth",
+   "hold": 0.9,
+   "text": "Mine is full of dust."
+  },
+  {
+   "id": "d4",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "Mine is full of oil."
+  },
+  {
+   "id": "d5",
+   "who": "haldor",
+   "hold": 0.2,
+   "text": "Mine is full of honey. Leave me here."
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "hold": 0.45,
+   "text": "There was honey in the real palace too. An old clay tablet lists a jar of it, as a gift for the Lady of the Labyrinth."
+  },
+  {
+   "id": "d7",
+   "who": "crane",
+   "hold": 0.7,
+   "text": "Quiet! Something is coming."
+  },
+  {
+   "id": "d8",
+   "who": "ruth",
+   "hold": 1.0,
+   "text": "Captain, it has horns.",
+   "chapter": "It has horns"
+  },
+  {
+   "id": "d9",
+   "who": "haldor",
+   "hold": 0.45,
+   "text": "Where did everybody go? It's very dark in here."
+  },
+  {
+   "id": "d10",
+   "who": "crane",
+   "hold": 0.25,
+   "text": "It can talk! The monster can talk!"
+  },
+  {
+   "id": "d11",
+   "who": "ruth",
+   "hold": 0.15,
+   "text": "It talks like Haldor! It ate Haldor!"
+  },
+  {
+   "id": "d12",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "What? Something ate me?"
+  },
+  {
+   "id": "d13",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "What came next was not their finest hour."
+  },
+  {
+   "id": "d14",
+   "who": "narrator",
+   "hold": 2.2,
+   "text": "It was only Haldor, with a bull's head stuck on his own. They really made cups like this. The real one is in a museum on Crete."
+  },
+  {
+   "id": "d15",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "There was honey at the bottom."
+  },
+  {
+   "id": "d16",
+   "who": "crane",
+   "hold": 1.3,
+   "text": "Haldor, stop making that noise.",
+   "chapter": "The third roar"
+  },
+  {
+   "id": "d17",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "Captain, that wasn't me."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "They ran left. They ran right. They ran left again.",
+   "chapter": "Lost"
+  },
+  {
+   "id": "e2",
+   "who": "ruth",
+   "hold": 0.35,
+   "text": "Stop. We've passed this jar before."
+  },
+  {
+   "id": "e3",
+   "who": "crane",
+   "hold": 0.15,
+   "text": "They all look the same, Ruth. How can you tell?"
+  },
+  {
+   "id": "e4",
+   "who": "ruth",
+   "hold": 0.3,
+   "text": "This one is wearing your hat."
+  },
+  {
+   "id": "e5",
+   "who": "crane",
+   "hold": 0.7,
+   "text": "Ruth. Is this one a toilet?",
+   "chapter": "The oldest throne in Europe"
+  },
+  {
+   "id": "e6",
+   "who": "ruth",
+   "hold": 0.3,
+   "text": "No, Captain. That one is a throne."
+  },
+  {
+   "id": "e7",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "It's still standing there today. People call it the oldest throne in Europe."
+  },
+  {
+   "id": "e8",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Then I am the king! And the king says, somebody find me the way out!"
+  },
+  {
+   "id": "e9",
+   "who": "ruth",
+   "hold": 0.45,
+   "text": "Wait. There's a map on this coin.",
+   "chapter": "The coin with one path"
+  },
+  {
+   "id": "e10",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Coins from this city really show the Labyrinth. But try it with your finger. There is only one path. Nobody could get lost in it."
+  },
+  {
+   "id": "e11",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "So where does the one path go?"
+  },
+  {
+   "id": "e12",
+   "who": "ruth",
+   "hold": 0.4,
+   "text": "To the middle."
+  },
+  {
+   "id": "e13",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "I knew it. It's always the middle."
+  },
+  {
+   "id": "e14",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "So they stopped looking for the way out, and walked all the way in."
+  },
+  {
+   "id": "e15",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "After you, Haldor. I insist."
+  },
+  {
+   "id": "e16",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "The heart of the Labyrinth. The room that nobody ever came back from. And nobody was home.",
+   "chapter": "The heart of the Labyrinth"
+  },
+  {
+   "id": "e17",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "That is a very, very big bed."
+  },
+  {
+   "id": "e18",
+   "who": "ruth",
+   "hold": 0.4,
+   "text": "Look up. The whole ceiling is full of stars."
+  },
+  {
+   "id": "e19",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "In the old Greek books, the Minotaur has a real name. Asterion. It means the starry one."
+  },
+  {
+   "id": "e20",
+   "who": "ruth",
+   "hold": 0.5,
+   "text": "He was named after the stars, and he never saw a single one."
+  },
+  {
+   "id": "e21",
+   "who": "haldor",
+   "hold": 0.8,
+   "text": "Captain? The bed is still warm."
+  },
+  {
+   "id": "f1",
+   "who": "ruth",
+   "hold": 1.4,
+   "text": "It's all coming down! Everybody out!",
+   "chapter": "It all comes down"
+  },
+  {
+   "id": "f2",
+   "who": "crane",
+   "hold": 0.1,
+   "text": "Out where? We don't have the string!"
+  },
+  {
+   "id": "f3",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Yes, Captain. We do."
+  },
+  {
+   "id": "f4",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "Nobody asked who had put it there."
+  },
+  {
+   "id": "f5",
+   "who": "haldor",
+   "hold": 0.25,
+   "text": "Hold on to me! And this time, not the boots!"
+  },
+  {
+   "id": "f6",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "I'm starting to like this monster!"
+  },
+  {
+   "id": "f7",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Behind them, four floors of palace came down like a house of cards."
+  },
+  {
+   "id": "f8",
+   "who": "ruth",
+   "hold": 0.35,
+   "text": "The door! It's too small for Haldor!"
+  },
+  {
+   "id": "f9",
+   "who": "haldor",
+   "hold": 0.2,
+   "text": "I am not too big! The door is too..."
+  },
+  {
+   "id": "g1",
+   "who": "crane",
+   "hold": 2.0,
+   "text": "Did we win?",
+   "chapter": "What was roaring?"
+  },
+  {
+   "id": "g2",
+   "who": "ruth",
+   "hold": 0.45,
+   "text": "I think so. But then what was that roaring?"
+  },
+  {
+   "id": "g3",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "It was the ground. Crete is earthquake country. In nineteen twenty six, the man who dug up this palace was lying in bed when one hit."
+  },
+  {
+   "id": "g4",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "He wrote that it sounded like the muffled roar of an angry bull. Maybe that's where the legend comes from."
+  },
+  {
+   "id": "g5",
+   "who": "haldor",
+   "hold": 0.45,
+   "text": "So there is no monster. Then who was pulling the string?",
+   "chapter": "Who was pulling the string?"
+  },
+  {
+   "id": "g6",
+   "who": "crane",
+   "hold": 1.2,
+   "text": "A goat? We ran for our lives from a goat?"
+  },
+  {
+   "id": "g7",
+   "who": "ruth",
+   "hold": 0.3,
+   "text": "Little horns. He was trying to tell us all night."
+  },
+  {
+   "id": "g8",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Wait. This goat weighs less than my leg. How did it pull all four of us?"
+  },
+  {
+   "id": "g9",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Nobody had an answer. But think about it. The string never pulled them in. It only ever pulled them out."
+  },
+  {
+   "id": "g10",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "So who was pulling the string? Tell me in the comments."
+  },
+  {
+   "id": "g11",
+   "who": "ruth",
+   "hold": 0.6,
+   "text": "Captain, the glowing ship is back.",
+   "chapter": "Next legend"
+  },
+  {
+   "id": "g12",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "And this time, somebody had let the ladder down."
+  }
+ ]
+}
