@@ -134,12 +134,12 @@ try {
     const to = +(rest[2] || dur);
     const out = path.join(BUILD, rest[3] || 'video.mp4');
     fs.mkdirSync(BUILD, { recursive: true });
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const B = +(process.env.BLUR || 1); // BLUR=3: motion blur, every frame is the average of 3 moments: thin lines glide instead of jumping
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps * B), '-c:v', 'mjpeg', '-i', '-', ...(B > 1 ? ['-vf', `tmix=frames=${B},select='eq(mod(n,${B}),${B - 1})',setpts=N/(${fps}*TB)`, '-r', String(fps)] : []), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round((to - from) * fps);
     const t0 = Date.now();
     for (let i = 0; i < n; i++) {
-      const buf = await grab(page, from + i / fps);
-      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+      for (let j = 0; j < B; j++) { const buf = await grab(page, from + (i + j / B) / fps); if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r)); }
       if (i % 48 === 0) console.log(`frame ${i}/${n}  ${(from + i / fps).toFixed(2)}s  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)}s/frame`);
     }
     ff.stdin.end();
