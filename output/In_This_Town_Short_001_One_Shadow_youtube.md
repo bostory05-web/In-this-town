@@ -1,6 +1,6 @@
 # In This Town, Short 1: ONE SHADOW
 
-Vertical 1080x1920 (`In_This_Town_Short_001_One_Shadow.mp4`). A complete story in one Short: a strange rule, a race against the
+Vertical 1080x1920, 1:57 (`In_This_Town_Short_001_One_Shadow.mp4`; smaller copy: `..._send.mp4`). A complete story in one Short: a strange rule, a race against the
 sunset, a twist, and one last hit. Cover: `In_This_Town_Short_001_One_Shadow_cover.jpg`.
 
 ## Title

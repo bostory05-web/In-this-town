@@ -463,7 +463,7 @@ const CHUNKS = (() => { const out = [];
   for (let i = 0; i < out.length - 1; i++) { const c = out[i], n = out[i + 1]; if (c.words.length === 1 && WEAK.has(c.words[0].toLowerCase()) && n.line === c.line) { n.words.unshift(...c.words); n.wt.unshift(c.t0); n.t0 = c.t0; out.splice(i--, 1); } } // no lonely "in" or "he"
   out.forEach((c, i) => { const n = out[i + 1], cut = FILM.find((s) => s.t0 > c.t1 - 0.02); c.end = Math.min(n ? n.t0 : 1e9, c.t1 + (n ? 0.35 : 0.6), cut ? cut.t0 : 1e9); }); return out; })();
 export function overlay(t) {
-  if (QS.has('cover')) return [['2 KIDS.', 0.116, '#ffffff'], ['1 SHADOW.', 0.216, '#ffe600']].map(([text, y, color]) => ({ block: true, text, size: 122, scale: 1, x: 0.5, y, align: 'center', color, track: 3, edge: 0.16, shadow: 0.7 }));
+  if (QS.has('cover')) return [['1 SHADOW.', 0.222, '#ffe600'], ['2 KIDS.', 0.112, '#ffffff']].map(([text, y, color]) => ({ block: true, text, size: 122, scale: 1, x: 0.5, y, align: 'center', color, track: 3, edge: 0.16, shadow: 0.7 }));
   if (QS.has('nocap') || QS.has('sheet')) return []; const c = CHUNKS.find((x) => t >= x.t0 - 0.03 && t < x.end); if (!c) return [];
   const pop = 1 + 0.18 * (1 - easeOut((t - c.t0 + 0.03) / 0.12)), text = c.words.join(' ').toUpperCase(), hot = c.words.some((w) => HOT.has(w.toUpperCase()));
   return [{ block: true, text, size: 72 * Math.min(1, 13 / text.length), scale: pop, x: 0.5, y: 0.735, align: 'center', color: hot ? '#ffe600' : '#ffffff', track: 2, edge: 0.18, shadow: 0.6 }];
