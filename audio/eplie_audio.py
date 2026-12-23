@@ -27,8 +27,8 @@ def score(m, P):
     for i, k in enumerate((79, 78, 74)): P.add(felt(hz(k), 2.2), S('b2') + .1 + i * .55, .12)
     P.add(felt(hz(43), 3), S('b2'), .12); m.add(boom(1.6, 46), Wd('b2', 6), .18)
     tuneB(m, P, S('b3') - .1, S('b4') - .1, 2, .13, .10); bow(P, S('b4') + .35, S('g1') - .1, (43, 55, 58), .10, att=.15, rel=.3, bright=1000); P.add(felt(hz(70), 2.6), S('b4') + .75, .13); P.add(felt(hz(66), 2.6), S('b4') + 1.25, .12)
-    tuneB(m, P, S('g1') - .1, S('g2') - .1, 0, .13, .10); A, Z = S('g2') - .1, S('b5') - .1; b = (Z - A) / 8; left(m, A, b, .08, 2, bars=2, inst=lambda f, d: pizz(f, .5))
-    for i, k in enumerate((79, 78, 75, 74, 70)): P.add(felt(hz(k), 2.2), A + .1 + i * b * 1.5, .12)
+    tuneB(m, P, S('g1') - .1, S('g2') - .1, 0, .13, .10); A, Z = S('g2') - .1, S('b5') - .1; b = (Z - A) / 8; left(m, A, b, .15, 2, bars=2, inst=lambda f, d: pizz(f, .5)); tuneB(m, P, A, Z, 2, .15, .09)
+    for i, k in enumerate((79, 78, 75, 74, 70)): P.add(felt(hz(k), 2.2), A + .1 + i * b * 1.5, .16)
     tuneB(m, P, S('b5') - .1, S('b6') - .1, 2, .12, .085); bow(P, S('b6') - .1, S('b7') - .3, (43, 55, 58), .12, att=.3, rel=.3, bright=1000); P.add(felt(hz(70), 2.6), S('b6') + .1, .13); P.add(felt(hz(67), 2.6), S('b6') + .65, .13); P.add(felt(hz(62), 2.8), S('b6') + 1.15, .12)
     A, Z = S('b7') - .3, S('b8') - .1; bow(P, A, Z, (40, 52, 55, 59), .12, att=.4, rel=.35, bright=900); m.add(boom(2.0, 41), Wd('b7', 4), .20)
     for i, k in enumerate((71, 67, 66, 64)): P.add(felt(hz(k), 2.6), A + .25 + i * (Z - A) / 4.4, .13)
@@ -81,10 +81,10 @@ def fx(a):
     put(a, motor(1.5, 52, 96), B1 + .05, .60); put(a, whoosh(.9, 200, 2600), B1 + .18, .46); put(a, splash_(), B1 + .44, .62); put(a, horn_(), B1 + .95, .10)
     for i in range(5): put(a, drip(1200 + 260 * i), B1 + .95 + i * .13, .12)
     # Grandma: wool over his head; the dial, a whisper, he looks round
-    G = S('g1') - .12; put(a, rustle(.5), G + .02, .34); put(a, pop(360), G + .16, .26); put(a, creak(.35, 26, 44, 700), G + .55, .14); put(a, rustle(.3), G + .75, .20); ticks(a, G, S('b5') - .15, .08); put(a, hum_(.5, 260, 330), G + 1.5, .12)
+    G = S('g1') - .12; put(a, rustle(.5), G + .02, .34); put(a, pop(360), G + .16, .26); put(a, creak(.35, 26, 44, 700), G + .55, .14); put(a, rustle(.3), G + .75, .20); ticks(a, G, S('b5') - .15, .13); put(a, hum_(.5, 260, 330), G + 1.5, .12)
     G = S('g2') - .12
     for i in range(3): put(a, lay(*[(knock(2300) * .5, .035 * j) for j in range(5 - i)]), G + .1 + i * .26, .16)
-    put(a, whisper_(E('g2') - Wd('g2', 4)), Wd('g2', 4), .10); put(a, swish(.25), Wd('g2', 8), .18); put(a, swish(.25), Wd('g2', 8) + .5, .14); put(a, pop(520), Wd('g2', 9) + .1, .18)
+    put(a, lay(knock(1700) * .6, (knock(1500) * .4, .05)), Wd('g2', 3, 1) + .12, .24); put(a, rustle(.2), Wd('g2', 3, 1) + .3, .16); put(a, swish(.25), Wd('g2', 8), .18); put(a, swish(.25), Wd('g2', 8) + .5, .14); put(a, pop(520), Wd('g2', 9) + .1, .18)
     put(a, giggle(), S('b5') + 1.2, .20); put(a, swish(.2), S('b5') + .7, .13); put(a, boing(210, .5), S('b5') + .9, .15); put(a, bird(), S('b5') + .5, .08)
     put(a, scrape(.3, 500, 2200), S('b6') - .05, .20); put(a, giggle(), S('b6') + .25, .24); put(a, giggle(1.25), S('b6') + .55, .20)
     for i in range(2): put(a, stomp(190), S('b6') + .1 + .28 * i, .20)

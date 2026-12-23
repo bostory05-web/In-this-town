@@ -74,7 +74,7 @@ S['mirror'] = ('Ten Seconds Early', 2.6, [
     ('d6', .35, "He was wearing my hat. He was crying."),
     ('d7', .45, "And in the window, he was alone.", 'low'),
     ('e1', .7, "Ten seconds."),
-    ('e1b', .35, "And then I understood. You can't beat the mirror. You can only choose who it takes."),
+    ('e1b', .35, "And then I understood. You can't beat the mirror. You can only choose who."),
     ('e2', .3, "I didn't look up this time."),
     ('e3', .25, "I put my hat on his head. I told him to stand by the door."),
     ('e3b', .3, "It was too big for him."),

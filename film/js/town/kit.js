@@ -82,7 +82,7 @@ export function act(P, t, p, f = { mouth: 'soft' }, seed = P.L.hip * 10) {
   if (p.jolt !== undefined) { q.squash = (q.squash || 1) + spring(p.jolt); if (p.at) q.at = [p.at[0], p.at[1] + hop(p.jolt - 0.03, p.hop ?? 0.07), p.at[2]]; }
   if (p.shiver) { q.sway = (q.sway || 0) + 0.007 * p.shiver * Math.sin(t * 61); q.head = [q.head[0], q.head[1] + 0.02 * p.shiver * Math.sin(t * 57), q.head[2] || 0]; }
   { const L = P.L, y = L.hip + 0.03 + L.tor * 0.8 - (L.arm[0] + L.arm[1] + 0.04) * 0.94 - (q.hipY || 0); q.hand = { ...(q.hand || {}) }; for (const a of [-1, 1]) if (!q.hand[a] && !q.world?.[a]) q.hand[a] = [a * (L.sh + 0.072 + 0.012 * noise1(t * 0.8 + seed + a)), y, 0.05 + 0.03 * noise1(t * 0.7 + seed + a * 4)]; }
-  P.pose(q); P.lastPose = q;
+  P.pose(q); P.lastPose = q; if (!p.rx) P.root.position.y += 0.005; // a hair above the ground: soles and floor never share a plane
   const open = f.open ?? 1, lid = open > 0.3 && !f.noblink ? blink(t, seed) : 1, dt = Math.floor(t * 0.9 + seed * 0.31), dart = f.noblink ? 0 : 0.11, lk = f.look || [0, 0];
   const g = dart ? { ...f, look: [lk[0] + dart * Math.sin(dt * 12.9), lk[1] + dart * 0.6 * Math.sin(dt * 7.7)] } : f; P.face(lid === 0 ? { ...g, open: 0, shut: 'calm' } : lid < 1 ? { ...g, open: open * lid } : g);
 }

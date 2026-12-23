@@ -1,7 +1,7 @@
 {
  "title": "One Lie",
  "speed": 1.25,
- "tail": 2.4,
+ "tail": 2.7,
  "voice_dir": "voice_clean",
  "lines": [
   {
@@ -37,7 +37,7 @@
   {
    "id": "b4",
    "who": "adam",
-   "hold": 0.15,
+   "hold": 0.25,
    "text": "He never stopped for me again."
   },
   {
@@ -67,8 +67,12 @@
   {
    "id": "b7",
    "who": "adam",
-   "hold": 0.5,
-   "text": "Four lies. Four people. All gone."
+   "hold": 0.6,
+   "text": "Four lies. Four people. All gone.",
+   "beat": {
+    "2": 0.4,
+    "4": 0.4
+   }
   },
   {
    "id": "b8",
@@ -103,7 +107,7 @@
   {
    "id": "c5",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.5,
    "text": "And every day, my little sister broke her cookie in half, and gave me the bigger piece.",
    "feel": "warm"
   },
@@ -116,7 +120,7 @@
   {
    "id": "d1b",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.4,
    "text": "He looked at everybody but me."
   },
   {
@@ -159,7 +163,7 @@
   {
    "id": "e2b",
    "who": "adam",
-   "hold": 0.4,
+   "hold": 0.55,
    "text": "If I lied, she would forget me. And she wouldn't have to be sad."
   },
   {
@@ -172,7 +176,7 @@
   {
    "id": "e4",
    "who": "adam",
-   "hold": 0.5,
+   "hold": 0.6,
    "text": "I'm going to be fine.",
    "feel": "low"
   },
@@ -192,7 +196,7 @@
   {
    "id": "e7",
    "who": "adam",
-   "hold": 0.7,
+   "hold": 0.85,
    "text": "I said, nobody.",
    "feel": "low"
   },
@@ -205,7 +209,7 @@
   {
    "id": "f1b",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.5,
    "text": "When Mom cries, she brings her a blanket, and asks her why."
   },
   {
@@ -223,7 +227,7 @@
   {
    "id": "f3",
    "who": "adam",
-   "hold": 0.35,
+   "hold": 0.55,
    "text": "But every day, she still breaks her cookie in half."
   },
   {
@@ -235,7 +239,7 @@
   {
    "id": "f5",
    "who": "adam",
-   "hold": 0.5,
+   "hold": 0.7,
    "text": "And she doesn't know why.",
    "feel": "low"
   }

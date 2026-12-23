@@ -32,5 +32,5 @@ if __name__ == '__main__':
             if os.path.exists(c) and os.path.getmtime(c) > os.path.getmtime(p): T[os.path.basename(p)[:-4]] = json.load(open(c))
             else: T[os.path.basename(p)[:-4]] = r = judge(p, L['text']); json.dump(r, open(c, 'w'))
         if not T: print(L['id'], 'no takes'); continue
-        score = lambda r: (r['ok'], r['murmur'] == 0, (r['jumps'] == 0) + (r['prob'] >= .5), r['clear'] + .3 * min(r['prob'], .8) + .012 * r['hnr'] - .03 * r['jumps']); best = max(T, key=lambda k: score(T[k])); b = T[best]; shutil.copy(f'{D}/takes/{best}.wav', f"{D}/voice_clean/{L['id']}.wav"); rep[L['id']] = {'take': best, **b}
+        score = lambda r: (r['ok'], r['murmur'] == 0, abs(r['pitch'] / 118 - 1) < .085, (r['jumps'] == 0) + (r['prob'] >= .5), r['clear'] + .3 * min(r['prob'], .8) + .012 * r['hnr'] - .03 * r['jumps']); best = max(T, key=lambda k: score(T[k])); b = T[best]; shutil.copy(f'{D}/takes/{best}.wav', f"{D}/voice_clean/{L['id']}.wav"); rep[L['id']] = {'take': best, **b}
         print(f"{L['id']} {best} clear {b['clear']} prob {b['prob']} hnr {b['hnr']} jumps {b['jumps']} murmur {b['murmur']} pitch {b['pitch']} {b['dur']}s{'' if b['ok'] else '  HEARD ' + b['heard'] + ' | all: ' + str([t['heard'] for t in T.values()][:3])}", flush=True); json.dump(rep, open(rp, 'w'), indent=1)
