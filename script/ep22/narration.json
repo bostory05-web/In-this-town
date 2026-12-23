@@ -396,7 +396,7 @@
    "id": "d8",
    "who": "finn",
    "hold": 3.9,
-   "text": "Captain! I've got Haldor!",
+   "text": "Look, Captain! I've got Haldor!",
    "chapter": "The fall"
   },
   {
@@ -479,7 +479,7 @@
    "id": "e7",
    "who": "finn",
    "hold": 0.6,
-   "text": "Captain, they're pointing at him!"
+   "text": "Look, Captain! They're pointing at him!"
   },
   {
    "id": "e8",
