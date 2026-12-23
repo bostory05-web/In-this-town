@@ -116,6 +116,8 @@ export function shipStage({ mood = 'night', look = 'dutch', tow = 0, tops = 1, .
   // the side of the ship between the camera and the crew goes away when we look from outside and close
   st.hideSides = (cam) => { const p = cam.position, close = p.x > STERN - 2 && p.x < BOW + 4 && Math.abs(p.z) < 13 && p.y < 7; for (const s of [-1, 1]) { const off = st.keep ? false : close && p.z * s > wide(clamp(p.x, STERN, BOW)) - 0.1; for (const m of st.ship.side[s]) m.visible = !off; } };
   if (look === 'dutch' && mood !== 'dawn') motes(st, { n: 90, box: [-15, 15, 0.2, 9, -3.4, 3.4], size: 0.055, col: '#9affd0', op: 0.75, blink: 0.8 }); st.lampOn = 1; return st; }
+// only a sky and a sea
+export function seaStage(mood) { const M = MOOD[mood], st = dark({ a: M.a, b: M.b, haze: M.haze, far: M.far, bg: M.haze, cel: M.fig }); st.shadeCol = '#141a4a'; skyOf(st, mood); st.lampOn = 1; return st; }
 // a point on the towed Kestrel in the world
 export const onK = (st, x, z, up = 0) => { const v = new THREE.Vector3(x, yAt(x) + up, z); st.K.updateMatrixWorld(true); v.applyMatrix4(st.K.matrixWorld); return [v.x, v.y, v.z]; };
 export { lamp, noise1, lathe };
