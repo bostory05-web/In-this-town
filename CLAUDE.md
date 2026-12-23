@@ -271,6 +271,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - **Memory:** each `voicebank.py say` process takes ~4.8 GB. Run at most 2 at once (Ep17: a third one for a single
   re-take got both big jobs OOM-killed). Queue extra lines after the running jobs instead.
 
+## "In this town..." Shorts (Dec 2026, from a reference video the viewer sent)
+- **`script/town/STYLE.md` is the locked style** (story beats, characters, colours, cutting, captions, voice, sound): read it before any work on this series.
+- Vertical, about 95 s, one impossible town rule, a first-person narrator, three gags, a twist, the gags replayed with a new meaning, years later.
+- Same format and look as the reference, but always our own rule, story, characters and lines; never its cast, its shadow story or a clone of its voice.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
