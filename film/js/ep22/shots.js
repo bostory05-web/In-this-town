@@ -38,5 +38,6 @@ window.EV = Object.fromEntries(Object.entries(K).filter(([k, v]) => k !== 'S' &&
 // captions: big, one thought at a time, the ghost words in yellow
 const HOT = /^(dead|letter|letters|flying|dutchman|sunrise|legend|legends|haldor|ladder|kestrel|ghosts|storm|storms|cape|finn|sea|cannon|hammock|name|captain|sword|light|atlantis|dust|sun|mast|cabin|boy|princes|king|1881|fata|morgana|daughter|home|v|slide|hurry)[.,!?"]*$/i;
 const CAPS = LOOKS ? [] : captions(WT); window.CAPS = CAPS;
+for (const c of CAPS) { const cut = SHOTS.find((q) => q.t0 >= c.e - 0.06 && q.t0 < c.t1); if (cut) c.t1 = cut.t0; }  // the words are said: the caption goes with the picture
 const meas = document.createElement('canvas').getContext('2d');
 export function overlay(t) { const c = CAPS.find((q) => t >= q.t0 && t < q.t1); if (!c) return []; const size = 68, k = clamp((t - c.t0) / 0.1), y = 0.918, out = []; meas.font = `${size}px Luckiest`; const sp = 20, W = c.w.map((w) => meas.measureText(w).width + w.length * 2); let x = 960 - (W.reduce((a, b) => a + b, 0) + sp * (W.length - 1)) / 2; c.w.forEach((w, i) => { out.push({ block: 1, text: w, font: 'Luckiest', size, x: x / 1920, y: y + (1 - k) * 0.008, color: HOT.test(w) ? '#ffec82' : '#ffffff', edge: 0.17, track: 2, alpha: 0.35 + 0.65 * k, shadow: 0.35 }); x += W[i] + sp; }); return out; }
