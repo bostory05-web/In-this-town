@@ -254,7 +254,7 @@
    "id": "b15",
    "who": "finn",
    "hold": 0.5,
-   "text": "Captain, why does it have my name on it?"
+   "text": "Captain? I think it has my name on it."
   },
   {
    "id": "c1",
@@ -291,7 +291,7 @@
    "id": "c5",
    "who": "finn",
    "hold": 0.4,
-   "text": "But Captain, why doesn't he just go home?"
+   "text": "Captain? Why doesn't he just go home?"
   },
   {
    "id": "c6",
