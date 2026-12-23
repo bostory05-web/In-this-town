@@ -352,7 +352,7 @@ def write(path, x):
 if __name__ == '__main__':
     if CFG.get('estimate') and not os.environ.get('PREVIEW'): sys.exit(f"build/ep21/timeline.json has estimated lines ({CFG['estimate']}): run ep21_timing.py on the takes first (PREVIEW=1 to go on)")
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(3) as ex: a, b, c = ex.submit(voices), ex.submit(score), ex.submit(fx); (vo, act), mus, (ev, beds) = a.result(), b.result(), c.result()  # side by side
+    with ProcessPoolExecutor(int(os.environ.get('MIXW', 3)), max_tasks_per_child=1, mp_context=__import__('multiprocessing').get_context('spawn')) as ex: a, b, c = ex.submit(voices), ex.submit(score), ex.submit(fx); (vo, act), mus, (ev, beds) = a.result(), b.result(), c.result()  # side by side
     G_FX, G_MUS = float(os.environ.get('G_FX', 0.8)), float(os.environ.get('G_MUS', 0.8))
     low = B.sidechain(mus * G_MUS * (1 - 0.25 * act) + beds * 0.9, vo, act, margin_db=12)  # music and air stay well below the voice
     hits = B.sidechain(np.tanh(ev * G_FX * 1.05) / 1.05, vo, act, margin_db=7)                 # the real sounds sit closer, and are free between the lines
