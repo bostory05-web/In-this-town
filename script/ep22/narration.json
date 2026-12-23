@@ -346,7 +346,8 @@
    "who": "narrator",
    "hold": 3.4,
    "text": "There was only one place left to go. Up.",
-   "chapter": "Up the mast"
+   "chapter": "Up the mast",
+   "pin": 264.98
   },
   {
    "id": "d1b",
@@ -402,7 +403,8 @@
    "id": "d9",
    "who": "haldor",
    "hold": 0.25,
-   "text": "Finn, my hand alone is heavier than you are!"
+   "text": "Finn, my hand alone is heavier than you are!",
+   "pin": 320.28
   },
   {
    "id": "d10",
@@ -421,7 +423,8 @@
    "id": "d12",
    "who": "narrator",
    "hold": 0.9,
-   "text": "The boy couldn't speak. He just lifted one arm, like all the others, and pointed."
+   "text": "The boy couldn't speak. He just lifted one arm, like all the others, and pointed.",
+   "pin": 338.83
   },
   {
    "id": "e1",
@@ -483,19 +486,21 @@
    "who": "narrator",
    "hold": 0.5,
    "text": "And in the light of the storm, Finn could finally read the name.",
-   "chapter": "Who is the letter for?"
+   "chapter": "Who is the letter for?",
+   "pin": 390.89
   },
   {
    "id": "e9",
    "who": "finn",
    "hold": 2.0,
-   "text": "Captain? I think this letter is for you."
+   "text": "Captain! This letter is for you!"
   },
   {
    "id": "e10",
    "who": "narrator",
    "hold": 1.3,
-   "text": "For hundreds of years, his crew had begged strangers to take that letter. They were too afraid to give it to him themselves."
+   "text": "For hundreds of years, his crew had begged strangers to take that letter. They were too afraid to give it to him themselves.",
+   "pin": 400.55
   },
   {
    "id": "e11",
@@ -545,7 +550,8 @@
    "who": "narrator",
    "hold": 1.2,
    "text": "So is there a real Flying Dutchman? Many real ships were lost on that route, and so were their letters. And on some cold mornings, there really is a ship in the sky.",
-   "chapter": "Is it real?"
+   "chapter": "Is it real?",
+   "pin": 450.44
   },
   {
    "id": "f2",
@@ -570,7 +576,8 @@
    "id": "f5",
    "who": "haldor",
    "hold": 0.35,
-   "text": "Who would write to us hundreds of years ago?"
+   "text": "Who would write to us hundreds of years ago?",
+   "pin": 470.63
   },
   {
    "id": "f6",
