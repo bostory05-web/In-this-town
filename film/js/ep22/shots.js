@@ -3,12 +3,18 @@ import { clamp, lerp, smooth } from '../util.js';
 import { DURATION as D0, WHO, T, WT, LIP } from './timing.js';
 import { lazy } from '../ink/play.js';
 import { shipStage } from './ship3.js';
+import * as BL from './below3.js';
+import * as PS from './past.js';
 import { captions } from './caps.js';
 import { looks } from './look.js';
+import { clockOf } from './kit.js';
+import { act0 } from './act0.js';
+import { act1 } from './act1.js';
+import { act2 } from './act2.js';
 
 const LOOKS = new URLSearchParams(location.search).get('look');
 export const DURATION = LOOKS ? 80 : D0, MSAA = 4;
-const B = { sea: () => shipStage({ mood: 'sea' }), night: () => shipStage({ mood: 'night', tow: 1 }), blue: () => shipStage({ mood: 'blue' }), violet: () => shipStage({ mood: 'violet', tops: 0 }), storm: () => shipStage({ mood: 'storm' }), dawn: () => shipStage({ mood: 'dawn', tow: 1 }), kes: () => shipStage({ mood: 'sea', look: 'kestrel' }), kesD: () => shipStage({ mood: 'dawn', look: 'kestrel' }) };
+const B = { sea: () => shipStage({ mood: 'sea' }), night: () => shipStage({ mood: 'night', tow: 1 }), blue: () => shipStage({ mood: 'blue' }), violet: () => shipStage({ mood: 'violet', tops: 0 }), storm: () => shipStage({ mood: 'storm' }), dawn: () => shipStage({ mood: 'dawn', tow: 1 }), past: () => shipStage({ mood: 'storm', look: 'alive' }), map: PS.mapStage, cape: PS.capeStage, hold: BL.hold, slide: BL.slide, bunks: BL.bunks, cabin: () => BL.cabin({}), kes: () => shipStage({ mood: 'sea', look: 'kestrel' }), kesD: () => shipStage({ mood: 'dawn', look: 'kestrel' }) };
 export const NEAR = Object.fromEntries(Object.keys(B).map((k) => [k, 0.1]));
 export const buildWorld = () => lazy(B, 3);
 
@@ -18,12 +24,12 @@ const nrm = (s) => s.toLowerCase().replace(/’/g, "'").replace(/[^a-z']/g, '');
 export function wd(id, w, n = 0) { let c = 0; for (const q of WT[id]) if ((nrm(q[0]) === w || nrm(q[0]) === w + "'s") && c++ === n) return q[1]; throw new Error(`no word ${w} #${n} in ${id}`); }
 const word = (id, n) => { const w = WT[id]; return w[clamp(n < 0 ? w.length + n : n, 0, w.length - 1)][1]; }, after = (id) => T[id][0] + T[id][1];
 
-const S = [], K = { T, wd, word, after, lip, S, DUR: DURATION };
-looks(K);
+const S = [], K = { T, wd, word, after, lip, S, DUR: DURATION }; K.gh = clockOf(K);
+if (LOOKS) looks(K); else { act0(K); act1(K); act2(K); }
 export const SHOTS = S;
 window.EV = Object.fromEntries(Object.entries(K).filter(([k, v]) => k !== 'S' && k !== 'T' && k !== 'WT' && (typeof v === 'number' || (Array.isArray(v) && v.every((q) => typeof q === 'number' || Array.isArray(q))))));
 { const G = { aces: 0, split: 0.22, contrast: 1.06, sat: 1.14, vignette: 0.2, grain: 0.012, bloom: 0.24, thresh: 0.86, bars: 0, aberr: 0.0004 };
-  SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => { s.t1 = i < SHOTS.length - 1 ? SHOTS[i + 1].t0 : DURATION; const run = s.run; s.run = (w, t, k, cam) => { const st = w[s.set], u = t - s.t0; if (s.cam) s.cam(cam, t, k, u, st); st.t = t; st.cam = cam; st.tick(t, cam); const r = run(st, t, k, cam, u) || {}; if (st.setSky) st.setSky(t, cam); return { ...G, ...r }; }; }); }
+  SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => { s.t1 = i < SHOTS.length - 1 ? SHOTS[i + 1].t0 : DURATION; const run = s.run; s.run = (w, t, k, cam) => { const st = w[s.set], u = t - s.t0; if (s.cam) s.cam(cam, t, k, u, st); st.t = t; st.cam = cam; st.tick(t, cam); st.keep = 0; const r = run(st, t, k, cam, u) || {}; if (st.hideSides) st.hideSides(cam); if (st.setSky) st.setSky(t, cam); return { ...G, ...r }; }; }); }
 
 // captions: big, one thought at a time, the ghost words in yellow
 const HOT = /^(dead|letter|letters|flying|dutchman|sunrise|legend|legends|haldor|ladder|kestrel|ghosts|storm|storms|cape|finn|sea|cannon|hammock|name|captain|sword|light|atlantis|dust|sun|mast|cabin|boy|princes|king|1881|fata|morgana|daughter|home|v|slide|hurry)[.,!?"]*$/i;

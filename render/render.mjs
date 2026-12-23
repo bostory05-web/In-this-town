@@ -37,7 +37,7 @@ async function open() {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
-  page.on('pageerror', (e) => console.error('[pageerror]', e.message));
+  page.on('pageerror', (e) => { console.error('[pageerror]', e.message, String(e.stack || '').split('\n').slice(1, 4).join(' ')); if (process.env.NOLOG) process.exit(1); }); // a test stops at once
   await page.addStyleTag({ content: '' }).catch(() => {});
   await page.goto(`http://127.0.0.1:${srv.address().port}/${process.env.PAGE || "index.html"}?render=1&w=${W}&h=${H}&ep=${EP}${process.env.QA ? '&qa=1' : ''}${process.env.NOLOG ? '&nolog=1' : ''}${process.env.VERT ? "&vert=1" : ""}${process.env.EXTRA ? "&" + process.env.EXTRA : ""}`, { timeout: 600000 });
   await page.addStyleTag({ content: 'canvas{width:100vw !important;height:100vh !important}' });
