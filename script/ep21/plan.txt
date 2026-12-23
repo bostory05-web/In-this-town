@@ -1,0 +1,38 @@
+# part, first film frame, (read from): the finished picture of Ep21, joined by render/splice.py
+p1 0
+ro5 375
+p1 0 563
+ra2 993
+p1 0 1082
+p2 1236
+p2b 2229
+p3 2293
+p4 3501
+x4 4676
+rb14 4710
+p6 4794
+p7 5800
+re4 6807
+p8 6879
+re12 7661
+p9 7730
+r14d 8080
+p10 8144
+p11 8496
+re20b 8846
+p12 8935
+rf2 9186
+rf3 9253
+p13 9326
+rf6 9493
+p14 9569
+rf7 9675
+p15 9909
+rg1 10037
+p16 10186
+rg6 10672
+p17 10886
+rg11 11327
+rg13 11490
+rg14 11574
+END 11783
