@@ -169,7 +169,8 @@
    "id": "s14",
    "who": "narrator",
    "text": "He went past two soldiers, a king, and a very surprised goat. And right in front of him, the road just stopped.",
-   "hold": 0.4
+   "hold": 0.4,
+   "pin": 141.7
   },
   {
    "id": "s15",
