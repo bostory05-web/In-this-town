@@ -177,9 +177,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Voice lines: Finn's locked pitch is high (258 Hz). A flat, calm statement ("This one only asks his mother for more socks.") comes out 2-4 semitones too low and failed 8 takes;
   start his lines with a name ("Look, Captain. ..."), that keeps the pitch up. `CANDS=1` stops at the first take that passes every test.
 - Memory: the full mix needs ~3 GB. Run it with `MIXW=1` after the voice jobs.
-- Captions are split by word lists in `film/js/ep22/caps.js` (`NAMES`, `PAIR`, `BIND`: never cut "Flying Dutchman" or "four hundred years"); `node caps` style check: print every split before the render.
-- Failing Finn lines (d8, d11, e7: 12 tries each) all started flat or with "You're / No,". Rewrite after 5 failed tries, starting with a name or a call ("Haldor, ...", "Wait! ...").
-- Background jobs stop after 2 hours at the latest, and a render that is running then is lost: queue parts of at most ~1000 frames. No extra voice checks while a take is being recorded (it made one take 8 times slower).
+- Captions are split by word lists in `film/js/ep22/caps.js` (`NAMES`, `PAIR`, `BIND`: never cut "Flying Dutchman" or "four hundred years"). Print every split and read it before the render.
+- Finn's lines pass when they start with "Captain" or "Look, Captain" and say something lively (e9, e17, f6, d8, e7: first or second try); the same content without it failed 12 tries each, three rounds long.
+  Give a line 5 tries, then change the words. `voicebank.py say` prints what the word check heard at every try: a good voice with one extra word ("like captain ...") means a stray sound at the start.
+- Background jobs stop after 2 hours at the latest, and the part being rendered then is lost: parts of at most ~1000 frames. No extra voice checks while a take is being recorded (one try took 8 times longer).
+- Length: 8:04. Pins (`"pin"`) before the last lines were recorded let the picture be finished while three lines were still missing; a line that came out longer got a smaller `hold` so that nothing after it moved.
 - Posters (`film/js/ep22/poster.js`): DON'T TAKE IT! (the ghost captain holds out a letter "to: YOU") / HE TOOK IT! (Finn, half ghost).
 
 ## Characters — consistent
