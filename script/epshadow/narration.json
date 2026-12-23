@@ -35,7 +35,7 @@
   {"id": "k2", "who": "narrator", "beat": {"7": 0.6}, "hold": 0.2, "text": "I pushed him to the other side. I was not taking him with me."},
   {"id": "k3", "who": "narrator", "hold": 0.35, "text": "He couldn't reach me."},
   {"id": "k4", "who": "narrator", "hold": 0.45, "text": "But his shadow could."},
-  {"id": "k5", "who": "narrator", "beat": {"6": 0.25}, "hold": 0.5, "text": "You can have half of mine, he said."},
+  {"id": "k5", "who": "narrator", "beat": {"2": 0.3}, "hold": 0.5, "text": "He said, you can have half of mine."},
   {"id": "k6", "who": "narrator", "hold": 0.45, "text": "And the sun went down."},
   {"id": "e1", "who": "narrator", "hold": 1.8, "text": "I'm thirty now."},
   {"id": "e2", "who": "narrator", "beat": {"4": 0.4}, "hold": 0.35, "text": "Milo lives far away. We talk every Sunday."},

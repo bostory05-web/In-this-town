@@ -53,7 +53,7 @@ export function makeLight(scene) {
         float a=acos(clamp(dot(d,normalize(uSun)),-1.,1.));
         c+=uSunC*(0.55*exp(-a*5.5)+0.28*exp(-a*1.8))*0.75;
         vec2 q=vec2(d.x*1.0,d.z*1.0)/(0.16+max(e,0.))*1.15*(1.+1.9*max(e,0.))+vec2(uT*0.01,3.7);
-        float k=fb(q), t=0.57, band=smoothstep(0.03,0.1,e)*smoothstep(0.95,0.6,e);
+        float k=fb(q), t=0.57+0.15*smoothstep(0.28,0.62,e), band=smoothstep(0.03,0.1,e)*smoothstep(0.74,0.52,e);
         float w=clamp(fwidth(k)*1.4,0.0015,0.018), m=smoothstep(t,t+w,k)*band; float lit=smoothstep(t+0.03,t+0.03+w,fb(q-normalize(d.xz+1e-4)*0.13));
         c=mix(c,mix(uC1,uC2,lit*.75),m*0.92);
         float disc=1.-smoothstep(uR*0.97,uR*1.03,a); c=mix(c,uDisc*1.5,disc*(1.-m*.6));

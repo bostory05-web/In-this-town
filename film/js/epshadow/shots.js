@@ -406,7 +406,7 @@ shot(S('k5') - 0.25, 'bridge', 'half of mine', (w, t, k, cam) => {
   use(w, 'bridge', [big, milo]); w.bridge.reset(); w.bridge.water.material.uniforms.uT.value = t; evening(w, 7, V(-1, 0, 0), 3, ['sunset', 'sunset', 0]); const u = t - S('k5'); apart(w, t, { high: 1, mhead: [0.05, 0, 0.05], mface: { noblink: 1, mouth: u > 0.5 ? 'grin' : 'soft', mk: 0.85, brow: -0.9, wet: 1, tear: clamp(0.3 + u * 0.5), look: [0, 0] } });
   cm(cam, k, { tg: [MB[0], 0.98, MB[2]], yaw: [PI / 2 + 0.16, PI / 2 + 0.03], pitch: [-2, -3], dist: [2.3, 1.85], fov: 42 }); hand(cam, t); return { bloom: 0.6 };
 });
-shot(Wd('k5', 6) - 0.1, 'bridge', 'the shadow covers him', (w, t, k, cam) => {
+shot(Wd('k5', 5) - 0.12, 'bridge', 'the shadow covers him', (w, t, k, cam) => {
   use(w, 'bridge', [big, milo]); w.bridge.reset(); w.bridge.water.material.uniforms.uT.value = t; evening(w, lerp(9, 2.6, ease(k * 1.15)), V(2.8, 0.3, 0), 2.6, ['sunset', 'sunset', 0]); big.root.traverse((o) => { if (o.isMesh) o.receiveShadow = true; }); apart(w, t, { high: 1, blean: 0.1, bhead: [-0.12, 0, 0], bface: { mouth: 'cry', brow: -1, wet: 1, worry: 0.6, tear: 0.95, look: [0, 0.2], noblink: 1 } });
   cm(cam, k, { tg: [2.6, 0.72, 0.05], yaw: [-PI / 2 + 0.55, -PI / 2 + 0.35], pitch: [16, 10], dist: [3.3, 2.7], fov: 42 }); hand(cam, t);
 });

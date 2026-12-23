@@ -251,6 +251,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   `render/shadow_move.sh <name> <cols> from to` (5 frames a second on a sheet). Not while `voicebank.py say` runs: previews made the
   voices 6 times slower. `EXTRA=cover=1` renders the cover ("2 KIDS. 1 SHADOW."), `EXTRA=nocap=1` the film without captions.
 - `CANDS=4 voicebank.py say` (best of 4 instead of 6) keeps every check and saves a third of the time.
+- **Voices 6 times faster:** start every `voicebank.py say` with `OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+  OMP_WAIT_POLICY=PASSIVE KMP_BLOCKTIME=0 THREADS=2` in front. Without it two jobs fight over the cores (1.1 s a step instead of
+  0.16 s; a line took 3-4 minutes instead of 40 s a take). With it, small previews at `nice -n 19` can run at the same time.
+- A line that never passes the take-against-take check (One Shadow: "You can have half of mine, he said.", 24 takes) passes sooner
+  with its words in another order ("He said, you can have half of mine.") than with more rounds of the same text.
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
