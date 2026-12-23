@@ -279,6 +279,18 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   - *The hook*: his own shadow must be the only big thing on the ground: he walks, it peels off his feet and strolls away SIDEWAYS (legs readable),
     camera rising to 47 degrees, the caption not on top of it.
 
+- **Version 3 (Dec 2026): Adam.** The viewer asked for "adam from eleven labs original adam and 1.25x speed change audio pitch but i need the voice
+  with emotions". Actor `adam` (ElevenLabs voice pNInz6obpgDQGcFmaJgB, model `eleven_v4`) is the narrator of the "In this town..." Shorts; Lost Legends keeps its
+  own narrator. The key is a network secret for api.elevenlabs.io (header `xi-api-key`), never in the repository or the chat.
+  - `script/epshadow/adam.json`: the same words with a [direction] in front of each line; every scene is recorded in ONE request (the feeling runs on), then cut into
+    lines by the letter times. `audio/elevenlabs_say.py plan | say 2 [scene] | pick [scene]`; `"voice_dir": "voice_adam"` in `narration.json` switches the film to it.
+  - One set of voice settings for the Short; emotion comes from the directions. "crying", "desperate", "!" and CAPITALS together make him scream (300 Hz, 375 after the
+    1.25x): write "low voice", "holding back tears", "trembling" and full stops, and keep every line under ~200 Hz but the one real shout.
+  - Lines keep half of their own loudness (`lev`, -4..+2 dB): a whisper stays a whisper. The account allows 2 requests at once; about 2,200 characters per full round.
+  - ElevenLabs says its Default voices end on 31 Dec 2026 (whether Adam is one is not confirmed): the chosen raw takes are kept in `script/epshadow/adam_takes/` (copy them to
+    `build/epshadow/adam/`, then `pick`). Free-plan audio may
+    not earn money: check the plan before a video goes out.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:

@@ -1,7 +1,7 @@
 # In This Town, Short 1: ONE SHADOW
 
-**Version 2** (faster voice, many louder effects, a living town): vertical 1080x1920, 1:39 (`In_This_Town_Short_001_One_Shadow_v2.mp4`; smaller
-copy: `..._v2_send.mp4`; version 1 was 1:57). A complete story in one Short: a strange rule, a race against the
+**Version 3** (told by ElevenLabs' Adam, acted, 1.25x): vertical 1080x1920, 1:39 (`In_This_Town_Short_001_One_Shadow_v3.mp4`; smaller copy:
+`..._v3_send.mp4`). A complete story in one Short: a strange rule, a race against the
 sunset, a twist, and one last hit. Cover: `In_This_Town_Short_001_One_Shadow_v2_cover.jpg`.
 
 ## Title
@@ -14,6 +14,11 @@ Backups (swap only one thing at a time):
 2. 2 kids. 1 shadow. One of them dies at sunset.
 3. My little brother had until sunset
 
+## Voice licence (read before posting)
+Adam's voice was made with an ElevenLabs account that has the limits of the Free plan. ElevenLabs' rules: free-plan audio may not be used in anything that earns
+money, and must name elevenlabs.io in the TITLE. A paid plan (Starter and up) includes the commercial licence: with it, record the takes again
+(`audio/elevenlabs_say.py`) before posting on a monetised channel.
+
 ## Description (copy everything in the box)
 ```
 In this town, your shadow disappears on the day you die. One morning two brothers walk out the front door... with one shadow.
@@ -22,7 +27,7 @@ Did you see it before he did? The answer is on screen the whole time. Watch it a
 
 What rule should the next town have? Tell me in the comments 👇
 
-Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
+Voice: Adam by ElevenLabs (elevenlabs.io)
 
 #shorts #story #animation #plottwist #brothers #sad #storytime
 ```
