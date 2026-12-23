@@ -1,6 +1,6 @@
 // Z-fight scan for a Short: every shot is rendered at a few moments, each time again with the camera moved by a hair (0.03 mm). Real surfaces look the
 // same; two surfaces in the same place swap colours in patches. Prints shot, time, pixels, and where; writes marked pictures for the bad ones.
-//   EP=shadow node render/shadow_zfight.mjs [part] [parts] [moments per shot]     -> build/ep<EP>/zfight/*.png
+//   FROM=40 TO=90 (seconds) EP=shadow node render/shadow_zfight.mjs [part] [parts] [moments per shot]     -> build/ep<EP>/zfight/*.png
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), FILM = path.join(ROOT, 'film'), EP = process.env.EP || 'shadow', W = +(process.env.W || 540), H = +(process.env.H || 960);
@@ -14,7 +14,7 @@ await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${
 const er = await page.evaluate(() => window.FILM.error); if (er) { console.log(er); process.exit(1); }
 const S = await page.evaluate(() => window.FILM.SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name }))); let bad = 0;
 for (let i = 0; i < S.length; i++) {
-  if (i % parts !== part) continue;
+  if (i % parts !== part || S[i].t1 < +(process.env.FROM || 0) || S[i].t0 > +(process.env.TO || 1e9)) continue;
   for (let j = 0; j < mom; j++) {
     const s = S[i], t = s.t0 + (s.t1 - s.t0) * (j + 0.5) / mom;
     const r = await page.evaluate((t) => {
