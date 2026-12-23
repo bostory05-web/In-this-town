@@ -81,3 +81,27 @@ All clips are CC0 (public domain) recordings by Freesound users, taken from the 
 | coal | [386145](https://freesound.org/s/386145/) | Forge - Adding coal shortest | ldezem |
 | zip | [393456](https://freesound.org/s/393456/) | ZIPPER 10.wav | rafaelawho |
 | drawer | [389682](https://freesound.org/s/389682/) | Opening and Closing Drawer.wav | meggiepie |
+| clash1 | [326800](https://freesound.org/s/326800/) | Sword_Clash (50).wav | JohnBuhr |
+| clash2 | [326848](https://freesound.org/s/326848/) | Sword_Clash (40).wav | JohnBuhr |
+| clash3 | [326838](https://freesound.org/s/326838/) | Sword_Clash (22).wav | JohnBuhr |
+| clash4 | [326795](https://freesound.org/s/326795/) | Sword_Clash (46).wav | JohnBuhr |
+| clash5 | [326782](https://freesound.org/s/326782/) | Sword_Clash (12).wav | JohnBuhr |
+| draw | [394338](https://freesound.org/s/394338/) | Drawing a sword | Denys |
+| swish | [60004](https://freesound.org/s/60004/) | Fast Sword Swing Sound | qubodup |
+| thunder1 | [17057](https://freesound.org/s/17057/) | single_thunder_clap.wav | SpeedY |
+| thunder2 | [354023](https://freesound.org/s/354023/) | Thunder at close range | stondi |
+| thunder3 | [361772](https://freesound.org/s/361772/) | 2016-10-06 Thunder Crack.wav | kingsrow |
+| splash | [316744](https://freesound.org/s/316744/) | Big Splash.wav | Bird_man |
+| splash2 | [195955](https://freesound.org/s/195955/) | bucket_splash.mp3 | minian89 |
+| chain | [386172](https://freesound.org/s/386172/) | Chain pulley 750kg - Pulled up 1 short | ldezem |
+| chaindrop | [386213](https://freesound.org/s/386213/) | Steel - Chain drop | ldezem |
+| gale | [432056](https://freesound.org/s/432056/) | Wind deep blow | otreck |
+| rain | [320063](https://freesound.org/s/320063/) | Heavy rain | macdaddyno1 |
+| rolling | [113524](https://freesound.org/s/113524/) | lewes Rattling carts roll by.aiff | victormalloy |
+| plank1 | [265754](https://freesound.org/s/265754/) | creaky_Stairs.wav | vacuumfan7072 |
+| plank2 | [265754](https://freesound.org/s/265754/) | creaky_Stairs.wav | vacuumfan7072 |
+| creaks | [265754](https://freesound.org/s/265754/) | creaky_Stairs.wav | vacuumfan7072 |
+| flap | [244978](https://freesound.org/s/244978/) | Wing Flap (Flag Flapping) 2a | ani_music |
+| sails | [280205](https://freesound.org/s/280205/) | flapping cloth.wav | memuse |
+| ignite | [386385](https://freesound.org/s/386385/) | Torch - Ignite flame on soft | ldezem |
+| gull | [263786](https://freesound.org/s/263786/) | Seagull single call | isteak |
