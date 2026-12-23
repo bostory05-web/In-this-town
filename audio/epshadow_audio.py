@@ -11,7 +11,7 @@ Effects (version 2): one for everything that moves, loud and close, on their own
 nothing panned or moving, no swells that roll, one steady quiet bed per place.
 Usage: cbenv python audio/epshadow_timing.py && python3 audio/epshadow_audio.py"""
 import json, os, subprocess, sys, wave
-os.environ['EP'] = 'shadow'
+EP = os.environ.get('EP') or 'shadow'; os.environ['EP'] = EP  # the other "In this town" Shorts use this file as their sound library (town_audio.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy import signal
@@ -23,26 +23,27 @@ from ep7_audio import pluck, pluck_bass, knock, scrape, CAST
 from ep8_audio import kick, snare, wood, slide, lay, squeak
 from ep9_audio import crack, music_box
 from ep15_audio import meow
-os.environ['EP'] = 'shadow'
+os.environ['EP'] = EP
 
 NARR_FX = CAST['narrator']['fx']
 LINES = {L['id']: L for L in CFG['lines']}
 def S(i, f=0.0): return LINES[i]['at'] + f * LINES[i]['dur']
 def E(i, o=0.0): return LINES[i]['at'] + LINES[i]['dur'] + o
-WT = json.loads(subprocess.run(['node', '-e', "import('./film/js/epshadow/timing.js').then(m => console.log(JSON.stringify(m.WT)))"],
+WT = json.loads(subprocess.run(['node', '-e', "import('./film/js/ep%s/timing.js').then(m => console.log(JSON.stringify(m.WT)))" % EP],
                                cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 def Wd(i, k, end=False): w = WT[i][min(k, len(WT[i]) - 1)]; return w[2] if end else w[1]
 # the same moments as in shots.js
-TC = Wd('a2', 6, True) + 0.16       # the piano hits the pavement
-TP = Wd('b2', 6, True) + 0.3       # the truck is level with them
-TD = E('c2', 0.06)       # the donut lands
-CR = S('k1') + 0.12             # the bridge cracks
-PU = S('k2') + 0.35             # the push
-GONE = S('h2', 0.62)            # the old man goes
-STOP = E('t3', 0.12)            # the cut to the shadow that doesn't wave
-ONE = Wd('h4', 2) - 0.06        # ONE SHADOW
-RUN = max(S('h8') + 0.75, Wd('h8', 5) - 0.1)
-WAVE = S('e4') + LINES['e4']['dur'] + 0.5  # the small shadow waves
+if EP == 'shadow':
+    TC = Wd('a2', 6, True) + 0.16       # the piano hits the pavement
+    TP = Wd('b2', 6, True) + 0.3       # the truck is level with them
+    TD = E('c2', 0.06)       # the donut lands
+    CR = S('k1') + 0.12             # the bridge cracks
+    PU = S('k2') + 0.35             # the push
+    GONE = S('h2', 0.62)            # the old man goes
+    STOP = E('t3', 0.12)            # the cut to the shadow that doesn't wave
+    ONE = Wd('h4', 2) - 0.06        # ONE SHADOW
+    RUN = max(S('h8') + 0.75, Wd('h8', 5) - 0.1)
+    WAVE = S('e4') + LINES['e4']['dur'] + 0.5  # the small shadow waves
 
 
 # ------------------------------------------------------------------ instruments

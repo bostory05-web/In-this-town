@@ -134,11 +134,16 @@ function topTex(L) {
       c.strokeStyle = 'rgba(20,10,40,0.6)'; c.lineWidth = 7; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(mid + s * 74, 0); c.lineTo(mid + s * 34, h); c.stroke(); }
       c.fillStyle = 'rgba(255,255,255,0.85)'; c.fillRect(0, h * 0.86, mid - 42, 16); c.fillRect(mid + 42, h * 0.86, w, 16);
       c.strokeStyle = dk; c.lineWidth = 7; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(mid + s * 150, h * 0.62); c.lineTo(mid + s * 105, h * 0.76); c.stroke(); }
+    } else if (L.top === 'pj') { // striped pyjamas with buttons
+      c.fillStyle = L.stripe || 'rgba(255,255,255,0.75)'; for (let x = 0; x < w; x += 64) c.fillRect(x, 0, 24, h); c.strokeStyle = 'rgba(20,10,40,0.55)'; c.lineWidth = 6; c.beginPath(); c.moveTo(mid, 0); c.lineTo(mid, h); c.stroke(); c.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(mid + 20, h * (0.2 + i * 0.22), 11, 0, 7); c.fill(); c.lineWidth = 3; c.stroke(); }
+    } else if (L.top === 'dress') { c.fillStyle = 'rgba(255,255,255,0.85)'; const r = [[-150, .3], [-60, .5], [70, .28], [160, .5], [0, .75], [-210, .72], [220, .8], [-330, .4], [330, .4], [-400, .7], [420, .7]]; for (const [x, y] of r) { c.beginPath(); c.arc(mid + x, h * y, 15, 0, 7); c.fill(); } c.beginPath(); c.moveTo(mid - 90, 0); c.lineTo(mid + 90, 0); c.lineTo(mid + 40, 70); c.lineTo(mid - 40, 70); c.closePath(); c.fill();
+    } else if (L.top === 'sweater') { c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 13; for (const y of [0.4, 0.52]) { c.beginPath(); for (let x = 0; x <= w; x += 32) c[x ? 'lineTo' : 'moveTo'](x, h * y + ((x / 32) % 2 ? 22 : -22)); c.stroke(); } c.fillStyle = dk; c.fillRect(0, 0, w, 26);
     } else { // coat
       c.strokeStyle = 'rgba(20,10,40,0.6)'; c.lineWidth = 7; c.beginPath(); c.moveTo(mid, 0); c.lineTo(mid, h); c.stroke();
       c.fillStyle = 'rgba(20,10,40,0.75)'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(mid + 26, h * (0.2 + i * 0.22), 11, 0, 7); c.fill(); }
       c.fillStyle = dk; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(mid, h * 0.3); c.lineTo(mid + s * 80, 0); c.lineTo(mid, 0); c.closePath(); c.fill(); }
     }
+    if (L.apron) { c.fillStyle = L.apron; c.beginPath(); c.moveTo(mid - 70, h * 0.2); c.lineTo(mid + 70, h * 0.2); c.lineTo(mid + 170, h * 0.55); c.lineTo(mid + 190, h); c.lineTo(mid - 190, h); c.lineTo(mid - 170, h * 0.55); c.closePath(); c.fill(); c.strokeStyle = 'rgba(20,10,40,0.6)'; c.lineWidth = 7; c.stroke(); c.lineWidth = 12; c.strokeStyle = L.apron; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(mid + s * 62, h * 0.22); c.lineTo(mid + s * 80, 0); c.stroke(); } c.fillStyle = 'rgba(20,10,40,0.18)'; c.fillRect(mid - 70, h * 0.62, 140, h * 0.2); }
     c.fillStyle = dk; c.fillRect(0, h * 0.95, w, h * 0.05);
   });
 }
@@ -154,6 +159,7 @@ function buildHand(skin, s, k) { // palm, four fingers that can curl, a thumb; f
   }
   const th = new THREE.Group(); th.position.set(-s * 0.036 * k, -0.012 * k, 0.008 * k); g.add(th); M(fg, skin, { parent: th, pos: [0, -0.018 * k, 0], ink: 0.8 });
   g.curl = (c, spread = 0.12) => { F.forEach((p, i) => { p.rotation.set(-c * 1.9, 0, (i - 1.5) * spread); }); th.rotation.set(-c * 0.8, 0, -s * (0.75 - c * 0.5)); };
+  g.cross = (k = 1) => { g.curl(0.95); const a = s > 0 ? 0 : 3, b = s > 0 ? 1 : 2; F[a].rotation.set(-0.3 * k, 0, s * 0.62 * k); F[b].rotation.set(0.1 * k, 0, -s * 0.34 * k); th.rotation.set(-0.45, 0, s * 1.1); }; // two fingers crossed: a lie
   g.curl(0.35); return g;
 }
 function addHair(L, head, hair, P) {
@@ -196,6 +202,20 @@ function addHair(L, head, hair, P) {
   } else if (L.hairStyle === 'bun') {
     M(sh, hair, { parent: head }); M(back, hair, { parent: head }); M(new THREE.SphereGeometry(R * 0.48, 20, 14), hair, { parent: head, pos: [0, R * 1.02, -R * 0.42] });
     for (const s of [-1, 1]) M(new THREE.SphereGeometry(R * 0.5, 18, 12), hair, { parent: head, pos: [s * R * 0.5, R * 0.62, R * 0.42], scale: [1.1, 0.7, 0.8], ink: 0.8 });
+  } else if (L.hairStyle === 'short' || L.hairStyle === 'neat') { // a boy's or a man's hair: full on top, a fringe, short at the neck
+    M(sh, hair, { parent: head }); M(new THREE.SphereGeometry(R * 1.045, 40, 24, Math.PI * 1.035, Math.PI * 0.93, 0.4, 1.8), hair, { parent: head }); const m = L.hairStyle === 'short';
+    for (let i = 0; i < 8; i++) clump(-1.05 + i * 0.3, 0.86 + (i % 2) * 0.08, R * 0.2, R * (m ? 0.5 + 0.12 * (i % 3) : 0.4), 0.2);
+    for (let i = 0; i < 9; i++) clump(Math.PI - 1.5 + i * 0.375, 1.5 + (i % 2) * 0.12, R * 0.22, R * 0.5, 0.2);
+    for (let i = 0; i < 6; i++) clump(Math.PI - 0.95 + i * 0.38, 1.98, R * 0.19, R * 0.4, 0.15);
+    for (const s of [-1, 1]) for (const [a, th, r, l] of [[1.2, 1.0, 0.24, 0.62], [1.5, 1.12, 0.24, 0.66], [1.85, 1.3, 0.24, 0.6]]) clump(s * a, th, R * r, R * l, 0.12); // the temples: no straight edge from the side
+    for (let i = 0; i < 7; i++) clump(i * 0.9 + 0.3, 0.5, R * 0.25, R * (m ? 0.62 : 0.4), m ? 0.6 : 0.35);
+  } else if (L.hairStyle === 'bob' || L.hairStyle === 'long' || L.hairStyle === 'tails') { // women and girls: a round cap of hair, a fringe to one side
+    M(sh, hair, { parent: head }); M(back, hair, { parent: head });
+    for (const s of [-1, 1]) M(new THREE.SphereGeometry(R * 0.5, 20, 14), hair, { parent: head, pos: [s * R * 0.5, R * 0.62, R * 0.42], scale: [1.1, 0.7, 0.8], ink: 0.8 });
+    if (L.hairStyle !== 'tails') { const dn = L.hairStyle === 'long' ? 1.5 : 0.95;
+      for (const s of [-1, 1]) M(new THREE.CapsuleGeometry(R * 0.3, R * dn, 8, 20), hair, { parent: head, pos: [s * R * 0.92, R * (0.12 - dn * 0.42), -R * 0.1], rot: [0.06, 0, s * 0.1], scale: [0.8, 1, 1.15], ink: 0.9 });
+      M(new THREE.SphereGeometry(R * 1.02, 28, 20), hair, { parent: head, pos: [0, -R * (dn * 0.36), -R * 0.3], scale: [0.98, 0.55 + dn * 0.45, 0.72] });
+    } else for (const s of [-1, 1]) { M(new THREE.SphereGeometry(R * 0.15, 14, 10), toon(L.bow || 0xff5d8f), { parent: head, pos: [s * R * 1.02, R * 0.42, -R * 0.2], ink: 0.7 }); const q = M(new THREE.ConeGeometry(R * 0.3, R * 1.05, 20, 6), hair, { parent: head, pos: [s * R * 1.32, R * 0.02, -R * 0.22], rot: [0, 0, s * 2.75 + Math.PI], ink: 0.9 }); q.scale.set(1, -1, 1); q.scale.y = 1; q.rotation.z = s * 0.42 + Math.PI; M(new THREE.SphereGeometry(R * 0.29, 16, 12), hair, { parent: head, pos: [s * R * 1.14, R * 0.36, -R * 0.22], ink: 0.9 }); }
   } else if (L.hairStyle === 'chef') {
     M(back, hair, { parent: head }); const wm = toon(0xffffff), hat = new THREE.Group(); hat.position.set(0, R * 0.5, 0); head.add(hat); P.hat = hat;
     M(new THREE.CylinderGeometry(R * 1.0, R * 0.98, R * 0.6, 30), wm, { parent: hat, pos: [0, R * 0.25, 0] });
@@ -212,6 +232,7 @@ export function makePerson(id, over = {}) {
   const body = toon(0xffffff, { map: topTex(L) });
   M(lathe([[0.001, -0.02], [sw * 0.86, -0.02], [sw * 1.02 * B, T * 0.1], [sw * 1.0 * B, T * 0.35], [sw * 0.96, T * 0.62], [sw * 0.84, T * 0.82], [sw * 0.55, T * 0.95], [0.001, T * 0.98]], 40), body, { parent: torso, scale: [1, 1, 0.78] });
   M(new THREE.SphereGeometry(sw * 0.84, 24, 14), pants, { parent: hips, pos: [0, -0.01, 0], scale: [1, 0.62, 0.8] });
+  if (L.top === 'dress') M(lathe([[sw * 0.9, T * 0.16], [sw * 1.05, 0], [sw * 1.42, -L.hip * 0.42], [sw * 1.36, -L.hip * 0.43], [0.001, -L.hip * 0.3]], 40), sleeve, { parent: hips, scale: [1, 1, 0.82] });
   if (L.top === 'hoodie') M(new THREE.TorusGeometry(sw * 0.62, sw * 0.26, 10, 24), sleeve, { parent: torso, pos: [0, T * 0.93, -sw * 0.12], rot: [Math.PI / 2 - 0.35, 0, 0], ink: 0.8 });
   if (L.top === 'jacket' || L.top === 'coat') M(new THREE.TorusGeometry(sw * 0.5, sw * 0.16, 8, 24), sleeve, { parent: torso, pos: [0, T * 0.93, 0], rot: [Math.PI / 2 - 0.2, 0, 0], ink: 0.8 });
   M(new THREE.CylinderGeometry(L.R * 0.3, L.R * 0.34, 0.1, 14), skin, { parent: torso, pos: [0, T + 0.01, 0], ink: 0.6 });
@@ -231,7 +252,7 @@ export function makePerson(id, over = {}) {
     const up = M(new THREE.CapsuleGeometry(L.armR, ua, 8, 24), sleeve, { parent: root }), fo = M(new THREE.CapsuleGeometry(L.armR * 0.95, fa * 0.82, 8, 24), sleeve, { parent: root });
     const hk = L.R / 0.2 * 1.18, hand = buildHand(skin, s, hk); root.add(hand);
     M(new THREE.TorusGeometry(L.armR * 0.82, L.armR * 0.3, 8, 18), sleeve, { parent: hand, pos: [0, 0.045 * hk, 0], rot: [Math.PI / 2, 0, 0], ink: 0.7 });
-    P.arms[s] = { up, fo, hand };
+    P.arms[s] = { up, fo, hand }; if (L.bandage) for (const f of hand.children) if (f.isGroup && f.children[0]?.geometry?.type === 'CapsuleGeometry') M(new THREE.CylinderGeometry(0.0162 * hk, 0.0162 * hk, 0.026 * hk, 14), mat(0xfffaf0), { parent: f, pos: [0, -0.022 * hk, 0], ink: 0.6 });
     const thg = M(new THREE.CapsuleGeometry(L.leg * 1.12, th, 8, 24), pants, { parent: root }), shn = M(new THREE.CapsuleGeometry(L.leg * (L.shorts ? 0.78 : 0.98), sn * 0.86, 8, 24), L.shorts ? skin : pants, { parent: root });
     const foot = new THREE.Group(); root.add(foot); const fk = L.leg / 0.06;
     if (L.shorts) M(new THREE.CylinderGeometry(L.leg * 0.86, L.leg * 0.86, 0.05, 14), mat(0xffffff), { parent: foot, pos: [0, 0.085 * fk, -0.005], ink: 0.6 });
@@ -279,7 +300,7 @@ function pose(P, p) {
     cap(A.up, sh, elbow); cap(A.fo, elbow, end); A.hand.position.copy(end);
     _w.subVectors(end, elbow).normalize(); A.hand.quaternion.setFromUnitVectors(V(0, -1, 0), _w);
     const wr = p.wrist?.[s]; if (wr) { A.hand.rotateY(wr[0] || 0); A.hand.rotateX(wr[1] || 0); A.hand.rotateZ(wr[2] || 0); }
-    A.hand.curl(p.curl?.[s] ?? 0.35, p.spread?.[s] ?? 0.12);
+    if (p.cross?.[s]) A.hand.cross(p.cross[s]); else A.hand.curl(p.curl?.[s] ?? 0.35, p.spread?.[s] ?? 0.12);
     const hip = V((p.sway || 0) + s * L.sh * 0.48, hy - 0.02, p.hipZ || 0), f = p.foot?.[s] || [s * L.sh * 0.55, 0, 0, 0];
     const ank = V(f[0], (f[1] || 0) + L.leg * 1.35, f[2] || 0), r = ik2(hip, ank, lens.th, lens.sn, V(...(p.knee?.[s] || [s * 0.12, 0.1, 1])).normalize());
     cap(legs[s].th, hip, r.elbow); cap(legs[s].sh, r.elbow, r.end);

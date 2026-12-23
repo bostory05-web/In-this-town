@@ -27,6 +27,19 @@ WORDS = [('whisper', 'whisper'), ('chilling', 'sweet'), ('plead', 'plead'), ('de
          ('scared|frighten|terrif|horrif|frozen', 'scared'), ('tense|urgent|breathless|fast', 'tense'), ('ominous|mysterious|serious|low|hushed|stunned|heavy', 'ominous'), ('warm|smil|tender|light|playful|amused|puzzled|soft', 'warm')]
 
 
+# The viewer, Dec 2026: "dont make too much emotion, it looks stupid with this one, do some but not every time, and a little more faster". So the story is told calmly
+# ('plain') and only these lines lean into a feeling, at half strength (MILD).
+KEY = {'knock': {'a1': 'ominous', 'b3': 'plead', 'c1': 'plead', 'e2': 'whisper', 'e3': 'sad', 'f2': 'sweet'}, 'lie': {'b4': 'warm', 'c2': 'sad', 'd4': 'sad'},
+       'mirror': {'b2': 'scared', 'c4': 'tense', 'd5': 'whisper'}, 'call': {'c3': 'warm', 'c4': 'sad', 'd2': 'sad', 'e3': 'warm'},
+       'candle': {'c2': 'whisper', 'c4': 'sad', 'd1': 'sad', 'e3': 'warm'}, 'chair': {'a1': 'ominous', 'c3': 'whisper', 'd4': 'scared', 'e2': 'ominous'}}
+MILD, PACE = .5, 1.1
+FEEL['plain'].update(rng=1.2, arc=.6, gap=1.3)
+for k, P in FEEL.items():
+    if k != 'plain':
+        for q, z in (('rng', 1.2), ('st', 0), ('arc', .6), ('trem', 0), ('soft', 0), ('air', 0), ('en', 1), ('gap', 1.3), ('speed', FEEL['plain']['speed'])): P[q] = z + (P[q] - z) * MILD
+    P['speed'] *= PACE; DB[k] *= .7
+
+
 def feel(tag): return next((f for w, f in WORDS if re.search(w, tag)), 'plain')
 
 
@@ -66,9 +79,11 @@ class Adam:
             out.append(m.decoder(m.text_encoder(X, L, mask) @ al, f, e, snd).squeeze().numpy())
         y = np.concatenate(out); return y * .07 * 10 ** (DB[name] / 20) / np.sqrt(np.mean(y[np.abs(y) > .02 * np.abs(y).max()] ** 2))
 
-    def line(s, acted):
-        o = []
-        for f, t in split(acted): o += [s.speak(t, f), np.zeros(int(.12 * 24000))]
+    def line(s, acted, key=None):
+        o = []; parts = split(acted)
+        for q, (_, t) in enumerate(parts): f = key if key and q == len(parts) - 1 else 'plain'; parts[q] = (f, t)
+        if not key: parts = [('plain', ' '.join(t for _, t in parts))]
+        for f, t in parts: o += [s.speak(t, f), np.zeros(int(.12 * 24000))]
         return np.concatenate(o[:-1])
 
 
@@ -77,4 +92,4 @@ if __name__ == '__main__':
     for sc in json.load(open(f'{ROOT}/script/ep{ep}/adam.json'))['scenes'].values():
         for i, t in sc.items():
             if only and i not in only: continue
-            y = A.line(t); sf.write(f'{D}/{i}.wav', y, 24000, subtype='PCM_16'); print(i, '+'.join(f for f, _ in split(t)), f'{len(y) / 24000:.1f}s', flush=True)
+            key = KEY.get(ep, {}).get(i); y = A.line(t, key); sf.write(f'{D}/{i}.wav', y, 24000, subtype='PCM_16'); print(i, key or 'plain', f'{len(y) / 24000:.1f}s', flush=True)

@@ -35,6 +35,9 @@ export const MOODS = {
   sunset: { night: 0.75, top: 0x47409e, mid: 0xff7e62, hor: 0xffc65c, sun: 0xffa552, sunI: 3.0, hs: 0x8674d8, hg: 0x7a4684, hI: 1.6, fog: 0xff9a66, cloud: 0xffc080, cloud2: 0xc8508a, disc: 0xfff0b0 },
   dusk: { night: 1.15, top: 0x15163f, mid: 0x5b3a86, hor: 0xe0607a, sun: 0xff8a50, sunI: 0.0, hs: 0x6466c4, hg: 0x3a2a66, hI: 1.25, fog: 0x6a3f80, cloud: 0x8a4a90, cloud2: 0x44307a, disc: 0xffb070 },
 };
+MOODS.night = { night: 1.2, top: 0x0b1233, mid: 0x1d2a63, hor: 0x3d4f96, sun: 0x9fb8ff, sunI: 1.15, hs: 0x5a70c8, hg: 0x2a2a5a, hI: 1.25, fog: 0x2a3a78, cloud: 0x33437e, cloud2: 0x1c2754, disc: 0xf2f4ff };
+MOODS.snow = { night: 0.1, top: 0x8fa9cc, mid: 0xc3d4ea, hor: 0xe9f0fa, sun: 0xfff4e6, sunI: 1.7, hs: 0xc4d2f4, hg: 0x9aa2c8, hI: 2.0, fog: 0xdbe6f4, cloud: 0xf4f8ff, cloud2: 0xc6d3e8, disc: 0xffffff };
+let SNOW = false; const white = (c, k = 0.86) => (SNOW ? '#' + new THREE.Color(c).lerp(new THREE.Color(0xf3f7ff), k).getHexString() : c); // a snowy town (buildTown({ snow: true }))
 export function makeLight(scene) {
   const sun = new THREE.DirectionalLight(0xffffff, 2.6), hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1.6); scene.add(sun, sun.target, hemi);
   sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; sun.shadow.radius = 1.6;
@@ -122,7 +125,7 @@ function gable(w, d, h, over = 0.45) { // a roof prism, ridge along x
   const g = new THREE.ExtrudeGeometry(s, { depth: w + over * 2, bevelEnabled: false }); g.translate(0, 0, -(w / 2 + over)); g.rotateY(Math.PI / 2); return g;
 }
 export function house(o) { // front faces +z
-  const g = new THREE.Group(), { w = 7, d = 6, h = 5.6 } = o, wall = toon(0xffffff, { map: siding(o.col, o.brick) }), rf = o.roofMat || toon(0xffffff, { map: shingle(o.roof || '#c8503c') });
+  const g = new THREE.Group(), { w = 7, d = 6, h = 5.6 } = o, wall = toon(0xffffff, { map: siding(o.col, o.brick) }), rf = o.roofMat || toon(0xffffff, { map: shingle(white(o.roof || '#c8503c')) });
   M(box(w, h, d), wall, { parent: g, pos: [0, h / 2, -d / 2] });
   const fm = toon(0xffffff, { map: facade(o), emissive: 0xffffff, emissiveMap: glow(o), emissiveIntensity: 0 }); NIGHT.lit.push((v) => { fm.emissiveIntensity = v * 0.95; }); M(new THREE.PlaneGeometry(w, h), fm, { parent: g, pos: [0, h / 2, 0.03], ink: 0, shadow: false }); relief(g, o, w, h);
   if (o.flat) { M(box(w + 0.5, 0.45, d + 0.5), mt(0xfff0dc), { parent: g, pos: [0, h + 0.2, -d / 2] }); }
@@ -136,7 +139,7 @@ export function house(o) { // front faces +z
   return g;
 }
 export function tree(o = {}) {
-  const g = new THREE.Group(), k = o.k || 1, r = mulberry32(o.seed || 1), A = windy(o.a || 0x4fae3f), Bm = windy(o.b || 0x72cc4e);
+  const g = new THREE.Group(), k = o.k || 1, r = mulberry32(o.seed || 1), A = windy(SNOW ? 0xe6eefb : o.a || 0x4fae3f), Bm = windy(SNOW ? 0xf8fbff : o.b || 0x72cc4e);
   M(new THREE.CylinderGeometry(0.16 * k, 0.26 * k, 1.9 * k, 10), mt(0x7a4a34), { parent: g, pos: [0, 0.95 * k, 0] });
   for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), y = 2.0 + (i / 7) * 1.7, q = 0.75 * Math.sin((1 - i / 8) * 1.4); blow(M(new THREE.IcosahedronGeometry((0.95 - i * 0.06) * k, 4), i % 3 === 1 ? Bm : A, { parent: g, pos: [Math.cos(a) * q * k, y * k, Math.sin(a) * q * k] })); }
   return g;
@@ -152,14 +155,15 @@ function hills(scene, col1, col2, r0 = 150) {
 
 // ---- the street: runs along z, road |x| < 3.5, pavements to 5.9, house fronts at |x| = 9 -----------------------
 export const HOME = V(-9, 0, 0), TOWER = V(9, 0, -17), BAKERY = V(-9, 0, -30);
-export function buildTown() {
+export function buildTown(opt = {}) {
+  SNOW = !!opt.snow;
   const scene = new THREE.Scene(), L = makeLight(scene), g = new THREE.Group();
   const flat = (w, d, mat, x, z, y) => M(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), mat, { parent: g, pos: [x, y, z], ink: 0, shadow: false });
-  flat(7, 140, toon(0xffffff, { map: cobble() }), 0, 0, 0);
+  flat(7, 140, toon(0xffffff, { map: cobble() }), 0, 0, 0); if (SNOW) { flat(7, 140, mt(0xe9f0fc), 0, 0, 0.012); for (const s of [-1, 1]) flat(2.4, 140, mt(0xf6f9ff), s * 4.7, 0, 0.14); }
   const sl = toon(0xffffff, { map: slabs() });
   for (const s of [-1, 1]) { M(box(2.4, 0.12, 140), mt(0xd2bca6), { parent: g, pos: [s * 4.7, 0.05, 0] }); flat(2.4, 140, sl, s * 4.7, 0, 0.125); }
-  const gr = toon(0xffffff, { map: grassTex(26, 40) }); for (const s of [-1, 1]) flat(96, 150, gr, s * 53.9, 0, 0.02);
-  flat(400, 400, mt(0x68ba48), 0, 0, -0.12);
+  const gr = toon(0xffffff, { map: SNOW ? grassTex(26, 40, '#f1f5ff', '#d9e3f7', '#ffffff') : grassTex(26, 40) }); for (const s of [-1, 1]) flat(96, 150, gr, s * 53.9, 0, 0.02);
+  flat(400, 400, mt(SNOW ? 0xeaf1fd : 0x68ba48), 0, 0, -0.12);
   const P = [ // side, z, look
     [-1, 0, { col: '#ffd9a0', shut: '#3f8f8a', roof: '#c8503c', openDoor: true, seed: 1 }], [-1, 12, { col: '#9fd3e8', shut: '#e8604a', roof: '#5a62a8', door: 0xe8604a, seed: 2 }], [-1, 24, { col: '#f5a3a0', shut: '#fff2d8', roof: '#7a4a7a', door: 0x2f8f9d, seed: 3 }], [-1, 37, { col: '#fff0c4', shut: '#5a8f4a', roof: '#c8503c', door: 0x5a8f4a, seed: 0 }], [-1, 50, { col: '#c9b4ee', shut: '#ffffff', roof: '#4a5a8a', door: 0xffc928, seed: 1 }],
     [-1, -14, { col: '#c4e3a6', shut: '#c8503c', roof: '#8a4a3a', door: 0xc8503c, seed: 2 }], [-1, -44, { col: '#9fd3e8', shut: '#fff2d8', roof: '#c8503c', door: 0x5a62a8, seed: 3 }], [-1, -57, { col: '#ffd9a0', shut: '#7a4a7a', roof: '#5a62a8', door: 0x7a4a7a, seed: 0 }],
@@ -181,7 +185,7 @@ export function buildTown() {
   for (const z of [-60, -48, -36, -25, -10.6, 9, 21, 33, 45, 57]) for (const s of [-1, 1]) { const q = lamp(); q.position.set(s * 3.95, 0.12, z + (s > 0 ? 3 : 0)); g.add(q); }
   for (const [s, z, n] of [[-1, 2.0, 14], [-1, -5.6, 13], [1, 6, 14], [1, -1.4, 12], [-1, 14, 18], [1, 19, 16], [-1, 26, 14]]) { const q = fence(n); q.position.set(s * 6.15, 0.05, z); g.add(q); }
   for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, q = flowers(9, i + 2, 1.2, 3); q.position.set(s * 8.0, 0.05, -50 + i * 9.2); g.add(q); }
-  { const r = mulberry32(77), bl = [windy(0x58b03c, 0.05, 'clamp(wp.y * 3.0, 0.0, 1.0)'), windy(0x86d056, 0.05, 'clamp(wp.y * 3.0, 0.0, 1.0)')], hz = P.map(([s, z]) => [s, z]); // blades of grass in the front gardens
+  { const r = mulberry32(77), bl = [windy(SNOW ? 0xdfe9fa : 0x58b03c, 0.05, 'clamp(wp.y * 3.0, 0.0, 1.0)'), windy(SNOW ? 0xf4f8ff : 0x86d056, 0.05, 'clamp(wp.y * 3.0, 0.0, 1.0)')], hz = P.map(([s, z]) => [s, z]); // blades of grass in the front gardens
     for (let i = 0; i < 420; i++) { const s = r() < 0.5 ? -1 : 1, z = -60 + r() * 120, x = 6.35 + r() * 2.4; if (hz.some(([q, y]) => q === s && Math.abs(y - z) < 1.1) || (s > 0 && Math.abs(z + 17) < 1.4) || (s < 0 && Math.abs(z + 30) < 4.6)) continue; for (let j = 0; j < 3; j++) M(new THREE.ConeGeometry(0.028, 0.24 + r() * 0.16, 4), bl[(i + j) % 2], { parent: g, pos: [s * x + (j - 1) * 0.07, 0.12, z + (r() - 0.5) * 0.08], rot: [(r() - 0.5) * 0.3, 0, (j - 1) * -0.28], ink: 0, shadow: false }); }
     const FL = [0xff5d8f, 0xffd23a, 0x5ac8fa, 0x7ae07a, 0xffffff, 0xff7a4a]; // strings of flags from house to house
     for (const [z, dz] of [[-23.4, 1.5], [-36.5, -1], [13.4, 1.2], [24.2, -1.4], [40.5, 1]]) { const N = 17, pt = (k) => [-8.9 + 17.8 * k, 5.0 - 1.15 * 4 * k * (1 - k), z + dz * (k - 0.5)]; for (let i = 0; i < N; i++) { const a = pt(i / N), b = pt((i + 1) / N), m = M(new THREE.CylinderGeometry(0.012, 0.012, 1.09, 5), mt(0xfffaf0), { parent: g, pos: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], ink: 0, shadow: false }); m.rotation.set(0, 0, Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2);
@@ -189,7 +193,7 @@ export function buildTown() {
     const lf = [0xe88a4a, 0xffb45a, 0xd8683a]; for (let i = 0; i < 150; i++) { const x = (r() < 0.5 ? -1 : 1) * (3.0 + r() * 2.8), z = -58 + r() * 116; if (Math.abs(z - 1) < 5 || Math.abs(z - 31) < 6) continue; M(new THREE.CircleGeometry(0.07, 5), mt(lf[i % 3], { side: THREE.DoubleSide }), { parent: g, pos: [x, Math.abs(x) > 3.5 ? 0.137 + (i % 7) * 0.0008 : 0.012 + (i % 7) * 0.0008, z], rot: [-Math.PI / 2, 0, r() * 6], scale: [1, 0.6, 1], ink: 0, shadow: false }); } }
   M(box(0.5, 0.7, 0.42), mt(0xe23b34), { parent: g, pos: [5.4, 0.95, 8.4] }); M(box(0.12, 0.6, 0.12), mt(0x2d3a4e), { parent: g, pos: [5.4, 0.4, 8.4] });
   M(lathe([[0.001, 0.8], [0.09, 0.78], [0.13, 0.66], [0.13, 0.12], [0.18, 0.1], [0.18, 0], [0.001, 0]], 16), mt(0xe23b34), { parent: g, pos: [3.95, 0.12, -13] });
-  scene.add(merge(g)); hills(scene, 0x7cc46a, 0x63ae66);
+  scene.add(merge(g)); hills(scene, SNOW ? 0xe3ecfb : 0x7cc46a, SNOW ? 0xcfdcf4 : 0x63ae66);
   // the front door of home, which opens
   const door = new THREE.Group(); door.position.set(-8.94, 0.34, 0.57); door.rotation.y = 0; scene.add(door); M(box(0.09, 2.05, 1.14), mt(0x3f8f8a), { parent: door, pos: [0, 1.03, -0.57] }); M(new THREE.SphereGeometry(0.06, 10, 8), mt(0xffd23a), { parent: door, pos: [0.09, 1.0, -1.0], ink: 0.6 });
   const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.1), new THREE.MeshBasicMaterial({ color: 0x4a2a30 })); hole.rotation.y = Math.PI / 2; hole.position.set(-8.955, 1.38, 0); scene.add(hole);

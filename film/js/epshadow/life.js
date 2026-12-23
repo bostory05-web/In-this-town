@@ -75,7 +75,7 @@ export function makeLines(n = 22) { // speed lines: thin white streaks rushing p
 
 // ---- everything that is always there, per set ------------------------------------------------------------------------------
 export function buildLife(w) {
-  const T = new THREE.Group(), R = new THREE.Group(); w.town.scene.add(T); w.bridge.scene.add(R);
+  const T = new THREE.Group(), R = new THREE.Group(); (w.town || Object.values(w)[0]).scene.add(T); (w.bridge || { scene: new THREE.Scene() }).scene.add(R); T.visible = !!w.town; // (the town Shorts have other sets)
   // the town
   const smokes = [[-11.9, 8.9, 1.96], [-11.9, 8.9, -12], [11.9, 8.9, 2], [11.9, 8.9, 28], [-11.9, 8.9, 26], [11.9, 8.9, -32]].map((a) => { const s = makeSmoke(a); T.add(s.root); return s; }), wheels = [[-6.6, 4.6, 0xff5d8f, 0xffffff], [-6.7, -4.9, 0x5ac8fa, 0xffd23a], [6.6, 8.6, 0xffd23a, 0xff5d8f], [-6.6, 26.9, 0xb06cf0, 0xffffff], [6.6, -11.2, 0x7ae07a, 0xffffff]].map(([x, z, a, b]) => { const q = makePinwheel(a, b); q.root.position.set(x, 0, z); q.root.rotation.y = x < 0 ? PI / 2 : -PI / 2; T.add(q.root); return q; });
   const cocks = [[-12, 8.2, 12], [12, 8.2, 17], [-12, 8.2, -14], [12, 8.2, -30]].map((a) => { const q = makeCock(); q.root.position.set(...a); q.root.traverse((o) => { o.castShadow = false; }); T.add(q.root); return q; }); laundry(T, -8.3, 4.6, 8.0); laundry(T, 8.4, 21.2, 25.6); laundry(T, -8.3, -10.0, -7.6);

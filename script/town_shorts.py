@@ -123,7 +123,7 @@ if __name__ == '__main__':
                 x = {'id': i, 'who': 'adam', 'hold': hold, 'text': bare(t)}
                 if beat: x['beat'] = beat
                 lines.append(x)
-        json.dump({'title': title, 'about': 'written by script/town_shorts.py: change the words there', 'speed': 1.25, 'voice_dir': 'voice_adam', 'tail': tail, 'lines': lines}, open(d + '/narration.json', 'w'), indent=1)
+        json.dump({'title': title, 'about': 'written by script/town_shorts.py: change the words there', 'speed': 1.25, 'voice_dir': 'voice_kadam', 'tail': tail, 'lines': lines}, open(d + '/narration.json', 'w'), indent=1)
         A = {k: {i: re.sub(r'\{[^}]*\}', '', t) for i, _, t in L} for k, L in scenes.items()}; json.dump({**V, 'scenes': A}, open(d + '/adam.json', 'w'), indent=1)
         w = sum(len(l['text'].split()) for l in lines); c = sum(len('\n\n'.join(s.values())) for s in A.values()); g = sum(l['hold'] + sum(max(0, b - .15) for b in l.get('beat', {}).values()) for l in lines); tot += c
         print(f"{ep:7s} {title:18s} {len(lines)} lines {w} words, about {w / 3.55 + g + tail:.0f} s, {c} characters")

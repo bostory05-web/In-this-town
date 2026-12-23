@@ -2,7 +2,7 @@
  "title": "One Lie",
  "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_adam",
+ "voice_dir": "voice_kadam",
  "tail": 2.0,
  "lines": [
   {

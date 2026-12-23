@@ -21,7 +21,7 @@ export class Post {
 
     this.copyMat = new THREE.ShaderMaterial({
       uniforms: { tSrc: { value: null } }, vertexShader: quadVS,
-      fragmentShader: `uniform sampler2D tSrc; varying vec2 vUv; void main(){ gl_FragColor = texture2D(tSrc, vUv); }`,
+      fragmentShader: `uniform sampler2D tSrc; varying vec2 vUv; float ok(float v){ return v > 0.0 && v < 24.0 ? v : (v >= 24.0 ? 24.0 : 0.0); } void main(){ vec4 c = texture2D(tSrc, vUv); gl_FragColor = vec4(ok(c.r), ok(c.g), ok(c.b), c.a); }` /* one broken pixel (negative or not a number) must not be smeared into a blob by the glow */,
     });
     this.blurMat = new THREE.ShaderMaterial({
       uniforms: { tSrc: { value: null }, uDir: { value: new THREE.Vector2() } }, vertexShader: quadVS,
