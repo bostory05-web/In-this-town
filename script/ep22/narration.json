@@ -394,7 +394,7 @@
   {
    "id": "d8",
    "who": "finn",
-   "hold": 3.0,
+   "hold": 3.4,
    "text": "Give me your hand, Haldor! I've got you!",
    "chapter": "The fall"
   },
@@ -407,7 +407,7 @@
   {
    "id": "d10",
    "who": "narrator",
-   "hold": 4.0,
+   "hold": 4.6,
    "text": "The letter flew out of Finn's pocket, and over the side. And then a small, cold hand gave it back to him.",
    "chapter": "The last cabin boy"
   },
@@ -433,7 +433,7 @@
   {
    "id": "e2",
    "who": "haldor",
-   "hold": 2.6,
+   "hold": 3.0,
    "text": "Captain, I would like to go back to the sky."
   },
   {
@@ -463,7 +463,7 @@
   {
    "id": "e5",
    "who": "narrator",
-   "hold": 2.6,
+   "hold": 3.2,
    "text": "Captain Crane was good with a sword. But how do you beat a man who is already dead?"
   },
   {
