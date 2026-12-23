@@ -30,7 +30,7 @@ export function makePiano() { // a red-brown upright on castors; faces +z
 
 export function makeTruck() { // drives toward +z
   const root = new THREE.Group(), g = new THREE.Group(), cream = mt(0xfff6e6), pink = mt(0xff86b0), dark = mt(0x2b2438), glass = mt(0x9fdcff);
-  M(box(2.0, 2.0, 3.0), cream, { parent: g, pos: [0, 1.6, -0.7] }); M(box(2.03, 0.6, 3.02), pink, { parent: g, pos: [0, 0.92, -0.7], ink: 0 }); M(box(2.0, 1.0, 1.3), pink, { parent: g, pos: [0, 1.05, 1.3] });
+  M(box(2.0, 2.0, 3.0), cream, { parent: g, pos: [0, 1.6, -0.7] }); M(box(2.03, 0.6, 3.02), pink, { parent: g, pos: [0, 0.92, -0.7], ink: 0 }); M(box(1.94, 0.98, 1.2), pink, { parent: g, pos: [0, 1.06, 1.36] });
   M(box(1.9, 0.85, 0.9), cream, { parent: g, pos: [0, 1.95, 1.0] }); M(box(1.66, 0.66, 0.05), mt(0x5a3a4a), { parent: g, pos: [0, 1.96, 1.44], ink: 0.8 });
   M(box(1.3, 0.34, 0.08), dark, { parent: g, pos: [0, 0.95, 1.96] }); for (let i = 0; i < 6; i++) M(box(0.08, 0.3, 0.1), cream, { parent: g, pos: [-0.5 + i * 0.2, 0.95, 1.97], ink: 0.5 });
   for (const s of [-1, 1]) { M(new THREE.CylinderGeometry(0.19, 0.19, 0.12, 18), mt(0xfff2a0, { emissive: 0x887020 }), { parent: g, pos: [s * 0.8, 1.05, 1.97], rot: [Math.PI / 2, 0, 0] }); M(box(0.05, 0.8, 1.5), glass, { parent: g, pos: [s * 1.02, 1.85, -0.6], ink: 0.8 }); for (let i = 0; i < 6; i++) M(box(0.5, 0.05, 0.27), i % 2 ? cream : pink, { parent: g, pos: [s * 1.22, 2.35, -1.28 + i * 0.27], rot: [0, 0, -s * 0.4], ink: 0.7 }); }

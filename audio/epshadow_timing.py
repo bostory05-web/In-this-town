@@ -3,6 +3,9 @@
 each line: action, a laugh, music), trim and level the takes, and write
   film/js/epshadow/timing.js   T[id] = [at, dur], LIP[id] = {m, r} (24 a second), WT[id] = [[word, t0, t1], ...], DURATION
   build/epshadow/timeline.json lines + words (captions), build/epshadow/aud/<id>.wav (the trimmed, levelled takes)
+"speed" in narration.json (the viewer asked for 1.25x, Dec 2026) plays EVERY take faster like a tape: one clean resample, so the
+pitch rises with it (1.25x = +3.9 semitones, 135 -> 169 Hz, the reference Short's narrator sits at 176 Hz) and nothing is
+time-stretched. It is one number for the whole Short, never per line.
 Takes come from audio/voicebank.py (locked voices). A line with "same" reuses that line's take (a callback).
 
   /tmp/claude-0/cbenv/bin/python audio/epshadow_timing.py            # from the takes in build/epshadow/voice
@@ -65,13 +68,14 @@ def beats(y, wt, L):
 
 
 def main():
-    cfg = json.load(open(CFG)); est = '--estimate' in sys.argv
+    cfg = json.load(open(CFG)); est = '--estimate' in sys.argv; sp = float(cfg.get('speed', 1.0)); cp = os.path.join(ROOT, 'build/epshadow/words_cache.json')
+    cache = json.load(open(cp)) if os.path.exists(cp) else {}  # the recogniser's word times per take: changing a pause is instant
     if not est:
         import soundfile as sf, librosa
         from scipy import signal
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lipsync import mouth
         from faster_whisper import WhisperModel
-        asr = WhisperModel('small.en', device='cpu', compute_type='int8'); os.makedirs(AUD, exist_ok=True)
+        asr = None; os.makedirs(AUD, exist_ok=True)
     t, T, LIP, WT, WHO, lines, words = 0.0, {}, {}, {}, {}, [], []
     missing = []
     for L in cfg['lines']:
@@ -80,7 +84,7 @@ def main():
         gone = not est and not os.path.exists(os.path.join(VD, src + '.wav'))  # a take still being redone: estimate it
         if gone: missing.append(L['id'])
         if est or gone:
-            d = estimate(L); ws = words_of(L['text']); n = sum(len(w) + 2 for w in ws); c = t + 0.05; wt = []
+            d = estimate(L) / sp; ws = words_of(L['text']); n = sum(len(w) + 2 for w in ws); c = t + 0.05; wt = []
             for i, w in enumerate(ws): c += max(0, L.get('beat', {}).get(str(i), 0) - 0.15); k = (d - 0.15) * (len(w) + 2) / n; wt.append([w, round(c, 3), round(c + k, 3)]); c += k
             d = round(d + sum(max(0, b - 0.15) for b in L.get('beat', {}).values()), 3)
             m = [0.6 if (i // 3) % 2 == 0 else 0.15 for i in range(int(d * 24) + 1)]; r = [0] * len(m)
@@ -93,8 +97,14 @@ def main():
             rr = np.sqrt(np.mean(y[np.abs(y) > 0.02 * np.abs(y).max()] ** 2)); y = y / (rr + 1e-9) * 0.1
             y = np.concatenate([np.zeros(int(0.02 * SR)), y, np.zeros(int(0.06 * SR))])
             p = os.path.join(AUD, L['id'] + '.wav'); sf.write(p, y, SR, subtype='PCM_16')
-            segs, _ = asr.transcribe(p, word_timestamps=True, language='en'); heard = [w for g in segs for w in g.words]
-            wt = align(words_of(L['text']), heard, len(y) / SR); y, wt = beats(y, wt, L); sf.write(p, y, SR, subtype='PCM_16')
+            key = f"{src}:{os.path.getmtime(os.path.join(VD, src + '.wav')):.0f}:{L['text']}"
+            if key not in cache:
+                asr = asr or WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4)
+                segs, _ = asr.transcribe(p, word_timestamps=True, language='en'); cache[key] = align(words_of(L['text']), [w for g in segs for w in g.words], len(y) / SR)
+                cache[key] = [[w, float(a), float(b)] for w, a, b in cache[key]]; json.dump(cache, open(cp, 'w'))
+            wt = [list(w) for w in cache[key]]
+            if sp != 1: y = librosa.resample(y, orig_sr=round(SR * sp), target_sr=SR, res_type='soxr_vhq'); wt = [[w, a / sp, b / sp] for w, a, b in wt]
+            y, wt = beats(y, wt, L); sf.write(p, y, SR, subtype='PCM_16')
             d = round(len(y) / SR, 3); m, r = mouth(y, SR); wt = [[w, round(t + a, 3), round(t + b, 3)] for w, a, b in wt]
         T[L['id']] = [round(t, 3), d]; WT[L['id']] = wt; WHO[L['id']] = L['who']
         if L['who'] not in NARR: LIP[L['id']] = {'m': m, 'r': r}

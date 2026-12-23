@@ -9,6 +9,8 @@ import { buildTown, buildBridge, BW } from './world.js';
 import { makePerson, makeShade, gait, handW, headW } from './kids.js';
 import { makePiano, makeTruck, makeDonut, makeCat, makeDuck, makeBench, makePuffs, makeSparks } from './props.js';
 import { sheetShots } from './sheet.js';
+import { buildLife } from './life.js';
+import { WIND } from './look.js';
 
 const QS = new URLSearchParams(location.search), PI = Math.PI;
 export const NEAR = { town: 0.05, bridge: 0.05 };
@@ -19,11 +21,12 @@ const V = (...a) => new THREE.Vector3(...a), mix3 = (a, b, k) => [0, 1, 2].map((
 const val = (v, k) => (Array.isArray(v) ? lerp(v[0], v[1], k) : v);
 
 // ---- company -------------------------------------------------------------------------------------------------
-let big, milo, man, old, lady, baker, sBig, sMilo, sOld, O = {}, ALL;
+let big, milo, man, old, lady, baker, post, gran, girl, boy, sBig, sMilo, sOld, O = {}, ALL, LIFE, HATY = 0;
 export async function buildWorld() {
   const w = { town: buildTown(), bridge: buildBridge() };
   if (QS.has('sheet')) return w;
   big = makePerson('big'); milo = makePerson('milo'); man = makePerson('man'); old = makePerson('old'); lady = makePerson('lady'); baker = makePerson('baker');
+  post = makePerson('post'); gran = makePerson('gran'); girl = makePerson('girl'); boy = makePerson('boy'); for (const P of [post, gran, girl, boy, lady]) flatShade(P); HATY = old.hat.position.y; LIFE = buildLife(w);
   sBig = makeShade('big'); sMilo = makeShade('milo'); sOld = makeShade('old');
   big.shade(false); man.shade(false); old.shade(false); // the ones whose shadow is gone (their own shade figures cast for them)
   O.piano = makePiano(); O.truck = makeTruck(); O.donut = { root: makeDonut() }; O.cat = makeCat(); O.duck = makeDuck(); O.bench = { root: makeBench() }; O.puff = makePuffs(); O.puff.root = O.puff.g; O.spark = makeSparks(170); O.spark.root = O.spark.g;
@@ -31,12 +34,20 @@ export async function buildWorld() {
   O.scoop = { root: new THREE.Group() }; { M(new THREE.SphereGeometry(0.14, 24, 16), toon(0xff9ac0), { parent: O.scoop.root }); M(new THREE.ConeGeometry(0.1, 0.28, 18), toon(0xe8a55a), { parent: O.scoop.root, pos: [0, 0.21, 0] }); }
   O.hat = { root: new THREE.Group() }; O.hat.root.add(old.hat.clone()); O.hat.root.children[0].position.set(0, 0, 0); O.hat.root.children[0].rotation.set(0, 0, 0);
   O.phone = { root: new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.18, 0.016), new THREE.MeshToonMaterial({ color: 0x2b2438 })) };
-  ALL = [big, milo, man, old, lady, baker, sBig, sMilo, sOld, ...Object.values(O)];
+  ALL = [big, milo, man, old, lady, baker, post, gran, girl, boy, O.toy = makeToyBalloon(), sBig, sMilo, sOld, ...Object.values(O)];
   for (const q of w.bridge.rails) if (q.userData.s > 0) q.traverse((o) => { o.castShadow = false; }); // the near rail's shadow would lie across the shadow that matters
   w.bridge.rails.find((q) => q.userData.s > 0 && q.userData.x === 0).children[1].visible = false; // the broken bar: where they sit
   big.cream = big.root; return w;
 }
-function use(w, set, list) { const sc = w[set].scene; for (const q of ALL) { const on = list.includes(q); q.root.visible = on; if (on && q.root.parent !== sc) sc.add(q.root); } w[set].L.U.uT.value = NOW; }
+const SHM = new THREE.MeshBasicMaterial({ color: 0x3a2f86, transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+function flatShade(P) { const L = P.L, s = new THREE.Shape(), H = L.hip + L.tor, w = L.sh; s.moveTo(-w * 0.75, 0); s.lineTo(-w * 1.0, L.hip); s.lineTo(-w * 1.25, H * 0.98); s.lineTo(-L.R * 0.35, H); s.absarc(0, H + L.R * 0.85, L.R, -2.2, -0.94, true); s.lineTo(w * 1.25, H * 0.98); s.lineTo(w * 1.0, L.hip); s.lineTo(w * 0.75, 0); s.lineTo(w * 0.2, 0); s.lineTo(0, L.hip * 0.8); s.lineTo(-w * 0.2, 0); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 14).rotateX(-PI / 2), SHM); P.flat = m; m.visible = false; m.renderOrder = 1; }
+function makeToyBalloon() { const root = new THREE.Group(); M(new THREE.SphereGeometry(0.17, 28, 20), toon(0xe23b34), { parent: root, scale: [0.92, 1.1, 0.92] }); M(new THREE.SphereGeometry(0.035, 12, 8), toon(0xfff0f0), { parent: root, pos: [0.07, 0.08, 0.12], ink: 0 }); M(new THREE.ConeGeometry(0.03, 0.05, 10), toon(0xe23b34), { parent: root, pos: [0, -0.2, 0], ink: 0.6 }); root.string = M(new THREE.CylinderGeometry(0.004, 0.004, 1, 5), toon(0xffffff), { parent: root, pos: [0, -0.7, 0], ink: 0, shadow: false }); return { root }; }
+// somebody of the town: P walks or stands somewhere behind the scene, with a flat shadow away from the sun
+function ext(w, set, P, t, p, f) { const sc = w[set].scene, d = w[set].L.U.uSun.value; if (P.root.parent !== sc) sc.add(P.root); P.root.visible = true; P.shade(false); if (P.flat.parent !== sc) sc.add(P.flat); act(P, t, p, f); P.flat.visible = true; P.flat.position.set(p.at[0], p.at[1] + 0.012, p.at[2]); P.flat.rotation.set(0, Math.atan2(-d.x, -d.z) + PI, 0); P.flat.scale.set(1, 1, Math.min(3.6, Math.hypot(d.x, d.z) / Math.max(0.08, d.y))); }
+const stroll = (w, set, P, t, x, z0, v, u, o = {}) => ext(w, set, P, t, { at: [x, o.y ?? (Math.abs(x) > 3.5 ? 0.125 : 0), z0 + v * u], ry: v < 0 ? PI : 0, gait: gait(P, step(P, Math.abs(v) * u, 0.5) + 0.3, { stride: 0.5 }), ...o }, o.face || { mouth: 'smile' });
+const toy = (w, set, t, P) => { const h = handW(P, -1), q = O.toy.root; if (q.parent !== w[set].scene) w[set].scene.add(q); q.visible = true; q.position.set(h.x + 0.1 * noise1(t * 0.9), h.y + 1.0, h.z - 0.12 + 0.12 * noise1(t * 0.7 + 4)); q.string.position.set((h.x - q.position.x) / 2, (h.y - q.position.y - 0.2) / 2, (h.z - q.position.z) / 2); q.string.scale.y = 0.82; q.string.quaternion.setFromUnitVectors(V(0, 1, 0), V(q.position.x - h.x, q.position.y - 0.2 - h.y, q.position.z - h.z).normalize()); };
+const also = (w, set, q) => { if (q.root.parent !== w[set].scene) w[set].scene.add(q.root); q.root.visible = true; };
+function use(w, set, list) { const sc = w[set].scene; for (const q of ALL) { const on = list.includes(q); q.root.visible = on; if (q.flat) { q.flat.visible = false; q.shade(true); } if (on && q.root.parent !== sc) sc.add(q.root); } w[set].L.U.uT.value = NOW; }
 let NOW = 0;
 
 // ---- camera and acting helpers ---------------------------------------------------------------------------------
@@ -48,15 +59,22 @@ function cm(cam, k, { tg, tg2, yaw = 0, pitch = 8, dist = 4, fov = 38, roll = 0,
 const lin = (k) => clamp(k), hand = (cam, t, a = 1) => { cam.rotateX(noise1(t * 0.8) * 0.005 * a); cam.rotateY(noise1(t * 0.7 + 9) * 0.006 * a); };
 function shake(cam, t, amt) { if (amt <= 0.001) return; cam.rotateX(noise1(t * 24) * 0.022 * amt); cam.rotateY(noise1(t * 24 + 40) * 0.022 * amt); cam.rotateZ(noise1(t * 24 + 90) * 0.012 * amt); }
 const hit = (t, t0, d = 0.5) => (t < t0 ? 0 : Math.exp(-(t - t0) / d * 3)); // a jolt that dies away
-const blink = (t, seed) => { const u = (t * 0.31 + seed * 0.37) % 1; return u < 0.035; };
+const blink = (t, seed) => { const u = (((t * 0.31 + seed * 0.37) % 1) + 1) % 1 / 0.31; return u < 0.035 ? 0.55 : u < 0.115 ? 0 : u < 0.155 ? 0.6 : 1; }; // lids: half, shut, half
+const spring = (u, a = 0.12) => (u <= 0 ? 0 : -a * Math.exp(-u * 7.5) * Math.cos(u * 23)); // a scare goes through the body: squashed, stretched, settled
+const hop = (u, h = 0.08, d = 0.26) => (u <= 0 || u >= d ? 0 : h * 4 * (u / d) * (1 - u / d));
+const step = (P, dist, stride, run) => dist * (run ? 0.42 : 0.58) / stride; // steps for metres walked, so that no foot ever slides
 const H3 = (P, h) => P.L.R / 0.22 * h;
 function idle(P, t, seed = 0, a = 1) { // weight, breath, small head life
-  return { sway: noise1(t * 0.5 + seed) * 0.02 * a, tilt: noise1(t * 0.5 + seed + 3) * 0.03 * a, lean: 0.03 + Math.sin(t * 2.4 + seed) * 0.012 * a, head: [noise1(t * 0.6 + seed + 7) * 0.05 * a, noise1(t * 0.45 + seed + 11) * 0.09 * a, noise1(t * 0.4 + seed + 5) * 0.05 * a], tuft: [Math.sin(t * 3 + seed) * 0.05, Math.sin(t * 2.3 + seed) * 0.06] };
+  return { sway: noise1(t * 0.5 + seed) * 0.02 * a, tilt: noise1(t * 0.5 + seed + 3) * 0.03 * a, lean: 0.03 + Math.sin(t * 2.4 + seed) * 0.012 * a, head: [noise1(t * 0.6 + seed + 7) * 0.05 * a, noise1(t * 0.45 + seed + 11) * 0.09 * a, noise1(t * 0.4 + seed + 5) * 0.05 * a], tuft: [Math.sin(t * 3 + seed) * 0.05 + noise1(t * 1.4 + 3) * 0.07, Math.sin(t * 2.3 + seed) * 0.06 + 0.1 * noise1(t * 1.9)], squash: 1 + 0.008 * Math.sin(t * 2.4 + seed) * a };
 }
 function act(P, t, p, f, seed = P.L.hip * 10) {
   const i = idle(P, t, seed, p.still ? 0.25 : 1), q = { ...i, ...(p.gait || {}), ...p }; if (p.head) q.head = [0, 1, 2].map((j) => (p.head[j] || 0) + i.head[j] * 0.6); if (p.gait && p.lean === undefined) q.lean = p.gait.lean;
-  if (p.gait && p.hand) q.hand = { ...p.gait.hand, ...p.hand }; P.pose(q);
-  const open = f.open ?? 1; P.face(open > 0.3 && !f.noblink && blink(t, seed) ? { ...f, open: 0, shut: 'calm' } : f);
+  if (p.gait && p.hand) q.hand = { ...p.gait.hand, ...p.hand };
+  if (p.jolt !== undefined) { q.squash = (q.squash || 1) + spring(p.jolt); if (p.at) q.at = [p.at[0], p.at[1] + hop(p.jolt - 0.03, p.hop ?? 0.07), p.at[2]]; }
+  { const L = P.L, y = L.hip + 0.03 + L.tor * 0.8 - (L.arm[0] + L.arm[1] + 0.04) * 0.94 - (q.hipY || 0); q.hand = { ...(q.hand || {}) }; for (const a of [-1, 1]) if (!q.hand[a] && !q.world?.[a]) q.hand[a] = [a * (L.sh + 0.072 + 0.012 * noise1(t * 0.8 + seed + a)), y, 0.05 + 0.03 * noise1(t * 0.7 + seed + a * 4)]; } // hanging arms are never frozen
+  P.pose(q);
+  const open = f.open ?? 1, lid = open > 0.3 && !f.noblink ? blink(t, seed) : 1, dt = Math.floor(t * 0.9 + seed * 0.31), dart = f.noblink ? 0 : 0.11, lk = f.look || [0, 0]; // small eye movements, now and then
+  const g = dart ? { ...f, look: [lk[0] + dart * Math.sin(dt * 12.9), lk[1] + dart * 0.6 * Math.sin(dt * 7.7)] } : f; P.face(lid === 0 ? { ...g, open: 0, shut: 'calm' } : lid < 1 ? { ...g, open: open * lid } : g);
 }
 // Milo and his brother holding hands: h = [x, y, z] of the joined hands in the world
 const joined = (a, b, y = 0.6) => V((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + y, (a[2] + b[2]) / 2);
@@ -82,16 +100,16 @@ function lookDuo(t, o = {}) {
 const dawnLight = (w, c = V(0, 0, 1.6), r = 4.6, el = 14.5) => { w.town.L.mood('dawn'); w.town.L.sunAt(DAWN, el, c, r); w.town.door.rotation.y = 0; };
 const stoop = (x) => (x < -8.1 ? 0.34 : x < -7.85 ? lerp(0.18, 0.34, (-7.85 - x) / 0.25) : x < -7.7 ? 0.18 : x < -7.5 ? lerp(0.09, 0.18, (-7.5 - x) / 0.2) : x < -5.95 ? 0.09 : 0.125);
 function doorDuo(w, t, u, o = {}) { // coming out of the front door; u = metres walked
-  w.town.door.rotation.y = -1.9 * easeOut(clamp(u / 0.5 + 0.35)); const xb = -8.75 + u, xm = -8.7 + u, b = [xb, stoop(xb), 0.27], m = [xm, stoop(xm), -0.25], h = joined(b, m, 0.58), ph = u / 0.62, mv = o.moving ?? 1;
-  act(big, t, { at: b, ry: PI / 2, ...(mv ? { gait: gait(big, ph, { stride: 0.42 }) } : {}), world: { 1: h }, curl: { 1: 0.7 }, head: o.bhead || [0, 0, 0] }, o.bface || { mouth: 'grin', look: [0, 0] });
-  act(milo, t, { at: m, ry: PI / 2, ...(mv ? { gait: gait(milo, ph * 1.0 + 0.2, { stride: 0.36 }) } : {}), world: { [-1]: h }, curl: { [-1]: 0.7 }, head: o.mhead || [0, 0, 0] }, o.mface || { mouth: 'grin' });
+  w.town.door.rotation.y = -1.9 * easeOut(clamp(u / 0.5 + 0.35)); const xb = -8.75 + u, xm = -8.7 + u, b = [xb, stoop(xb), 0.27], m = [xm, stoop(xm), -0.25], h = joined(b, m, 0.58), mv = o.moving ?? 1;
+  act(big, t, { at: b, ry: PI / 2, ...(mv ? { gait: gait(big, step(big, u, 0.42), { stride: 0.42 }) } : {}), world: { 1: h }, curl: { 1: 0.7 }, head: o.bhead || [0, 0, 0] }, o.bface || { mouth: 'grin', look: [0, 0] });
+  act(milo, t, { at: m, ry: PI / 2, ...(mv ? { gait: gait(milo, step(milo, u, 0.36) + 0.2, { stride: 0.36 }) } : {}), world: { [-1]: h }, curl: { [-1]: 0.7 }, head: o.mhead || [0, 0, 0] }, o.mface || { mouth: 'grin' });
 }
 const PIA = [4.8, 0.12, -17]; // where the piano comes down
 function pianoDuo(w, t, o = {}) { // on the pavement, heading for -z; Milo crouches at a cat, his brother pulls ahead. c: time since the crash
   const c = o.c ?? -1, jump = smooth(0, 0.16, c) * (1 - 0.35 * smooth(0.3, 1.0, c)), b = [4.62, 0.12, -15.05 + jump * 0.34], m = [4.95, 0.12, -14.55 + jump * 0.12];
   O.cat.root.position.set(5.5, 0.12, -14.95); O.cat.root.rotation.y = -0.9; O.cat.pose(t); const cr = 1 - 0.75 * smooth(0, 0.2, c), h = V(4.72, 0.72 + 0.16 * jump, -14.72 + 0.2 * jump);
-  act(milo, t, { at: m, ry: 2.1, ...crouch(milo, cr), hand: { 1: c < 0 ? [0.12, 0.42 + Math.sin(t * 7) * 0.02, 0.5 + Math.sin(t * 7) * 0.05] : [0.3, 0.75, 0.2] }, curl: { 1: 0.05, [-1]: 0.8 }, world: { [-1]: h }, head: o.mhead || (c < 0 ? [-0.32, -0.3, 0.12] : [-0.2, 0.2, 0]) }, o.mface || (c < 0 ? { mouth: 'grin', open: 0, shut: 'happy' } : { mouth: 'O', big: 1.12 }));
-  act(big, t, { at: b, ry: PI + 0.1, lean: c < 0 ? 0.2 : -0.18 * jump, foot: c < 0 ? { [-1]: [-0.07, 0, 0.16, 0], 1: [0.07, 0, -0.2, 0.5] } : { [-1]: [-0.09, 0.0, 0.2, -0.25], 1: [0.09, 0, -0.16, 0] }, world: { 1: undefined, [-1]: undefined }, hand: {}, ...(o.bpose || {}), ...(c < 0 ? {} : { hand: { 1: [0.42, 1.15, 0.12], [-1]: [-0.42, 1.12, 0.1] }, curl: { 1: 0, [-1]: 0 } }) }, o.bface || (c < 0 ? { mouth: 'grit', brow: 0.5 } : { mouth: 'yell', big: 1.2, pupil: 0.6, browUp: 1, noblink: 1 }));
+  act(milo, t, { at: m, ry: 2.1, jolt: c > 0 && c < 1 ? c - 0.05 : undefined, hop: 0.12, ...crouch(milo, cr), hand: { 1: c < 0 ? [0.12, 0.42 + Math.sin(t * 7) * 0.02, 0.5 + Math.sin(t * 7) * 0.05] : [0.3, 0.75, 0.2] }, curl: { 1: 0.05, [-1]: 0.8 }, world: { [-1]: h }, head: o.mhead || (c < 0 ? [-0.32, -0.3, 0.12] : [-0.2, 0.2, 0]) }, o.mface || (c < 0 ? { mouth: 'grin', open: 0, shut: 'happy' } : { mouth: 'O', big: 1.12 }));
+  act(big, t, { at: b, ry: PI + 0.1, jolt: c > 0 && c < 1 ? c - 0.02 : undefined, hop: 0.16, lean: c < 0 ? 0.2 : -0.18 * jump, foot: c < 0 ? { [-1]: [-0.07, 0, 0.16, 0], 1: [0.07, 0, -0.2, 0.5] } : { [-1]: [-0.09, 0.0, 0.2, -0.25], 1: [0.09, 0, -0.16, 0] }, world: { 1: undefined, [-1]: undefined }, hand: {}, ...(o.bpose || {}), ...(c < 0 ? {} : { hand: { 1: [0.42, 1.15, 0.12], [-1]: [-0.42, 1.12, 0.1] }, curl: { 1: 0, [-1]: 0 } }) }, o.bface || (c < 0 ? { mouth: 'grit', brow: 0.5 } : { mouth: 'yell', big: 1.2, pupil: 0.6, browUp: 1, noblink: 1 }));
   if (c < 0.05) { big.pose({ ...idle(big, t, 6), at: b, ry: PI + 0.1, lean: 0.2, foot: { [-1]: [-0.07, 0, 0.16, 0], 1: [0.07, 0, -0.2, 0.5] }, world: { [-1]: h }, curl: { [-1]: 0.8 }, head: o.bhead || [0.05, 0, 0] }); }
 }
 function pianoFall(t, c) { // c: time since it hits the pavement (negative: still falling)
@@ -102,7 +120,7 @@ const CURB = -30 + 58; // z of the crossing where the truck goes by
 function curbDuo(t, o = {}) { // on the kerb, facing the road (+x). c: time since the truck went past; o.k: how far Milo is down at his shoe
   const c = o.c ?? -1, k = o.k ?? 1, lean = hit(t, t - c, 1.1) * (c > 0 ? 1 : 0), b = [-3.72, 0.12, CURB + 0.3], m = [-3.86, 0.12, CURB - 0.3], h = V(-3.68, 0.78, CURB + 0.0);
   act(milo, t, { at: m, ry: PI / 2 - 0.1, ...crouch(milo, k), foot: { [-1]: [-0.09, 0, -0.14, 0.6], 1: [0.1, 0, 0.2, 0] }, hand: { 1: [0.12, 0.17 + Math.sin(t * 11) * 0.012, 0.3 + Math.cos(t * 11) * 0.012] }, curl: { 1: 0.5, [-1]: 0.8 }, world: { [-1]: h }, head: o.mhead || [0.35, 0, 0], tuft: [0, lean * 0.9] }, o.mface || { mouth: 'soft', look: [0.2, -0.9] });
-  act(big, t, { at: b, ry: PI / 2, tilt: -0.3 * lean, lean: -0.12 * lean, world: { 1: h }, curl: { 1: 0.8, [-1]: lean > 0.1 ? 0 : 0.4 }, hand: { [-1]: lean > 0.05 ? [-0.46, 0.95 + lean * 0.15, 0.1] : [-0.27, 0.62, 0.06] }, head: o.bhead || [0, 0, 0] }, o.bface || { mouth: 'flat', brow: 0.2 });
+  act(big, t, { at: b, ry: PI / 2, ...(o.bjolt !== undefined ? { jolt: o.bjolt, hop: 0 } : {}), tilt: -0.3 * lean, lean: -0.12 * lean, world: { 1: h }, curl: { 1: 0.8, [-1]: lean > 0.1 ? 0 : 0.4 }, hand: { [-1]: lean > 0.05 ? [-0.46, 0.95 + lean * 0.15, 0.1] : [-0.27, 0.62, 0.06] }, head: o.bhead || [0, 0, 0] }, o.bface || { mouth: 'flat', brow: 0.2 });
 }
 const DON = [-5.0, 0.125, -30]; // the spot
 function donutDuo(t, o = {}) { // both on the spot, close together, facing the road
@@ -139,11 +157,12 @@ const shot = (at, set, name, run) => LIST.push({ at, set, name, run });
 // 1. the rule
 shot(0, 'town', 'the old man loses his shadow', (w, t, k, cam) => {
   use(w, 'town', [old, sOld, lady]); dawnLight(w, V(0.2, 0, -1.6), 6.2, 17);
-  const a = [0.35, 0, -4.2 + Math.min(t, 0.55) * 0.9], off = Math.max(0, t - 0.6), g0 = gait(old, Math.min(t, 0.55) * 1.4, { stride: 0.5 });
-  act(old, t, { at: a, ry: 0.0, ...(t < 0.55 ? { gait: g0 } : { hand: { 1: [0.42, 1.05, 0.2], [-1]: [-0.42, 1.0, 0.2] }, curl: { 1: 0, [-1]: 0 } }), head: [0.45 * smooth(0.6, 0.95, t), 0, 0] }, t < 0.7 ? { mouth: 'soft' } : { mouth: 'O', big: 1.15, look: [0, -0.9], pupil: 0.7 });
+  const a = [0.35, 0, -4.2 + Math.min(t, 0.55) * 0.9], off = Math.max(0, t - 0.6), g0 = gait(old, step(old, Math.min(t, 0.55) * 0.9, 0.5) + 0.15, { stride: 0.5 });
+  act(old, t, { at: a, ry: 0.0, ...(t < 0.55 ? { gait: g0 } : { hand: { 1: [0.42, 1.05, 0.2], [-1]: [-0.42, 1.0, 0.2] }, curl: { 1: 0, [-1]: 0 } }), jolt: t - 0.62, hop: 0.12, head: [0.45 * smooth(0.6, 0.95, t), 0, 0] }, t < 0.7 ? { mouth: 'soft' } : { mouth: 'O', big: 1.15, look: [0, -0.9], pupil: 0.7 });
+  old.hat.position.y = HATY + 1.6 * hop(t - 0.66, 0.07, 0.36);
   if (off <= 0) sOld.pose({ ...idle(old, t, 7.4), ...g0, at: a, ry: 0 }); // stuck to his feet, then it walks off on its own
-  else sOld.pose({ ...gait(sOld, 0.8 + off * 1.7, { stride: 0.75, arms: 1.2 }), at: [a[0] - off * off * 0.55 - off * 0.3, 0, a[2] + off * 0.95], ry: -0.75 * smooth(0, 0.4, off) });
-  act(lady, t, { at: [-1.7, 0, -10 + t * 1.0], ry: 0.1, gait: gait(lady, t * 1.1, { stride: 0.6 }) }, { mouth: 'soft' });
+  else sOld.pose({ ...gait(sOld, 0.7 + step(sOld, off * 1.05 + off * off * 0.3, 0.75), { stride: 0.75, arms: 1.2 }), at: [a[0] - off * off * 0.55 - off * 0.3, 0, a[2] + off * 0.95], ry: -0.75 * smooth(0, 0.4, off) });
+  act(lady, t, { at: [-1.7, 0, -10 + t * 1.0], ry: 0.1, gait: gait(lady, step(lady, t, 0.55), { stride: 0.55 }) }, { mouth: 'soft' });
   cm(cam, k, { tg: [0.25, 0.75, -3.0], tg2: [-0.05, 0.55, -2.6], yaw: [0.5, 0.22], pitch: [18, 25], dist: [5.4, 5.6], fov: 46 }); hand(cam, t);
 });
 shot(S('h1', 0.62), 'town', 'no shadow at his feet', (w, t, k, cam) => {
@@ -209,10 +228,10 @@ shot(S('h8') - 0.08, 'town', 'he grabs his hand', (w, t, k, cam) => {
   cm(cam, k, { tg: [0.02, 0.68, -0.03], yaw: [PI / 2 - 0.2, PI / 2 + 0.1], pitch: [8, 4], dist: [1.5, 1.2], fov: 38, e: easeOut }); shake(cam, t, hit(u, 0.28, 0.3) * 0.6);
 });
 shot(Math.max(S('h8') + 0.75, Wd('h8', 5) - 0.1), 'town', 'and they run', (w, t, k, cam) => {
-  use(w, 'town', [big, milo, lady]); w.town.L.mood('dawn', 'day', 0.45); const u = t - S('h8') - 0.7, z = -2 - u * 3.4; w.town.L.sunAt(DAWN, 22, V(0, 0, z), 5);
-  const b = [0.3, 0, z], m = [-0.28, 0, z + 0.3], h = V(0.02, 0.72, z + 0.16), g = u * 2.3;
+  use(w, 'town', [big, milo, lady]); w.town.L.mood('dawn', 'day', 0.45); const u = t - S('h8') - 0.7, z = -2 - u * 4.6; w.town.L.sunAt(DAWN, 22, V(0, 0, z), 5);
+  const b = [0.3, 0, z], m = [-0.28, 0, z + 0.3], h = V(0.02, 0.72, z + 0.16), g = step(big, u * 4.6, 0.95, 1);
   act(big, t, { at: b, ry: PI, gait: gait(big, g, { run: 1, stride: 0.95 }), world: { 1: h }, curl: { 1: 0.8 }, head: [0.05, 0, 0] }, { mouth: 'grit', brow: 0.7 });
-  act(milo, t, { at: m, ry: PI, gait: gait(milo, g * 1.32 + 0.3, { run: 1, stride: 0.72 }), world: { [-1]: h }, curl: { [-1]: 0.8 } }, { mouth: 'O', big: 1.08, mk: 0.8 });
+  act(milo, t, { at: m, ry: PI, gait: gait(milo, step(milo, u * 4.6, 0.72, 1) + 0.3, { run: 1, stride: 0.72 }), world: { [-1]: h }, curl: { [-1]: 0.8 } }, { mouth: 'O', big: 1.08, mk: 0.8 });
   act(lady, t, { at: [2.6, 0, -9], ry: -0.6, hand: { [-1]: [-0.5, 1.7, 0.1] } }, { mouth: 'O' });
   cm(cam, k, { tg: [0, 0.8, z - 0.2], yaw: [PI + 0.5, PI - 0.1], pitch: [5, 9], dist: [4.4, 4.0], fov: 46 }); shake(cam, t, 0.25);
 });
@@ -254,8 +273,8 @@ shot(TP() - 0.42, 'town', 'WHOOSH', (w, t, k, cam) => {
 });
 shot(TP() + 0.62, 'town', 'by a hair', (w, t, k, cam) => {
   use(w, 'town', [big, milo, O.scoop]); w.town.L.mood('day'); w.town.L.sunAt(2.3, 48, V(-3.7, 0, CURB), 3); const u = t - TP() - 0.62, f = clamp(u / 0.32), on = f >= 1;
-  curbDuo(t, { c: 0.8 + u, k: 0.35, bface: on ? { mouth: 'flat', open: 0.55, look: [0, 0.9] } : { mouth: 'O', big: 1.2, pupil: 0.6 }, bhead: [on ? 0.06 * hit(u, 0.32, 0.4) : 0, 0, 0], mhead: [-0.35, -0.7, 0], mface: { mouth: 'grin', look: [-0.3, 0.6] } });
-  const hd = headW(big); O.scoop.root.position.set(hd.x + 0.03, hd.y + lerp(1.3, big.L.R * 1.22, f * f), hd.z); O.scoop.root.scale.set(1 + 0.25 * hit(u, 0.32, 0.4), 1 - 0.3 * hit(u, 0.32, 0.4), 1); O.scoop.root.rotation.z = 0.25;
+  curbDuo(t, { c: 0.8 + u, k: 0.35, bjolt: u - 0.32, bface: on ? { mouth: 'flat', open: 0.55, look: [0, 0.9] } : { mouth: 'O', big: 1.2, pupil: 0.6 }, bhead: [on ? 0.06 * hit(u, 0.32, 0.4) : 0, 0, 0], mhead: [-0.35, -0.7, 0], mface: { mouth: 'grin', look: [-0.3, 0.6] } });
+  big.root.updateMatrixWorld(true); const hd = headW(big); O.scoop.root.position.set(hd.x + 0.03, hd.y + lerp(1.3, big.L.R * 1.22, f * f), hd.z); O.scoop.root.scale.set(1 + 0.25 * hit(u, 0.32, 0.4), 1 - 0.3 * hit(u, 0.32, 0.4), 1); O.scoop.root.rotation.z = 0.25;
   cm(cam, k, { tg: [-3.6, 1.2, CURB + 0.1], yaw: [PI / 2 - 0.12, PI / 2 + 0.05], pitch: [2, 4], dist: [2.9, 2.5], fov: 42 }); hand(cam, t);
 });
 const TD = () => E('c2', 0.06); // the donut lands
@@ -277,14 +296,14 @@ shot(Wd('c2', 5) - 0.12, 'town', 'it falls', (w, t, k, cam) => { // from above: 
 });
 shot(TD() + 0.5, 'town', 'in the hole', (w, t, k, cam) => {
   use(w, 'town', [big, milo, O.donut]); late(w); const u = t - TD() - 0.5; O.donut.root.position.set(DON[0], 0.6, DON[2]); O.donut.root.rotation.set(0, 0, 0);
-  donutDuo(t, { bhead: [0.05, 0.45 * smooth(0.25, 0.5, u), 0], mhead: [0, -0.45 * smooth(0.35, 0.6, u), 0], bface: { mouth: u < 0.5 ? 'wobble' : 'grin', big: u < 0.5 ? 1.2 : 1, pupil: u < 0.5 ? 0.6 : 1 }, mface: { mouth: 'smile' }, bpose: { hand: { [-1]: [-0.4, 1.2, 0.1] } } });
+  donutDuo(t, { bhead: [0.05, 0.45 * smooth(0.25, 0.5, u), 0], mhead: [0, -0.45 * smooth(0.35, 0.6, u), 0], bface: { mouth: u < 0.5 ? 'wobble' : 'grin', big: u < 0.5 ? 1.2 : 1, pupil: u < 0.5 ? 0.6 : 1 }, mface: { mouth: 'smile' }, bpose: { hand: { [-1]: [-0.4, 1.2, 0.1] }, jolt: u - 0.05, hop: 0.05 } });
   cm(cam, k, { tg: [-4.95, 1.05, -30], yaw: [PI / 2 - 0.35, PI / 2 - 0.15], pitch: [13, 10], dist: [4.9, 4.2], fov: 42 }); hand(cam, t);
 });
 
 // 4. the proud walk
-const walkers = (t, z, o = {}) => { const b = [0.3, 0, z], m = [-0.3, 0, z + 0.05], h = joined(b, m, 0.6), g = o.g ?? t * 1.35; // walking to +z, into the light from behind
-  act(big, t, { at: b, ry: 0, gait: gait(big, g, { stride: 0.6 }), world: { [-1]: h }, curl: { [-1]: 0.8 }, head: o.bhead || [0, 0, 0], ...(o.bpose || {}) }, o.bface || { mouth: 'grin' });
-  act(milo, t, { at: m, ry: 0, gait: gait(milo, g * 1.3 + 0.2, { stride: 0.46 }), world: { 1: h }, curl: { 1: 0.8 }, head: o.mhead || [0, 0, 0] }, o.mface || { mouth: 'soft' }); };
+const walkers = (t, z, o = {}) => { const b = [0.3, 0, z], m = [-0.3, 0, z + 0.05], h = joined(b, m, 0.6), g = z * 0.58; // walking to +z, into the light from behind
+  act(big, t, { at: b, ry: 0, gait: gait(big, g / 0.6, { stride: 0.6 }), world: { [-1]: h }, curl: { [-1]: 0.8 }, head: o.bhead || [0, 0, 0], ...(o.bpose || {}) }, o.bface || { mouth: 'grin' });
+  act(milo, t, { at: m, ry: 0, gait: gait(milo, g / 0.46 + 0.2, { stride: 0.46 }), world: { 1: h }, curl: { 1: 0.8 }, head: o.mhead || [0, 0, 0] }, o.mface || { mouth: 'soft' }); };
 const lateWalk = (w, z, el = 20) => { w.town.L.mood('late', 'sunset', 0.25); w.town.L.sunAt(PI + 0.16, el, V(0, 0, z + 0.8), 4); };
 shot(S('m1') - 0.12, 'town', 'the hero', (w, t, k, cam) => {
   use(w, 'town', [big, milo]); const z = 8 + (t - S('m1')) * 1.1; lateWalk(w, z); walkers(t, z, { bhead: [-0.12, 0, 0], bface: { mouth: 'grin', open: k > 0.55 ? 0 : 1, shut: 'happy' }, bpose: { hand: { 1: [0.34, 0.98, 0.08] }, curl: { 1: 1, [-1]: 0.8 } }, mhead: [-0.3, 0.55, 0], mface: { mouth: 'soft', look: [0.4, 0.5] } });
@@ -424,12 +443,12 @@ function manShade(t, a, o = {}) { // his shadow: two kids, hand in hand (each st
   const wv = o.wave || 0; sMilo.pose({ ...idle(sMilo, t, 4), ...gm, at: m, ry: 0.0, hand: { ...(gm.hand || {}), ...(wv ? { [-1]: [-0.4 - 0.05 * Math.sin(t * 9) * wv, lerp(0.42, 0.88 + 0.09 * Math.sin(t * 9), wv), 0.02] } : {}) }, elbow: wv ? { [-1]: [-1, -0.2, 0] } : undefined, curl: { [-1]: wv ? 0 : 0.4, 1: 0.8 }, spread: { [-1]: 0.3 }, world: { 1: h } });
 }
 shot(S('e1') - 0.55, 'town', 'thirty now', (w, t, k, cam) => {
-  use(w, 'town', [man]); const u = t - S('e1') + 0.55, z = 20 + u * 1.15; eve(w, z, 14, 4); act(man, t, { at: [0, 0, z], ry: 0, gait: gait(man, u * 0.95, { stride: 0.85, lift: 0.1 }), head: [0, 0, 0] }, { mouth: 'smile' });
+  use(w, 'town', [man]); const u = t - S('e1') + 0.55, z = 20 + u * 1.15; eve(w, z, 14, 4); act(man, t, { at: [0, 0, z], ry: 0, gait: gait(man, step(man, u * 1.15, 0.8), { stride: 0.8, lift: 0.1 }), head: [0, 0, 0] }, { mouth: 'smile' });
   cm(cam, u / 1.5, { tg: [0, 0.18, z + 0.1], tg2: [0, 1.72, z], yaw: [0.55, 0.3], pitch: [6, 1], dist: [2.0, 2.3], fov: 42, e: (x) => smooth(0.25, 1, x) }); hand(cam, t); return { fade: 1 - smooth(0, 0.35, u) };
 });
 shot(S('e2') - 0.12, 'town', 'every Sunday', (w, t, k, cam) => {
-  use(w, 'town', [man, O.phone, lady]); const u = t - S('e2'), z = 26 + u * 0.95; eve(w, z, 14, 4); act(man, t, { at: [0, 0, z], ry: 0.1, gait: gait(man, u * 0.85, { stride: 0.75 }), hand: { 1: [0.27, 1.66, 0.1] }, elbow: { 1: [1, -0.6, 0.3] }, curl: { 1: 0.7 }, head: [0.02, 0.1, 0.12] }, u < 1.2 ? { mouth: 'smile' } : { mouth: 'grin', open: u < 2.1 ? 0 : 1, shut: 'happy' });
-  const h = handW(man, 1); O.phone.root.position.set(h.x - 0.03, h.y + 0.05, h.z + 0.02); O.phone.root.rotation.set(0.15, 0, -0.15); act(lady, t, { at: [-1.7, 0, z - 7 + u * 0.3], ry: 0, gait: gait(lady, u * 0.8, { stride: 0.6 }) }, { mouth: 'smile' });
+  use(w, 'town', [man, O.phone, lady]); const u = t - S('e2'), z = 26 + u * 0.95; eve(w, z, 14, 4); act(man, t, { at: [0, 0, z], ry: 0.1, gait: gait(man, step(man, u * 0.95, 0.7), { stride: 0.7 }), hand: { 1: [0.27, 1.66, 0.1] }, elbow: { 1: [1, -0.6, 0.3] }, curl: { 1: 0.7 }, head: [0.02, 0.1, 0.12] }, u < 1.2 ? { mouth: 'smile' } : { mouth: 'grin', open: u < 2.1 ? 0 : 1, shut: 'happy' });
+  const h = handW(man, 1); O.phone.root.position.set(h.x - 0.03, h.y + 0.05, h.z + 0.02); O.phone.root.rotation.set(0.15, 0, -0.15); act(lady, t, { at: [-1.7, 0, z - 7 + u * 0.3], ry: 0, gait: gait(lady, step(lady, u * 1.25, 0.6), { stride: 0.6 }) }, { mouth: 'smile' });
   cm(cam, k, { tg: [0, 1.62, z], yaw: [0.5, 0.2], pitch: [3, 2], dist: [2.5, 2.2], fov: 42, e: lin }); hand(cam, t, 1.4);
 });
 shot(S('e3') - 0.15, 'town', 'look at my shadow', (w, t, k, cam) => {
@@ -442,9 +461,66 @@ shot(S('e4') - 0.3, 'town', "it's still holding his hand", (w, t, k, cam) => {
   cm(cam, u / (d + 1.2), { tg: [-0.1, 0.1, z + 1.7], tg2: [-0.15, 0, z + 1.85], yaw: 0, pitch: [50, 64], dist: [6.8, 6.6], fov: 46, e: easeOut }); return { vignette: 0.4, fade: smooth(DUR - 0.35, DUR - 0.02, t) };
 });
 
+// ---- what goes on behind them: u = seconds since the cut -----------------------------------------------------------------
+const TW = 'town', BR = 'bridge', post2 = (w, t, x, z, v, u, o = {}) => { ext(w, TW, post, t, { at: [x, 0, z + v * u] }, { mouth: 'smile' }); LIFE.bike(TW, post, [x, 0, z + v * u], v < 0 ? PI : 0, v * u * Math.sign(v), o); };
+const wreck = () => { O.piano.root.position.set(PIA[0], PIA[1], PIA[2]); O.piano.root.rotation.set(0, -PI / 2 + 0.25, 0); O.piano.crash(4); };
+const bark = (t, a) => Math.max(...a.map((x) => (t < x ? 0 : Math.exp(-(t - x) * 11)))), river = (t, u, o = {}) => { LIFE.boat(BR, t, [(o.bx ?? -4) + u * 0.5, -3.75, o.bz ?? -26], o.bry ?? 0.35, 1.0); };
+const sky = (set, t, at, dir, v, k) => LIFE.flock(set, t, at, dir, v, k);
+const doorLife = (w, t, u) => { LIFE.butterflies(TW, t, [[-6.7, 0.75, 1.5], [-6.8, 0.8, -1.55], [-6.2, 0.7, 1.0]]); LIFE.pigeons(TW, t, [-6.6, 0.12, -2.6], { n: 4, r: 0.6, off: t - u + 0.7, dir: -2.2 }); };
+const crashBirds = (t, t0) => LIFE.pigeons(TW, t, [2.5, 0, -15.6], { n: 6, r: 1.0, off: t0, dir: -1.2, sp: 1.2 });
+const BG = {
+  'the old man loses his shadow': (w, t, u) => { LIFE.dog(TW, t, [-0.75, 0, -5.3], 0.35, { bark: bark(t, [0.72, 0.98, 1.36, 1.62]), hop: hop(t - 0.7, 0.09, 0.2) + hop(t - 1.34, 0.09, 0.2), wag: 0.4, look: [0.1, 0.3] }); LIFE.pigeons(TW, t, [0.9, 0, -7.2], { n: 5, r: 0.7, off: 0.68, dir: 2.6 }); LIFE.leaves(TW, t, [0, 0, -6], { w: 6, h: 3.4, gain: 0.6 }); stroll(w, TW, boy, t, 4.4, -13, 1.0, u); },
+  'no shadow at his feet': (w, t, u) => { post2(w, t, 1.9, -17, 3.4, u, { wave: 1 }); LIFE.leaves(TW, t, [0.3, 0, -6.5], { w: 4, h: 4, d: 4 }); sky(TW, u, [-6, 14, -45], 0, 6, 1.6); },
+  'he goes with the sun': (w, t, u) => { sky(TW, u, [-9, 9.5, -46], 0.05, 5.2, 1.7); LIFE.flies(TW, t, [0.3, 0.3, -4.2], [3.4, 1.8, 3], smooth(0.4, 1.6, u)); LIFE.leaves(TW, t, [0, 0, -6], { w: 5, h: 3.6, gain: 0.4 }); },
+  'out of the front door': doorLife,
+  'two kids': (w, t, u) => { stroll(w, TW, gran, t, -4.9, -1.75, 0.85, u); LIFE.butterflies(TW, t, [[-6.7, 0.9, 1.3]]); LIFE.petals(TW, t, [-3, 0, 0], { w: 5, d: 4, h: 3.0, gain: 0.5 }); },
+  'I was eleven': (w, t, u) => { post2(w, t, -2.6, -2.6, 4.2, u, { wave: 1 }); LIFE.petals(TW, t, [-2.5, 0, 0], { w: 4, d: 3, h: 3.0, gain: 0.5 }); },
+  'Milo was five': (w, t, u) => { LIFE.butterflies(TW, t, [[-0.35, 1.25, -0.78]]); stroll(w, TW, girl, t, -4.8, 0.7, -0.8, u); toy(w, TW, t, girl); },
+  'so it was mine': (w, t, u) => { stroll(w, TW, lady, t, -4.9, 1.75, -0.9, u); LIFE.petals(TW, t, [-3, 0, 0], { w: 5, d: 4, h: 3.0, gain: 0.5 }); },
+  'until sunset': (w, t, u) => { sky(TW, u, [-7, 15, -52], 0, 6.5, 1.7); LIFE.leaves(TW, t, [0, 0, -4], { w: 5, h: 4, gain: 0.5 }); },
+  'he grabs his hand': (w, t, u) => { LIFE.pigeons(TW, t, [-3.0, 0, 0.0], { n: 5, r: 0.7, off: t - u + 0.24, dir: -1.6 }); },
+  'and they run': (w, t, u) => { const z = -2 - (t - S('h8') - 0.7) * 4.6; LIFE.dog(TW, t, [1.05, 0, z + 0.9], PI, { run: 1, freq: 3.4, bark: bark(u, [0.15, 0.4, 0.85]), hop: 0.03 * Math.abs(Math.sin(t * 21)) }); LIFE.lines(TW, t, [0, 0.9, z], 0, { R: 1.5, len: 1.7 }); LIFE.pigeons(TW, t, [-0.2, 0, -5.4], { n: 7, r: 0.9, off: t - u + 0.3, dir: 1.5 }); post2(w, t, -2.6, 9, -3.4, u); O.puff.root.position.set(0, 0, 0); },
+  'a piano': (w, t, u) => { sky(TW, u, [-3, 14.5, -36], 0.1, 6, 1.4); LIFE.balloon(TW, t - S('a1'), [18, 26, -52], 2.2); LIFE.pigeons(TW, t, [6.2, 9.2, -17.2], { n: 5, r: 0.9, off: S('a1') + 0.58, dir: -1.2, sp: 1.3 }); },
+  'Milo pets a cat': (w, t, u) => { post2(w, t, -0.9, -17.4, 3.0, u); stroll(w, TW, gran, t, -4.9, -13.0, -0.8, u); LIFE.butterflies(TW, t, [[5.3, 0.75, -15.5], [4.4, 0.95, -13.9]]); },
+  'CRASH': (w, t) => crashBirds(t, TC()),
+  'by an inch': (w, t, u) => { crashBirds(t, TC() + 0.25); stroll(w, TW, gran, t, 4.7, -9.0, 0, 0, { ry: PI, gait: undefined, jolt: u - 0.05, hand: { 1: [0.36, 0.95, 0.15], [-1]: [-0.36, 0.95, 0.15] }, curl: { 1: 0, [-1]: 0 }, face: { mouth: 'O', big: 1.15 } }); LIFE.leaves(TW, t, [4.4, 0, -12], { w: 5, h: 4, gain: 0.5 }); },
+  'the ice cream truck': (w, t, u) => { const z = -6 + (t - S('b1') + 0.1) * 9.5; LIFE.dog(TW, t, [0.6, 0, z - 1.6], 0.05, { run: 1, freq: 4, bark: bark(u, [0.3, 0.6, 1.2, 1.5]) }); sky(TW, u, [6, 15, -40], PI - 0.1, 6, 1.4); LIFE.leaves(TW, t * 1.8, [-0.5, 0, z - 3], { w: 7, d: 6, h: 3 }); LIFE.balloon(TW, t - S('b1'), [-13, 24, -64], 2.0); LIFE.lines(TW, t, [-1.4, 1.6, z], PI, { R: 2.3, len: 2.2, L: 14 }); },
+  'he ties his shoe': (w, t, u) => { stroll(w, TW, girl, t, -5.45, 26.7, 0.55, u, { y: 0.125 }); toy(w, TW, t, girl); LIFE.butterflies(TW, t, [[-6.3, 0.75, 28.6]]); LIFE.petals(TW, t, [-5.5, 0, 28], { w: 4, d: 4, h: 3, gain: 0.5 }); },
+  'WHOOSH': (w, t, u) => { stroll(w, TW, girl, t, -5.45, 26.7, 0.55, u + 1.2, { y: 0.125, face: { mouth: 'O' } }); toy(w, TW, t, girl); const c = t - TP(); LIFE.lines(TW, t, [-2.0, 1.4, CURB], PI, { R: 1.5, len: 2.4, L: 12 }); LIFE.leaves(TW, t * 2.4, [-3, 0, CURB + Math.max(0, c) * 5], { w: 5, d: 6, h: 2.6 }); LIFE.pigeons(TW, t, [-2.4, 0, CURB + 0.9], { n: 5, r: 0.7, off: TP() - 0.28, dir: -1.2, sp: 1.3 }); },
+  'by a hair': (w, t, u) => { LIFE.leaves(TW, t * 1.5, [-4.5, 0, CURB], { w: 4, d: 4, h: 2.8 }); LIFE.dog(TW, t, [-2.6 - 2.6, 0.125, CURB - 1.6 + u * 3.6], 0, { run: 1, freq: 4, bark: bark(u, [0.1, 0.5]) }); },
+  'the giant donut': (w, t, u) => { sky(TW, u, [-14, 13.4, -44], 0.2, 5, 1.3); LIFE.pigeons(TW, t, [-8.7, 9.2, -29.4], { n: 5, r: 0.8, off: S('c1') + T.c1[1] * 0.45, dir: 1.2, sp: 1.3 }); LIFE.balloon(TW, t - S('c1'), [-46, 27, -44], 2.0); },
+  'stand right here': (w, t, u) => { LIFE.pigeons(TW, t, [-3.0, 0, -29.9], { n: 5, r: 0.55, off: TD() - 0.7, dir: 1.5 }); LIFE.petals(TW, t, [-6, 0, -30], { w: 4, d: 4, h: 3, gain: 0.4 }); },
+  'it falls': (w, t, u) => { LIFE.pigeons(TW, t, [-3.0, 0, -29.9], { n: 5, r: 0.55, off: TD() - 0.45, dir: 1.5 }); },
+  'in the hole': (w, t, u) => { LIFE.petals(TW, t * 1.4, [-5, 0, -30], { w: 3.4, d: 3.4, h: 2.6 }); stroll(w, TW, boy, t, -6.7, -29.0, 0, 0, { y: 0.125, ry: 1.9, gait: undefined, hand: { 1: [0.34, 1.3, 0.1], [-1]: [-0.34, 1.3, 0.1] }, curl: { 1: 0, [-1]: 0 }, jolt: (u % 0.42) - 0.02, hop: 0.12, face: { mouth: 'grin' } }); },
+  'the hero': (w, t, u) => { const z = 8 + (t - S('m1')) * 1.1; also(w, TW, O.piano); wreck(); also(w, TW, O.donut); O.donut.root.position.set(DON[0], 0.6, DON[2]); O.donut.root.rotation.set(0, 0, 0); LIFE.dog(TW, t, [0.95, 0, z - 1.0], 0, { run: 0.6, freq: 1.9, look: [-0.15, -0.3] }); stroll(w, TW, gran, t, 3.0, -13.2, 0, 0, { ry: 2.4, gait: undefined, hand: { 1: [0.2, 1.0, 0.2] } }); sky(TW, u, [-9, 15, -55], 0, 6, 1.7); LIFE.leaves(TW, t, [0, 0, z - 4], { w: 6, h: 4, gain: 0.7 }); },
+  'he never let go': (w, t, u) => { const z = 13 + (t - S('m2')) * 1.1; stroll(w, TW, girl, t, 1.75, z + 9 - 0.9 * u, 0, 0, { ry: PI, gait: gait(girl, step(girl, u * 2.0, 0.42), { stride: 0.42 }) }); toy(w, TW, t, girl); LIFE.leaves(TW, t, [0, 0, z + 4], { w: 5, h: 3.4, gain: 0.7 }); },
+  'he never asked': (w, t, u) => { const z = 17 + (t - S('m3')) * 1.0; LIFE.dog(TW, t, [0.95, 0, z - 1.0], 0, { run: 0.6, freq: 1.9, look: [-0.1, -0.4] }); post2(w, t, -2.5, z - 6, -3.2, u); LIFE.butterflies(TW, t, [[-1.0, 1.2, z - 0.4]]); sky(TW, u, [8, 13, -50], PI, 6, 1.6); LIFE.leaves(TW, t, [0, 0, z - 3], { w: 5, h: 3.4, gain: 0.5 }); },
+  'the old bridge': (w, t, u) => { river(t, u, { bx: -10, bz: -30 }); sky(BR, u, [-60, 17, 10], 1.35, 6, 1.7); LIFE.butterflies(BR, t, [[1.2, 1.2, 1.7]]); LIFE.leaves(BR, t, [-2, -1, -1], { w: 9, d: 5, h: 5, gain: 0.4 }); },
+  'waving at a duck': (w, t, u) => { LIFE.ducklings(BR, t, [1.15 - (t - S('t2')) * 0.4, -3.62, 14.5], -PI / 2 - 0.2, 3.4); LIFE.fish(BR, u - 0.35, [-1.9, -3.6, 11.5], 0.9, 2.4); LIFE.butterflies(BR, t, [[-0.9, 0.9, 2.1], [0.9, 0.5, 2.6]]); },
+  'so I waved': (w, t, u) => { river(t, u, { bx: -11, bz: -26 }); sky(BR, u, [-30, 11, -60], 0.3, 6, 1.7); LIFE.leaves(BR, t, [-1, -1, -1.5], { w: 6, d: 3, h: 5, gain: 0.4 }); },
+  'his face': (w, t, u) => { river(t, u, { bx: -9, bz: -24 }); sky(BR, u, [-26, 11, -60], 0.3, 6, 1.7); },
+  "it was never mine": (w, t, u) => { LIFE.leaves(TW, t, [0, 0, -1.5], { w: 6, d: 3, h: 4, gain: 0.35 }); },
+  'memory: Milo sees it': (w, t, u) => { LIFE.butterflies(TW, t, [[-6.7, 0.75, 1.5], [-6.8, 0.8, -1.1]]); },
+  'memory: he pulls me back': (w, t, u) => { LIFE.pigeons(TW, t * 0.55, [2.5, 0, -15.6], { n: 6, r: 1.0, off: (S('r4') + 1.15) * 0.55, dir: -1.2, sp: 1.2 }); },
+  'memory: velcro': (w, t, u) => { stroll(w, TW, girl, t, -5.45, 26.7, 0.55, u, { y: 0.125 }); toy(w, TW, t, girl); },
+  'memory: stand right here': (w, t, u) => { sky(TW, u, [-14, 14, -40], 0.1, 5, 1.2); LIFE.balloon(TW, 0, [-42, 26, -34], 2.0); },
+  "I wasn't saving him": (w, t, u) => { river(t, u, { bx: -10, bz: -25 }); sky(BR, u, [-30, 12, -60], 0.3, 6, 1.7); LIFE.flies(BR, t, [-0.2, 0, -0.2], [5, 2, 3], 0.7); },
+  'he was saving me': (w, t, u) => { river(t, u, { bx: -14, bz: -25 }); LIFE.flies(BR, t, [-1.4, 0, 0.2], [4, 2, 2.4], 0.8); },
+  'the crack': (w, t, u) => { LIFE.pigeons(BR, t, [0.0, 0.95, -1.48], { n: 5, r: 0.12, off: CR(), dir: PI, sp: 1.3 }); LIFE.splash(BR, 0, t - CR() - 0.95, [0.1, -3.6, 0.4], 1.2); },
+  'the push': (w, t, u) => { const P0 = PU() + 0.86; LIFE.splash(BR, 0, t - P0, [0.2, -3.6, 0.8], 1.6); LIFE.splash(BR, 1, t - P0 - 0.16, [0.9, -3.6, -0.5], 1.4); LIFE.splash(BR, 2, t - P0 - 0.3, [-0.7, -3.6, 0.2], 1.5); river(t, u, { bx: -16, bz: -22 }); sky(BR, u, [-50, 13, -40], 0.7, 7, 1.7); },
+  'not taking him with me': (w, t, u) => { LIFE.flies(BR, t, [3.6, 0.0, 0], [3, 2, 4], 0.6); LIFE.leaves(BR, t, [4, -0.5, 0], { w: 4, d: 5, h: 4, gain: 0.4 }); },
+  "he couldn't reach me": (w, t, u) => { LIFE.flies(BR, t, [0.5, -0.4, -1.5], [8, 2.6, 4], 0.7); river(t, u, { bx: -5, bz: -24, bry: 0.2 }); sky(BR, u, [-14, 12, -55], 0.05, 6, 1.7); LIFE.fish(BR, u - 0.25, [2.0, -3.6, -6], 1.2, 1.8); },
+  'but his shadow could': (w, t, u, k) => { LIFE.flies(BR, t * 1.6, [2.15, 0.02, 0.05], [1.5, 0.9, 0.9], smooth(0.5, 0.85, k), 0.028); }, // it reaches him: the boards come alive
+  'half of mine': (w, t, u) => { LIFE.flies(BR, t, [-1.9, 0.3, 0.6], [3, 1.8, 3], 0.9); sky(BR, u, [-60, 16, 14], 1.3, 6, 1.6); },
+  'the shadow covers him': (w, t, u) => { LIFE.flies(BR, t * 1.4, [2.75, 0.1, 0.0], [1.3, 1.5, 1.2], 1, 0.026); },
+  'the sun goes down': (w, t, u) => { LIFE.flies(BR, t, [0.5, -0.5, -0.8], [8, 3, 4], 1, 0.03); river(t, u, { bx: -7, bz: -26, bry: 0.2 }); sky(BR, u, [-10, 13, -60], 0.05, 5, 1.7); },
+  'thirty now': (w, t, u) => { const z = 20 + u * 1.15; stroll(w, TW, girl, t, -2.2, z - 7.5, 0.9, u); toy(w, TW, t, girl); LIFE.leaves(TW, t, [0, 0, z - 3], { w: 6, h: 4 }); LIFE.flies(TW, t, [0, 0.2, z - 3], [6, 2, 5], 0.6); },
+  'every Sunday': (w, t, u) => { const z = 26 + (t - S('e2')) * 0.95; post2(w, t, 1.8, z - 14, 3.2, u); sky(TW, u, [-9, 13, -40], 0.05, 6, 1.7); LIFE.leaves(TW, t, [0, 0, z - 4], { w: 6, h: 4 }); LIFE.flies(TW, t, [0, 0.4, z - 3], [6, 2, 4], 0.6); },
+  'look at my shadow': (w, t, u) => { stroll(w, TW, gran, t, 2.4, 19, -0.7, u); LIFE.flies(TW, t, [0, 0.2, 28.5], [6, 2, 3], 0.7); sky(TW, u, [-8, 13, -30], 0.05, 6, 1.7); LIFE.leaves(TW, t, [0, 0, 27], { w: 6, d: 4, h: 4, gain: 0.6 }); },
+};
 LIST.sort((a, b) => a.at - b.at);
 const fr = (t) => Math.round(t * 30) / 30;
-const FILM = LIST.map((s, i) => ({ t0: i ? fr(s.at) : 0, t1: i + 1 < LIST.length ? fr(LIST[i + 1].at) : DUR, set: s.set, name: s.name, run: (w, t, k, cam) => { NOW = t; setInk(6, 4.2); if (big) big.root.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); if (baker.root.parent === O.truck.root) baker.root.visible = false; return { ...base, ...(s.run(w, t, k, cam) || {}) }; } }));
+const FILM = LIST.map((s, i) => ({ t0: i ? fr(s.at) : 0, t1: i + 1 < LIST.length ? fr(LIST[i + 1].at) : DUR, set: s.set, name: s.name, run: (w, t, k, cam) => { NOW = t; WIND.uW.value = t; if (old) old.hat.position.y = HATY; LIFE.begin(s.set, t); LIFE.cam = cam; setInk(6, 4.2); if (big) big.root.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); if (baker.root.parent === O.truck.root) baker.root.visible = false; const r = s.run(w, t, k, cam) || {}, b = BG[s.name]; if (b) b(w, t, t - (i ? fr(s.at) : 0), k, cam); return { ...base, ...r }; } }));
 // the cover (EXTRA=cover=1, stills 0.5): the whole idea in one picture
 const COVER = [{ t0: 0, t1: 1, set: 'town', name: 'cover', run: (w, t, k, cam) => {
   use(w, 'town', [big, milo]); w.town.L.mood('dawn', 'late', 0.55); w.town.L.sunAt(PI + 0.0, 31, V(0, 0, 0.9), 3.2); w.town.door.rotation.y = 0; const b = [-0.42, 0, 0], m = [0.36, 0, 0.04], h = V(-0.02, 0.62, 0.1);

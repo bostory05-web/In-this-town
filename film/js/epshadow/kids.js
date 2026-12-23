@@ -3,7 +3,9 @@
 //   P.shade(false)   the figure casts no shadow (the whole story hangs on this)
 //   makeShade(LOOK)  the same figure drawn only as a shadow on the ground and the walls: never seen itself, posed alone
 import * as THREE from 'three';
-import { toon, M, canvasTex, ik2, lathe } from './../epgranny/toon3d.js';
+import { M, canvasTex, ik2, lathe } from './../epgranny/toon3d.js';
+import { figure } from './look.js';
+const toon = (c, o) => figure(c, o); // cloth, hair, shoes; skin and faces use figure(c, o, true)
 
 const V = (...a) => new THREE.Vector3(...a);
 const INKC = '#24131f';
@@ -16,6 +18,10 @@ export const LOOKS = {
   man: { hip: 0.92, tor: 0.56, sh: 0.215, R: 0.205, arm: [0.3, 0.28], leg: 0.075, armR: 0.06, skin: '#f0b98e', hair: 0x4a2a1c, hairStyle: 'cap', cap: 0xc9352f, top: 'jacket', topC: 0x27707c, pants: 0x3a3a55, shoe: 0x6b4226, sole: 0x2b1a14, iris: '#5b3a22', browC: '#3a2016', beard: true, freckles: 0 },
   old: { hip: 0.74, tor: 0.52, sh: 0.2, R: 0.215, arm: [0.27, 0.25], leg: 0.07, armR: 0.058, skin: '#eab48f', hair: 0xe9e6ee, hairStyle: 'old', top: 'coat', topC: 0x8a5a3c, pants: 0x4d4a58, shoe: 0x3b2720, sole: 0x1d1310, iris: '#4a5a78', browC: '#d9d5df', mustache: true, freckles: 0 },
   lady: { hip: 0.86, tor: 0.5, sh: 0.17, R: 0.205, arm: [0.27, 0.25], leg: 0.06, armR: 0.048, skin: '#9a6242', hair: 0x2a1a22, hairStyle: 'bun', top: 'coat', topC: 0xd9487d, pants: 0x3b2a4a, shoe: 0x2a1a22, sole: 0x2a1a22, iris: '#3a2216', browC: '#2a1a22', freckles: 0 },
+  post: { hip: 0.88, tor: 0.54, sh: 0.2, R: 0.205, arm: [0.29, 0.27], leg: 0.07, armR: 0.056, skin: '#f0b98e', hair: 0x8a4a2a, hairStyle: 'cap', cap: 0x3f5fa8, top: 'jacket', topC: 0x4a72b8, pants: 0x2f3a5a, shoe: 0x2b2438, sole: 0x1d1310, iris: '#3a5a78', browC: '#6a3418', mustache: true, freckles: 0 },
+  gran: { hip: 0.62, tor: 0.48, sh: 0.18, R: 0.215, arm: [0.25, 0.23], leg: 0.062, armR: 0.052, skin: '#f3c7a0', hair: 0xd9d4e4, hairStyle: 'bun', top: 'coat', topC: 0x8a7ad0, pants: 0x5a4a7a, shoe: 0x6b4226, sole: 0x2b1a14, iris: '#4a7a5a', browC: '#b9b4c8', belly: 1.12, freckles: 0 },
+  girl: { hip: 0.46, tor: 0.34, sh: 0.13, R: 0.215, arm: [0.16, 0.155], leg: 0.055, armR: 0.044, skin: '#c98a62', hair: 0x3a2230, hairStyle: 'bun', top: 'hoodie', topC: 0xff7ab0, pants: 0x6a5ab8, shoe: 0xffffff, sole: 0xff7ab0, iris: '#4a2a1a', browC: '#2a1a22', freckles: 0 },
+  boy: { hip: 0.5, tor: 0.36, sh: 0.135, R: 0.215, arm: [0.17, 0.165], leg: 0.056, armR: 0.045, skin: '#f0b98e', hair: 0x2b1b18, hairStyle: 'cap', cap: 0x4fae3f, top: 'hoodie', topC: 0x6aa8f0, pants: 0x3a4a5e, shorts: true, shoe: 0xffffff, sole: 0x4fae3f, iris: '#3a2216', browC: '#2b1b18', freckles: 0 },
   baker: { hip: 0.82, tor: 0.56, sh: 0.22, R: 0.215, arm: [0.28, 0.25], leg: 0.075, armR: 0.065, skin: '#c98a62', hair: 0x2b1b18, hairStyle: 'chef', top: 'coat', topC: 0xf7f3ec, pants: 0x57627a, shoe: 0x3b2720, sole: 0x1d1310, iris: '#3a2216', browC: '#2b1b18', mustache: true, belly: 1.25, freckles: 0 },
 };
 
@@ -88,6 +94,11 @@ function drawFace(c, f, L) {
     if (L.freckles) { c.fillStyle = 'rgba(190,95,45,0.55)'; for (const [a, e] of [[27, -17], [33, -21], [39, -16], [31, -25]]) { c.beginPath(); c.ellipse(X(s * a), Y(e), 1.2 * PX, 1.2 * PX, 0, 0, 7); c.fill(); } }
   }
   if (L.beard) { c.fillStyle = 'rgba(74,42,28,0.92)'; c.beginPath(); c.moveTo(X(-88), Y(4)); c.quadraticCurveTo(X(-60), Y(-22), X(-30), Y(-20)); c.quadraticCurveTo(X(0), Y(-24), X(30), Y(-20)); c.quadraticCurveTo(X(60), Y(-22), X(88), Y(4)); c.lineTo(X(88), Y(-90)); c.lineTo(X(-88), Y(-90)); c.closePath(); c.fill(); c.fillStyle = L.skin; c.beginPath(); c.ellipse(X(0), Y(-31), 14 * PX, 7 * PX, 0, 0, 7); c.fill(); }
+  { // shade: under the hair or hat, under the nose, under the chin; and the line that holds the nose
+    let g = c.createLinearGradient(0, Y(40), 0, Y(17)); g.addColorStop(0, 'rgba(120,40,70,0.34)'); g.addColorStop(1, 'rgba(120,40,70,0)'); c.fillStyle = g; c.fillRect(0, Y(90), FW, Y(17) - Y(90));
+    g = c.createLinearGradient(0, Y(-44), 0, Y(-70)); g.addColorStop(0, 'rgba(120,40,70,0)'); g.addColorStop(1, 'rgba(120,40,70,0.3)'); c.fillStyle = g; c.fillRect(0, Y(-44), FW, FH - Y(-44));
+    c.fillStyle = 'rgba(150,50,60,0.28)'; c.beginPath(); c.ellipse(X(0), Y(-20.5), 7.5 * PX, 3.6 * PX, 0, 0, 7); c.fill();
+    c.strokeStyle = INKC; c.lineWidth = 1.5 * PX; c.lineCap = 'round'; c.beginPath(); c.ellipse(X(0), Y(-14.5), 9.0 * PX, 7.6 * PX, 0, Math.PI * 0.12, Math.PI * 0.88); c.stroke(); }
   for (const s of [-1, 1]) { drawEye(c, s, f, L); drawBrow(c, s, f, L); }
   drawMouth(c, f);
   if (f.tear) for (const s of [-1, 1]) { // tears that run down the cheeks (tear 0..1)
@@ -135,20 +146,20 @@ function topTex(L) {
 // ---- the model ----------------------------------------------------------------------------------------------
 function buildHand(skin, s, k) { // palm, four fingers that can curl, a thumb; fingers point along -y
   const g = new THREE.Group(), F = [];
-  M(new THREE.SphereGeometry(0.042 * k, 18, 12), skin, { parent: g, pos: [0, -0.012 * k, 0], scale: [0.95, 1.05, 0.62], ink: 0.8 });
-  const fg = new THREE.CapsuleGeometry(0.0125 * k, 0.03 * k, 4, 8);
+  M(new THREE.SphereGeometry(0.042 * k, 28, 20), skin, { parent: g, pos: [0, -0.012 * k, 0], scale: [0.95, 1.05, 0.62], ink: 0.8 });
+  const fg = new THREE.CapsuleGeometry(0.0132 * k, 0.03 * k, 6, 16);
   for (let i = 0; i < 4; i++) {
     const p = new THREE.Group(); p.position.set((i - 1.5) * 0.0205 * k, -0.045 * k, 0); g.add(p);
-    M(fg, skin, { parent: p, pos: [0, -0.02 * k, 0], ink: 0.6 }); F.push(p);
+    M(fg, skin, { parent: p, pos: [0, -0.02 * k, 0], ink: 0.8 }); F.push(p);
   }
-  const th = new THREE.Group(); th.position.set(-s * 0.036 * k, -0.012 * k, 0.008 * k); g.add(th); M(fg, skin, { parent: th, pos: [0, -0.018 * k, 0], ink: 0.6 });
+  const th = new THREE.Group(); th.position.set(-s * 0.036 * k, -0.012 * k, 0.008 * k); g.add(th); M(fg, skin, { parent: th, pos: [0, -0.018 * k, 0], ink: 0.8 });
   g.curl = (c, spread = 0.12) => { F.forEach((p, i) => { p.rotation.set(-c * 1.9, 0, (i - 1.5) * spread); }); th.rotation.set(-c * 0.8, 0, -s * (0.75 - c * 0.5)); };
   g.curl(0.35); return g;
 }
 function addHair(L, head, hair, P) {
   const R = L.R, sh = new THREE.SphereGeometry(R * 1.05, 40, 24, 0, Math.PI * 2, 0, 1.1), back = new THREE.SphereGeometry(R * 1.045, 40, 24, Math.PI * 0.94, Math.PI * 1.12, 0.4, 1.62);
   const clump = (a, th, r, len, tip = 0.35, bend = 0) => { // a pointed lock lying on the scalp
-    const g = new THREE.ConeGeometry(r, len, 9, 4); g.translate(0, len * 0.32, 0);
+    const g = new THREE.ConeGeometry(r, len, 18, 6); g.translate(0, len * 0.32, 0);
     const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / len; p.setZ(i, p.getZ(i) + bend * y * y * len); } g.computeVertexNormals();
     const d = V(Math.sin(a) * Math.sin(th), Math.cos(th), Math.cos(a) * Math.sin(th));
     const m = M(g, hair, { parent: head, ink: 0.8 }); m.position.copy(d).multiplyScalar(R * 1.0);
@@ -171,7 +182,7 @@ function addHair(L, head, hair, P) {
     for (let i = 0; i < 6; i++) clump(i * 1.05 + 0.4, 0.55, R * 0.24, R * 0.55, 0.45);
     const tuft = new THREE.Group(); tuft.position.set(0, R * 0.98, -R * 0.1); head.add(tuft); P.tuft = tuft;
     for (const [rz, rx, len, r] of [[0.0, -0.1, 1.05, 0.2], [0.55, 0.05, 0.8, 0.17], [-0.55, 0.1, 0.72, 0.16]]) {
-      const g = new THREE.ConeGeometry(R * r, R * len, 10, 6); g.translate(0, R * len * 0.42, 0);
+      const g = new THREE.ConeGeometry(R * r, R * len, 20, 10); g.translate(0, R * len * 0.42, 0);
       const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / (R * len); p.setX(i, p.getX(i) + Math.sin(y * 2.2) * R * 0.16 * (rz < 0 ? 1 : -1) * (rz ? 1 : 0.8)); } g.computeVertexNormals();
       M(g, hair, { parent: tuft, rot: [rx, 0, rz], ink: 0.9 });
     }
@@ -194,7 +205,7 @@ let nid = 0;
 export function makePerson(id, over = {}) {
   const L = { ...LOOKS[id], ...over }, root = new THREE.Group(), P = { L, root, id: id + (over.skin || '') + nid++ };
   const mats = {}, mat = (c) => (mats[c] ||= toon(c));
-  const skin = mat(new THREE.Color(L.skin).getHex()), hair = mat(L.hair), sleeve = mat(L.topC), pants = mat(L.pants), T = L.tor, sw = L.sh, B = L.belly || 1;
+  const skin = figure(new THREE.Color(L.skin).getHex(), {}, true), hair = mat(L.hair), sleeve = mat(L.topC), pants = mat(L.pants), T = L.tor, sw = L.sh, B = L.belly || 1;
   const hips = new THREE.Group(); root.add(hips); P.hips = hips;
   const torso = new THREE.Group(); hips.add(torso); P.torso = torso;
   const body = toon(0xffffff, { map: topTex(L) });
@@ -206,9 +217,9 @@ export function makePerson(id, over = {}) {
   // head
   const neck = new THREE.Group(); neck.position.set(0, T + 0.02, 0); torso.add(neck); P.neck = neck;
   const head = new THREE.Group(); head.position.set(0, L.R * 0.94, L.R * 0.06); neck.add(head); P.head = head;
-  const faceMat = toon(0xffffff, { map: faceTex(P.id, { mouth: 'smile' }, L) }); P.faceMat = faceMat;
+  const faceMat = figure(0xffffff, { map: faceTex(P.id, { mouth: 'smile' }, L) }, true); P.faceMat = faceMat;
   M(new THREE.SphereGeometry(L.R, 64, 44, -Math.PI / 2), faceMat, { parent: head, scale: [1.02, 0.97, 0.97] });
-  M(new THREE.SphereGeometry(L.R * 0.15, 16, 12), toon(new THREE.Color(L.skin).multiplyScalar(0.93)), { parent: head, pos: [0, -L.R * 0.24, L.R * 0.97], scale: [1, 0.8, 0.85], ink: 0.6 });
+  M(new THREE.SphereGeometry(L.R * 0.15, 28, 20), figure(new THREE.Color(L.skin).multiplyScalar(0.95).offsetHSL(-0.012, 0.08, 0), {}, true), { parent: head, pos: [0, -L.R * 0.24, L.R * 0.965], scale: [1, 0.82, 0.8], ink: 0 }); // (its line is drawn on the face)
   for (const s of [-1, 1]) M(new THREE.SphereGeometry(L.R * 0.21, 16, 12), skin, { parent: head, pos: [s * L.R * 1.0, -L.R * 0.1, 0], scale: [0.55, 1, 0.8], ink: 0.8 });
   if (L.mustache) for (const s of [-1, 1]) M(new THREE.SphereGeometry(L.R * 0.24, 14, 10), hair, { parent: head, pos: [s * L.R * 0.17, -L.R * 0.39, L.R * 0.92], scale: [1.15, 0.5, 0.5], rot: [0, 0, -s * 0.35], ink: 0.7 });
   addHair(L, head, hair, P);
@@ -216,17 +227,17 @@ export function makePerson(id, over = {}) {
   P.arms = {}; P.legs = {};
   const [ua, fa] = L.arm, th = L.hip * 0.5, sn = L.hip * 0.5;
   for (const s of [-1, 1]) {
-    const up = M(new THREE.CapsuleGeometry(L.armR, ua, 5, 12), sleeve, { parent: root }), fo = M(new THREE.CapsuleGeometry(L.armR * 0.95, fa * 0.82, 5, 12), sleeve, { parent: root });
+    const up = M(new THREE.CapsuleGeometry(L.armR, ua, 8, 24), sleeve, { parent: root }), fo = M(new THREE.CapsuleGeometry(L.armR * 0.95, fa * 0.82, 8, 24), sleeve, { parent: root });
     const hk = L.R / 0.2 * 1.18, hand = buildHand(skin, s, hk); root.add(hand);
     M(new THREE.TorusGeometry(L.armR * 0.82, L.armR * 0.3, 8, 18), sleeve, { parent: hand, pos: [0, 0.045 * hk, 0], rot: [Math.PI / 2, 0, 0], ink: 0.7 });
     P.arms[s] = { up, fo, hand };
-    const thg = M(new THREE.CapsuleGeometry(L.leg * 1.12, th, 5, 12), pants, { parent: root }), shn = M(new THREE.CapsuleGeometry(L.leg * (L.shorts ? 0.78 : 0.98), sn * 0.86, 5, 12), L.shorts ? skin : pants, { parent: root });
+    const thg = M(new THREE.CapsuleGeometry(L.leg * 1.12, th, 8, 24), pants, { parent: root }), shn = M(new THREE.CapsuleGeometry(L.leg * (L.shorts ? 0.78 : 0.98), sn * 0.86, 8, 24), L.shorts ? skin : pants, { parent: root });
     const foot = new THREE.Group(); root.add(foot); const fk = L.leg / 0.06;
     if (L.shorts) M(new THREE.CylinderGeometry(L.leg * 0.86, L.leg * 0.86, 0.05, 14), mat(0xffffff), { parent: foot, pos: [0, 0.085 * fk, -0.005], ink: 0.6 });
-    M(new THREE.SphereGeometry(0.078 * fk, 22, 14), mat(L.shoe), { parent: foot, pos: [0, 0.045 * fk, 0.035 * fk], scale: [0.88, 0.78, 1.5] });
-    M(new THREE.CylinderGeometry(0.07 * fk, 0.072 * fk, 0.028 * fk, 24), mat(L.sole), { parent: foot, pos: [0, 0.014 * fk, 0.035 * fk], scale: [1.03, 1, 1.68], ink: 0.8 });
+    M(new THREE.SphereGeometry(0.078 * fk, 32, 20), mat(L.shoe), { parent: foot, pos: [0, 0.045 * fk, 0.035 * fk], scale: [0.88, 0.78, 1.5] });
+    M(new THREE.CylinderGeometry(0.07 * fk, 0.072 * fk, 0.028 * fk, 36), mat(L.sole), { parent: foot, pos: [0, 0.014 * fk, 0.035 * fk], scale: [1.03, 1, 1.68], ink: 0.8 });
     if (L.velcro) for (const z of [0.03, 0.075]) { // two wide velcro straps: no laces (the clue)
-      const st = M(new THREE.TorusGeometry(0.066 * fk, 0.015 * fk, 8, 20, Math.PI), mat(0xffd23a), { parent: foot, pos: [0, 0.046 * fk, z * fk], scale: [1.05, z > 0.05 ? 0.86 : 1.0, 1.5], ink: 0.6 }); st.userData.strap = 1;
+      const st = M(new THREE.TorusGeometry(0.066 * fk, 0.015 * fk, 12, 32, Math.PI), mat(0xffd23a), { parent: foot, pos: [0, 0.046 * fk, z * fk], scale: [1.05, z > 0.05 ? 0.86 : 1.0, 1.5], ink: 0.6 }); st.userData.strap = 1;
     }
     P.legs[s] = { th: thg, sh: shn, foot };
   }
@@ -270,7 +281,7 @@ function pose(P, p) {
     const hip = V((p.sway || 0) + s * L.sh * 0.48, hy - 0.02, p.hipZ || 0), f = p.foot?.[s] || [s * L.sh * 0.55, 0, 0, 0];
     const ank = V(f[0], (f[1] || 0) + L.leg * 1.35, f[2] || 0), r = ik2(hip, ank, lens.th, lens.sn, V(...(p.knee?.[s] || [s * 0.12, 0.1, 1])).normalize());
     cap(legs[s].th, hip, r.elbow); cap(legs[s].sh, r.elbow, r.end);
-    legs[s].foot.position.set(r.end.x, r.end.y - L.leg * 1.35, r.end.z); legs[s].foot.rotation.set(f[3] || 0, f[4] ?? s * 0.12, 0, 'YXZ');
+    legs[s].foot.position.set(r.end.x, r.end.y - L.leg * 1.35 + 0.005, r.end.z); legs[s].foot.rotation.set(f[3] || 0, f[4] ?? s * 0.12, 0, 'YXZ');
   }
   root.updateMatrixWorld(true);
 }

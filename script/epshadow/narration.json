@@ -1,7 +1,8 @@
 {
  "title": "One Shadow (In this town, your shadow disappears on the day you die)",
  "about": "Vertical story Short, about 100 s, made after studying a viral 'In this town...' story. What it borrows is only the shape (a strange rule in the first line, clues hidden as normal moments, a twist that replays them, one last hit). The rule, the story, the characters and the look are our own. The clue is ON SCREEN the whole time: the one shadow has Milo's tuft of hair, never the big brother's cap. `hold` is the pause before the line, `beat` is the whole silence inside it before that word (counted from 0).",
- "tail": 2.6,
+ "speed": 1.25,
+ "tail": 2.8,
  "lines": [
   {"id": "h1", "who": "narrator", "hold": 0.05, "text": "In this town, your shadow disappears on the day you die."},
   {"id": "h2", "who": "narrator", "hold": 0.15, "text": "When the sun goes down, you go with it."},

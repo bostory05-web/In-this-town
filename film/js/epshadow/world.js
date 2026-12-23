@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { toon, M, canvasTex, lathe, inkMat } from './../epgranny/toon3d.js';
 import { mulberry32, lerp } from '../util.js';
+import { windy, blow, NIGHT } from './look.js';
 const V = (...a) => new THREE.Vector3(...a);
 const cache = new Map();
 export const mt = (c, o) => { const k = c + JSON.stringify(o || {}); if (!cache.has(k)) cache.set(k, toon(c, o)); return cache.get(k); };
@@ -21,18 +22,18 @@ export function merge(g) {
   for (const { mat, cs, rs, L } of B.values()) {
     const n = L.reduce((a, q) => a + q.attributes.position.count, 0), G = new THREE.BufferGeometry();
     for (const [nm, sz] of [['position', 3], ['normal', 3], ['uv', 2]]) { const A = new Float32Array(n * sz); let o = 0; for (const q of L) { const a = q.attributes[nm]; if (a) A.set(a.array.subarray(0, a.count * sz), o); o += q.attributes.position.count * sz; } G.setAttribute(nm, new THREE.BufferAttribute(A, sz)); }
-    const m = new THREE.Mesh(G, mat); m.castShadow = cs; m.receiveShadow = rs; m.frustumCulled = false; out.add(m);
+    const m = new THREE.Mesh(G, mat); m.castShadow = cs; m.receiveShadow = rs; m.frustumCulled = false; if (mat.userData.depth) m.customDepthMaterial = mat.userData.depth; out.add(m);
   }
   return out;
 }
 
 // ---- sky and light -------------------------------------------------------------------------------------------
 export const MOODS = {
-  dawn: { top: 0x4f86dc, mid: 0xffb9a6, hor: 0xffe3a6, sun: 0xffdca0, sunI: 2.7, hs: 0x8f98ea, hg: 0x8a6a98, hI: 1.75, fog: 0xffd0b0, cloud: 0xffe9d8, cloud2: 0xf3a9b4, disc: 0xfff6d8 },
-  day: { top: 0x2f8fee, mid: 0x86cdfb, hor: 0xdff4ff, sun: 0xfff2d6, sunI: 2.75, hs: 0xa9b8ff, hg: 0x8a86b8, hI: 1.8, fog: 0xcdeaff, cloud: 0xffffff, cloud2: 0xc4dcf8, disc: 0xffffff },
-  late: { top: 0x4a8fdf, mid: 0xffd6a0, hor: 0xffebb0, sun: 0xffd48c, sunI: 2.9, hs: 0x9a94e6, hg: 0x8a6690, hI: 1.65, fog: 0xffdcae, cloud: 0xfff0d6, cloud2: 0xf2b28e, disc: 0xfff4cc },
-  sunset: { top: 0x47409e, mid: 0xff7e62, hor: 0xffc65c, sun: 0xffa552, sunI: 3.0, hs: 0x8674d8, hg: 0x7a4684, hI: 1.6, fog: 0xff9a66, cloud: 0xffc080, cloud2: 0xc8508a, disc: 0xfff0b0 },
-  dusk: { top: 0x15163f, mid: 0x5b3a86, hor: 0xe0607a, sun: 0xff8a50, sunI: 0.0, hs: 0x6466c4, hg: 0x3a2a66, hI: 1.25, fog: 0x6a3f80, cloud: 0x8a4a90, cloud2: 0x44307a, disc: 0xffb070 },
+  dawn: { night: 0, top: 0x4f86dc, mid: 0xffb9a6, hor: 0xffe3a6, sun: 0xffdca0, sunI: 2.7, hs: 0x8f98ea, hg: 0x8a6a98, hI: 1.75, fog: 0xffd0b0, cloud: 0xffe9d8, cloud2: 0xf3a9b4, disc: 0xfff6d8 },
+  day: { night: 0, top: 0x2f8fee, mid: 0x86cdfb, hor: 0xdff4ff, sun: 0xfff2d6, sunI: 2.75, hs: 0xa9b8ff, hg: 0x8a86b8, hI: 1.8, fog: 0xcdeaff, cloud: 0xffffff, cloud2: 0xc4dcf8, disc: 0xffffff },
+  late: { night: 0, top: 0x4a8fdf, mid: 0xffd6a0, hor: 0xffebb0, sun: 0xffd48c, sunI: 2.9, hs: 0x9a94e6, hg: 0x8a6690, hI: 1.65, fog: 0xffdcae, cloud: 0xfff0d6, cloud2: 0xf2b28e, disc: 0xfff4cc },
+  sunset: { night: 0.75, top: 0x47409e, mid: 0xff7e62, hor: 0xffc65c, sun: 0xffa552, sunI: 3.0, hs: 0x8674d8, hg: 0x7a4684, hI: 1.6, fog: 0xff9a66, cloud: 0xffc080, cloud2: 0xc8508a, disc: 0xfff0b0 },
+  dusk: { night: 1.15, top: 0x15163f, mid: 0x5b3a86, hor: 0xe0607a, sun: 0xff8a50, sunI: 0.0, hs: 0x6466c4, hg: 0x3a2a66, hI: 1.25, fog: 0x6a3f80, cloud: 0x8a4a90, cloud2: 0x44307a, disc: 0xffb070 },
 };
 export function makeLight(scene) {
   const sun = new THREE.DirectionalLight(0xffffff, 2.6), hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1.6); scene.add(sun, sun.target, hemi);
@@ -63,7 +64,7 @@ export function makeLight(scene) {
   L.mood = (a, b, k = 0) => { // one mood, or a blend of two
     const A = MOODS[a], Bm = MOODS[b || a], mx = (n) => new THREE.Color(A[n]).lerp(new THREE.Color(Bm[n]), k), f = (n) => lerp(A[n], Bm[n], k);
     U.uTop.value.copy(mx('top')); U.uMid.value.copy(mx('mid')); U.uHor.value.copy(mx('hor')); U.uC1.value.copy(mx('cloud')); U.uC2.value.copy(mx('cloud2')); U.uDisc.value.copy(mx('disc')); U.uSunC.value.copy(mx('sun'));
-    sun.color.copy(mx('sun')); sun.intensity = f('sunI'); hemi.color.copy(mx('hs')); hemi.groundColor.copy(mx('hg')); hemi.intensity = f('hI'); scene.fog.color.copy(mx('fog'));
+    sun.color.copy(mx('sun')); sun.intensity = f('sunI'); hemi.color.copy(mx('hs')); hemi.groundColor.copy(mx('hg')); hemi.intensity = f('hI'); scene.fog.color.copy(mx('fog')); NIGHT.v = f('night'); for (const q of NIGHT.lit) q(NIGHT.v);
   };
   // az: where the sun stands (0 = +z, PI/2 = +x), el: height in degrees; the shadow map covers `r` metres round c
   L.sunAt = (az, el, c = V(), r = 7, discEl) => {
@@ -104,6 +105,18 @@ function facade(o) { // a drawn house front: siding, windows with shutters and g
     for (let f = 0; f < fl; f++) for (let i = 0; i < cols; i++) { if (f === fl - 1 && (o.shop || i === Math.floor(cols / 2))) continue; win(cw * (i + 0.5) - cw * 0.2, f * fh + fh * 0.2, cw * 0.4, fh * 0.52); }
   });
 }
+const paneRects = (o) => { const L = [], fl = o.floors || 2, cols = o.cols || 3; for (let f = 0; f < fl; f++) for (let i = 0; i < cols; i++) if (!(f === fl - 1 && (o.shop || i === Math.floor(cols / 2)))) L.push([(i + 0.3) / cols, (f + 0.2) / fl, 0.4 / cols, 0.52 / fl, f * cols + i]); return L; }; // x, y (from the top), w, h as shares of the front
+const glow = (o) => canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); for (const [x, y, ww, hh, i] of paneRects(o)) { if ((i * 7 + (o.seed || 0) * 3) % 5 === 1) continue; const g = c.createLinearGradient(0, y * h, 0, (y + hh) * h); g.addColorStop(0, '#ffb43c'); g.addColorStop(1, '#ff8a28'); c.fillStyle = g; c.fillRect(x * w, y * h, ww * w, hh * h); } if (o.shop) { c.fillStyle = '#ffb050'; c.fillRect(0.06 * w, 0.62 * h, 0.52 * w, 0.24 * h); } });
+function relief(g, o, w, h) { // the front in depth: shutters with slats, a sill with flowers, a lintel, the cross of the window
+  const cream = mt(0xfffaf0), sh = mt(o.shut), dk = mt('#' + new THREE.Color(o.shut).multiplyScalar(0.72).getHexString()), C = [0xff5d8f, 0xffd23a, 0xffffff, 0xff7a4a], leaf = windy(0x4fae3f, 0.02, '1.0');
+  for (const [x0, y0, ww0, hh0, i] of paneRects(o)) {
+    const ww = ww0 * w, hh = hh0 * h, x = -w / 2 + x0 * w + ww / 2, y = h - y0 * h - hh / 2;
+    for (const s of [-1, 1]) { M(box(ww * 0.5, hh + 0.06, 0.06), sh, { parent: g, pos: [x + s * ww * 0.77, y, 0.075], ink: 0.8 }); for (let q = 0; q < 5; q++) M(box(ww * 0.38, 0.05, 0.02), dk, { parent: g, pos: [x + s * ww * 0.77, y + hh * (q - 2) * 0.18, 0.113], ink: 0, shadow: false }); }
+    M(box(ww + 0.16, 0.1, 0.16), cream, { parent: g, pos: [x, y + hh / 2 + 0.07, 0.11], ink: 0.8 }); M(box(0.05, hh, 0.04), cream, { parent: g, pos: [x, y, 0.055], ink: 0 }); M(box(ww, 0.05, 0.034), cream, { parent: g, pos: [x, y + hh * 0.05, 0.053], ink: 0 });
+    M(box(ww + 0.26, 0.2, 0.26), mt(0x9a5a3a), { parent: g, pos: [x, y - hh / 2 - 0.12, 0.17], ink: 0.8 });
+    for (let q = 0; q < 6; q++) { const fx = x + (q - 2.5) * (ww + 0.1) / 6; blow(M(new THREE.IcosahedronGeometry(0.1, 1), leaf, { parent: g, pos: [fx, y - hh / 2 + 0.02, 0.19], ink: 0.6 })); M(new THREE.IcosahedronGeometry(0.066, 1), mt(C[(q + i + (o.seed || 0)) % 4]), { parent: g, pos: [fx + (q % 2 ? 0.02 : -0.02), y - hh / 2 + 0.1 + (q % 2) * 0.045, 0.25], ink: 0.6 }); }
+  }
+}
 function gable(w, d, h, over = 0.45) { // a roof prism, ridge along x
   const s = new THREE.Shape(); s.moveTo(-d / 2 - over, -0.1); s.lineTo(d / 2 + over, -0.1); s.lineTo(d / 2 + over, 0.12); s.lineTo(0, h); s.lineTo(-d / 2 - over, 0.12); s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: w + over * 2, bevelEnabled: false }); g.translate(0, 0, -(w / 2 + over)); g.rotateY(Math.PI / 2); return g;
@@ -111,7 +124,7 @@ function gable(w, d, h, over = 0.45) { // a roof prism, ridge along x
 export function house(o) { // front faces +z
   const g = new THREE.Group(), { w = 7, d = 6, h = 5.6 } = o, wall = toon(0xffffff, { map: siding(o.col, o.brick) }), rf = o.roofMat || toon(0xffffff, { map: shingle(o.roof || '#c8503c') });
   M(box(w, h, d), wall, { parent: g, pos: [0, h / 2, -d / 2] });
-  const F = M(new THREE.PlaneGeometry(w, h), toon(0xffffff, { map: facade(o) }), { parent: g, pos: [0, h / 2, 0.03], ink: 0, shadow: false }); void F;
+  const fm = toon(0xffffff, { map: facade(o), emissive: 0xffffff, emissiveMap: glow(o), emissiveIntensity: 0 }); NIGHT.lit.push((v) => { fm.emissiveIntensity = v * 0.95; }); M(new THREE.PlaneGeometry(w, h), fm, { parent: g, pos: [0, h / 2, 0.03], ink: 0, shadow: false }); relief(g, o, w, h);
   if (o.flat) { M(box(w + 0.5, 0.45, d + 0.5), mt(0xfff0dc), { parent: g, pos: [0, h + 0.2, -d / 2] }); }
   else { const r = M(gable(w, d, o.rh || 2.6), rf, { parent: g, pos: [0, h, -d / 2] }); r.material.map.repeat.set(0.35, 0.35); r.material.map.wrapS = r.material.map.wrapT = THREE.RepeatWrapping; M(box(0.7, 1.7, 0.7), mt(0xa8503c), { parent: g, pos: [w * 0.28, h + (o.rh || 2.6) * 0.75, -d * 0.62] }); M(box(0.9, 0.22, 0.9), mt(0xfff0dc), { parent: g, pos: [w * 0.28, h + (o.rh || 2.6) * 0.75 + 0.9, -d * 0.62] }); }
   if (!o.shop) {
@@ -123,14 +136,15 @@ export function house(o) { // front faces +z
   return g;
 }
 export function tree(o = {}) {
-  const g = new THREE.Group(), k = o.k || 1, r = mulberry32(o.seed || 1), A = mt(o.a || 0x4fae3f), Bm = mt(o.b || 0x72cc4e);
+  const g = new THREE.Group(), k = o.k || 1, r = mulberry32(o.seed || 1), A = windy(o.a || 0x4fae3f), Bm = windy(o.b || 0x72cc4e);
   M(new THREE.CylinderGeometry(0.16 * k, 0.26 * k, 1.9 * k, 10), mt(0x7a4a34), { parent: g, pos: [0, 0.95 * k, 0] });
-  for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), y = 2.0 + (i / 7) * 1.7, q = 0.75 * Math.sin((1 - i / 8) * 1.4); M(new THREE.IcosahedronGeometry((0.95 - i * 0.06) * k, 3), i % 3 === 1 ? Bm : A, { parent: g, pos: [Math.cos(a) * q * k, y * k, Math.sin(a) * q * k] }); }
+  for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), y = 2.0 + (i / 7) * 1.7, q = 0.75 * Math.sin((1 - i / 8) * 1.4); blow(M(new THREE.IcosahedronGeometry((0.95 - i * 0.06) * k, 4), i % 3 === 1 ? Bm : A, { parent: g, pos: [Math.cos(a) * q * k, y * k, Math.sin(a) * q * k] })); }
   return g;
 }
-export function lamp() { const g = new THREE.Group(), m = mt(0x2d3a4e); M(new THREE.CylinderGeometry(0.05, 0.08, 3.1, 10), m, { parent: g, pos: [0, 1.55, 0] }); M(new THREE.CylinderGeometry(0.16, 0.2, 0.25, 12), m, { parent: g, pos: [0, 0.12, 0] }); M(new THREE.SphereGeometry(0.22, 16, 12), mt(0xfff2c0, { emissive: 0x665020 }), { parent: g, pos: [0, 3.3, 0] }); M(new THREE.ConeGeometry(0.28, 0.2, 14), m, { parent: g, pos: [0, 3.55, 0] }); return g; }
+const BULB = toon(0xfff2c0, { emissive: 0xffb850, emissiveIntensity: 0.25 }); NIGHT.lit.push((v) => { BULB.emissiveIntensity = 0.25 + v * 1.5; });
+export function lamp() { const g = new THREE.Group(), m = mt(0x2d3a4e); M(new THREE.CylinderGeometry(0.05, 0.08, 3.1, 10), m, { parent: g, pos: [0, 1.55, 0] }); M(new THREE.CylinderGeometry(0.16, 0.2, 0.25, 12), m, { parent: g, pos: [0, 0.12, 0] }); M(new THREE.SphereGeometry(0.22, 16, 12), BULB, { parent: g, pos: [0, 3.3, 0] }); M(new THREE.ConeGeometry(0.28, 0.2, 14), m, { parent: g, pos: [0, 3.55, 0] }); return g; }
 function fence(n) { const g = new THREE.Group(), m = mt(0xffffff); for (let i = 0; i < n; i++) M(box(0.12, 0.85, 0.05), m, { parent: g, pos: [0, 0.45, i * 0.26], rot: [0, Math.PI / 2, 0], ink: 0.7 }); for (const y of [0.28, 0.62]) M(box(0.05, 0.09, n * 0.26), m, { parent: g, pos: [-0.05, y, (n - 1) * 0.13], ink: 0.7 }); return g; }
-function flowers(n, seed, w, d) { const g = new THREE.Group(), r = mulberry32(seed), C = [0xff5d8f, 0xffd23a, 0xffffff, 0xb06cf0, 0xff7a4a]; for (let i = 0; i < n; i++) { const x = (r() - 0.5) * w, z = (r() - 0.5) * d; M(new THREE.SphereGeometry(0.14, 8, 6), mt(0x4fae3f), { parent: g, pos: [x, 0.1, z], ink: 0.6 }); M(new THREE.SphereGeometry(0.07, 8, 6), mt(C[i % 5]), { parent: g, pos: [x, 0.27, z], ink: 0.6 }); } return g; }
+function flowers(n, seed, w, d) { const g = new THREE.Group(), r = mulberry32(seed), C = [0xff5d8f, 0xffd23a, 0xffffff, 0xb06cf0, 0xff7a4a]; for (let i = 0; i < n; i++) { const x = (r() - 0.5) * w, z = (r() - 0.5) * d; blow(M(new THREE.SphereGeometry(0.14, 12, 9), windy(0x4fae3f, 0.03, 'clamp(wp.y * 3.0, 0.0, 1.0)'), { parent: g, pos: [x, 0.1, z], ink: 0.6 })); M(new THREE.SphereGeometry(0.07, 8, 6), mt(C[i % 5]), { parent: g, pos: [x, 0.27, z], ink: 0.6 }); } return g; }
 function hills(scene, col1, col2, r0 = 150) {
   const g = new THREE.Group(), r = mulberry32(21); for (let i = 0; i < 26; i++) { const a = (i / 26) * 6.283, R = r0 + r() * 50, s = 26 + r() * 20; M(new THREE.SphereGeometry(1, 24, 12), mt(i % 2 ? col1 : col2), { parent: g, pos: [Math.sin(a) * R, -5, Math.cos(a) * R], scale: [s, 9 + r() * 8, s], ink: 0, shadow: false }); }
   scene.add(merge(g));
@@ -167,6 +181,12 @@ export function buildTown() {
   for (const z of [-60, -48, -36, -25, -10.6, 9, 21, 33, 45, 57]) for (const s of [-1, 1]) { const q = lamp(); q.position.set(s * 3.95, 0.12, z + (s > 0 ? 3 : 0)); g.add(q); }
   for (const [s, z, n] of [[-1, 2.0, 14], [-1, -5.6, 13], [1, 6, 14], [1, -1.4, 12], [-1, 14, 18], [1, 19, 16], [-1, 26, 14]]) { const q = fence(n); q.position.set(s * 6.15, 0.05, z); g.add(q); }
   for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, q = flowers(9, i + 2, 1.2, 3); q.position.set(s * 8.0, 0.05, -50 + i * 9.2); g.add(q); }
+  { const r = mulberry32(77), bl = [windy(0x58b03c, 0.05, 'clamp(wp.y * 3.0, 0.0, 1.0)'), windy(0x86d056, 0.05, 'clamp(wp.y * 3.0, 0.0, 1.0)')], hz = P.map(([s, z]) => [s, z]); // blades of grass in the front gardens
+    for (let i = 0; i < 420; i++) { const s = r() < 0.5 ? -1 : 1, z = -60 + r() * 120, x = 6.35 + r() * 2.4; if (hz.some(([q, y]) => q === s && Math.abs(y - z) < 1.1) || (s > 0 && Math.abs(z + 17) < 1.4) || (s < 0 && Math.abs(z + 30) < 4.6)) continue; for (let j = 0; j < 3; j++) M(new THREE.ConeGeometry(0.028, 0.24 + r() * 0.16, 4), bl[(i + j) % 2], { parent: g, pos: [s * x + (j - 1) * 0.07, 0.12, z + (r() - 0.5) * 0.08], rot: [(r() - 0.5) * 0.3, 0, (j - 1) * -0.28], ink: 0, shadow: false }); }
+    const FL = [0xff5d8f, 0xffd23a, 0x5ac8fa, 0x7ae07a, 0xffffff, 0xff7a4a]; // strings of flags from house to house
+    for (const [z, dz] of [[-23.4, 1.5], [-36.5, -1], [13.4, 1.2], [24.2, -1.4], [40.5, 1]]) { const N = 17, pt = (k) => [-8.9 + 17.8 * k, 5.0 - 1.15 * 4 * k * (1 - k), z + dz * (k - 0.5)]; for (let i = 0; i < N; i++) { const a = pt(i / N), b = pt((i + 1) / N), m = M(new THREE.CylinderGeometry(0.012, 0.012, 1.09, 5), mt(0xfffaf0), { parent: g, pos: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], ink: 0, shadow: false }); m.rotation.set(0, 0, Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2);
+      const t = new THREE.Shape(); t.moveTo(-0.24, 0); t.lineTo(0.24, 0); t.lineTo(0, -0.46); t.closePath(); const c = pt((i + 0.5) / N), f = M(new THREE.ExtrudeGeometry(t, { depth: 0.015, bevelEnabled: false }), windy(FL[i % 6], 0.09, 'clamp((5.1 - wp.y) * 0.8, 0.2, 1.0)'), { parent: g, pos: c, rot: [0, 0, 0], ink: 0.6, shadow: false }); blow(f); } }
+    const lf = [0xe88a4a, 0xffb45a, 0xd8683a]; for (let i = 0; i < 150; i++) { const x = (r() < 0.5 ? -1 : 1) * (3.0 + r() * 2.8), z = -58 + r() * 116; if (Math.abs(z - 1) < 5 || Math.abs(z - 31) < 6) continue; M(new THREE.CircleGeometry(0.07, 5), mt(lf[i % 3], { side: THREE.DoubleSide }), { parent: g, pos: [x, Math.abs(x) > 3.5 ? 0.137 + (i % 7) * 0.0008 : 0.012 + (i % 7) * 0.0008, z], rot: [-Math.PI / 2, 0, r() * 6], scale: [1, 0.6, 1], ink: 0, shadow: false }); } }
   M(box(0.5, 0.7, 0.42), mt(0xe23b34), { parent: g, pos: [5.4, 0.95, 8.4] }); M(box(0.12, 0.6, 0.12), mt(0x2d3a4e), { parent: g, pos: [5.4, 0.4, 8.4] });
   M(lathe([[0.001, 0.8], [0.09, 0.78], [0.13, 0.66], [0.13, 0.12], [0.18, 0.1], [0.18, 0], [0.001, 0]], 16), mt(0xe23b34), { parent: g, pos: [3.95, 0.12, -13] });
   scene.add(merge(g)); hills(scene, 0x7cc46a, 0x63ae66);
@@ -197,6 +217,7 @@ export function buildBridge() {
         c=mix(c,uB*1.1,smoothstep(.17,.19,w)*.55); c=mix(c,uA*.92,smoothstep(-.20,-.22,w)*.35);
         vec2 s2=normalize(uSun.xz+1e-4), dv=normalize(vW.xz-cameraPosition.xz); float off=acos(clamp(dot(s2,dv),-1.,1.));
         float path=smoothstep(.30,.0,off-w*.22); c=mix(c,uS*1.3,step(.52,path+w*.45)*clamp(f*1.6,0.,1.));
+        c+=uS*.9*smoothstep(.80,.86,n(vW.xz*2.6+vec2(uT*.9,-uT*.6)))*smoothstep(.55,.0,off)*clamp(f*2.,0.,1.);
         gl_FragColor=vec4(c,1.); }` }));
   water.position.y = -3.6; scene.add(water);
   // the banks
@@ -206,10 +227,11 @@ export function buildBridge() {
   M(box(60, 0.05, 2.6), mt(0xe6cfa6), { parent: g, pos: [41, 0.13, 0], rot: [0, 0, 0.0056], ink: 0, shadow: false }); M(box(60, 0.05, 2.6), mt(0xe6cfa6), { parent: g, pos: [-41, 0.13, 0], rot: [0, 0, -0.0056], ink: 0, shadow: false });
   for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, z = -70 + (i * 13.7) % 140; if (Math.abs(z) < 11) continue; const q = tree({ seed: i + 90, k: 1.1 + (i % 4) * 0.22, a: i % 5 === 1 ? 0xe88a4a : undefined, b: i % 5 === 1 ? 0xffb45a : undefined }); q.position.set(s * (14 + (i * 5.3) % 24), 0, z); g.add(q); }
   for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, r = (i * 0.618) % 1; M(new THREE.IcosahedronGeometry(0.35 + r * 0.6, 1), mt(i % 3 ? 0xb9a9b6 : 0x9d8ea6), { parent: g, pos: [s * (8.9 + r * 0.9), -3.5 + r * 1.0, -32 + i * 1.42] , scale: [1.2, 0.8, 1] }); }
-  for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1, r = (i * 0.618) % 1; M(new THREE.ConeGeometry(0.05, 1.0 + r * 0.6, 5), mt(i % 3 ? 0x4f9a3f : 0x86c24a), { parent: g, pos: [s * (8.3 + r * 0.5), -3.1, -18 + i * 0.41], rot: [0, 0, (r - 0.5) * 0.4], ink: 0.6 }); }
+  for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1, r = (i * 0.618) % 1; blow(M(new THREE.ConeGeometry(0.05, 1.0 + r * 0.6, 7), windy(i % 3 ? 0x4f9a3f : 0x86c24a, 0.1, 'clamp((wp.y + 3.4) * 0.8, 0.0, 1.0)'), { parent: g, pos: [s * (8.3 + r * 0.5), -3.1, -18 + i * 0.41], rot: [0, 0, (r - 0.5) * 0.4], ink: 0.6 })); }
   { const q = lamp(); q.position.set(12.6, 0.1, 1.9); g.add(q); } // (none on the sun's side: its shadow would lie next to Milo's)
   // little town far behind the sunset
   for (let i = 0; i < 13; i++) { const z = -46 + i * 7.6; M(box(6, 5 + (i % 3) * 1.6, 5), mt([0xffd9a0, 0xf5a3a0, 0x9fd3e8, 0xc9b4ee][i % 4]), { parent: g, pos: [-86 - (i % 2) * 6, 2.5, z] }); M(gable(5.4, 6, 2.6), mt([0xc8503c, 0x5a62a8, 0x7a4a7a][i % 3]), { parent: g, pos: [-86 - (i % 2) * 6, 5 + (i % 3) * 0.8, z], rot: [0, Math.PI / 2, 0] }); }
+  { const lw = new THREE.MeshBasicMaterial({ color: 0xffc060, transparent: true, opacity: 0, fog: false }); NIGHT.lit.push((v) => { lw.opacity = Math.max(0, Math.min(1, (v - 0.5) * 2)); lw.visible = lw.opacity > 0.01; }); const q = new THREE.Group(); for (let i = 0; i < 13; i++) for (let j = 0; j < 3; j++) if ((i * 3 + j) % 4) M(new THREE.PlaneGeometry(0.9, 1.1), lw, { parent: q, pos: [-82.9 - (i % 2) * 6, 2.2 + (j % 2) * 1.6, -47.7 + i * 7.6 + j * 1.7], rot: [0, Math.PI / 2, 0], ink: 0, shadow: false }); scene.add(merge(q)); }
   scene.add(merge(g)); hills(scene, 0x8fc06a, 0x6fae66, 170);
   // the bridge itself: two stone ends that stand, planks that can each fall, rails in short lengths
   const br = new THREE.Group(); scene.add(br); const wood = [mt(0xc98a54), mt(0xb87a48), mt(0xd89a62)], dark = mt(0x7a4a34), planks = [], n = Math.round(18.6 / PL);
