@@ -38,7 +38,8 @@
    "id": "o6",
    "who": "haldor",
    "hold": 1.25,
-   "text": "Somebody grab my legs! Not my boots! My legs!"
+   "text": "Somebody grab my legs! Not my boots! My legs!",
+   "pin": 18.885
   },
   {
    "id": "o7",
@@ -537,13 +538,14 @@
    "id": "e20b",
    "who": "crane",
    "hold": 0.6,
-   "text": "What are all these little stars on the wall?"
+   "text": "There are little stars all over this wall."
   },
   {
    "id": "e20c",
    "who": "ruth",
    "hold": 0.35,
-   "text": "One for every night he was down here, Captain."
+   "text": "One for every night he was down here, Captain.",
+   "pin": 372.4
   },
   {
    "id": "e21",
@@ -568,13 +570,15 @@
    "id": "f3",
    "who": "haldor",
    "hold": 0.5,
-   "text": "Yes, Captain. We do."
+   "text": "Yes, Captain. We do.",
+   "pin": 386.0
   },
   {
    "id": "f4",
    "who": "narrator",
    "hold": 0.35,
-   "text": "Nobody asked who had put it there."
+   "text": "Nobody asked who had put it there.",
+   "pin": 388.7
   },
   {
    "id": "f5",
@@ -592,19 +596,20 @@
    "id": "f7",
    "who": "narrator",
    "hold": 0.4,
-   "text": "Behind them, four floors of palace came down like a house of cards."
+   "text": "Behind them, four floors of palace came down like a house of cards.",
+   "pin": 398.8
   },
   {
    "id": "f7b",
    "who": "ruth",
    "hold": 0.15,
-   "text": "Don't look back, Captain! Whatever you do, don't look back!"
+   "text": "Whatever you do, Captain, don't look back!"
   },
   {
    "id": "f7c",
    "who": "crane",
    "hold": 0.4,
-   "text": "I looked back! Why did I look back?"
+   "text": "I looked back! That was a mistake!"
   },
   {
    "id": "f8",
@@ -616,7 +621,8 @@
    "id": "f9",
    "who": "haldor",
    "hold": 0.2,
-   "text": "I am not too big! The door is too..."
+   "text": "I am not too big! The door is too...",
+   "pin": 412.963
   },
   {
    "id": "g1",
@@ -635,7 +641,8 @@
    "id": "g3",
    "who": "narrator",
    "hold": 0.3,
-   "text": "It was the ground. Crete is earthquake country. In nineteen twenty six, the man who dug up this palace was lying in bed when one hit."
+   "text": "It was the ground. Crete is earthquake country. In nineteen twenty six, the man who dug up this palace was lying in bed when one hit.",
+   "pin": 424.5
   },
   {
    "id": "g4",
@@ -666,7 +673,8 @@
    "id": "g8",
    "who": "haldor",
    "hold": 0.4,
-   "text": "Wait. This goat weighs less than my leg. How did it pull all four of us?"
+   "text": "Wait. This goat weighs less than my leg. How did it pull all four of us?",
+   "pin": 453.7
   },
   {
    "id": "g9",
@@ -691,7 +699,8 @@
    "id": "g12",
    "who": "narrator",
    "hold": 0.3,
-   "text": "And this time, somebody had let the ladder down."
+   "text": "And this time, somebody had let the ladder down.",
+   "pin": 475.2
   },
   {
    "id": "g13",
