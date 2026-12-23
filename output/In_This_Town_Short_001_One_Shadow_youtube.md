@@ -1,7 +1,8 @@
 # In This Town, Short 1: ONE SHADOW
 
-Vertical 1080x1920, 1:57 (`In_This_Town_Short_001_One_Shadow.mp4`; smaller copy: `..._send.mp4`). A complete story in one Short: a strange rule, a race against the
-sunset, a twist, and one last hit. Cover: `In_This_Town_Short_001_One_Shadow_cover.jpg`.
+**Version 2** (faster voice, many louder effects, a living town): vertical 1080x1920, 1:39 (`In_This_Town_Short_001_One_Shadow_v2.mp4`; smaller
+copy: `..._v2_send.mp4`; version 1 was 1:57). A complete story in one Short: a strange rule, a race against the
+sunset, a twist, and one last hit. Cover: `In_This_Town_Short_001_One_Shadow_v2_cover.jpg`.
 
 ## Title
 **In this town, your shadow disappears on the day you die**   ← main
@@ -39,6 +40,7 @@ The shadow has Milo's hair from the very first shot. At what second did you noti
 ## The clues (for replies in the comments)
 - The one shadow always has spiky hair and never a cap.
 - Big brother never has a shadow: not on the street, not in the crash, not on the walk home.
+- Everybody else in the town has a shadow: the dog, the postman, grandma, even the pigeons.
 - Milo looks down at the ground on the doorstep, before anyone says a word about shadows.
 - The cat, the shoe, "stand right here": every time, Milo stops his brother one second before it falls.
 - Milo's shoes have straps. There was never a lace to tie.

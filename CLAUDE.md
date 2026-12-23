@@ -257,6 +257,28 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - A line that never passes the take-against-take check (One Shadow: "You can have half of mine, he said.", 24 takes) passes sooner
   with its words in another order ("He said, you can have half of mine.") than with more rounds of the same text.
 
+- **Version 2 (Dec 2026), what the viewer asked for after version 1** ("make the voice 1.25x faster change the audio pitch and the sound effects more
+  and more volume so i can hear those and better animation and graphics check for z fight and animate more things in background"). Take all of
+  it as the standard for the next "In this town..." Shorts:
+  - *Voice*: `"speed": 1.25` in `narration.json`: one tape-style resample of the locked takes for the whole Short (faster and about 4 semitones
+    higher: ~169 Hz, the reference sits at 176). Never per line, never rubberband; takes and voice report stay as they are. Only for these Shorts.
+  - *Effects*: one for everything that moves, on their own track (`fx()` in `epshadow_audio.py`): `put()` brings each to the same peak, so gains
+    compare (.10 far, .2 near, .35 important, 1.0 a hit). `under()` turns them down only while a word sounds; **`B.sidechain` ducks hardest in the
+    pauses inside a line and made the piano crash quieter than the voice**. Check the level per second and the words (whisper) after each mix.
+  - *Living background* (`life.js`, table `BG` in `shots.js`, one entry per shot): dog, pigeons that burst up, gulls, butterflies, postman on his
+    bike, gran, girl with a balloon, boy, hot-air balloon, sailboat, fish, ducklings, fireflies, splashes, leaves, smoke, pinwheels, flags; wind in
+    trees, grass and washing (`windy()` in `look.js`, ink line and shadow included). Everybody there HAS a shadow (`ext()` lays a flat one).
+    Nothing of it near the shadow in the shots where the shadow tells the story.
+  - *Look*: `figure()` (soft shade on skin, a sunlit edge), shade and nose line drawn on the face, blurred background in close-ups (`SOFT`),
+    windows and lamps that light up at dusk (`NIGHT`), shutters and window boxes in real depth.
+  - *Acting*: steps come from the metres walked (`step()`), so no foot slides; `jolt` = squash, stretch and a hop on a scare; three-step blinks, none
+    in the first 0.35 s after a cut; hanging arms never freeze.
+  - *Z-fighting*: `node render/shadow_zfight.mjs <part> <parts> <moments>` renders every shot three times with the camera moved by 0.03 mm and marks
+    patches that change (`build/ep<EP>/zfight/`). Single ink-line pixels are normal; blocks of 48+ per cell are real (the truck's nose and body
+    shared a plane; the lowest hair locks lay in the face).
+  - *The hook*: his own shadow must be the only big thing on the ground: he walks, it peels off his feet and strolls away SIDEWAYS (legs readable),
+    camera rising to 47 degrees, the caption not on top of it.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
