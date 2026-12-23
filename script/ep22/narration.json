@@ -1,0 +1,540 @@
+{
+ "title": "We Boarded the Flying Dutchman",
+ "about": "Ep22 FLYING DUTCHMAN. The question is 'who is the letter for?': Finn takes it in the first seconds, only a V can be read, and the answer is the Dutchman himself: his dead crew pointed at HIM all along (on every deck shot their arms point at the wheel behind our crew). The clock is the sky: black, blue, violet, red, sunrise; the ship first climbs, then dives back into its storm at the Cape. Ruth never speaks because she is on the Kestrel, which hangs in the sky behind the Dutchman on its anchor chain; that is where they jump in the end. Mistakes of Ep21 fixed: three places in the first 90 seconds, the legend itself face to face, a real answer, Finn is the hero and talks, everybody talks while doing something, no looking back, bigger captions cut at the phrases, no z-fighting (render.mjs zfight must be clean). True: the Cape of Storms, the letters under the stones at the Cape (1600s), the letter story (printed in 1821), the princes' red light (1881), the Fata Morgana. Made up: the sunrise rule, the hammock, the cabin boy, the daughter's letter.",
+ "tail": 6.0,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.2,
+   "text": "The dead sailors on this ship will hand you a letter. Never take it.",
+   "chapter": "Never take the letter"
+  },
+  {
+   "id": "o2",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Captain? I think I took the letter."
+  },
+  {
+   "id": "o3",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "Finn, get off that ship right now!"
+  },
+  {
+   "id": "o4",
+   "who": "finn",
+   "hold": 0.25,
+   "text": "I can't, Captain. The sea is gone."
+  },
+  {
+   "id": "o5",
+   "who": "narrator",
+   "hold": 0.45,
+   "text": "This is the Flying Dutchman. It has just left the water, and our youngest sailor is still on board."
+  },
+  {
+   "id": "o6",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Whoever takes a letter has until sunrise to get rid of it. After that, he belongs to the ship."
+  },
+  {
+   "id": "o7",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "This is Lost Legends. Every legend has a true story."
+  },
+  {
+   "id": "a1",
+   "who": "crane",
+   "hold": 0.6,
+   "text": "Haldor, grab that ladder before it gets away!",
+   "chapter": "The ladder"
+  },
+  {
+   "id": "a2",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "I have it, Captain. Why are my feet suddenly dry?"
+  },
+  {
+   "id": "a3",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Because we are flying. Whatever you do, don't look down."
+  },
+  {
+   "id": "a4",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "I looked down, and I can see the top of our own ship."
+  },
+  {
+   "id": "a5",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Ruth had stayed behind on the Kestrel. That was the safe place to be. Until the Dutchman pulled up its anchor, and took the Kestrel with it."
+  },
+  {
+   "id": "a6",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "This ladder was built for ghosts, Captain, and I had a very big dinner."
+  },
+  {
+   "id": "a7",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Then stop breathing until we reach the top."
+  },
+  {
+   "id": "a8",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "There were twenty steps on that ladder. Haldor broke nineteen of them."
+  },
+  {
+   "id": "a9",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "In the story, the captain of this ship tried to sail around the Cape of Good Hope in a terrible storm. Sailors had another name for that place. They called it the Cape of Storms.",
+   "chapter": "The captain who swore"
+  },
+  {
+   "id": "a10",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "His crew begged him to turn back. But he swore that he would sail on, even if it took him until the end of the world."
+  },
+  {
+   "id": "a11",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Somebody heard him. And he has been out there ever since."
+  },
+  {
+   "id": "a12",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain! Haldor! You came to get me!",
+   "chapter": "The dead crew"
+  },
+  {
+   "id": "a13",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "Of course we did. Now give that letter back."
+  },
+  {
+   "id": "a14",
+   "who": "finn",
+   "hold": 0.25,
+   "text": "I tried to, Captain, but they won't take it."
+  },
+  {
+   "id": "a15",
+   "who": "haldor",
+   "hold": 0.25,
+   "text": "Who won't take it? I don't see anybody here."
+  },
+  {
+   "id": "a16",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "That's because they are standing behind you, Haldor."
+  },
+  {
+   "id": "b1",
+   "who": "haldor",
+   "hold": 1.0,
+   "text": "Good evening, gentlemen. We were just about to leave."
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Nobody said a word. But every dead sailor on that deck lifted one arm, and pointed."
+  },
+  {
+   "id": "b3",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "I don't think they like visitors. Everybody get below!"
+  },
+  {
+   "id": "b4",
+   "who": "finn",
+   "hold": 0.9,
+   "text": "Look at this, Captain. The whole ship is full of letters.",
+   "chapter": "A ship full of letters"
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "Letters to wives, to mothers, to children. There were thousands of them. And not one of them ever got home."
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "That part is more than a legend. Four hundred years ago, sailors really did leave their letters at the Cape, under big stones, and hoped that the next ship would carry them home."
+  },
+  {
+   "id": "b7",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "So who is your letter for? Read me the name."
+  },
+  {
+   "id": "b8",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "The ink is too old, Captain. I can only see a V."
+  },
+  {
+   "id": "b9",
+   "who": "haldor",
+   "hold": 0.25,
+   "text": "Maybe it stands for vegetables. I could eat something."
+  },
+  {
+   "id": "b10",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Then the whole ship leaned over. And somewhere in the dark, something heavy started to roll."
+  },
+  {
+   "id": "b11",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "That is a cannon, Haldor. I suggest that we run.",
+   "chapter": "Run!"
+  },
+  {
+   "id": "b12",
+   "who": "finn",
+   "hold": 4.6,
+   "text": "That was the best slide of my whole life!"
+  },
+  {
+   "id": "b13",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "They had landed where the crew used to sleep. There was a hammock for every dead sailor, with his name above it. And at the very end, there was an empty one.",
+   "chapter": "The empty hammock"
+  },
+  {
+   "id": "b14",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "This one looks brand new. It's a bit short for me."
+  },
+  {
+   "id": "b15",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Captain, why does it have my name on it?"
+  },
+  {
+   "id": "c1",
+   "who": "crane",
+   "hold": 1.0,
+   "text": "Nobody from my crew is going to sleep in that thing."
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "Outside, the sky was turning from black to blue. They had to find somebody who could take that letter back. So they went to see the captain.",
+   "chapter": "The captain's cabin"
+  },
+  {
+   "id": "c3",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "He is not at home. But he draws very nice circles."
+  },
+  {
+   "id": "c4",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Those are not circles, Haldor. That is his course. He has been sailing around the same storm, over and over again."
+  },
+  {
+   "id": "c5",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Why doesn't he just turn around and go home?"
+  },
+  {
+   "id": "c6",
+   "who": "dutch",
+   "hold": 1.1,
+   "text": "Because I gave my word, boy."
+  },
+  {
+   "id": "c7",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And there he was. The Flying Dutchman himself."
+  },
+  {
+   "id": "c8",
+   "who": "dutch",
+   "hold": 0.5,
+   "text": "I need a new cabin boy. The last one turned to dust."
+  },
+  {
+   "id": "c9",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "You don't want this one. He is terrible at cleaning."
+  },
+  {
+   "id": "c10",
+   "who": "finn",
+   "hold": 0.2,
+   "text": "It's true, sir. I am really very bad at it."
+  },
+  {
+   "id": "c11",
+   "who": "dutch",
+   "hold": 0.5,
+   "text": "He took the letter. When the sun comes up, he is mine."
+  },
+  {
+   "id": "c12",
+   "who": "haldor",
+   "hold": 1.2,
+   "text": "Captain, my chair went right through him."
+  },
+  {
+   "id": "c13",
+   "who": "crane",
+   "hold": 0.25,
+   "text": "Then we will try the other plan. Up the stairs, quickly!"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 3.0,
+   "text": "There was only one place left to go. Up.",
+   "chapter": "Up the mast"
+  },
+  {
+   "id": "d2",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "I have read about this. Warm air over a cold sea can bend the light, and then a ship seems to float in the sky."
+  },
+  {
+   "id": "d3",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "But Captain, I am sitting on this ship right now."
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "The captain was right, though. It's a real thing, and it's called a Fata Morgana. From far away, it can lift a whole ship up into the sky.",
+   "chapter": "A real ship in the sky"
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "In eighteen eighty one, two English princes were at sea when their ship met a strange red light, like a phantom ship, all aglow. It's in the book about their voyage. One of those boys later became king."
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "The sailor who saw it first climbed up the mast that same morning. And he fell."
+  },
+  {
+   "id": "d7",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Why would anybody tell me that right now?"
+  },
+  {
+   "id": "d8",
+   "who": "finn",
+   "hold": 2.6,
+   "text": "Give me your hand, Haldor! I've got you!",
+   "chapter": "The fall"
+  },
+  {
+   "id": "d9",
+   "who": "haldor",
+   "hold": 0.25,
+   "text": "Finn, my hand alone is heavier than you are!"
+  },
+  {
+   "id": "d10",
+   "who": "narrator",
+   "hold": 3.4,
+   "text": "The letter flew out of Finn's pocket, and over the side. And then a small, cold hand gave it back to him.",
+   "chapter": "The last cabin boy"
+  },
+  {
+   "id": "d11",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "You are the last cabin boy, aren't you?"
+  },
+  {
+   "id": "d12",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "The boy couldn't speak. He just lifted one arm, like all the others, and pointed."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "And then the ship put its nose down. Because every single night, wherever it has been, the Flying Dutchman goes back to the same storm.",
+   "chapter": "The Cape of Storms"
+  },
+  {
+   "id": "e2",
+   "who": "haldor",
+   "hold": 2.0,
+   "text": "Captain, I would like to go back to the sky."
+  },
+  {
+   "id": "e3",
+   "who": "dutch",
+   "hold": 0.8,
+   "text": "The sun is almost up, boy. Take your place."
+  },
+  {
+   "id": "e4",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "You will have to get past me first, sir."
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "hold": 2.4,
+   "text": "Captain Crane was good with a sword. But how do you beat a man who is already dead?"
+  },
+  {
+   "id": "e6",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "Finn, all the dead men are pointing at us again!"
+  },
+  {
+   "id": "e7",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "No, Haldor. They were never pointing at us."
+  },
+  {
+   "id": "e8",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And in the light of the storm, Finn could finally read the name.",
+   "chapter": "Who is the letter for?"
+  },
+  {
+   "id": "e9",
+   "who": "finn",
+   "hold": 1.6,
+   "text": "Excuse me, sir. This letter is for you."
+  },
+  {
+   "id": "e10",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "For hundreds of years, his crew had begged strangers to take that letter. They were too afraid to give it to him themselves."
+  },
+  {
+   "id": "e11",
+   "who": "dutch",
+   "hold": 1.3,
+   "text": "It is from my daughter."
+  },
+  {
+   "id": "e12",
+   "who": "dutch",
+   "hold": 1.0,
+   "text": "She says there is a light in the window, and that I can come home now."
+  },
+  {
+   "id": "e13",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "He had sworn to fight that storm until the end of the world. And in all that time, nobody had ever told him that he could stop."
+  },
+  {
+   "id": "e14",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "So the Flying Dutchman turned his ship around."
+  },
+  {
+   "id": "e15",
+   "who": "haldor",
+   "hold": 2.6,
+   "text": "That was beautiful. Captain, where is the floor going?",
+   "chapter": "Where is the floor going?"
+  },
+  {
+   "id": "e16",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "I think it's going home too. Run to the front!"
+  },
+  {
+   "id": "e17",
+   "who": "finn",
+   "hold": 5.0,
+   "text": "No, that was the best slide of my whole life!"
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "So is there a real Flying Dutchman? Many real ships were lost on that route, and so were their letters. And on some cold mornings, there really is a ship in the sky.",
+   "chapter": "Is it real?"
+  },
+  {
+   "id": "f2",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Would you have taken the letter? Tell me in the comments."
+  },
+  {
+   "id": "f3",
+   "who": "crane",
+   "hold": 0.7,
+   "text": "Finn, what is that in your pocket?",
+   "chapter": "Next legend"
+  },
+  {
+   "id": "f4",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "One more letter, Captain. This one has our names on it."
+  },
+  {
+   "id": "f5",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "Who would write to us hundreds of years ago?"
+  },
+  {
+   "id": "f6",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "It's from a place called Atlantis. It says, please hurry."
+  }
+ ]
+}

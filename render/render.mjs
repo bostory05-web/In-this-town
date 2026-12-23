@@ -145,6 +145,15 @@ try {
     ff.stdin.end();
     await new Promise((r) => ff.on('close', r));
     console.log('wrote', out);
+  } else if (mode === 'zfight') {
+    // The exact z-fight test: node render.mjs zfight <from> <to> <step> [tag]. Every frame is drawn four times, the camera moved by 0.04 mm
+    // (the same picture, other depth rounding): a pixel that differs has two surfaces fighting for it. Prints the frames above 0.004 %.
+    const from = +rest[0], to = +rest[1], step = +(rest[2] || 0.5), dir = path.join(BUILD, 'zfight', rest[3] || `${from}`); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); let n = 0, bad = 0;
+    for (let t = from; t < to - 1e-6; t += step) { const r = await page.evaluate((t) => { const c = document.getElementById('c'), k = window.__zk || (window.__zk = document.createElement('canvas')); k.width = c.width; k.height = c.height; const x = k.getContext('2d', { willReadFrequently: true }), rd = (q) => { window.CAMNUDGE = q ? (cam) => { cam.position.x += q[0] * 4e-5; cam.position.y += q[1] * 4e-5; cam.position.z += q[2] * 4e-5; } : null; const name = window.FILM.renderAt(t); x.drawImage(c, 0, 0); return { name, d: x.getImageData(0, 0, k.width, k.height).data }; };
+        const a = rd(0), R = [rd([1, 0.6, -0.8]), rd([-0.7, -1, 0.5]), rd([0.3, -0.5, 1])]; window.CAMNUDGE = null; const im = new ImageData(k.width, k.height); let hot = 0; for (let i = 0; i < a.d.length; i += 4) { let m = 0; for (const b of R) m = Math.max(m, Math.abs(a.d[i] - b.d[i]), Math.abs(a.d[i + 1] - b.d[i + 1]), Math.abs(a.d[i + 2] - b.d[i + 2])); const h = m > 14; if (h) hot++; im.data[i] = h ? 255 : a.d[i] * 0.55; im.data[i + 1] = h ? 0 : a.d[i + 1] * 0.55; im.data[i + 2] = h ? 255 : a.d[i + 2] * 0.55; im.data[i + 3] = 255; }
+        const f = hot / (k.width * k.height); let png = null; if (f > 0.00004) { x.putImageData(im, 0, 0); png = k.toDataURL('image/png'); } return { name: a.name, hot, f, png }; }, t); n++;
+      if (r.png) { bad++; fs.writeFileSync(path.join(dir, `f${t.toFixed(2).padStart(7, '0')}.png`), Buffer.from(r.png.split(',')[1], 'base64')); console.log(`${t.toFixed(2).padStart(7)}  ${String(r.hot).padStart(6)} px  ${(r.f * 100).toFixed(3)}%  ${r.name}`); } }
+    console.log(`ZFIGHT ${from}-${to}: ${bad} of ${n} frames`);
   } else if (mode === 'zscan') {
     // Every-frame flicker scan: QA=1 W=480 H=270 node render.mjs zscan <from> <to> [tag]
     // Renders consecutive 1/24 s frames; a pixel that jumps and jumps back (a→b→≈a) is flicker.
