@@ -538,14 +538,14 @@
    "id": "e20b",
    "who": "crane",
    "hold": 0.6,
-   "text": "There are little stars all over this wall."
+   "text": "Somebody drew little stars on this wall, Ruth."
   },
   {
    "id": "e20c",
    "who": "ruth",
    "hold": 0.35,
    "text": "One for every night he was down here, Captain.",
-   "pin": 372.4
+   "pin": 372.435
   },
   {
    "id": "e21",
@@ -666,7 +666,7 @@
   {
    "id": "g7",
    "who": "ruth",
-   "hold": 0.3,
+   "hold": 1.3,
    "text": "Little horns. He was trying to tell us all night."
   },
   {
