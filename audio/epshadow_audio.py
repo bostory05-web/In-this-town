@@ -290,12 +290,12 @@ def fx():
     for i, k in enumerate((79, 76, 79, 76, 81, 79, 76, 72, 74, 77, 74, 71, 72)): put(a, music_box(hz(k + 5), .5), S('b1') - .05 + i * .15, .20)
     put(a, horn(), S('b1', .70), .34); put(a, horn(.5), S('b1', .87), .36); put(a, skid(.7), S('b1', .55), .15); put(a, bark(), S('b1') + .3, .18); put(a, bark(), S('b1') + .6, .18)
     for t in (S('b2', .12), S('b2', .32), S('b2', .5)): put(a, rustle(.22), t, .13)  # he fumbles at the shoe
-    put(a, coo(), S('b2', .2), .08); d = TP - S('b2', .45); put(a, engine(d, 66, 96) * np.linspace(0, 1, int(d * SR)) ** 2.2, S('b2', .45), .40); put(a, horn(.42), TP - .52, .46); put(a, skid(.9), TP - .3, .34)
+    put(a, coo(), S('b2', .2), .08); d = TP - S('b2', .45); put(a, engine(d, 66, 96) * np.linspace(0, 1, int(d * SR)) ** 2.2, S('b2', .45), .40); put(a, horn(.42), TP - .52, .30); put(a, skid(.9), TP - .3, .34)
     n = int(1.7 * SR); t = t_axis(n) - .8; put(a, flat(lp(brown(n), 420) * 1.2 + bp(noise(n), 300, 3200) * .5, 1.6) * np.exp(-np.abs(t) * np.where(t < 0, 5, 4.5)), TP - .8, .95)
     put(a, lp(horn(.7), 900), TP + .28, .22); put(a, flaps(12), TP - .2, .28); put(a, rustle(1.0), TP + .1, .26); put(a, lp(lay(rattle(12, .9, 400, 1800), thump(70, .4)), 1700), TP + 1.55, .22)  # far off, it finds the bins
     ts = TP + .62 + .32; put(a, slide([(0, 1200), (.3, 700)], .3), ts - .3, .12); put(a, flat(lay(thump(170, .2), bp(noise(int(.2 * SR)), 300, 2200) * np.exp(-t_axis(int(.2 * SR)) * 24) * .9)), ts, .62); put(a, squeak(), ts + .05, .20)
     # 3c. the donut: it groans, two bolts go, it tips; the pull; it whistles down and lands round them; sprinkles
-    put(a, creak(1.7, 8, 24, 240), S('c1', .05), .42); put(a, lay(crack(.35), knock(1300)), S('c1', .45), .40); put(a, lay(crack(.35), knock(1500)), S('c1', .72), .42); put(a, flaps(10), S('c1', .46), .28); put(a, creak(.8, 20, 60, 300), E('c1', -.65), .44)
+    put(a, creak(1.7, 8, 24, 240), S('c1', .05), .42); put(a, lay(crack(.35), knock(1300)), S('c1', .45), .40); put(a, lay(crack(.35), knock(1500)), S('c1', .72), .42); put(a, flaps(10), S('c1', .46), .28); put(a, creak(.8, 20, 60, 300), E('c1', -.65), .30)
     put(a, coo(), S('c2', .02), .08)
     for i in range(3): put(a, stomp(190), S('c2') + .28 + i * .19, .24)
     put(a, slide([(0, 1400), (.95, 260)], .95), TD - .96, .20); put(a, flaps(12), TD - .45, .22)
@@ -325,7 +325,7 @@ def fx():
     put(a, bp(noise(int(2.2 * SR)), 260, 700) * np.hanning(int(2.2 * SR)), S('r2') - .1, .07); put(a, boom(1.6, 44), Wd('r2', 3), .34)
     bird_(S('r3', .1), .06); put(a, coo(), S('r3', .5), .06); put(a, thump(60, .3), S('r3') + 1.05, .26); put(a, thump(60, .3), S('r3') + 1.23, .18)
     put(a, meow(.45, 640), S('r4', .06), .16); put(a, slide([(0, 900), (.7, 260)], .7), S('r4') + .42, .13); put(a, lp(flat(smash(), 2), 1100), S('r4') + 1.05, .62); put(a, swish(.35), S('r4') + .4, .16)
-    put(a, velcro(.55), Wd('r5', 5, True) + .02, .62); put(a, rustle(.3), S('r5') + .3, .13)
+    put(a, velcro(.55), Wd('r5', 5, True) + .12, .66); put(a, rustle(.3), S('r5') + .3, .13)
     put(a, creak(1.4, 8, 20, 240), S('r6', .05), .34); put(a, stomp(190), S('r6') + .2, .20); put(a, stomp(200), S('r6') + .42, .20)
     # 7. the bridge breaks
     put(a, cricket(CR - S('r7')), S('r7') - .15, .045); put(a, splosh(.3), S('r7', .3), .10)
@@ -336,7 +336,7 @@ def fx():
     put(a, stomp(105), PU + .55, .46); put(a, scrape(.5, 300, 1800), PU + .12, .22); put(a, creak(1.0, 10, 20, 280), Wd('k2', 8), .16); put(a, rattle(3, .5, 300, 500), Wd('k2', 11), .10)
     put(a, creak(1.0, 12, 22, 360), S('k3', .05), .28); put(a, splosh(.5), S('k3') + .95, .20); put(a, cricket(S('k6') + 1.4 - S('k2')), S('k2') + 1.6, .035)
     # his shadow comes over the gap and reaches him; the light goes
-    put(a, back(1.0), Wd('k4', 2) - .8, .24); put(a, lay(shimmer(), (shimmer(), .3), (shimmer() * .8, .62)), Wd('k4', 2) + .25, .26); put(a, shimmer(), S('k5', .62), .20); put(a, back(.5), Wd('k5', 5) - .5, .14)
+    put(a, back(1.0), Wd('k4', 2) - .85, .17); put(a, lay(shimmer(), (shimmer(), .3), (shimmer() * .8, .62)), E('k4', -.08), .30); put(a, shimmer(), S('k5', .62), .20); put(a, back(.5), Wd('k5', 5) - .5, .14)
     for i in range(3): put(a, gull(), S('k5') + .1 + i * .4, .04)
     put(a, bell(hz(53), 3.2), S('k6', .1), .13); put(a, boom(2.2, 40), E('k6', .05), .44)
     # 8. nineteen years later: his steps, the evening, the phone, and the small shadow waves
@@ -378,7 +378,7 @@ if __name__ == '__main__':
         write(os.path.join(BUILD, 'demo.wav'), np.tanh(mus + amb)); sys.exit()
     vo, act = voices(); FXG = float(os.environ.get('FXG', 1.0))
     # the music goes under the voice as always; the effects stay loud (a word is never more than ~1 dB louder than they may get), hits sit in the gaps
-    sm = B.sidechain(mus * 0.9 * (1 - 0.25 * act), vo, act, margin_db=11); sf = under(amb * FXG, vo, 3.5); sc = sm + sf; mix = np.tanh((vo + sc) * 1.1) / 1.1
+    sm = B.sidechain(mus * 0.9 * (1 - 0.25 * act), vo, act, margin_db=11); sf = under(amb * FXG, vo, 4.5); sc = sm + sf; mix = np.tanh((vo + sc) * 1.1) / 1.1
     f = int(0.3 * SR); mix[:, -f:] *= np.linspace(1, 0, f)
     raw = os.path.join(BUILD, 'soundtrack_raw.wav'); write(raw, mix); write(os.path.join(BUILD, 'bed_only.wav'), sc); write(os.path.join(BUILD, 'fx_only.wav'), sf); final = os.path.join(BUILD, 'soundtrack.wav')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), final], check=True)
