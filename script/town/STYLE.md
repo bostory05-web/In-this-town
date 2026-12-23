@@ -70,8 +70,7 @@ Yellow (about #FFD21F) for the word that matters: the rule, the danger, the twis
 - One narrator only, a grown man remembering: warm, close, dry, calm. He does not perform the jokes. Quoted lines stay in his own voice.
 - About 4 words a second inside a line, 180 words a minute overall (M). Pitch centre about 139 Hz, the middle half 128-167 (E: music is under it).
 - Breath between lines 0.3-0.5 s, 0.6-0.7 s before a punch, 1.1-1.6 s after the three biggest lines (M).
-- Our locked `teller` sits at 137.4 Hz, but is an excited reader. `narrator` (142 Hz) is the calm one: use `narrator` unless the viewer picks another
-  in a test. A girl or woman narrator needs an audition first.
+- The viewer picked ElevenLabs Adam with emotion tags, 1.25x faster with the pitch rising (`audio/town_voice.sh`).
 
 ## 7. Sound (from levels and the spectrogram)
 - Mix -17.8 LUFS, loudness range 4.8 (M). The background between words drops to about -38 dB against a voice near -17: the music is very quiet.

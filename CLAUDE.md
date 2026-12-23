@@ -275,6 +275,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - **`script/town/STYLE.md` is the locked style** (story beats, characters, colours, cutting, captions, voice, sound): read it before any work on this series.
 - Vertical, about 95 s, one impossible town rule, a first-person narrator, three gags, a twist, the gags replayed with a new meaning, years later.
 - Same format and look as the reference, but always our own rule, story, characters and lines; never its cast, its shadow story or a clone of its voice.
+- **Voice for this series (the viewer's choice): ElevenLabs "Adam" (`pNInz6obpgDQGcFmaJgB`) with emotion tags, then 1.25x speed with the pitch rising**
+  (`audio/town_voice.sh`). This overrides the no-pitch-shift rule for this series only.
+- First video: **The Rain Cloud** (`script/town/rain/`): Theo, 7 (curls, red jacket, yellow boots), Dad (green jacket, orange tie, round glasses, moustache,
+  brown hat), Theo at 32 (red jacket, Dad's hat), his daughter June (two puffs, purple). The yellow umbrella and the violet cloud are the picture of the video.
+  Code `film/js/town/` (`people.js`, `props.js`), cast sheet: `PAGE=townsheet.html EP=town W=2000 H=1300 node render/render.mjs stills 0` (0-4).
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
