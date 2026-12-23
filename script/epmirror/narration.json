@@ -1,9 +1,8 @@
 {
  "title": "Ten Seconds Early",
- "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_kadam",
- "tail": 2.2,
+ "tail": 2.6,
+ "voice_dir": "voice_clean",
  "lines": [
   {
    "id": "a1",
@@ -15,63 +14,97 @@
    "id": "a2",
    "who": "adam",
    "hold": 0.15,
-   "text": "If it ducks, you duck."
+   "text": "When it ducks, you duck."
   },
   {
    "id": "a3",
    "who": "adam",
    "hold": 0.3,
-   "text": "If it jumps, you jump."
+   "text": "When it jumps, you jump."
   },
   {
    "id": "a4",
    "who": "adam",
    "hold": 0.3,
-   "text": "I was twelve, and nothing could ever hurt me."
+   "text": "One morning, my reflection had toothpaste all over its shirt."
+  },
+  {
+   "id": "a5",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "Ten seconds later, so did I."
+  },
+  {
+   "id": "a6",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "So nobody here ever gets hurt. You just look at the glass."
+  },
+  {
+   "id": "a7",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "There is only one rule."
+  },
+  {
+   "id": "a8",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "If somebody is missing in the mirror, you have ten seconds.",
+   "feel": "low"
   },
   {
    "id": "b1",
    "who": "adam",
-   "hold": 0.25,
-   "text": "Then I walked past the toy shop with my little brother."
+   "hold": 0.4,
+   "text": "I was twelve. I walked past the toy shop with my little brother."
   },
   {
    "id": "b2",
    "who": "adam",
    "hold": 0.2,
-   "text": "And in the window, I was alone.",
-   "beat": {
-    "4": 0.3
-   }
+   "text": "He loved the big robot over the door."
+  },
+  {
+   "id": "b3",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "And in the window, I was alone."
   },
   {
    "id": "c1",
    "who": "adam",
-   "hold": 0.45,
+   "hold": 0.5,
    "text": "Ten seconds. I looked at him. I looked at the street."
   },
   {
    "id": "c2",
    "who": "adam",
-   "hold": 0.2,
-   "text": "Five seconds. Nothing. Nobody."
+   "hold": 0.15,
+   "text": "No cars. No bikes. Nothing."
   },
   {
    "id": "c3",
    "who": "adam",
-   "hold": 0.25,
-   "text": "Then I looked up."
+   "hold": 0.2,
+   "text": "Five seconds. Four. Three."
   },
   {
    "id": "c4",
    "who": "adam",
-   "hold": 0.3,
-   "text": "I pushed him as hard as I could."
+   "hold": 0.2,
+   "text": "Then I looked up."
   },
   {
    "id": "c5",
    "who": "adam",
-   "hold": 0.9,
+   "hold": 0.25,
+   "text": "I pushed him as hard as I could."
+  },
+  {
+   "id": "c6",
+   "who": "adam",
+   "hold": 1.0,
    "text": "The sign missed him."
   },
   {
@@ -83,29 +116,72 @@
   {
    "id": "d2",
    "who": "adam",
-   "hold": 0.25,
-   "text": "So I looked at the window again."
+   "hold": 0.15,
+   "text": "He said, do it again!",
+   "feel": "warm"
   },
   {
    "id": "d3",
    "who": "adam",
    "hold": 0.25,
-   "text": "And there he was. My brother. Safe."
+   "text": "My hands were shaking. I had beaten the mirror."
   },
   {
    "id": "d4",
    "who": "adam",
-   "hold": 0.5,
-   "text": "He was crying."
+   "hold": 0.3,
+   "text": "So I looked at the window one more time."
   },
   {
    "id": "d5",
    "who": "adam",
-   "hold": 0.55,
+   "hold": 0.3,
+   "text": "And there he was. My brother. Safe."
+  },
+  {
+   "id": "d6",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "He was wearing my hat. He was crying."
+  },
+  {
+   "id": "d7",
+   "who": "adam",
+   "hold": 0.45,
    "text": "And in the window, he was alone.",
-   "beat": {
-    "4": 0.35
-   }
+   "feel": "low"
+  },
+  {
+   "id": "e1",
+   "who": "adam",
+   "hold": 0.7,
+   "text": "Ten seconds."
+  },
+  {
+   "id": "e2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I didn't look up this time."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I put my hat on his head. I told him to stand by the door."
+  },
+  {
+   "id": "e4",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I said, close your eyes, and count to ten.",
+   "feel": "warm"
+  },
+  {
+   "id": "e5",
+   "who": "adam",
+   "hold": 1.0,
+   "text": "He got to nine.",
+   "feel": "low"
   }
  ]
 }

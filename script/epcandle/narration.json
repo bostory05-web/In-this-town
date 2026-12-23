@@ -1,9 +1,8 @@
 {
  "title": "The Candle",
- "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_kadam",
- "tail": 2.0,
+ "tail": 2.4,
+ "voice_dir": "voice_clean",
  "lines": [
   {
    "id": "a1",
@@ -14,95 +13,139 @@
   {
    "id": "a2",
    "who": "adam",
+   "hold": 0.3,
+   "text": "Mom's candle was the tallest on our street. Mine was tiny."
+  },
+  {
+   "id": "a3",
+   "who": "adam",
    "hold": 0.25,
-   "text": "Mine was tiny. The doctor said I wouldn't see the snow."
+   "text": "The doctor said I wouldn't see the snow."
+  },
+  {
+   "id": "a4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "So we closed every window. I never ran. I never even sneezed."
   },
   {
    "id": "b1",
    "who": "adam",
-   "hold": 0.25,
+   "hold": 0.3,
    "text": "Every night, I was scared to sleep."
   },
   {
    "id": "b2",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.15,
    "text": "But every morning, my candle was still there."
   },
   {
    "id": "b3",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.25,
    "text": "The snow came. Then the flowers. Then my tenth birthday."
   },
   {
    "id": "b4",
    "who": "adam",
-   "hold": 0.3,
+   "hold": 0.25,
+   "text": "The doctor measured it three times. He said, that's not possible."
+  },
+  {
+   "id": "c1",
+   "who": "adam",
+   "hold": 0.35,
    "text": "Mom always had bandages on her fingers."
   },
   {
-   "id": "b5",
+   "id": "c2",
    "who": "adam",
    "hold": 0.15,
    "text": "She said, I burned them cooking."
   },
   {
-   "id": "c1",
-   "who": "adam",
-   "hold": 0.4,
-   "text": "One night, I stayed awake."
-  },
-  {
-   "id": "c2",
-   "who": "adam",
-   "hold": 0.3,
-   "text": "I saw her tip her candle over mine. Drop by drop.",
-   "beat": {
-    "8": 0.3
-   }
-  },
-  {
    "id": "c3",
    "who": "adam",
    "hold": 0.3,
-   "text": "Hers was almost gone."
+   "text": "But Mom never cooked. We had cereal every night."
   },
   {
    "id": "c4",
    "who": "adam",
    "hold": 0.3,
-   "text": "I cried, stop. She said, shh. It's what moms do.",
-   "beat": {
-    "3": 0.3
-   }
+   "text": "And one day, she stopped showing me her candle."
   },
   {
    "id": "d1",
    "who": "adam",
-   "hold": 0.6,
-   "text": "That winter, her light went out. Mine didn't.",
-   "beat": {
-    "6": 0.4
-   }
+   "hold": 0.4,
+   "text": "So one night, I stayed awake."
+  },
+  {
+   "id": "d2",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "I saw her tip her candle over mine. Drop by drop.",
+   "feel": "low"
+  },
+  {
+   "id": "d3",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "Hers was almost gone."
+  },
+  {
+   "id": "d4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I cried, stop. I tried to give it back. But wax doesn't go back."
+  },
+  {
+   "id": "d5",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "She said, shh. It's what moms do.",
+   "feel": "warm"
   },
   {
    "id": "e1",
    "who": "adam",
-   "hold": 1.0,
-   "text": "I'm forty now. My daughter was born with a tiny candle."
+   "hold": 0.7,
+   "text": "That winter, her light went out. Mine didn't.",
+   "feel": "low"
   },
   {
    "id": "e2",
    "who": "adam",
-   "hold": 0.25,
-   "text": "The doctors call it a miracle."
+   "hold": 0.5,
+   "text": "It burned for thirty years. And not one of those days was mine."
   },
   {
-   "id": "e3",
+   "id": "f1",
    "who": "adam",
-   "hold": 0.35,
-   "text": "And I always have bandages on my fingers."
+   "hold": 0.5,
+   "text": "I'm forty now. My daughter was born with a tiny candle."
+  },
+  {
+   "id": "f2",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "She's seven today. The doctors call it a miracle."
+  },
+  {
+   "id": "f3",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "She asked me why I always have bandages on my fingers.",
+   "feel": "warm"
+  },
+  {
+   "id": "f4",
+   "who": "adam",
+   "hold": 0.45,
+   "text": "I said, I burned them cooking.",
+   "feel": "low"
   }
  ]
 }

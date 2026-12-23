@@ -1,9 +1,8 @@
 {
  "title": "The Empty Chair",
- "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_kadam",
- "tail": 2.2,
+ "tail": 2.4,
+ "voice_dir": "voice_clean",
  "lines": [
   {
    "id": "a1",
@@ -14,98 +13,149 @@
   {
    "id": "a2",
    "who": "adam",
-   "hold": 0.15,
+   "hold": 0.2,
    "text": "Nobody tells you who it's for."
   },
   {
    "id": "a3",
    "who": "adam",
-   "hold": 0.25,
-   "text": "We were Mom, Dad, my brother, and me."
+   "hold": 0.2,
+   "text": "You don't sit in it. You don't talk about it. And you never count the people at the table."
   },
   {
    "id": "b1",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "We were Mom, Dad, my big brother, and me."
+  },
+  {
+   "id": "b2",
    "who": "adam",
    "hold": 0.25,
    "text": "Every night, Dad put food on that plate."
   },
   {
-   "id": "b2",
+   "id": "b3",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.15,
    "text": "Every morning, the plate was clean."
   },
   {
-   "id": "b3",
+   "id": "b4",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I thought it was the dog. We don't have a dog."
+  },
+  {
+   "id": "b5",
    "who": "adam",
    "hold": 0.3,
-   "text": "Then Grandma came to visit, and sat down in it."
+   "text": "Sometimes my milk was half gone. My brother said, it's the wind."
   },
   {
    "id": "c1",
    "who": "adam",
    "hold": 0.4,
-   "text": "Dad turned white. He whispered, nobody count.",
-   "beat": {
-    "5": 0.3
-   }
+   "text": "Then Grandma came to visit. And she sat down in it."
   },
   {
    "id": "c2",
    "who": "adam",
-   "hold": 0.3,
-   "text": "So I counted. Five of us.",
-   "beat": {
-    "3": 0.35
-   }
+   "hold": 0.35,
+   "text": "Dad turned white. He whispered, nobody count.",
+   "feel": "low"
   },
   {
    "id": "c3",
    "who": "adam",
-   "hold": 0.4,
+   "hold": 0.35,
+   "text": "So I counted. Five of us."
+  },
+  {
+   "id": "c4",
+   "who": "adam",
+   "hold": 0.3,
    "text": "But six forks were moving."
   },
   {
    "id": "d1",
    "who": "adam",
    "hold": 0.5,
-   "text": "Grandma pointed, and said: who's the little girl?"
+   "text": "Grandma pointed, and said, who's the little girl?"
   },
   {
    "id": "d2",
    "who": "adam",
-   "hold": 0.25,
-   "text": "I laughed. That's my sister."
+   "hold": 0.3,
+   "text": "I laughed. I said, that's my sister."
   },
   {
    "id": "d3",
    "who": "adam",
-   "hold": 0.2,
+   "hold": 0.25,
    "text": "She had always been there. Every dinner. Every birthday."
   },
   {
    "id": "d4",
    "who": "adam",
-   "hold": 0.45,
+   "hold": 0.35,
    "text": "Dad said, son. You don't have a sister.",
-   "beat": {
-    "3": 0.4
-   }
+   "feel": "low"
+  },
+  {
+   "id": "d5",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "I tried to say her name. I couldn't find it."
   },
   {
    "id": "e1",
    "who": "adam",
-   "hold": 0.6,
-   "text": "Then she looked at me, and smiled."
+   "hold": 0.5,
+   "text": "Then the lights went out. One second. Two. Three."
   },
   {
    "id": "e2",
    "who": "adam",
    "hold": 0.5,
-   "text": "Go back to the start. She was there the whole time.",
-   "beat": {
-    "5": 0.25
-   }
+   "text": "When they came back, five forks were moving."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "And my brother's chair was empty."
+  },
+  {
+   "id": "e4",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "I said, where is he? Mom said, where is who?"
+  },
+  {
+   "id": "f1",
+   "who": "adam",
+   "hold": 0.6,
+   "text": "Now there are two empty chairs at our table."
+  },
+  {
+   "id": "f2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "Nobody tells you who they're for."
+  },
+  {
+   "id": "f3",
+   "who": "adam",
+   "hold": 0.4,
+   "text": "Go back to the start. Count the people at the table."
+  },
+  {
+   "id": "f4",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "She was there the whole time.",
+   "feel": "low"
   }
  ]
 }

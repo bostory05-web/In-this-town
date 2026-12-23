@@ -1,9 +1,8 @@
 {
  "title": "The Last Call",
- "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_kadam",
- "tail": 2.2,
+ "tail": 2.4,
+ "voice_dir": "voice_clean",
  "lines": [
   {
    "id": "a1",
@@ -14,98 +13,162 @@
   {
    "id": "a2",
    "who": "adam",
-   "hold": 0.25,
-   "text": "My dad drove the snow plow. One night, he didn't come home."
+   "hold": 0.15,
+   "text": "Just one. And only for one minute."
   },
   {
    "id": "a3",
    "who": "adam",
-   "hold": 0.2,
-   "text": "So I sat by the phone, and I waited."
+   "hold": 0.25,
+   "text": "The baker called his wife, to tell her where he hid the recipe."
+  },
+  {
+   "id": "a4",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "Old Mr. Finch called his dog. The dog listened the whole minute."
   },
   {
    "id": "b1",
    "who": "adam",
-   "hold": 0.3,
-   "text": "Mom didn't talk to me. She didn't even look at me."
+   "hold": 0.4,
+   "text": "My dad drove the snow plow. One night, he didn't come home."
   },
   {
    "id": "b2",
    "who": "adam",
-   "hold": 0.2,
-   "text": "My little brother took my chair."
+   "hold": 0.25,
+   "text": "So I sat down by the phone, and I waited."
   },
   {
    "id": "b3",
    "who": "adam",
-   "hold": 0.15,
-   "text": "And nobody put out my plate."
-  },
-  {
-   "id": "b4",
-   "who": "adam",
-   "hold": 0.25,
-   "text": "I thought they were just sad."
+   "hold": 0.3,
+   "text": "One day. Two days. Three."
   },
   {
    "id": "c1",
    "who": "adam",
    "hold": 0.35,
-   "text": "The phone never rang. So I picked it up myself."
+   "text": "Mom didn't talk to me. She didn't even look at me."
   },
   {
    "id": "c2",
    "who": "adam",
-   "hold": 0.5,
-   "text": "And in the kitchen, Mom's phone rang.",
-   "beat": {
-    "4": 0.9
-   }
+   "hold": 0.2,
+   "text": "My little brother took my chair."
   },
   {
    "id": "c3",
    "who": "adam",
-   "hold": 0.4,
-   "text": "I said, Mom? It's me."
+   "hold": 0.15,
+   "text": "Nobody put out my plate."
   },
   {
    "id": "c4",
    "who": "adam",
-   "hold": 0.4,
-   "text": "She fell on her knees. She said, my baby.",
-   "beat": {
-    "5": 0.3
-   }
+   "hold": 0.25,
+   "text": "I thought they were just sad."
+  },
+  {
+   "id": "c5",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I wasn't hungry anyway. I wasn't even cold."
   },
   {
    "id": "d1",
+   "who": "adam",
+   "hold": 0.45,
+   "text": "But the phone never rang. So I picked it up myself."
+  },
+  {
+   "id": "d2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "And in the kitchen, Mom's phone rang."
+  },
+  {
+   "id": "d3",
+   "who": "adam",
+   "hold": 0.45,
+   "text": "I said, Mom? It's me.",
+   "feel": "warm"
+  },
+  {
+   "id": "d4",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "She fell on her knees. She said, my baby."
+  },
+  {
+   "id": "e1",
    "who": "adam",
    "hold": 0.6,
    "text": "Dad wasn't alone in the truck that night."
   },
   {
-   "id": "d2",
-   "who": "adam",
-   "hold": 0.4,
-   "text": "I was sitting next to him."
-  },
-  {
-   "id": "e1",
-   "who": "adam",
-   "hold": 0.8,
-   "text": "Then somebody took my hand. He smelled like snow."
-  },
-  {
    "id": "e2",
    "who": "adam",
-   "hold": 0.3,
-   "text": "Dad said, I didn't call, kiddo."
+   "hold": 0.4,
+   "text": "I was sitting next to him.",
+   "feel": "low"
   },
   {
-   "id": "e3",
+   "id": "f1",
    "who": "adam",
-   "hold": 0.4,
-   "text": "I was waiting for you."
+   "hold": 0.6,
+   "text": "I had one minute."
+  },
+  {
+   "id": "f2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "I said, it didn't hurt. I said, he can have my chair."
+  },
+  {
+   "id": "f3",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I told her where I hid her birthday present."
+  },
+  {
+   "id": "f4",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "She said, don't hang up. Please don't hang up.",
+   "feel": "low"
+  },
+  {
+   "id": "f5",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "And then the line went quiet."
+  },
+  {
+   "id": "g1",
+   "who": "adam",
+   "hold": 0.7,
+   "text": "Somebody took my hand. He smelled like snow."
+  },
+  {
+   "id": "g2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I said, Dad? Why didn't you call?"
+  },
+  {
+   "id": "g3",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "He said, I couldn't, kiddo."
+  },
+  {
+   "id": "g4",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "I was waiting for you.",
+   "feel": "warm"
   }
  ]
 }

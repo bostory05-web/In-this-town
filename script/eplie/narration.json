@@ -1,9 +1,8 @@
 {
  "title": "One Lie",
- "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_kadam",
- "tail": 2.0,
+ "tail": 2.4,
+ "voice_dir": "voice_clean",
  "lines": [
   {
    "id": "a1",
@@ -14,96 +13,170 @@
   {
    "id": "a2",
    "who": "adam",
-   "hold": 0.25,
-   "text": "I told my teacher the dog ate my homework."
-  },
-  {
-   "id": "a3",
-   "who": "adam",
    "hold": 0.15,
-   "text": "The next day, she asked me my name."
-  },
-  {
-   "id": "a4",
-   "who": "adam",
-   "hold": 0.2,
-   "text": "I told my best friend I loved his haircut."
-  },
-  {
-   "id": "a5",
-   "who": "adam",
-   "hold": 0.15,
-   "text": "He gave my seat away."
+   "text": "Not the lie. You."
   },
   {
    "id": "b1",
    "who": "adam",
    "hold": 0.3,
-   "text": "So I stopped lying. One whole year."
+   "text": "I told my teacher, the dog ate my homework."
   },
   {
    "id": "b2",
    "who": "adam",
-   "hold": 0.35,
-   "text": "Then the doctor came out, and nobody was smiling."
+   "hold": 0.15,
+   "text": "The next day, she asked me my name."
   },
   {
    "id": "b3",
    "who": "adam",
    "hold": 0.25,
-   "text": "My little sister held my sleeve. She was five."
+   "text": "I told the bus driver I was only five."
   },
   {
    "id": "b4",
    "who": "adam",
-   "hold": 0.2,
-   "text": "She said, are you going to be okay?"
+   "hold": 0.15,
+   "text": "He never stopped for me again."
+  },
+  {
+   "id": "b5",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "I told my best friend I loved his haircut."
+  },
+  {
+   "id": "b6",
+   "who": "adam",
+   "hold": 0.15,
+   "text": "He gave my seat away."
   },
   {
    "id": "c1",
    "who": "adam",
-   "hold": 0.55,
-   "text": "So I told one last lie."
+   "hold": 0.4,
+   "text": "So I stopped lying. One whole year."
   },
   {
    "id": "c2",
    "who": "adam",
-   "hold": 0.5,
-   "text": "I'm going to be fine."
+   "hold": 0.25,
+   "text": "Mom asked if her soup was good. I said no."
   },
   {
    "id": "c3",
    "who": "adam",
-   "hold": 0.6,
-   "text": "She smiled. Then she looked up at me, and said: who are you?",
-   "beat": {
-    "2": 0.5,
-    "10": 0.45
-   }
+   "hold": 0.3,
+   "text": "Dad asked who broke the window. I said, me."
+  },
+  {
+   "id": "c4",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "I was grounded all summer. But everybody knew my name."
+  },
+  {
+   "id": "c5",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "And every day, my little sister broke her cookie in half, and gave me the bigger piece.",
+   "feel": "warm"
   },
   {
    "id": "d1",
    "who": "adam",
-   "hold": 0.9,
-   "text": "She doesn't cry at night. She doesn't miss me."
+   "hold": 0.55,
+   "text": "Then one night, a doctor came out, and nobody was smiling."
   },
   {
    "id": "d2",
    "who": "adam",
-   "hold": 0.25,
-   "text": "In all her pictures, there is just an empty space."
+   "hold": 0.3,
+   "text": "Mom held her breath. Dad looked at the floor."
   },
   {
    "id": "d3",
    "who": "adam",
-   "hold": 0.3,
-   "text": "But every day, she breaks her cookie in half."
+   "hold": 0.25,
+   "text": "My sister held my sleeve. She was five."
   },
   {
    "id": "d4",
    "who": "adam",
+   "hold": 0.25,
+   "text": "She said, are you going to be okay?",
+   "feel": "warm"
+  },
+  {
+   "id": "e1",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "I knew what the truth would do."
+  },
+  {
+   "id": "e2",
+   "who": "adam",
+   "hold": 0.2,
+   "text": "She would cry every night. She would wait at that window forever."
+  },
+  {
+   "id": "e3",
+   "who": "adam",
    "hold": 0.4,
-   "text": "And she doesn't know why."
+   "text": "So I told one last lie.",
+   "feel": "low"
+  },
+  {
+   "id": "e4",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "I'm going to be fine.",
+   "feel": "low"
+  },
+  {
+   "id": "e5",
+   "who": "adam",
+   "hold": 0.6,
+   "text": "She smiled. Then she looked up at me, and said,"
+  },
+  {
+   "id": "e6",
+   "who": "adam",
+   "hold": 0.45,
+   "text": "Who are you?",
+   "feel": "warm"
+  },
+  {
+   "id": "f1",
+   "who": "adam",
+   "hold": 1.1,
+   "text": "Now she doesn't cry at night. She doesn't miss me."
+  },
+  {
+   "id": "f2",
+   "who": "adam",
+   "hold": 0.3,
+   "text": "In all her pictures, there is just an empty space."
+  },
+  {
+   "id": "f3",
+   "who": "adam",
+   "hold": 0.35,
+   "text": "But every day, she still breaks her cookie in half."
+  },
+  {
+   "id": "f4",
+   "who": "adam",
+   "hold": 0.25,
+   "text": "She puts the bigger piece next to her."
+  },
+  {
+   "id": "f5",
+   "who": "adam",
+   "hold": 0.5,
+   "text": "And she doesn't know why.",
+   "feel": "low"
   }
  ]
 }

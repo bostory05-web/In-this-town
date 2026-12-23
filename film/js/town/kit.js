@@ -32,6 +32,7 @@ Object.assign(LOOKS, {
   sis2: { ...KID, hip: 0.35, tor: 0.29, sh: 0.118, R: 0.218, arm: [0.135, 0.13], leg: 0.05, armR: 0.042, skin: '#c98a62', hair: 0x2b1b18, hairStyle: 'tails', bow: 0xffd23a, top: 'pj', topC: 0xffa0b8, pants: 0xffa0b8, shoe: 0xffffff, sole: 0xffffff, browC: '#2b1b18' },
   dadlie: { ...DAD, skin: '#c98a62', hair: 0x2b1b18, hairStyle: 'neat', top: 'sweater', topC: 0x4a78a8, pants: 0x3a3a55, shoe: 0x6b4226, browC: '#2b1b18', mustache: true },
   mumlie: { ...MUM, skin: '#b87a52', hair: 0x2b1b18, hairStyle: 'bob', top: 'sweater', topC: 0x8a5ab8, pants: 0x3a3a5a, shoe: 0x6b4226, browC: '#2b1b18' },
+  busdriver: { ...DAD, skin: '#e8ac80', hair: 0x6a5a58, hairStyle: 'cap', cap: 0x3f5fa8, top: 'jacket', topC: 0x4a72b8, pants: 0x2f3a5a, shoe: 0x2b2438, mustache: true, browC: '#5a4a48' },
   // Ten Seconds Early
   twelve: { ...KID, hip: 0.6, tor: 0.4, sh: 0.15, R: 0.222, arm: [0.195, 0.185], leg: 0.06, armR: 0.049, skin: '#f0b98e', hair: 0x2b1b18, hairStyle: 'cap', cap: 0xe8b020, top: 'jacket', topC: 0xe2503a, pants: 0x34406e, shoe: 0xffffff, sole: 0xe8b020, browC: '#2b1b18' },
   bro: { ...KID, hip: 0.38, tor: 0.3, sh: 0.122, R: 0.22, arm: [0.14, 0.135], leg: 0.054, armR: 0.044, skin: '#f0b98e', hair: 0x3a2418, hairStyle: 'short', top: 'hoodie', topC: 0x5ac0e8, pants: 0x4a5a8a, shorts: true, shoe: 0xff8a3a, sole: 0xffffff, browC: '#3a2418' },
