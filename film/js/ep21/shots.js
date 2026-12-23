@@ -29,6 +29,7 @@ const word = (id, n) => { const w = WT[id]; return w[clamp(n < 0 ? w.length + n 
 const S = [], K = { T, wd, word, after, lip, S, DUR: DURATION };
 if (LOOKS) looks(K); else { act0(K); act1(K); act2(K); act3(K); act4(K); act5(K); act6(K); }
 export const SHOTS = S;
+window.EV = Object.fromEntries(Object.entries(K).filter(([k, v]) => k !== 'S' && k !== 'T' && k !== 'WT' && (typeof v === 'number' || (Array.isArray(v) && v.every((q) => typeof q === 'number' || Array.isArray(q))))));
 { const G = { aces: 0, split: 0.22, contrast: 1.06, sat: 1.12, vignette: 0.2, grain: 0.012, bloom: 0.2, thresh: 0.88, bars: 0, aberr: 0.0004 };
   SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => { s.t1 = i < SHOTS.length - 1 ? SHOTS[i + 1].t0 : DURATION; const run = s.run; s.run = (w, t, k, cam) => { const st = w[s.set], u = t - s.t0; if (s.cam) s.cam(cam, t, k, u, st); st.t = t; st.cam = cam; st.tick(t, cam); return { ...G, ...(run(st, t, k, cam, u) || {}) }; }; }); }
 
