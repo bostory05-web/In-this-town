@@ -59,7 +59,7 @@ def main():
         fh.writelines(f"file '{s}'\n" for s in segs)
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                            "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "192k",
+                           "-af", "highpass=f=30,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k",
                            "-ar", "48000", "-movflags", "+faststart", "-shortest", a.out])
     print("done ->", a.out)
 
