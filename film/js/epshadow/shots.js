@@ -362,7 +362,8 @@ shot(Wd('r1', 7) - 0.05, 'town', 'memory: the tuft', (w, t, k, cam) => {
   cm(cam, k, { tg: [0.7, 0.0, 2.45], tg2: [0.85, 0.15, 1.35], yaw: [0.12, -0.05], pitch: [58, 40], dist: [3.6, 4.5], fov: 44 }); return memory;
 });
 shot(S('r2') - 0.1, 'town', 'it was never mine', (w, t, k, cam) => {
-  use(w, 'town', [big]); dawnLight(w, V(0, 0, 1), 4.5); act(big, t, { at: [0, 0, 0], ry: 0.12, head: [0.5, 0, 0], hand: { 1: [0.24, 0.6, 0.12], [-1]: [-0.24, 0.6, 0.12] }, curl: { 1: 0.05, [-1]: 0.05 } }, { mouth: 'soft', look: [0, -1], brow: -0.8 });
+  use(w, 'town', [big]); dawnLight(w, V(0, 0, 1.2), 1.5); // (a small light box: a far lamp must not throw its shadow into the one shot without any)
+  act(big, t, { at: [0, 0, 0], ry: 0.12, head: [0.5, 0, 0], hand: { 1: [0.24, 0.6, 0.12], [-1]: [-0.24, 0.6, 0.12] }, curl: { 1: 0.05, [-1]: 0.05 } }, { mouth: 'soft', look: [0, -1], brow: -0.8 });
   cm(cam, k, { tg: [0, 0.6, 0.6], yaw: [0.05, -0.05], pitch: [34, 38], dist: [4.6, 6.6], fov: 42 }); return memory;
 });
 shot(S('r3') - 0.12, 'town', 'memory: Milo sees it', (w, t, k, cam) => {
