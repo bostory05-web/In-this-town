@@ -98,7 +98,7 @@ a('e21',h,.8,"Captain? The bed is still warm.")
 # act 5: everything falls
 a('f1',r,1.4,"It's all coming down! Everybody out!",chapter="It all comes down")
 a('f2',c,.1,"But we don't have the string anymore!")
-a('f3',h,.5,"Yes, Captain. We do.",pin=386.000)
+a('f3',h,.5,"Actually, Captain, we do have it.",pin=386.000)
 a('f4',n,.35,"Nobody asked who had put it there.",pin=388.700)
 a('f5',h,.25,"Hold on to me! And this time, not the boots!")
 a('f6',c,.9,"I'm starting to like this monster!")
