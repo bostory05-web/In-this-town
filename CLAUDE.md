@@ -291,6 +291,20 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     `build/epshadow/adam/`, then `pick`). Free-plan audio may
     not earn money: check the plan before a video goes out.
 
+- **The six-part series 002-007 (The Knock 41 s; One Lie, Ten Seconds Early, The Last Call, The Candle, The Empty Chair 1:30 each, as the viewer asked).** Shared code: `film/js/town/`
+  (`kit.js` acting, camera, captions, film; `rooms.js`, `street.js`, `winter.js`, `shore.js`, `supper.js`, `mirror.js`), `audio/town_audio.py`; one `EP=<name>` per story (`knock lie mirror call candle chair`).
+  - *Voice*: Kokoro `am_adam` (the viewer picked it: free), 1.25x tape-style, mostly plain, feeling on a few lines only. `audio/kokoro_clean.py <ep>` records, `audio/town_pick.py <ep>` judges.
+    **"Respect the dot"** (the viewer: "not: i told mom this and then we got out teacher why are you"): the engine ran straight through commas, so it must leave room at every mark, the murmur there is cut to
+    true silence, and `"stop"` / `"comma"` in `narration.json` set the length (0.46 s / 0.2 s in the film; between two lines too). A take passes only if two listeners (whisper small + base) hear every word at 1.25x and
+    every mark is a real silence. Four recorders with ONE thread each (`PART=0of4 ... THREADS=1 OMP_NUM_THREADS=1`) are 15 times faster than two with two threads.
+  - *Arms* (the viewer: "the arm glitches"): the old elbow pole flipped when a hand went up to the face, and the hand spun when the forearm pointed up. Fixed in `kids.js` (`elbowDir`, `handTurn`: no blind spot in front of
+    the body, turned with the chest; `outside`: no hand inside a head or chest) and in `kit.js` (`rehearse`: each frame is acted three frames back and ahead and averaged, so no limb leaps; `grab`: a hand that goes to a thing).
+    **Always run `EP=<name> node render/arm_check.mjs` (10 s: every arm, hand, leg and head in every frame, by numbers) before a render and look at what it lists at 30 pictures a second (`FPS=30 render/town_move.sh`).**
+    3-picture-a-second sheets do not show such glitches. After the render, watch the finished film twice (sheets of the whole film at 6 a second, then the listed spots frame by frame).
+  - *Before a render*: arm check, `render/shadow_zfight.mjs` (`FROM=`/`TO=` in halves, blocks of 48+ px are real), the whole film in motion, the cover still. *After*: `render/town_finish.sh <ep> <name>`.
+  - *Memory*: one render piece takes about 3 GB: 3 pieces (`JOBS=3 render/town_render.sh <ep>`) plus one light job at most; 4 recorders plus 3 browsers got one killed.
+  - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:

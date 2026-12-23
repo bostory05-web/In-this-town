@@ -38,8 +38,7 @@ def score(m, P):
     A, Z = Z, S('c3') - .12; tuneB(m, P, A, Z, 2, .13, .10); A, Z = Z, S('c4') - .12; tuneB(m, P, A, Z, 0, .13, .10); A = Z; Z = Wd('c4', 5) - .12; bow(P, A, Z, (45, 52, 57), .09, att=.3, rel=.2, bright=900); P.add(felt(hz(64), 2.4), A + .2, .13); P.add(felt(hz(60), 2.4), A + .9, .12)
     A, Z = Z, S('c5') - .15; tuneB(m, P, A, Z, 0, .18, .12, bell_=.04); bow(P, A, Z, (43, 55, 59, 62, 67), .15, att=.15, rel=.3, bright=1900); A, Z = Z, S('d1') - .2; b = (Z - A) / 16; tune(P, A, b, .17, bars=4); tune(m, A, b, .03, celesta, bars=4, oct_=12); left(P, A, b, .09, bars=4); bow(P, A, Z, (55, 59, 62, 67), .11, att=.4, rel=.35, bright=1500)
     # the hospital: held, bare
-    bow(P, S('d1') - .1, S('d2'), (45, 52, 57, 60), .12, att=.7, rel=.4, bright=900); P.add(felt(hz(64), 3), Wd('d1', 4), .13); P.add(felt(hz(60), 3), Wd('d1', 8), .13); m.add(boom(2.2, 40), S('d1') - .05, .22); P.add(felt(hz(59), 3), Wd('d1b', 4), .13); m.add(boom(1.8, 40), Wd('d1b', 4) + .1, .20)
-    bow(P, S('d2') - .1, S('d3'), (40, 52, 55, 59), .11, att=.5, rel=.4, bright=850); P.add(felt(hz(67), 3), S('d2') + .2, .12); P.add(felt(hz(66), 3), Wd('d2', 4), .12)
+    bow(P, S('d1') - .1, S('d3'), (45, 52, 57, 60), .12, att=.7, rel=.4, bright=900); P.add(felt(hz(64), 3), Wd('d1', 4), .13); P.add(felt(hz(60), 3), Wd('d1', 8), .13); m.add(boom(2.2, 40), S('d1') - .05, .22); P.add(felt(hz(59), 3), Wd('d1b', 4), .13); m.add(boom(1.8, 40), Wd('d1b', 4) + .1, .20)
     bow(P, S('d3') - .1, S('d4'), (41, 53, 57, 60), .11, att=.5, rel=.4, bright=1000); P.add(felt(hz(71), 3), S('d3') + .1, .13); P.add(felt(hz(74), 3), S('d3', .45), .13); P.add(felt(hz(72), 3), Wd('d3', 5), .13)
     bow(P, S('d4') - .1, S('e1') - .1, (43, 55, 59, 62), .11, att=.5, rel=.4, bright=1200); P.add(felt(hz(74), 3), S('d4') + .5, .12); P.add(felt(hz(71), 3), S('d4') + 1.2, .12)
     # what the truth would do: the tune in minor, a music box in the dark
@@ -121,7 +120,7 @@ def fx(a):
         if not S('e2') - .15 < t < S('e3') - .2: put(a, np.sin(2 * np.pi * 1040 * t_axis(int(.1 * SR))) * np.hanning(int(.1 * SR)), t, .085)
         t += .92
     put(a, lay(thump(95, .3), whoosh(.35, 200, 900) * .3), S('d1') + .12, .46); put(a, creak(.5, 20, 34, 420), S('d1') + .3, .18); put(a, lay(thump(90, .2) * .7, (thump(85, .18) * .4, .28)), S('d1') + 1.0, .22); feet(a, S('d1') + .1, .1, 1.75, S('d1') + 1.6, .62, .26, 230)
-    put(a, sob(.45, 330), Wd('d1', 10) + .1, .16); put(a, swish(.16), S('d1b') + .05, .12); put(a, swish(.16), S('d1b') + .5, .12); put(a, heart(), Wd('d1b', 4) + .02, .30); put(a, heart(), Wd('d1b', 4) + .7, .24); put(a, gasp_(), S('d2') + .05, .26); put(a, rustle(.3), Wd('d2', 4) + .1, .16); put(a, creak(.35, 10, 18, 300), Wd('d2', 5), .10)
+    put(a, sob(.45, 330), Wd('d1', 10) + .1, .16); put(a, swish(.16), S('d1b') + .05, .12); put(a, swish(.16), S('d1b') + .5, .12); put(a, heart(), Wd('d1b', 4) + .02, .30); put(a, heart(), Wd('d1b', 4) + .7, .24)
     put(a, stomp(200), S('d3') - .02, .16); put(a, stomp(210), S('d3') + .16, .13); put(a, rustle(.3), S('d3') + .28, .28); put(a, rustle(.16), S('d3b') + .05, .24); put(a, rustle(.16), S('d3b') + .5, .24); put(a, sob(.35, 420), S('d4') + .05, .13); put(a, heart(), S('e1') - .05, .26); put(a, heart(), S('e1') + .75, .28); put(a, heart(), S('e1') + 1.5, .30)
     # what he sees: her room at night, the rain on the window
     R1 = Wd('e2', 5) - .12; put(a, sob(.5, 420), S('e2') + .1, .26); put(a, sob(.45, 400), S('e2') + .8, .22); cricket_ = R1 - S('e2') + .1; put(a, cricket(cricket_), S('e2') - .1, .05); rain(a, R1, S('e2b') - .14, .16, inside=True); put(a, thunder_(.5), R1 + .3, .16); ticks(a, R1, S('e2b') - .14, .09)

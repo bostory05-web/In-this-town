@@ -2,7 +2,7 @@
  "title": "Ten Seconds Early",
  "speed": 1.25,
  "tail": 3.6,
- "voice_dir": "voice_clean",
+ "voice_dir": "voice_clear",
  "lines": [
   {
    "id": "a1",
@@ -238,5 +238,7 @@
    "text": "He got to nine.",
    "feel": "low"
   }
- ]
+ ],
+ "stop": 0.43,
+ "comma": 0.18
 }

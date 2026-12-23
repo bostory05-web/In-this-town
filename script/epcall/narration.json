@@ -2,7 +2,7 @@
  "title": "The Last Call",
  "speed": 1.25,
  "tail": 3.0,
- "voice_dir": "voice_clean",
+ "voice_dir": "voice_clear",
  "lines": [
   {
    "id": "a1",
@@ -212,5 +212,7 @@
    "text": "I was waiting for you.",
    "feel": "warm"
   }
- ]
+ ],
+ "stop": 0.43,
+ "comma": 0.18
 }

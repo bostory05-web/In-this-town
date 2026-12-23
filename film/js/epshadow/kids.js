@@ -283,30 +283,49 @@ export function makeShade(id, over) { // a shadow with nobody in it
 // figure's own frame, from the ground}, world {-1|1: Vector3} (a hand target in the world), foot {-1|1: [x,y,z,pitch]}, curl, elbow
 const AX = V(0, 1, 0), _c = V(), _w = V();
 const cap = (m, a, b) => { m.position.addVectors(a, b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(AX, _c.subVectors(b, a).normalize()); };
+// Arms without a blind spot. A fixed pole for the elbow has a direction where the elbow swings round (hand up and forward: the face!), and the shortest turn from
+// "fingers down" to the forearm spins the hand when the forearm points straight up. Here both are turned from a pose in front of the body instead, so the only blind spot
+// is behind the shoulder blade, where no hand ever goes; everything else is an extra turn round the arm by smooth amounts.
+const D0 = V(0, -0.6, 0.8), F0 = V(0, -0.35, 0.9367).normalize(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion(), DOWN = V(0, -1, 0), QF0 = new THREE.Quaternion().setFromUnitVectors(DOWN, F0), sstep = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+function elbowDir(d, s) { const e = V(s * 0.5, -0.8, -0.6).applyQuaternion(_q.setFromUnitVectors(D0, d)); e.addScaledVector(d, -e.dot(d)).normalize(); const a = 0.95 * sstep(-0.1, 0.85, d.y) * s; return e.clone().multiplyScalar(Math.cos(a)).add(V().crossVectors(d, e).multiplyScalar(Math.sin(a))); }
+function handTurn(q, f, s) { q.setFromUnitVectors(F0, f).multiply(QF0); return q.premultiply(_r.setFromAxisAngle(f, -0.8 * s * sstep(0.35, 0.95, -f.x * s) * (1 - sstep(0.3, 0.8, f.y)))); } // (an arm across the chest: the palm turns in)
+// a hand that would sink into the head or the chest stays on its surface
+function outside(P, tg, s) { const { L, root, torso, head } = P, w = root.localToWorld(tg.clone()), h = head.worldToLocal(w.clone()), R = L.R * 1.0 + L.armR * 0.55, n = h.length(); let hit = 0;
+  if (n < R) { const b = (R - n) * 1.6; h.x += b * 0.5 * s; h.y -= b * 0.25; h.z += b; h.setLength(R - (R - n) * 0.12); // (from deep inside it always comes out at the front: a hand passing by goes round the face)
+     w.copy(head.localToWorld(h)); hit = 1; }
+  const u = torso.worldToLocal(w.clone()); if (u.y > -0.04 && u.y < L.tor * 0.96) { const rr = L.sh * (L.belly || 1) * (u.y < L.tor * 0.62 ? 1 : 1 - 0.3 * (u.y / L.tor - 0.62) / 0.34) + L.armR * 0.75, x = u.x, z = u.z / 0.8, m = Math.hypot(x, z); if (m < rr) { const k = rr - (rr - m) * 0.12, b = (rr - m) * 1.6, a = Math.atan2(x + b * 0.7 * s, z + b); u.x = Math.sin(a) * k; u.z = Math.cos(a) * k * 0.8; w.copy(torso.localToWorld(u)); hit = 1; } }
+  return hit ? root.worldToLocal(w) : tg; }
+// pose = what the shot asks for, worked out in numbers (resolve), then put on the figure. Between the two a film may smooth it over a few frames (POSETAP, town/kit.js).
 function pose(P, p) {
-  const { L, root, hips, torso, neck, arms, legs, lens } = P;
+  const { L, root, hips, torso, neck, lens } = P;
   if (p.at) root.position.set(...p.at); if (p.ry !== undefined) root.rotation.set(p.rx || 0, p.ry, p.rz || 0, 'YXZ');
-  const hy = L.hip - (p.hipY || 0) + 0.03; hips.position.set(p.sway || 0, hy, p.hipZ || 0); hips.rotation.set(0, p.hipTwist || 0, 0);
-  torso.rotation.set(p.lean || 0, p.twist || 0, p.tilt || 0, 'YXZ');
-  const h = p.head || [0, 0, 0]; neck.rotation.set(h[0], h[1], h[2] || 0, 'YXZ');
-  const sq = p.squash ?? 1; torso.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
-  if (P.tuft) P.tuft.rotation.set(p.tuft?.[0] || 0, 0, p.tuft?.[1] || 0);
-  root.updateMatrixWorld(true);
+  const h = p.head || [0, 0, 0], sq = p.squash ?? 1, r = { hip: [p.sway || 0, L.hip - (p.hipY || 0) + 0.03, p.hipZ || 0], hr: [p.hipTwist || 0], tor: [p.lean || 0, p.twist || 0, p.tilt || 0], neck: [h[0], h[1], h[2] || 0], tuft: [p.tuft?.[0] || 0, p.tuft?.[1] || 0] };
+  const body = (q) => { hips.position.set(q.hip[0] + (p.jit || 0), q.hip[1], q.hip[2]); hips.rotation.set(0, q.hr[0], 0); torso.rotation.set(q.tor[0], q.tor[1], q.tor[2], 'YXZ'); neck.rotation.set(q.neck[0], q.neck[1] + (p.jitH || 0), q.neck[2], 'YXZ'); torso.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)); if (P.tuft) P.tuft.rotation.set(q.tuft[0], 0, q.tuft[1]); root.updateMatrixWorld(true); };
+  body(r); const tq = () => hips.quaternion.clone().multiply(torso.quaternion); // (arms belong to the chest: when it turns or bends, elbows and palms turn with it)
+  const shoulder = (s) => root.worldToLocal(torso.localToWorld(V(s * L.sh * 0.98, L.tor * 0.8, 0)));
   for (const s of [-1, 1]) {
-    const sh = root.worldToLocal(torso.localToWorld(V(s * L.sh * 0.98, L.tor * 0.8, 0)));
-    let tg = p.world?.[s] ? root.worldToLocal(p.world[s].clone()) : p.hand?.[s] ? V(...p.hand[s]) : V(s * (L.sh + 0.075), sh.y - (lens.ua + lens.fa) * 0.95, 0.05);
-    const pole = V(...(p.elbow?.[s] || [s * 0.4, -0.25, -1])).normalize();
-    const { elbow, end } = ik2(sh, tg, lens.ua, lens.fa, pole), A = arms[s];
-    cap(A.up, sh, elbow); cap(A.fo, elbow, end); A.hand.position.copy(end);
-    _w.subVectors(end, elbow).normalize(); A.hand.quaternion.setFromUnitVectors(V(0, -1, 0), _w);
-    const wr = p.wrist?.[s]; if (wr) { A.hand.rotateY(wr[0] || 0); A.hand.rotateX(wr[1] || 0); A.hand.rotateZ(wr[2] || 0); }
-    if (p.cross?.[s]) A.hand.cross(p.cross[s]); else A.hand.curl(p.curl?.[s] ?? 0.35, p.spread?.[s] ?? 0.12);
-    const hip = V((p.sway || 0) + s * L.sh * 0.48, hy - 0.02, p.hipZ || 0), f = p.foot?.[s] || [s * L.sh * 0.55, 0, 0, 0];
-    const ank = V(f[0], (f[1] || 0) + L.leg * 1.35, f[2] || 0), q = p.foot?.[s] ? 1 : (L.hip + 0.01 - L.leg * 1.35) / L.hip / 0.992, r = ik2(hip, ank, lens.th * q, lens.sn * q, V(...(p.knee?.[s] || [s * 0.12, 0.1, 1])).normalize());
-    cap(legs[s].th, hip, r.elbow); cap(legs[s].sh, r.elbow, r.end);
-    legs[s].foot.position.set(r.end.x, r.end.y - L.leg * 1.35 + 0.005, r.end.z); legs[s].foot.rotation.set(f[3] || 0, f[4] ?? s * 0.12, 0, 'YXZ');
+    const sh = shoulder(s); let tg = p.world?.[s] ? root.worldToLocal(p.world[s].clone()) : p.hand?.[s] ? V(...p.hand[s]) : V(s * (L.sh + 0.075), sh.y - (lens.ua + lens.fa) * 0.95, 0.05);
+    { const v = V().subVectors(tg, sh), A = (lens.ua + lens.fa) * 0.999, n = v.length(); P.far = P.far || {}; P.far[s] = p.world?.[s] ? Math.max(0, n - A) : 0; if (n > A) tg = sh.clone().addScaledVector(v, A / n); } // (a thing out of reach: the arm points at it; without this the hand would be there in one frame)
+    const pole = p.elbow?.[s] ? V(...p.elbow[s]).normalize() : elbowDir(V().subVectors(tg, sh).normalize().applyQuaternion(tq().invert()), s).applyQuaternion(tq()), wr = p.wrist?.[s] || [0, 0, 0];
+    r['h' + s] = tg.toArray(); r['e' + s] = pole.toArray(); r['w' + s] = [wr[0] || 0, wr[1] || 0, wr[2] || 0]; r['c' + s] = [p.curl?.[s] ?? 0.35, p.spread?.[s] ?? 0.12];
+    const f = p.foot?.[s] || [s * L.sh * 0.55, 0, 0, 0]; r['f' + s] = [f[0], f[1] || 0, f[2] || 0, f[3] || 0, f[4] ?? s * 0.12, p.foot?.[s] ? 1 : (L.hip + 0.01 - L.leg * 1.35) / L.hip / 0.992]; r['k' + s] = V(...(p.knee?.[s] || [s * 0.12, 0.1, 1])).normalize().toArray();
   }
-  root.updateMatrixWorld(true);
+  const q = globalThis.POSETAP ? globalThis.POSETAP(P, r) : r; if (q !== r) body(q);
+  const hy = q.hip[1];
+  for (const s of [-1, 1]) {
+    const sh = shoulder(s); let tg = V(...q['h' + s]); if (!p.inside) tg = outside(P, tg, s);
+    const pole = V(...q['e' + s]).normalize(), { elbow, end } = ik2(sh, tg, lens.ua, lens.fa, pole), A = P.arms[s];
+    cap(A.up, sh, elbow); cap(A.fo, elbow, end); A.hand.position.copy(end);
+    if (globalThis.ARMQA) (P.qa ||= {})[s] = { sh: sh.clone(), el: elbow.clone(), end: end.clone(), tg: tg.clone(), world: !!p.world?.[s], far: P.far[s] };
+    _w.subVectors(end, elbow).normalize(); handTurn(A.hand.quaternion, _w.applyQuaternion(tq().invert()), s); A.hand.quaternion.premultiply(tq());
+    const wr = q['w' + s]; if (wr[0] || wr[1] || wr[2]) { A.hand.rotateY(wr[0]); A.hand.rotateX(wr[1]); A.hand.rotateZ(wr[2]); }
+    if (p.cross?.[s]) A.hand.cross(p.cross[s]); else A.hand.curl(...q['c' + s]);
+    const hip = V(q.hip[0] + s * L.sh * 0.48, hy - 0.02, q.hip[2]), f = q['f' + s], legs = P.legs;
+    const ank = V(f[0], f[1] + L.leg * 1.35, f[2]), m = f[5], g = ik2(hip, ank, lens.th * m, lens.sn * m, V(...q['k' + s]).normalize());
+    cap(legs[s].th, hip, g.elbow); cap(legs[s].sh, g.elbow, g.end);
+    legs[s].foot.position.set(g.end.x, g.end.y - L.leg * 1.35 + 0.005, g.end.z); legs[s].foot.rotation.set(f[3], f[4], 0, 'YXZ');
+  }
+  root.updateMatrixWorld(true); if (globalThis.ARMQA) globalThis.ARMQA.add(P);
 }
 export const handW = (P, s) => P.arms[s].hand.getWorldPosition(V());
 export const headW = (P) => P.head.getWorldPosition(V());
@@ -321,7 +340,8 @@ export function gait(P, ph, { stride = 0.5, lift = 0.09, run = 0, arms = 1, lean
     if (u < st) { const k = u / st; z = stride * (0.5 - k); y = 0; r = k > 0.75 ? (k - 0.75) * 2.4 : k < 0.12 ? -(0.12 - k) * 3 : 0; }
     else { const k = (u - st) / (1 - st), e = k * k * (3 - 2 * k); z = stride * (-0.5 + e); y = Math.sin(k * Math.PI) * lift * (run ? 2.1 : 1); r = 0.6 * (1 - k) - 0.35 * k * k + (run ? 0.5 * Math.sin(k * Math.PI) : 0); }
     foot[s] = [s * L.sh * 0.42, y, z, r, 0];
-    const sw = -Math.sin(a - 0.4) * stride * 0.5 * arms; // arms swing against the legs
+    const sw = -Math.sin(a - 0.4) * Math.min(stride * 0.5 * arms, (L.arm[0] + L.arm[1]) * 0.68); // (never further than the arm is long)
+    // arms swing against the legs
     hand[s] = run ? [s * (L.sh + 0.05), L.hip + L.tor * 0.42 - sw * 0.35, 0.1 - sw * 0.85] : [s * (L.sh + 0.07), L.hip + 0.03 + L.tor * 0.8 - (L.arm[0] + L.arm[1] + 0.04) * 0.93 + Math.abs(sw) * 0.16, 0.05 - sw * 0.9];
   }
   const bob = Math.abs(Math.sin(w + (run ? 0.9 : 0.5)));

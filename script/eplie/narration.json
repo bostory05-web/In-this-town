@@ -1,8 +1,8 @@
 {
  "title": "One Lie",
  "speed": 1.25,
- "tail": 2.7,
- "voice_dir": "voice_clean",
+ "tail": 2.5,
+ "voice_dir": "voice_clear",
  "lines": [
   {
    "id": "a1",
@@ -124,12 +124,6 @@
    "text": "He looked at everybody but me."
   },
   {
-   "id": "d2",
-   "who": "adam",
-   "hold": 0.3,
-   "text": "Mom held her breath. Dad looked at the floor."
-  },
-  {
    "id": "d3",
    "who": "adam",
    "hold": 0.25,
@@ -196,14 +190,14 @@
   {
    "id": "e7",
    "who": "adam",
-   "hold": 0.85,
+   "hold": 0.7,
    "text": "I said, nobody.",
    "feel": "low"
   },
   {
    "id": "f1",
    "who": "adam",
-   "hold": 1.1,
+   "hold": 0.9,
    "text": "Now she doesn't cry at night. She doesn't miss me."
   },
   {
@@ -243,5 +237,7 @@
    "text": "And she doesn't know why.",
    "feel": "low"
   }
- ]
+ ],
+ "stop": 0.43,
+ "comma": 0.18
 }

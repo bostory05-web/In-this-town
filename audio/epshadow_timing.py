@@ -69,6 +69,27 @@ def beats(y, wt, L):
     return y, wt
 
 
+def stops(y, wt, L, stop, comma):
+    """the viewer: "respect the dot". Every full stop inside a line is `stop` seconds of true silence, every comma `comma` (settings "stop" / "comma" in narration.json); the voice itself is untouched"""
+    q = np.sqrt(np.convolve(y ** 2, np.ones(int(.01 * SR)) / int(.01 * SR), 'same')); lim = .02 * q.max()
+    for k in range(len(wt) - 1, 0, -1):
+        m = re.search(r'[.?!,:;]$', wt[k - 1][0]);
+        if not m or wt[k - 1][0] in ('Mr.', 'Mrs.', 'Dr.') or str(k) in L.get('beat', {}): continue
+        want = comma if m.group() in ',;' else stop; a = int(max(wt[k - 1][1] + .04, wt[k - 1][2] - .3) * SR); b = int(min(wt[k][2] - .03, wt[k][1] + .3) * SR); quiet = q[a:b] < lim
+        d = np.flatnonzero(np.diff(np.concatenate([[0], quiet.astype(int), [0]]))).reshape(-1, 2)
+        if not len(d): print(f"   !! {L['id']}: no silence after '{wt[k - 1][0]}'"); continue
+        i, j = max(d, key=lambda z: z[1] - z[0]); i += a; j += a
+        while j < len(y) and q[j] < lim: j += 1
+        while i > 0 and q[i] < lim: i -= 1
+        have = (j - i) / SR; add = want - have; pad = int(.02 * SR)
+        if add > 0: c = (i + j) // 2; y = np.concatenate([y[:c], np.zeros(int(add * SR)), y[c:]])
+        elif add < -.02: cut = int(-add * SR); c = i + pad; cut = min(cut, j - pad - c); y = np.concatenate([y[:c], y[c + cut:]]); add = -cut / SR
+        wt[k - 1][2] = min(wt[k - 1][2], i / SR); wt[k][1] = j / SR if abs(wt[k][1] - j / SR) > .02 else wt[k][1]; wt[k][1] += add
+        for w in wt[k + 1:]: w[1] += add
+        for w in wt[k:]: w[2] += add
+    return y, wt
+
+
 def main():
     cfg = json.load(open(CFG)); est = '--estimate' in sys.argv; sp = float(cfg.get('speed', 1.0)); cp = os.path.join(ROOT, f'build/ep{EP}/words_cache.json')
     cache = json.load(open(cp)) if os.path.exists(cp) else {}  # the recogniser's word times per take: changing a pause is instant
@@ -87,7 +108,7 @@ def main():
         md = float(np.median(list(LEV.values()) or [0])); LEV = {k: round(float(np.clip(0.5 * (v - md), -4, 2)), 1) for k, v in LEV.items()}
     for L in cfg['lines']:
         src = L.get('same', L['id'])
-        t += L.get('hold', 0.3)
+        t += L.get('hold', 0.3) if 'stop' not in cfg or t == 0 else max(L.get('hold', 0.3), cfg['stop'] - 0.07)  # (a take brings about 0.07 s of silence with it)
         gone = not est and not os.path.exists(os.path.join(VD, src + '.wav'))  # a take still being redone: estimate it
         if gone: missing.append(L['id'])
         if est or gone:
@@ -111,6 +132,7 @@ def main():
                 cache[key] = [[w, float(a), float(b)] for w, a, b in cache[key]]; json.dump(cache, open(cp, 'w'))
             wt = [list(w) for w in cache[key]]
             if sp != 1: y = librosa.resample(y, orig_sr=round(SR * sp), target_sr=SR, res_type='soxr_vhq'); wt = [[w, a / sp, b / sp] for w, a, b in wt]
+            if 'stop' in cfg: y, wt = stops(y, wt, L, cfg['stop'], cfg.get('comma', .2))
             y, wt = beats(y, wt, L); sf.write(p, y, SR, subtype='PCM_16')
             d = round(len(y) / SR, 3); m, r = mouth(y, SR); wt = [[w, round(t + a, 3), round(t + b, 3)] for w, a, b in wt]
         T[L['id']] = [round(t, 3), d]; WT[L['id']] = wt; WHO[L['id']] = L['who']

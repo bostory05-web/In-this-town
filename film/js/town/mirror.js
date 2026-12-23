@@ -21,6 +21,7 @@ export function makeMirror(w, h, o = {}) {
   const n = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Vector3(), tg = new THREE.Vector3(), up = new THREE.Vector3(), pl = new THREE.Plane(), v4 = new THREE.Vector4(), q = new THREE.Vector4();
   const refl = (x) => x.sub(p).reflect(n).add(p);
   return { root, mat, draw(set, cam, ahead, t = 0) {
+    if (window.DRY || globalThis.REHEARSE) { const b = ahead ? ahead() : null; if (b) b(); return; } // the poses only (rehearsal, arm check)
     const r = window.__R; m.updateWorldMatrix(true, false); cam.updateMatrixWorld(); p.setFromMatrixPosition(m.matrixWorld); n.set(0, 0, 1).transformDirection(m.matrixWorld); c.setFromMatrixPosition(cam.matrixWorld); if (c.clone().sub(p).dot(n) <= 0) return;
     cam.getWorldDirection(tg).add(c); up.set(0, 1, 0).applyQuaternion(cam.quaternion).reflect(n); cam2.position.copy(refl(c)); cam2.up.copy(up); cam2.lookAt(refl(tg)); cam2.near = cam.near; cam2.far = cam.far; cam2.updateMatrixWorld(); cam2.projectionMatrix.copy(cam.projectionMatrix);
     MT.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam2.projectionMatrix).multiply(cam2.matrixWorldInverse);

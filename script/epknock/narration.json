@@ -2,7 +2,7 @@
  "title": "The Knock",
  "about": "written by script/town_shorts.py: change the words there",
  "speed": 1.25,
- "voice_dir": "voice_kadam",
+ "voice_dir": "voice_clear",
  "tail": 1.6,
  "lines": [
   {
@@ -122,5 +122,7 @@
     "4": 0.3
    }
   }
- ]
+ ],
+ "stop": 0.43,
+ "comma": 0.18
 }

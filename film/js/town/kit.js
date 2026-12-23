@@ -68,8 +68,9 @@ export function shake(cam, t, amt) { if (amt <= 0.001) return; cam.rotateX(noise
 export const hit = (t, t0, d = 0.5) => (t < t0 ? 0 : Math.exp(-(t - t0) / d * 3)), lin = (k) => clamp(k), sm = (a, b) => (x) => smooth(a, b, x);
 
 // ---- acting ---------------------------------------------------------------------------------------------------------------------------------------
-let CUT = 0; const blink = (t, seed) => { if (t - CUT < 0.35) return 1; const u = (((t * 0.31 + seed * 0.37) % 1) + 1) % 1 / 0.31; return u < 0.035 ? 0.55 : u < 0.115 ? 0 : u < 0.155 ? 0.6 : 1; };
-const spring = (u, a = 0.12) => (u <= 0 ? 0 : -a * Math.exp(-u * 7.5) * Math.cos(u * 23));
+let CUT = 0, REC = null; // REC: a rehearsal, only the poses are wanted
+const blink = (t, seed) => { if (t - CUT < 0.35) return 1; const u = (((t * 0.31 + seed * 0.37) % 1) + 1) % 1 / 0.31; return u < 0.035 ? 0.55 : u < 0.115 ? 0 : u < 0.155 ? 0.6 : 1; };
+const spring = (u, a = 0.13) => (u <= 0 ? 0 : -a * smooth(0, 0.1, u) * Math.exp(-u * 7.5) * Math.cos(u * 23)); // (a tenth of a second to go down: no leap in one frame)
 export const hop = (u, h = 0.08, d = 0.26) => (u <= 0 || u >= d ? 0 : h * 4 * (u / d) * (1 - u / d));
 export const step = (P, dist, stride, run) => dist * (run ? 0.42 : 0.58) / stride;
 export function idle(P, t, seed = 0, a = 1) {
@@ -80,9 +81,11 @@ export function act(P, t, p, f = { mouth: 'soft' }, seed = P.L.hip * 10) {
   const i = idle(P, t, seed, p.still ? 0.25 : 1), q = { ...i, ...(p.gait || {}), ...p }; if (p.head) q.head = [0, 1, 2].map((j) => (p.head[j] || 0) + i.head[j] * 0.6); if (p.gait && p.lean === undefined) q.lean = p.gait.lean;
   if (p.gait && p.hand) q.hand = { ...p.gait.hand, ...p.hand };
   if (p.jolt !== undefined) { q.squash = (q.squash || 1) + spring(p.jolt); if (p.at) q.at = [p.at[0], p.at[1] + hop(p.jolt - 0.03, p.hop ?? 0.07), p.at[2]]; }
-  if (p.shiver) { q.sway = (q.sway || 0) + 0.007 * p.shiver * Math.sin(t * 61); q.head = [q.head[0], q.head[1] + 0.02 * p.shiver * Math.sin(t * 57), q.head[2] || 0]; }
+  if (p.shiver) { q.jit = 0.007 * p.shiver * Math.sin(t * 61); q.jitH = 0.02 * p.shiver * Math.sin(t * 57); }
   { const L = P.L, y = L.hip + 0.03 + L.tor * 0.8 - (L.arm[0] + L.arm[1] + 0.04) * 0.94 - (q.hipY || 0); q.hand = { ...(q.hand || {}) }; for (const a of [-1, 1]) if (!q.hand[a] && !q.world?.[a]) q.hand[a] = [a * (L.sh + 0.072 + 0.012 * noise1(t * 0.8 + seed + a)), y, 0.05 + 0.03 * noise1(t * 0.7 + seed + a * 4)]; }
+  if (p.grab) for (const a of [-1, 1]) if (p.grab[a]) { const [v, k] = p.grab[a], b = q.hand[a] || [a * (P.L.sh + 0.07), P.L.hip * 0.95, 0.05], dx = v.x - q.at[0], dz = v.z - q.at[2], c = Math.cos(q.ry || 0), s = Math.sin(q.ry || 0), w = [dx * c - dz * s, v.y - q.at[1], dx * s + dz * c]; q.hand[a] = mix3(b, w, k); } // grab: { 1: [a point in the world, 0..1] }: the hand goes there from where it swings
   P.pose(q); P.lastPose = q; if (!p.rx) P.root.position.y += 0.005; // a hair above the ground: soles and floor never share a plane
+  if (REC) return;
   const open = f.open ?? 1, lid = open > 0.3 && !f.noblink ? blink(t, seed) : 1, dt = Math.floor(t * 0.9 + seed * 0.31), dart = f.noblink ? 0 : 0.11, lk = f.look || [0, 0];
   const g = dart ? { ...f, look: [lk[0] + dart * Math.sin(dt * 12.9), lk[1] + dart * 0.6 * Math.sin(dt * 7.7)] } : f; P.face(lid === 0 ? { ...g, open: 0, shut: 'calm' } : lid < 1 ? { ...g, open: open * lid } : g);
 }
@@ -123,9 +126,21 @@ export function kit({ T, WT, DURATION, hot = [], soft = {}, tail = 0.35 }) {
   let hole = null; K.peep = (set, cam, r = 0.3) => { if (!hole) { hole = new THREE.Mesh(new THREE.RingGeometry(1, 9, 64), new THREE.MeshBasicMaterial({ color: 0x120a12, transparent: true, depthTest: false, depthWrite: false, fog: false, side: THREE.DoubleSide })); hole.renderOrder = 99; hole.frustumCulled = false; K.ALL.push(K.C.hole = { root: hole }); } const sc = W0[set].scene; if (hole.parent !== sc) sc.add(hole); hole.visible = true; cam.updateMatrixWorld(); hole.position.copy(cam.localToWorld(V(0, 0, -0.5))); hole.quaternion.copy(cam.quaternion); hole.scale.setScalar(r * 0.5); };
 
   let FILM = null; const fr = (t) => Math.round(t * 30) / 30;
-  const frame = (s, t0) => (w, t, k, cam) => { K.NOW = t; CUT = t0; WIND.uW.value = t; K.LIFE.begin(s.set, t); K.LIFE.cam = cam; setInk(6, 4.2); for (const q of Object.values(w)) if (q.open) q.open = false; if (w[s.set].begin) { w[s.set].fire = w[s.set].cold ? 0 : 1; w[s.set].begin(t, cam); } const u = t - t0, r = s.run(w, t, k, cam, u) || {}, b = BG[s.name]; if (b) b(w, t, u, k, cam); if (K.late) { K.late(cam); K.late = null; } if (w[s.set].cut) w[s.set].cut(cam); return { ...base, ...r }; };
+  // Smooth acting: before a frame is drawn the shot is rehearsed three frames back and three ahead (inside the shot), and arms, hands, head and back take the weighted middle.
+  // A move that would leap in one frame gets a start and an end over six; steady moves and touches stay where they are, nothing lags. (Legs, feet and places are not touched: no sliding.)
+  const KER = [[-3, 1], [-2, 6], [-1, 15], [0, 20], [1, 15], [2, 6], [3, 1]], CAM2 = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 1600);
+  const rehearse = (s, w, t, t0, t1) => { const got = new Map(); let last; globalThis.REHEARSE = true;
+    globalThis.POSETAP = (P, r) => { last.set(P, [r, P.root.position.clone(), P.root.rotation.y]); return r; }; // (posed twice in a frame: the second one is what is seen)
+    for (const [d, q] of KER) { const T = Math.max(t0, Math.min(t1 - 1 / 30, t + d / 30)), u = T - t0; last = new Map(); REC = got; K.NOW = T; K.LIFE.begin(s.set, T); K.LIFE.cam = CAM2; if (w[s.set].begin) { w[s.set].fire = w[s.set].cold ? 0 : 1; w[s.set].begin(T, CAM2); } const k = u / (t1 - t0); s.run(w, T, k, CAM2, u); const b = BG[s.name]; if (b) b(w, T, u, k, CAM2); if (K.late) { K.late(CAM2); K.late = null; } for (const [P, e] of last) { if (!got.has(P)) got.set(P, []); got.get(P).push([q, ...e]); } }
+    REC = null; globalThis.REHEARSE = false;
+    globalThis.POSETAP = (P, r) => { const L = got.get(P), mid = (L || []).findIndex((e) => e[0] === 20); if (mid < 0) return r; let i0 = mid, i1 = mid; const near = (a, b) => a[2].distanceTo(b[2]) < 0.5 && Math.abs(Math.sin((a[3] - b[3]) / 2)) < 0.5; while (i0 > 0 && near(L[i0], L[i0 - 1])) i0--; while (i1 < L.length - 1 && near(L[i1], L[i1 + 1])) i1++; const use = L.slice(i0, i1 + 1); // (somebody put down in another place is a cut, not a move)
+      const o = {}; let W = 0; for (const [q] of use) W += q;
+      // the legs: only where a foot leaps (a walk that ends in a stand); a step that rolls on is left alone, or the feet would slide
+      let leap = 0; for (const s of ['f-1', 'f1']) for (let i = 1; i < use.length - 1; i++) { const [a, b, c] = [use[i - 1][1][s], use[i][1][s], use[i + 1][1][s]]; leap = Math.max(leap, Math.hypot(...[0, 1, 2].map((j) => a[j] - 2 * b[j] + c[j])) / P.L.hip); } const g = smooth(0.12, 0.24, leap);
+      for (const key of Object.keys(r)) { const v = r[key].map(() => 0); for (const [q, e] of use) e[key].forEach((x, i) => { v[i] += x * q / W; }); o[key] = key[0] === 'f' || key[0] === 'k' ? v.map((x, i) => lerp(r[key][i], x, g)) : v; } return o; }; };
+  const frame = (s, t0, t1 = t0 + 1) => (w, t, k, cam) => { if (!QS.has('raw')) rehearse(s, w, t, t0, t1); K.NOW = t; CUT = t0; WIND.uW.value = t; K.LIFE.begin(s.set, t); K.LIFE.cam = cam; setInk(6, 4.2); for (const q of Object.values(w)) if (q.open) q.open = false; if (w[s.set].begin) { w[s.set].fire = w[s.set].cold ? 0 : 1; w[s.set].begin(t, cam); } const u = t - t0, r = s.run(w, t, k, cam, u) || {}, b = BG[s.name]; if (b) b(w, t, u, k, cam); if (K.late) { K.late(cam); K.late = null; } if (w[s.set].cut) w[s.set].cut(cam); globalThis.POSETAP = null; return { ...base, ...r }; };
   K.find = (name) => LIST.find((s) => s.name === name); // a shot by its name (for a cover)
-  K.film = (o = {}) => { LIST.sort((a, b) => a.at - b.at); if (QS.has('cover') && o.cover) return [{ t0: 0, t1: 1, set: o.cover.set, name: 'cover', run: frame({ ...o.cover, name: 'cover' }, 0) }]; FILM = LIST.map((s, i) => { const t0 = i ? fr(s.at) : 0; return { t0, t1: i + 1 < LIST.length ? fr(LIST[i + 1].at) : DURATION, set: s.set, name: s.name, run: frame(s, t0) }; }); return FILM; };
+  K.film = (o = {}) => { LIST.sort((a, b) => a.at - b.at); if (QS.has('cover') && o.cover) return [{ t0: 0, t1: 1, set: o.cover.set, name: 'cover', run: frame({ ...o.cover, name: 'cover' }, 0) }]; FILM = LIST.map((s, i) => { const t0 = i ? fr(s.at) : 0, t1 = i + 1 < LIST.length ? fr(LIST[i + 1].at) : DURATION; return { t0, t1, set: s.set, name: s.name, run: frame(s, t0, t1) }; }); return FILM; };
   K.duration = () => (QS.has('cover') ? 1 : DURATION);
   // captions: one to three words at a time, the hot words in yellow
   const HOT = new Set(hot), WEAK = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'is', 'it', 'so', 'but', 'and', 'my', 'his', 'her', 'your', 'i', 'he', 'she', 'was', 'by', 'had', 'with', 'you', 'we', 'for', 'if', 'then', 'that', 'out']); let CH = null;
