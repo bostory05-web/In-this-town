@@ -69,7 +69,8 @@
    "id": "a3",
    "who": "narrator",
    "hold": 0.5,
-   "text": "They had followed a glowing ship to the island of Crete, and lost it in the night. Then the captain found a little door in the side of a hill."
+   "text": "They had followed a glowing ship to the island of Crete, and lost it in the night. Then the captain found a little door in the side of a hill.",
+   "pin": 45.227
   },
   {
    "id": "a4",
@@ -404,14 +405,15 @@
    "id": "e4",
    "who": "ruth",
    "hold": 0.3,
-   "text": "Because this one is wearing your hat, Captain."
+   "text": "Well, this one has your hat on."
   },
   {
    "id": "e5",
    "who": "crane",
    "hold": 0.7,
    "text": "Ruth, is this one also a toilet?",
-   "chapter": "The oldest throne in Europe"
+   "chapter": "The oldest throne in Europe",
+   "pin": 287.1
   },
   {
    "id": "e6",
@@ -460,13 +462,14 @@
    "id": "e12",
    "who": "ruth",
    "hold": 0.4,
-   "text": "To the middle."
+   "text": "It goes straight to the middle."
   },
   {
    "id": "e13",
    "who": "haldor",
    "hold": 0.35,
-   "text": "I knew it. It's always the middle."
+   "text": "I knew it. It's always the middle.",
+   "pin": 322.05
   },
   {
    "id": "e14",
@@ -496,7 +499,8 @@
    "id": "e15",
    "who": "crane",
    "hold": 0.8,
-   "text": "After you, Haldor. I insist."
+   "text": "After you, Haldor. I insist.",
+   "pin": 340.0
   },
   {
    "id": "e16",
