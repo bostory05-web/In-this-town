@@ -52,7 +52,7 @@ Object.assign(LOOKS, {
   chairmum: { ...MUM, skin: '#f3bd93', hair: 0x2b1b18, hairStyle: 'bob', top: 'sweater', topC: 0x5a7ac8, pants: 0x3a3a5a, shoe: 0x6b4226, browC: '#2b1b18' },
   chairdad: { ...DAD, skin: '#e8ac80', hair: 0x3a2a28, hairStyle: 'neat', mustache: true, top: 'coat', topC: 0x7a4a3a, pants: 0x3a3a55, shoe: 0x3b2720, browC: '#2b1b18' },
   granny: { ...MUM, hip: 0.66, tor: 0.48, sh: 0.18, R: 0.215, arm: [0.25, 0.23], leg: 0.062, armR: 0.052, skin: '#f3c7a0', hair: 0xe4e0ec, hairStyle: 'bun', top: 'coat', topC: 0x4a9a8a, pants: 0x5a4a7a, shoe: 0x6b4226, iris: '#4a7a5a', browC: '#b9b4c8', belly: 1.1 },
-  ghostgirl: { ...KID, hip: 0.4, tor: 0.32, sh: 0.12, R: 0.218, arm: [0.15, 0.145], leg: 0.05, armR: 0.042, skin: '#e9dfe6', hair: 0x1f1a2a, hairStyle: 'long', top: 'dress', topC: 0x7f8ab8, pants: 0xe9dfe6, shorts: true, shoe: 0x2b2438, sole: 0x2b2438, iris: '#2a2030', browC: '#1f1a2a' },
+  ghostgirl: { ...KID, hip: 0.4, tor: 0.32, sh: 0.12, R: 0.218, arm: [0.15, 0.145], leg: 0.05, armR: 0.042, skin: '#e9dfe6', hair: 0x453c60, hairStyle: 'long', top: 'dress', topC: 0x7f8ab8, pants: 0xe9dfe6, shorts: true, shoe: 0x2b2438, sole: 0x2b2438, iris: '#2a2030', browC: '#1f1a2a' },
 });
 
 // ---- camera -------------------------------------------------------------------------------------------------------------------------------------
