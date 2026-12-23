@@ -71,7 +71,7 @@ export function makeDuck() { // swims toward +z
 export function makeBench() { const g = new THREE.Group(), w = mt(0xb87a48), d = mt(0x2d3a4e); for (let i = 0; i < 4; i++) M(box(1.9, 0.05, 0.11), w, { parent: g, pos: [0, 0.46, -0.18 + i * 0.13] }); for (let i = 0; i < 3; i++) M(box(1.9, 0.11, 0.05), w, { parent: g, pos: [0, 0.66 + i * 0.16, -0.27 - i * 0.03] }); for (const s of [-1, 1]) { M(box(0.07, 0.46, 0.45), d, { parent: g, pos: [s * 0.8, 0.23, 0] }); M(box(0.07, 0.62, 0.06), d, { parent: g, pos: [s * 0.8, 0.76, -0.3], rot: [-0.15, 0, 0] }); } return solid(g); }
 
 export function makePuffs(n = 40, color = 0xfff0dc) { // round cartoon puffs of dust; also used as sparkles (emissive)
-  const g = new THREE.Group(), geo = new THREE.IcosahedronGeometry(1, 2), r = mulberry32(12), L = [], pm = toon(color, { emissive: 0x5a4a44 });
+  const g = new THREE.Group(), geo = new THREE.IcosahedronGeometry(1, 6), r = mulberry32(12), L = [], pm = toon(color, { emissive: 0x5a4a44 });
   for (let i = 0; i < n; i++) { const m = M(geo, pm, { parent: g, shadow: false, ink: 0.7 }); L.push({ m, a: r() * 6.283, s: r(), h: r(), q: r() }); }
   return { g, burst(t, { r: R = 2, up = 0.8, size = 0.4, life = 0.9 } = {}) { for (const b of L) { const k = t / (life * (0.6 + b.q * 0.5)); b.m.visible = t > 0 && k < 1; if (!b.m.visible) continue; const e = 1 - (1 - k) ** 3, d = R * (0.35 + 0.65 * b.s) * e; b.m.position.set(Math.cos(b.a) * d, 0.1 + up * b.h * e, Math.sin(b.a) * d); b.m.scale.setScalar(Math.max(0.001, size * (0.5 + b.q) * Math.sin(Math.min(1, k * 1.05) * Math.PI) ** 0.7)); } }, hide() { for (const b of L) b.m.visible = false; } };
 }

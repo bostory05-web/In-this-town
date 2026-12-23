@@ -30,7 +30,7 @@ export async function buildWorld() {
   sBig = makeShade('big'); sMilo = makeShade('milo'); sOld = makeShade('old');
   big.shade(false); man.shade(false); old.shade(false); // the ones whose shadow is gone (their own shade figures cast for them)
   O.piano = makePiano(); O.truck = makeTruck(); O.donut = { root: makeDonut() }; O.cat = makeCat(); O.duck = makeDuck(); O.bench = { root: makeBench() }; O.puff = makePuffs(); O.puff.root = O.puff.g; O.spark = makeSparks(170); O.spark.root = O.spark.g;
-  O.key = { root: new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.05, 0.3), new THREE.MeshToonMaterial({ color: 0xfffaf0 })) };
+  O.key = { root: new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.045, 0.24), toon(0xfffaf0, { emissive: 0x77706a })) };
   O.scoop = { root: new THREE.Group() }; { M(new THREE.SphereGeometry(0.14, 24, 16), toon(0xff9ac0), { parent: O.scoop.root }); M(new THREE.ConeGeometry(0.1, 0.28, 18), toon(0xe8a55a), { parent: O.scoop.root, pos: [0, 0.21, 0] }); }
   O.hat = { root: new THREE.Group() }; O.hat.root.add(old.hat.clone()); O.hat.root.children[0].position.set(0, 0, 0); O.hat.root.children[0].rotation.set(0, 0, 0);
   O.phone = { root: new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.18, 0.016), new THREE.MeshToonMaterial({ color: 0x2b2438 })) };
@@ -59,7 +59,7 @@ function cm(cam, k, { tg, tg2, yaw = 0, pitch = 8, dist = 4, fov = 38, roll = 0,
 const lin = (k) => clamp(k), hand = (cam, t, a = 1) => { cam.rotateX(noise1(t * 0.8) * 0.005 * a); cam.rotateY(noise1(t * 0.7 + 9) * 0.006 * a); };
 function shake(cam, t, amt) { if (amt <= 0.001) return; cam.rotateX(noise1(t * 24) * 0.022 * amt); cam.rotateY(noise1(t * 24 + 40) * 0.022 * amt); cam.rotateZ(noise1(t * 24 + 90) * 0.012 * amt); }
 const hit = (t, t0, d = 0.5) => (t < t0 ? 0 : Math.exp(-(t - t0) / d * 3)); // a jolt that dies away
-const blink = (t, seed) => { const u = (((t * 0.31 + seed * 0.37) % 1) + 1) % 1 / 0.31; return u < 0.035 ? 0.55 : u < 0.115 ? 0 : u < 0.155 ? 0.6 : 1; }; // lids: half, shut, half
+let CUT = 0; const blink = (t, seed) => { if (t - CUT < 0.35) return 1; const u = (((t * 0.31 + seed * 0.37) % 1) + 1) % 1 / 0.31; return u < 0.035 ? 0.55 : u < 0.115 ? 0 : u < 0.155 ? 0.6 : 1; }; // lids: half, shut, half
 const spring = (u, a = 0.12) => (u <= 0 ? 0 : -a * Math.exp(-u * 7.5) * Math.cos(u * 23)); // a scare goes through the body: squashed, stretched, settled
 const hop = (u, h = 0.08, d = 0.26) => (u <= 0 || u >= d ? 0 : h * 4 * (u / d) * (1 - u / d));
 const step = (P, dist, stride, run) => dist * (run ? 0.42 : 0.58) / stride; // steps for metres walked, so that no foot ever slides
@@ -156,14 +156,14 @@ const shot = (at, set, name, run) => LIST.push({ at, set, name, run });
 
 // 1. the rule
 shot(0, 'town', 'the old man loses his shadow', (w, t, k, cam) => {
-  use(w, 'town', [old, sOld, lady]); dawnLight(w, V(0.2, 0, -1.6), 6.2, 17);
+  use(w, 'town', [old, sOld, lady]); w.town.L.mood('dawn'); w.town.L.sunAt(PI - 0.02, 33, V(-0.3, 0, -2.9), 4.6, 17); w.town.door.rotation.y = 0;
   const a = [0.35, 0, -4.2 + Math.min(t, 0.55) * 0.9], off = Math.max(0, t - 0.6), g0 = gait(old, step(old, Math.min(t, 0.55) * 0.9, 0.5) + 0.15, { stride: 0.5 });
   act(old, t, { at: a, ry: 0.0, ...(t < 0.55 ? { gait: g0 } : { hand: { 1: [0.42, 1.05, 0.2], [-1]: [-0.42, 1.0, 0.2] }, curl: { 1: 0, [-1]: 0 } }), jolt: t - 0.62, hop: 0.12, head: [0.45 * smooth(0.6, 0.95, t), 0, 0] }, t < 0.7 ? { mouth: 'soft' } : { mouth: 'O', big: 1.15, look: [0, -0.9], pupil: 0.7 });
   old.hat.position.y = HATY + 1.6 * hop(t - 0.66, 0.07, 0.36);
   if (off <= 0) sOld.pose({ ...idle(old, t, 7.4), ...g0, at: a, ry: 0 }); // stuck to his feet, then it walks off on its own
-  else sOld.pose({ ...gait(sOld, 0.7 + step(sOld, off * 1.05 + off * off * 0.3, 0.75), { stride: 0.75, arms: 1.2 }), at: [a[0] - off * off * 0.55 - off * 0.3, 0, a[2] + off * 0.95], ry: -0.75 * smooth(0, 0.4, off) });
+  else sOld.pose({ ...gait(sOld, 0.1 + step(sOld, off * 0.95, 0.72), { stride: 0.72, arms: 1.3, lift: 0.14 }), at: [a[0] - off * 0.92 * smooth(0, 0.35, off), 0, a[2] + 0.35 * smooth(0, 0.5, off)], ry: -1.45 * smooth(0, 0.4, off) });
   act(lady, t, { at: [-1.7, 0, -10 + t * 1.0], ry: 0.1, gait: gait(lady, step(lady, t, 0.55), { stride: 0.55 }) }, { mouth: 'soft' });
-  cm(cam, k, { tg: [0.25, 0.75, -3.0], tg2: [-0.05, 0.55, -2.6], yaw: [0.5, 0.22], pitch: [18, 25], dist: [5.4, 5.6], fov: 46 }); hand(cam, t);
+  cm(cam, k, { tg: [0.3, 0.7, -3.6], tg2: [-0.02, 0.0, -2.5], yaw: [0.42, 0.06], pitch: [20, 47], dist: [5.0, 6.1], fov: 46, e: (x) => smooth(0.12, 0.62, x) }); hand(cam, t);
 });
 shot(S('h1', 0.62), 'town', 'no shadow at his feet', (w, t, k, cam) => {
   use(w, 'town', [old]); dawnLight(w, V(0.35, 0, -3.4), 3.4, 17); const u = t - S('h1', 0.62);
@@ -464,18 +464,22 @@ shot(S('e4') - 0.3, 'town', "it's still holding his hand", (w, t, k, cam) => {
 // ---- what goes on behind them: u = seconds since the cut -----------------------------------------------------------------
 const TW = 'town', BR = 'bridge', post2 = (w, t, x, z, v, u, o = {}) => { ext(w, TW, post, t, { at: [x, 0, z + v * u] }, { mouth: 'smile' }); LIFE.bike(TW, post, [x, 0, z + v * u], v < 0 ? PI : 0, v * u * Math.sign(v), o); };
 const wreck = () => { O.piano.root.position.set(PIA[0], PIA[1], PIA[2]); O.piano.root.rotation.set(0, -PI / 2 + 0.25, 0); O.piano.crash(4); };
-const bark = (t, a) => Math.max(...a.map((x) => (t < x ? 0 : Math.exp(-(t - x) * 11)))), river = (t, u, o = {}) => { LIFE.boat(BR, t, [(o.bx ?? -4) + u * 0.5, -3.75, o.bz ?? -26], o.bry ?? 0.35, 1.0); };
+const bark = (t, a) => Math.max(...a.map((x) => (t < x ? 0 : Math.exp(-(t - x) * 11)))), river = (t, u, o = {}) => { LIFE.boat(BR, t, [(o.bx ?? -4) + u * 0.45, -3.85, o.bz ?? -16], o.bry ?? 0.35, o.k ?? 1.5); };
 const sky = (set, t, at, dir, v, k) => LIFE.flock(set, t, at, dir, v, k);
 const doorLife = (w, t, u) => { LIFE.butterflies(TW, t, [[-6.7, 0.75, 1.5], [-6.8, 0.8, -1.55], [-6.2, 0.7, 1.0]]); LIFE.pigeons(TW, t, [-6.6, 0.12, -2.6], { n: 4, r: 0.6, off: t - u + 0.7, dir: -2.2 }); };
 const crashBirds = (t, t0) => LIFE.pigeons(TW, t, [2.5, 0, -15.6], { n: 6, r: 1.0, off: t0, dir: -1.2, sp: 1.2 });
+// a soft background in the close-ups: name -> [distance of the face, strength]; the distance follows the camera
+const SOFT = { 'no shadow at his feet': 0.5, 'I was eleven': 0.8, 'Milo was five': 0.8, 'so it was mine': 0.6, 'he grabs his hand': 0.8, 'by an inch': 0.7, 'by a hair': 0.6, 'he never let go': 0.6, 'he never asked': 0.5, 'so I waved': 0.5, 'his face': 0.5, 'memory: Milo sees it': 0.6, "I wasn't saving him": 0.5, 'he was saving me': 0.8, 'not taking him with me': 0.6, 'half of mine': 0.7, 'thirty now': 0.5, 'every Sunday': 0.6 };
+const FACE = { 'Milo was five': 'milo', 'he never asked': 'milo', 'he was saving me': 'milo', 'half of mine': 'milo', 'memory: Milo sees it': 'milo', 'no shadow at his feet': 'old', 'thirty now': 'man', 'every Sunday': 'man' };
+const softness = (name, cam) => { const a = QS.has('sharp') ? 0 : SOFT[name]; if (!a) return {}; const P = { milo, old, man }[FACE[name]] || big, h = headW(P), f = name === 'he grabs his hand' || name === 'he never let go' ? 1.45 : cam.position.distanceTo(h) - P.L.R * 0.6; return { focus: f, aperture: a }; };
 const BG = {
-  'the old man loses his shadow': (w, t, u) => { LIFE.dog(TW, t, [-0.75, 0, -5.3], 0.35, { bark: bark(t, [0.72, 0.98, 1.36, 1.62]), hop: hop(t - 0.7, 0.09, 0.2) + hop(t - 1.34, 0.09, 0.2), wag: 0.4, look: [0.1, 0.3] }); LIFE.pigeons(TW, t, [0.9, 0, -7.2], { n: 5, r: 0.7, off: 0.68, dir: 2.6 }); LIFE.leaves(TW, t, [0, 0, -6], { w: 6, h: 3.4, gain: 0.6 }); stroll(w, TW, boy, t, 4.4, -13, 1.0, u); },
+  'the old man loses his shadow': (w, t, u) => { LIFE.dog(TW, t, [1.12, 0, -4.0], -0.95, { bark: bark(t, [0.86, 1.1, 1.5, 1.74]), hop: hop(t - 0.84, 0.09, 0.2) + hop(t - 1.48, 0.09, 0.2), wag: 0.3, look: [0.15, 0.1] }); LIFE.leaves(TW, t, [0, 0, -6], { w: 6, h: 3.4, gain: 0.5 }); stroll(w, TW, boy, t, 4.4, -13, 1.0, u); },
   'no shadow at his feet': (w, t, u) => { post2(w, t, 1.9, -17, 3.4, u, { wave: 1 }); LIFE.leaves(TW, t, [0.3, 0, -6.5], { w: 4, h: 4, d: 4 }); sky(TW, u, [-6, 14, -45], 0, 6, 1.6); },
   'he goes with the sun': (w, t, u) => { sky(TW, u, [-9, 9.5, -46], 0.05, 5.2, 1.7); LIFE.flies(TW, t, [0.3, 0.3, -4.2], [3.4, 1.8, 3], smooth(0.4, 1.6, u)); LIFE.leaves(TW, t, [0, 0, -6], { w: 5, h: 3.6, gain: 0.4 }); },
   'out of the front door': doorLife,
   'two kids': (w, t, u) => { stroll(w, TW, gran, t, -4.9, -1.75, 0.85, u); LIFE.butterflies(TW, t, [[-6.7, 0.9, 1.3]]); LIFE.petals(TW, t, [-3, 0, 0], { w: 5, d: 4, h: 3.0, gain: 0.5 }); },
   'I was eleven': (w, t, u) => { post2(w, t, -2.6, -2.6, 4.2, u, { wave: 1 }); LIFE.petals(TW, t, [-2.5, 0, 0], { w: 4, d: 3, h: 3.0, gain: 0.5 }); },
-  'Milo was five': (w, t, u) => { LIFE.butterflies(TW, t, [[-0.35, 1.25, -0.78]]); stroll(w, TW, girl, t, -4.8, 0.7, -0.8, u); toy(w, TW, t, girl); },
+  'Milo was five': (w, t, u) => { LIFE.butterflies(TW, t, [[0.05, 1.1, -0.6, 0.22]]); stroll(w, TW, girl, t, -4.8, 0.7, -0.8, u); toy(w, TW, t, girl); },
   'so it was mine': (w, t, u) => { stroll(w, TW, lady, t, -4.9, 1.75, -0.9, u); LIFE.petals(TW, t, [-3, 0, 0], { w: 5, d: 4, h: 3.0, gain: 0.5 }); },
   'until sunset': (w, t, u) => { sky(TW, u, [-7, 15, -52], 0, 6.5, 1.7); LIFE.leaves(TW, t, [0, 0, -4], { w: 5, h: 4, gain: 0.5 }); },
   'he grabs his hand': (w, t, u) => { LIFE.pigeons(TW, t, [-3.0, 0, 0.0], { n: 5, r: 0.7, off: t - u + 0.24, dir: -1.6 }); },
@@ -491,36 +495,36 @@ const BG = {
   'the giant donut': (w, t, u) => { sky(TW, u, [-14, 13.4, -44], 0.2, 5, 1.3); LIFE.pigeons(TW, t, [-8.7, 9.2, -29.4], { n: 5, r: 0.8, off: S('c1') + T.c1[1] * 0.45, dir: 1.2, sp: 1.3 }); LIFE.balloon(TW, t - S('c1'), [-46, 27, -44], 2.0); },
   'stand right here': (w, t, u) => { LIFE.pigeons(TW, t, [-3.0, 0, -29.9], { n: 5, r: 0.55, off: TD() - 0.7, dir: 1.5 }); LIFE.petals(TW, t, [-6, 0, -30], { w: 4, d: 4, h: 3, gain: 0.4 }); },
   'it falls': (w, t, u) => { LIFE.pigeons(TW, t, [-3.0, 0, -29.9], { n: 5, r: 0.55, off: TD() - 0.45, dir: 1.5 }); },
-  'in the hole': (w, t, u) => { LIFE.petals(TW, t * 1.4, [-5, 0, -30], { w: 3.4, d: 3.4, h: 2.6 }); stroll(w, TW, boy, t, -6.7, -29.0, 0, 0, { y: 0.125, ry: 1.9, gait: undefined, hand: { 1: [0.34, 1.3, 0.1], [-1]: [-0.34, 1.3, 0.1] }, curl: { 1: 0, [-1]: 0 }, jolt: (u % 0.42) - 0.02, hop: 0.12, face: { mouth: 'grin' } }); },
+  'in the hole': (w, t, u) => { LIFE.petals(TW, t * 1.4, [-5, 0, -30], { w: 3.4, d: 3.4, h: 2.6 }); stroll(w, TW, boy, t, -6.9, -31.5, 0, 0, { y: 0.125, ry: 1.9, gait: undefined, hand: { 1: [0.34, 1.3, 0.1], [-1]: [-0.34, 1.3, 0.1] }, curl: { 1: 0, [-1]: 0 }, jolt: (u % 0.42) - 0.02, hop: 0.12, face: { mouth: 'grin' } }); },
   'the hero': (w, t, u) => { const z = 8 + (t - S('m1')) * 1.1; also(w, TW, O.piano); wreck(); also(w, TW, O.donut); O.donut.root.position.set(DON[0], 0.6, DON[2]); O.donut.root.rotation.set(0, 0, 0); LIFE.dog(TW, t, [0.95, 0, z - 1.0], 0, { run: 0.6, freq: 1.9, look: [-0.15, -0.3] }); stroll(w, TW, gran, t, 3.0, -13.2, 0, 0, { ry: 2.4, gait: undefined, hand: { 1: [0.2, 1.0, 0.2] } }); sky(TW, u, [-9, 15, -55], 0, 6, 1.7); LIFE.leaves(TW, t, [0, 0, z - 4], { w: 6, h: 4, gain: 0.7 }); },
-  'he never let go': (w, t, u) => { const z = 13 + (t - S('m2')) * 1.1; stroll(w, TW, girl, t, 1.75, z + 9 - 0.9 * u, 0, 0, { ry: PI, gait: gait(girl, step(girl, u * 2.0, 0.42), { stride: 0.42 }) }); toy(w, TW, t, girl); LIFE.leaves(TW, t, [0, 0, z + 4], { w: 5, h: 3.4, gain: 0.7 }); },
+  'he never let go': (w, t, u) => { const z = 13 + (t - S('m2')) * 1.1; stroll(w, TW, girl, t, 0.25, z + 7 - 0.9 * u, 0, 0, { ry: PI, gait: gait(girl, step(girl, u * 2.0, 0.42), { stride: 0.42 }) }); toy(w, TW, t, girl); LIFE.leaves(TW, t, [0, 0, z + 4], { w: 5, h: 3.4, gain: 0.7 }); },
   'he never asked': (w, t, u) => { const z = 17 + (t - S('m3')) * 1.0; LIFE.dog(TW, t, [0.95, 0, z - 1.0], 0, { run: 0.6, freq: 1.9, look: [-0.1, -0.4] }); post2(w, t, -2.5, z - 6, -3.2, u); LIFE.butterflies(TW, t, [[-1.0, 1.2, z - 0.4]]); sky(TW, u, [8, 13, -50], PI, 6, 1.6); LIFE.leaves(TW, t, [0, 0, z - 3], { w: 5, h: 3.4, gain: 0.5 }); },
-  'the old bridge': (w, t, u) => { river(t, u, { bx: -10, bz: -30 }); sky(BR, u, [-60, 17, 10], 1.35, 6, 1.7); LIFE.butterflies(BR, t, [[1.2, 1.2, 1.7]]); LIFE.leaves(BR, t, [-2, -1, -1], { w: 9, d: 5, h: 5, gain: 0.4 }); },
+  'the old bridge': (w, t, u) => { river(t, u, { bx: -6.2, bz: -8.5 }); sky(BR, u, [-60, 17, 10], 1.35, 6, 1.7); LIFE.butterflies(BR, t, [[1.2, 1.2, 1.7]]); LIFE.leaves(BR, t, [-2, -1, -1], { w: 9, d: 5, h: 5, gain: 0.4 }); },
   'waving at a duck': (w, t, u) => { LIFE.ducklings(BR, t, [1.15 - (t - S('t2')) * 0.4, -3.62, 14.5], -PI / 2 - 0.2, 3.4); LIFE.fish(BR, u - 0.35, [-1.9, -3.6, 11.5], 0.9, 2.4); LIFE.butterflies(BR, t, [[-0.9, 0.9, 2.1], [0.9, 0.5, 2.6]]); },
-  'so I waved': (w, t, u) => { river(t, u, { bx: -11, bz: -26 }); sky(BR, u, [-30, 11, -60], 0.3, 6, 1.7); LIFE.leaves(BR, t, [-1, -1, -1.5], { w: 6, d: 3, h: 5, gain: 0.4 }); },
-  'his face': (w, t, u) => { river(t, u, { bx: -9, bz: -24 }); sky(BR, u, [-26, 11, -60], 0.3, 6, 1.7); },
+  'so I waved': (w, t, u) => { river(t, u, { bx: -7.4, bz: -15 }); sky(BR, u, [-30, 11, -60], 0.3, 6, 1.7); LIFE.leaves(BR, t, [-1, -1, -1.5], { w: 6, d: 3, h: 5, gain: 0.4 }); },
+  'his face': (w, t, u) => { river(t, u, { bx: -2.0, bz: -14 }); sky(BR, u, [-26, 11, -60], 0.3, 6, 1.7); },
   "it was never mine": (w, t, u) => { LIFE.leaves(TW, t, [0, 0, -1.5], { w: 6, d: 3, h: 4, gain: 0.35 }); },
   'memory: Milo sees it': (w, t, u) => { LIFE.butterflies(TW, t, [[-6.7, 0.75, 1.5], [-6.8, 0.8, -1.1]]); },
   'memory: he pulls me back': (w, t, u) => { LIFE.pigeons(TW, t * 0.55, [2.5, 0, -15.6], { n: 6, r: 1.0, off: (S('r4') + 1.15) * 0.55, dir: -1.2, sp: 1.2 }); },
   'memory: velcro': (w, t, u) => { stroll(w, TW, girl, t, -5.45, 26.7, 0.55, u, { y: 0.125 }); toy(w, TW, t, girl); },
   'memory: stand right here': (w, t, u) => { sky(TW, u, [-14, 14, -40], 0.1, 5, 1.2); LIFE.balloon(TW, 0, [-42, 26, -34], 2.0); },
-  "I wasn't saving him": (w, t, u) => { river(t, u, { bx: -10, bz: -25 }); sky(BR, u, [-30, 12, -60], 0.3, 6, 1.7); LIFE.flies(BR, t, [-0.2, 0, -0.2], [5, 2, 3], 0.7); },
-  'he was saving me': (w, t, u) => { river(t, u, { bx: -14, bz: -25 }); LIFE.flies(BR, t, [-1.4, 0, 0.2], [4, 2, 2.4], 0.8); },
+  "I wasn't saving him": (w, t, u) => { river(t, u, { bx: -6.4, bz: -17 }); sky(BR, u, [-30, 12, -60], 0.3, 6, 1.7); LIFE.flies(BR, t, [-0.2, 0, -0.2], [5, 2, 3], 0.7); },
+  'he was saving me': (w, t, u) => { river(t, u, { bx: -5.5, bz: -8 }); LIFE.flies(BR, t, [-1.4, 0, 0.2], [4, 2, 2.4], 0.8); },
   'the crack': (w, t, u) => { LIFE.pigeons(BR, t, [0.0, 0.95, -1.48], { n: 5, r: 0.12, off: CR(), dir: PI, sp: 1.3 }); LIFE.splash(BR, 0, t - CR() - 0.95, [0.1, -3.6, 0.4], 1.2); },
-  'the push': (w, t, u) => { const P0 = PU() + 0.86; LIFE.splash(BR, 0, t - P0, [0.2, -3.6, 0.8], 1.6); LIFE.splash(BR, 1, t - P0 - 0.16, [0.9, -3.6, -0.5], 1.4); LIFE.splash(BR, 2, t - P0 - 0.3, [-0.7, -3.6, 0.2], 1.5); river(t, u, { bx: -16, bz: -22 }); sky(BR, u, [-50, 13, -40], 0.7, 7, 1.7); },
-  'not taking him with me': (w, t, u) => { LIFE.flies(BR, t, [3.6, 0.0, 0], [3, 2, 4], 0.6); LIFE.leaves(BR, t, [4, -0.5, 0], { w: 4, d: 5, h: 4, gain: 0.4 }); },
-  "he couldn't reach me": (w, t, u) => { LIFE.flies(BR, t, [0.5, -0.4, -1.5], [8, 2.6, 4], 0.7); river(t, u, { bx: -5, bz: -24, bry: 0.2 }); sky(BR, u, [-14, 12, -55], 0.05, 6, 1.7); LIFE.fish(BR, u - 0.25, [2.0, -3.6, -6], 1.2, 1.8); },
+  'the push': (w, t, u) => { const P0 = PU() + 0.86; LIFE.splash(BR, 0, t - P0, [0.2, -3.6, 0.8], 1.6); LIFE.splash(BR, 1, t - P0 - 0.16, [0.9, -3.6, -0.5], 1.4); LIFE.splash(BR, 2, t - P0 - 0.3, [-0.7, -3.6, 0.2], 1.5); river(t, u, { bx: -5, bz: -9 }); sky(BR, u, [-50, 13, -40], 0.7, 7, 1.7); },
+  'not taking him with me': (w, t, u) => { LIFE.flies(BR, t, [3.6, 0.0, 0], [3, 2, 4], 0.6); LIFE.leaves(BR, t, [6.4, -0.5, 0], { w: 4, d: 6, h: 4, gain: 0.4 }); },
+  "he couldn't reach me": (w, t, u) => { LIFE.flies(BR, t, [0.5, -0.4, -1.5], [8, 2.6, 4], 0.7); river(t, u, { bx: -5.4, bz: -7.5, bry: 0.2 }); sky(BR, u, [-14, 12, -55], 0.05, 6, 1.7); LIFE.fish(BR, u - 0.25, [2.0, -3.6, -6], 1.2, 1.8); },
   'but his shadow could': (w, t, u, k) => { LIFE.flies(BR, t * 1.6, [2.15, 0.02, 0.05], [1.5, 0.9, 0.9], smooth(0.5, 0.85, k), 0.028); }, // it reaches him: the boards come alive
   'half of mine': (w, t, u) => { LIFE.flies(BR, t, [-1.9, 0.3, 0.6], [3, 1.8, 3], 0.9); sky(BR, u, [-60, 16, 14], 1.3, 6, 1.6); },
   'the shadow covers him': (w, t, u) => { LIFE.flies(BR, t * 1.4, [2.75, 0.1, 0.0], [1.3, 1.5, 1.2], 1, 0.026); },
-  'the sun goes down': (w, t, u) => { LIFE.flies(BR, t, [0.5, -0.5, -0.8], [8, 3, 4], 1, 0.03); river(t, u, { bx: -7, bz: -26, bry: 0.2 }); sky(BR, u, [-10, 13, -60], 0.05, 5, 1.7); },
+  'the sun goes down': (w, t, u) => { LIFE.flies(BR, t, [0.5, -0.5, -0.8], [8, 3, 4], 1, 0.03); river(t, u, { bx: -7, bz: -4.2, bry: 0.1, k: 1.1 }); sky(BR, u, [-10, 13, -60], 0.05, 5, 1.7); },
   'thirty now': (w, t, u) => { const z = 20 + u * 1.15; stroll(w, TW, girl, t, -2.2, z - 7.5, 0.9, u); toy(w, TW, t, girl); LIFE.leaves(TW, t, [0, 0, z - 3], { w: 6, h: 4 }); LIFE.flies(TW, t, [0, 0.2, z - 3], [6, 2, 5], 0.6); },
   'every Sunday': (w, t, u) => { const z = 26 + (t - S('e2')) * 0.95; post2(w, t, 1.8, z - 14, 3.2, u); sky(TW, u, [-9, 13, -40], 0.05, 6, 1.7); LIFE.leaves(TW, t, [0, 0, z - 4], { w: 6, h: 4 }); LIFE.flies(TW, t, [0, 0.4, z - 3], [6, 2, 4], 0.6); },
   'look at my shadow': (w, t, u) => { stroll(w, TW, gran, t, 2.4, 19, -0.7, u); LIFE.flies(TW, t, [0, 0.2, 28.5], [6, 2, 3], 0.7); sky(TW, u, [-8, 13, -30], 0.05, 6, 1.7); LIFE.leaves(TW, t, [0, 0, 27], { w: 6, d: 4, h: 4, gain: 0.6 }); },
 };
 LIST.sort((a, b) => a.at - b.at);
 const fr = (t) => Math.round(t * 30) / 30;
-const FILM = LIST.map((s, i) => ({ t0: i ? fr(s.at) : 0, t1: i + 1 < LIST.length ? fr(LIST[i + 1].at) : DUR, set: s.set, name: s.name, run: (w, t, k, cam) => { NOW = t; WIND.uW.value = t; if (old) old.hat.position.y = HATY; LIFE.begin(s.set, t); LIFE.cam = cam; setInk(6, 4.2); if (big) big.root.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); if (baker.root.parent === O.truck.root) baker.root.visible = false; const r = s.run(w, t, k, cam) || {}, b = BG[s.name]; if (b) b(w, t, t - (i ? fr(s.at) : 0), k, cam); return { ...base, ...r }; } }));
+const FILM = LIST.map((s, i) => ({ t0: i ? fr(s.at) : 0, t1: i + 1 < LIST.length ? fr(LIST[i + 1].at) : DUR, set: s.set, name: s.name, run: (w, t, k, cam) => { NOW = t; CUT = i ? fr(s.at) : 0; WIND.uW.value = t; if (old) old.hat.position.y = HATY; LIFE.begin(s.set, t); LIFE.cam = cam; setInk(6, 4.2); if (big) big.root.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); if (baker.root.parent === O.truck.root) baker.root.visible = false; const r = s.run(w, t, k, cam) || {}, b = BG[s.name]; if (b) b(w, t, t - (i ? fr(s.at) : 0), k, cam); return { ...base, ...softness(s.name, cam), ...r }; } }));
 // the cover (EXTRA=cover=1, stills 0.5): the whole idea in one picture
 const COVER = [{ t0: 0, t1: 1, set: 'town', name: 'cover', run: (w, t, k, cam) => {
   use(w, 'town', [big, milo]); w.town.L.mood('dawn', 'late', 0.55); w.town.L.sunAt(PI + 0.0, 31, V(0, 0, 0.9), 3.2); w.town.door.rotation.y = 0; const b = [-0.42, 0, 0], m = [0.36, 0, 0.04], h = V(-0.02, 0.62, 0.1);

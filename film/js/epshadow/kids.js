@@ -157,7 +157,7 @@ function buildHand(skin, s, k) { // palm, four fingers that can curl, a thumb; f
   g.curl(0.35); return g;
 }
 function addHair(L, head, hair, P) {
-  const R = L.R, sh = new THREE.SphereGeometry(R * 1.05, 40, 24, 0, Math.PI * 2, 0, 1.1), back = new THREE.SphereGeometry(R * 1.045, 40, 24, Math.PI * 0.94, Math.PI * 1.12, 0.4, 1.62);
+  const R = L.R, sh = new THREE.SphereGeometry(R * 1.05, 40, 24, 0, Math.PI * 2, 0, 1.1), back = new THREE.SphereGeometry(R * 1.045, 40, 24, Math.PI * 0.94, Math.PI * 1.12, 0.4, 1.86);
   const clump = (a, th, r, len, tip = 0.35, bend = 0) => { // a pointed lock lying on the scalp
     const g = new THREE.ConeGeometry(r, len, 18, 6); g.translate(0, len * 0.32, 0);
     const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / len; p.setZ(i, p.getZ(i) + bend * y * y * len); } g.computeVertexNormals();
@@ -179,6 +179,7 @@ function addHair(L, head, hair, P) {
     M(sh, hair, { parent: head }); M(back, hair, { parent: head });
     for (let i = 0; i < 9; i++) clump(-1.15 + i * 0.29, 0.92 + (i % 2) * 0.1, R * 0.2, R * (0.55 + 0.12 * (i % 3)), 0.22);
     for (let i = 0; i < 9; i++) clump(Math.PI - 1.5 + i * 0.375, 1.5 + (i % 2) * 0.12, R * 0.22, R * 0.55, 0.25);
+    for (let i = 0; i < 6; i++) clump(Math.PI - 0.95 + i * 0.38, 1.98 + (i % 2) * 0.1, R * 0.19, R * 0.44, 0.2); // down to the neck
     for (let i = 0; i < 6; i++) clump(i * 1.05 + 0.4, 0.55, R * 0.24, R * 0.55, 0.45);
     const tuft = new THREE.Group(); tuft.position.set(0, R * 0.98, -R * 0.1); head.add(tuft); P.tuft = tuft;
     for (const [rz, rx, len, r] of [[0.0, -0.1, 1.05, 0.2], [0.55, 0.05, 0.8, 0.17], [-0.55, 0.1, 0.72, 0.16]]) {
@@ -190,8 +191,8 @@ function addHair(L, head, hair, P) {
     M(back, hair, { parent: head });
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) M(new THREE.IcosahedronGeometry(R * 0.25, 2), hair, { parent: head, pos: [s * R * (0.92 - i * 0.05), R * (0.1 + i * 0.2), -R * (0.05 + i * 0.25)], ink: 0.8 });
     const hm = toon(0x5d4a66), hat = new THREE.Group(); hat.position.set(0, R * 0.52, -R * 0.04); hat.rotation.x = -0.08; head.add(hat); P.hat = hat;
-    M(new THREE.CylinderGeometry(R * 1.5, R * 1.5, R * 0.07, 40), hm, { parent: hat }); M(lathe([[R * 0.98, 0], [R * 0.96, R * 0.42], [R * 0.86, R * 0.72], [R * 0.5, R * 0.84], [0.001, R * 0.8]]), hm, { parent: hat });
-    M(new THREE.CylinderGeometry(R * 1.0, R * 1.0, R * 0.16, 40, 1, true), toon(0xe8b84a), { parent: hat, pos: [0, R * 0.14, 0], ink: 0 });
+    M(new THREE.CylinderGeometry(R * 1.5, R * 1.5, R * 0.07, 40), hm, { parent: hat }); M(lathe([[R * 1.08, 0], [R * 1.05, R * 0.42], [R * 0.93, R * 0.72], [R * 0.54, R * 0.84], [0.001, R * 0.8]]), hm, { parent: hat });
+    M(new THREE.CylinderGeometry(R * 1.095, R * 1.105, R * 0.16, 40, 1, true), toon(0xe8b84a), { parent: hat, pos: [0, R * 0.14, 0], ink: 0 });
   } else if (L.hairStyle === 'bun') {
     M(sh, hair, { parent: head }); M(back, hair, { parent: head }); M(new THREE.SphereGeometry(R * 0.48, 20, 14), hair, { parent: head, pos: [0, R * 1.02, -R * 0.42] });
     for (const s of [-1, 1]) M(new THREE.SphereGeometry(R * 0.5, 18, 12), hair, { parent: head, pos: [s * R * 0.5, R * 0.62, R * 0.42], scale: [1.1, 0.7, 0.8], ink: 0.8 });
@@ -253,6 +254,7 @@ export function makePerson(id, over = {}) {
 export function makeShade(id, over) { // a shadow with nobody in it
   const P = makePerson(id, over), inv = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   P.root.traverse((o) => { if (o.isMesh) { if (o.castShadow) o.material = inv; else o.visible = false; } }); P.face = () => {}; P.isShade = true;
+  if (P.cap) { const q = new THREE.Mesh(new THREE.SphereGeometry(P.L.R * 1.12, 32, 20), inv); q.position.y = P.L.R * 0.2; q.scale.y = 0.85; q.castShadow = true; q.frustumCulled = false; P.cap.add(q); } // no slits of light between head and cap
   return P;
 }
 

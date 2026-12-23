@@ -226,7 +226,7 @@ export function buildBridge() {
   gr.map.repeat.set(0.25, 0.25);
   M(box(60, 0.05, 2.6), mt(0xe6cfa6), { parent: g, pos: [41, 0.13, 0], rot: [0, 0, 0.0056], ink: 0, shadow: false }); M(box(60, 0.05, 2.6), mt(0xe6cfa6), { parent: g, pos: [-41, 0.13, 0], rot: [0, 0, -0.0056], ink: 0, shadow: false });
   for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, z = -70 + (i * 13.7) % 140; if (Math.abs(z) < 11) continue; const q = tree({ seed: i + 90, k: 1.1 + (i % 4) * 0.22, a: i % 5 === 1 ? 0xe88a4a : undefined, b: i % 5 === 1 ? 0xffb45a : undefined }); q.position.set(s * (14 + (i * 5.3) % 24), 0, z); g.add(q); }
-  for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, r = (i * 0.618) % 1; M(new THREE.IcosahedronGeometry(0.35 + r * 0.6, 1), mt(i % 3 ? 0xb9a9b6 : 0x9d8ea6), { parent: g, pos: [s * (8.9 + r * 0.9), -3.5 + r * 1.0, -32 + i * 1.42] , scale: [1.2, 0.8, 1] }); }
+  for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, r = (i * 0.618) % 1; M(new THREE.IcosahedronGeometry(0.35 + r * 0.6, 1), mt(i % 3 ? 0xd9ccd2 : 0xc2b4c6), { parent: g, pos: [s * (8.9 + r * 0.9), -3.55 + r * 0.9, -32 + i * 1.42] , rot: [0, i, 0], scale: [1.35, 0.6, 1] }); }
   for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1, r = (i * 0.618) % 1; blow(M(new THREE.ConeGeometry(0.05, 1.0 + r * 0.6, 7), windy(i % 3 ? 0x4f9a3f : 0x86c24a, 0.1, 'clamp((wp.y + 3.4) * 0.8, 0.0, 1.0)'), { parent: g, pos: [s * (8.3 + r * 0.5), -3.1, -18 + i * 0.41], rot: [0, 0, (r - 0.5) * 0.4], ink: 0.6 })); }
   { const q = lamp(); q.position.set(12.6, 0.1, 1.9); g.add(q); } // (none on the sun's side: its shadow would lie next to Milo's)
   // little town far behind the sunset

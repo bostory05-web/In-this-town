@@ -12,7 +12,7 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
 await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?render=1&w=${W}&h=${H}&ep=${EP}&qa=1&nocap=1`); await page.waitForFunction(() => window.FILM && (window.FILM.ready || window.FILM.error), null, { timeout: 120000 });
 const er = await page.evaluate(() => window.FILM.error); if (er) { console.log(er); process.exit(1); }
-const S = await page.evaluate(() => window.FILM.SHOTS); let bad = 0;
+const S = await page.evaluate(() => window.FILM.SHOTS.map((s) => ({ t0: s.t0, t1: s.t1, name: s.name }))); let bad = 0;
 for (let i = 0; i < S.length; i++) {
   if (i % parts !== part) continue;
   for (let j = 0; j < mom; j++) {
