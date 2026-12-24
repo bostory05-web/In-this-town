@@ -185,7 +185,7 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Posters (`film/js/ep22/poster.js`): DON'T TAKE IT! (the ghost captain holds out a letter "to: YOU") / HE TOOK IT! (Finn, half ghost).
 
 ## Ep23 "We Got a Letter From Atlantis" (Dec 2026): a bright, funny city under the sea
-- Code: `film/js/ep23/` (city3 = the ring city in a hole in the sea, hall3, tunnel3, sea3, props, beasts, act0..5), `audio/ep23_*.py`, `script/ep23/make.py` (writes `narration.json`).
+- Code: `film/js/ep23/` (city3 = the ring city in a hole in the sea, rooms3 = the hall and the tunnel, looks, props, act0..5), `audio/ep23_*.py`, `script/ep23/make.py` (writes `narration.json`).
   Day light and strong colours again. The king of Atlantis (`atking`, voice `host`) thinks that everything is fine; the clock is the rings of the city that go under one by one.
 - The question ("who wrote the letter?") is answered in the last minute with something the film showed all along (same handwriting, same paper, the smell of fish).
 - **Voices, faster**: one thread per job (`THREADS=1 OMP_NUM_THREADS=1`), `CANDS=1 MAXC=5`; a line that fails 5 tries is left out and the job goes on. When an actor's good takes keep
