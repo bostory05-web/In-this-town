@@ -366,9 +366,7 @@
    "id": "c15",
    "who": "narrator",
    "hold": 0.5,
-   "text": "So he rang the biggest bell in the city. And everybody clapped, and asked for another song.",
-   "pin": 257.684333,
-   "gap": 0.1
+   "text": "So he rang the biggest bell in the city. And everybody clapped, and asked for another song."
   },
   {
    "id": "c12",
@@ -462,9 +460,7 @@
    "who": "king",
    "hold": 0.7,
    "text": "Don't worry about me! It is only a little bit wet!",
-   "chapter": "The king who would not leave",
-   "pin": 333.05,
-   "gap": 0.1
+   "chapter": "The king who would not leave"
   },
   {
    "id": "d8",
@@ -526,9 +522,7 @@
    "who": "haldor",
    "hold": 2.2,
    "text": "We are alive! So, who wrote that letter?",
-   "chapter": "Who wrote it?",
-   "pin": 383.6,
-   "gap": 0.1
+   "chapter": "Who wrote it?"
   },
   {
    "id": "e2",
@@ -600,9 +594,7 @@
    "id": "e13",
    "who": "crane",
    "hold": 0.5,
-   "text": "They went home, Finn. Thousands of years ago.",
-   "pin": 438.25,
-   "gap": 0.1
+   "text": "They went home, Finn. Thousands of years ago."
   },
   {
    "id": "e14",
