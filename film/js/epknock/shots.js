@@ -131,7 +131,7 @@ shot(S('d2') - 0.1, 'home', 'it was my birthday', (w, t, k, cam, u) => {
   cm(cam, k, { tg: [-4.78, 0.42, 0.44], yaw: [-PI / 2 - 0.5, -PI / 2 + 0.1], pitch: [24, 11], dist: [2.3, 1.9], fov: 42 }); hand(cam, t); return { bloom: 0.5 };
 });
 shot(Wd('d2', 4) - 0.1, 'home', 'Mom had gone out to get it', (w, t, k, cam, u) => { // the evening before: she comes home, the box in her arms, and finds no key
-  use('home', [C.mom, C.gift]); outN(w, t, V(-6.4, 0, 0.4), 3); w.home.L.pt2.intensity = 7; door(w, 0, 0, 0); rain(w, t, [-8.4, 0, 0.4], 6, 9); const x = -8.0 + Math.min(u, 1.0) * 1.7, z = 0.42, sp = u < 1.0;
+  use('home', [C.mom, C.gift]); outN(w, t, V(-6.4, 0, 0.4), 3); w.home.L.pt2.intensity = 3; door(w, 0, 0, 0); rain(w, t, [-8.4, 0, 0.4], 6, 9); const x = -8.0 + Math.min(u, 1.0) * 1.7, z = 0.42, sp = u < 1.0;
   act(C.mom, t, { at: [x, -0.16 + 0.15 * smooth(-6.6, -6.2, x), z], ry: PI / 2, ...(sp ? walk(C.mom, u * 1.7, 0.75) : {}), hand: { [-1]: [-0.13, 1.04, 0.3], 1: [0.13, 1.04, 0.3] }, curl: { 1: 0.5, [-1]: 0.5 }, head: [0.1 * Math.sin(t * 5), 0, 0.05] }, { mouth: 'grin', open: u < 0.7 ? 0 : 1, shut: 'happy' }); const h = headW(C.mom); K.put(C.gift, [x + 0.36, h.y - 0.6, z], 0);
   fly(cam, k, { at: [-4.35, 1.25, 1.0], at2: [-4.5, 1.35, 0.85], tg: [-7.4, 1.05, 0.4], tg2: [-6.4, 1.25, 0.42], fov: 44, e: lin }); hand(cam, t); return { ...MEMORY, bloom: 0.55 };
 });

@@ -323,6 +323,10 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
       hand lifted "to the face" lands on the eye), the bowl rests on the hand, and the caption may not cover the mouth.
     - Faces must be free: `EP=x node render/eye_check.mjs` (a hand or the caption over the eyes) and `EP=x node render/front_check.mjs` (a thing or a person in front of eyes or mouth) take 20 seconds each and list the shots; look at every entry.
       They found a glass over an eye, a caption across a crying boy's eyes, and a shelf that cut a face in two (hair above, mouth below: lift the figure). The caption sits at 73.5% of the height: keep the eyes above 65%.
+    - **The large look** is the second check of every film: `EP=x K=0.25,0.8 node render/big_look.mjs` before the render, `render/big_look.sh <ep> <mp4>` after it (one big still of every shot, 12 on a sheet, 20 s). Small sheets hid all of these: a fist in the soup and
+      a spoon at the cheek, knees through a blanket, a head sunk in the pillow, a glass over an eye, a caption over the eyes, a shelf that cut a face in two, a scarf that hung beside its chair, a flame in front of a baby's face, a roof brace that
+      ended in the air, a lamp so warm that green eyes turned brown. Questions for each picture: does everything rest on, hang from or stay in something? Is the face free? Same eye and hair colour as before?
+    - Eating: the spoon points from the hand to the soup or to the mouth (`S0.lookAt(dip.lerp(mouth, k))`, One Lie 'is my soup good'), the fist stays above the bowl. Small things in sand or grass are set 1-2 cm into it, or their late shadow makes them hover.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 
 ## Granny & Biscuit (long form, Dec 2026)
