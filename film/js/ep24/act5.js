@@ -15,7 +15,7 @@ export function act5(K0) { const { T, after, at, sh, act, ev, B4, K } = kit(K0),
   const rock = (t, v = 1) => ({ shake: 0.02 * v });
   // ---- the genie falls asleep
   { const G = act('genie', [[0, q('awe', { yaw: -0.3, pitch: -0.2, ...GCHIN })], [at('f1', 'fell') - 0.1, { face: 'happy', pitch: -0.3 }], [at('f1', 'asleep') - 0.1, { face: 'sleep', lean: 0.12, pitch: -0.45 }]]);
-    sh(B4('f1'), U, 'the genie fell asleep', C([[9.2, 4.4, 0], [9.0, 3.9, 0]], [-0.45, -0.15], [0.05, 0.08], [12, 9.6], 44), [chief([[0, q('smirk', { yaw: 0.35, nA: BT, fA: { a: 1.6, e: 0.6, h: 'open', front: 1 } })], [at('f1', 'because') - 0.1, { yaw: -0.2, face: 'proud' }]])], (st, t) => { base(st); jarS(st); gen(st, 'ge', GS, G, t, 3.0, { dir: -1, j: [JD[0] - GS[0], JD[1] - GS[1] + 0.4], w: 0.05 }); }); }
+    sh(B4('f1'), U, 'the genie fell asleep', C([[9.2, 4.4, 0], [9.0, 3.9, 0]], [-0.45, -0.15], [0.05, 0.08], [12, 9.6], 44), [chief([[0, q('smirk', { yaw: 0.35, nA: BT, fA: { a: 1.6, e: 0.6, h: 'open', front: 1 } })], [at('f1', 'because') - 0.1, { yaw: -0.2, face: 'proud' }]])], { pre: (st) => base(st), run: (st, t) => { jarS(st); gen(st, 'ge', GS, G, t, 3.0, { dir: -1, j: [JD[0] - GS[0], JD[1] - GS[1] + 0.4], w: 0.05 }); } }); }
   ev('knock', after('f1') + 0.9, after('f1') + 2.4);
   sh(after('f1') + 0.3, U, 'nobody could stop him', FL([[-24, 17, 26], [-4, 9, 21]], [[0, 2, 0], [4, 2.4, 0]], { f: [46, 46] }), [chief(q('proud', UP2, { yaw: 0 }))], (st, t) => deck(st, t), 0.8);
   sh(at('f2', 'there') - 0.12, U, 'one hour left', FL([[16, 5, 18], [17.5, 7.5, 13]], [[30, 5, -40], [40, 4, -40]], { f: [48, 42] }), [chief(q('smirk', HIPS))], (st, t) => { deck(st, t); }, 0.5);

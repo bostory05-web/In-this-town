@@ -203,6 +203,17 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - A sheet that a figure holds must end above the caption line; check every sheet at the size of the real frame.
 - Posters (`film/js/ep23/poster.js`): the king up to his chin in water, THIS IS FINE! / Finn with the letter, I DIDN'T WRITE IT!
 
+## Ep24 "If Haldor Stops Talking, We Die" (Dec 2026): 20 minutes, a story inside a story
+- Code: `film/js/ep24/` (world, city4, lands, lands2, sets = places; looks, beasts, props3 = genie, chief, birds, tiger, snakes; act0..6), `audio/ep24_*.py`, `script/ep24/make.py`.
+  Everything that Haldor says becomes real, and stops when he stops: places appear, melt, turn to paper (`uPap`), and the shots follow single words (`at(id, word, n)`).
+- The genie (`genie`) and Doctor Doom / the ghost captain share the locked `villain` voice; the chief of the thieves (`chief`) speaks with Haldor's own voice ON PURPOSE (that is the plot).
+- A 20-minute film: 249 lines, 339 shots, 7 acts. Record act by act over ALL speakers (narrator and genie too), not actor by actor: only a stretch with all its takes can be rendered.
+- New test: `EP=N node render/render.mjs first <frames.txt>` (from `FRAMES=1 ... shots`) finds light or poses left over from the shot before (a flash of one frame at the cut).
+  Cause found: lamps set in the shot function instead of in `{ pre }`, so the figures were lit before the lamps were on.
+- Before the mix: a small script that evaluates every `w()`, `S()`, `shot()` and `EV[..][i]` of the sound file finds wrong words and indexes in 2 s (the score alone takes 3 minutes to play).
+- Captions cut by hand: `HAND` in `caps.js` (id: pieces with ` | ` between them). Print all splits and read them once.
+- Posters (`film/js/ep24/poster.js`): `genie()`, `jarP()`. KEEP TALKING! (genie against Haldor) / HE OPENED IT! (Finn).
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as

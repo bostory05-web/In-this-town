@@ -160,6 +160,14 @@ try {
         const f = hot / (k.width * k.height); let png = null; if (f > 0.00004) { x.putImageData(im, 0, 0); png = k.toDataURL('image/png'); } return { name: a.name, hot, f, png, ex }; }, t); n++;
       if (r.png) { bad++; fs.writeFileSync(path.join(dir, `f${t.toFixed(2).padStart(7, '0')}.png`), Buffer.from(r.png.split(',')[1], 'base64')); console.log(`${t.toFixed(2).padStart(7)}  ${String(r.hot).padStart(6)} px  ${(r.f * 100).toFixed(3)}%  ${r.name}${process.env.EX ? '\n   ' + r.ex.join('\n   ') : ''}`); } }
     console.log(`ZFIGHT ${from}-${to}: ${bad} of ${n} frames`);
+  } else if (mode === 'first') {
+    // The first picture of every shot: node render.mjs first <framesfile> [from] [to]. It is drawn right after the last picture of the shot before and then once more:
+    // if the two differ, something (light, a pose) still came from the shot before: a flash of one frame at the cut.
+    const L = fs.readFileSync(rest[0], 'utf8').split('\n').filter((q) => /^\d/.test(q)).map((q) => +q.split('\t')[0]), a0 = +(rest[1] || 0), a1 = +(rest[2] || 1e9); let n = 0, bad = 0;
+    for (const f of L) { if (f < 1 || f < a0 || f >= a1) continue; n++; const r = await page.evaluate((f) => { const c = document.getElementById('c'), k = window.__zk || (window.__zk = document.createElement('canvas')); k.width = c.width; k.height = c.height; const x = k.getContext('2d', { willReadFrequently: true });
+        const rd = (q) => { const name = window.FILM.renderAt((q + 0.02) / 24); x.drawImage(c, 0, 0); return { d: x.getImageData(0, 0, k.width, k.height).data, name }; }; rd(f - 1); const a = rd(f), b = rd(f); let h = 0; for (let i = 0; i < a.d.length; i += 4) if (Math.max(Math.abs(a.d[i] - b.d[i]), Math.abs(a.d[i + 1] - b.d[i + 1]), Math.abs(a.d[i + 2] - b.d[i + 2])) > 10) h++; return { name: a.name, f: h / (k.width * k.height) }; }, f);
+      if (r.f > 0.0004) { bad++; console.log(`${String(f).padStart(6)} ${(f / 24).toFixed(2).padStart(8)}  ${(r.f * 100).toFixed(2)}%  ${r.name}`); } }
+    console.log(`FIRST ${a0}-${a1}: ${bad} of ${n} shots`);
   } else if (mode === 'zscan') {
     // Every-frame flicker scan: QA=1 W=480 H=270 node render.mjs zscan <from> <to> [tag]
     // Renders consecutive 1/24 s frames; a pixel that jumps and jumps back (a→b→≈a) is flicker.
