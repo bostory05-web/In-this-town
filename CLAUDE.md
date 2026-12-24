@@ -332,6 +332,15 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   Traps: a background secret must be checked in the real frames (Penny first sat outside every picture); two hands that "hold" need the bodies 0.6 m apart; two end faces of the same width (roof and gutter, 5.05 m) fight: make one longer; the old street has its own far clock tower, so call `tower()` in every shot of the square; embers fade near the camera.
   Order: `audio/lava_timing.py`, `render.mjs shots > build/eplava/shots.txt`, draft, flicker test, `render/lava_parts.sh` (BLUR=3), `audio/lava_audio.py`. Cover: `EXTRA=cover=1 EP=lava ... stills 2`.
 
+- Sixth video: **Tomorrow's Newspaper** (`script/town/paper/`, `EP=paper`, `film/js/eppaper/shots.js`, 97 shots, 118.8 s; the viewer asked for 2 minutes): the paper tells what happens tomorrow and is never wrong; Milo is on the front page ("Boy saves town",
+  it doesn't say from what); he saves nobody, the next paper is empty, the town stops; up in the tower sits one tired old man: "I just make it up, and everybody does it." "I was asking for help." Milo writes "The baker will dance." At 30 he still writes it, and every page starts with "In this town,": the first picture.
+  Cast in `people.js`: `milo` (ginger bowl cut, round glasses, purple), `milo30`, `pops`, `ivy`, `inky` (the writer), `bather`, `postswim`. Places `film/js/town/paper.js`: `buildPlaza` (round square, newspaper tower, bank, bakery, fountain), `buildStop`, `buildShaft` (spiral stairs, `SP`), `buildLoft`, `buildClipWall`, `buildSchool`, `makeCatTree`,
+  `pageMat(front|wet|swim|cow|love|dance|multi|blank)`, `makeDeskPage().at(k, lines, size)` (ink that writes itself, `.tip` = the pen). Sheet: `townpaper.html` 0-11.
+  **Second look:** the writer stands in the tower window in the early shots; the flying cow wears a sling, and the replay shows the whole town pulling the rope.
+  **What it fixed from video 5:** street strobing (the camera nearly stands still over the square), wordless moments, faces filmed from more than one side in the talking scene, the same tower not in every background (`RO(ry)` turns the shot).
+  Order: `audio/paper_timing.py`, `render.mjs shots > build/eppaper/shots.txt`, 270x480 draft at 10 fps in 3 parts (2 min), `render/slow_flicker.py`, `render/paper_parts.sh` (BLUR=3), `audio/paper_audio.py`. Cover: `EXTRA=cover=1 EP=paper ... stills 5`.
+  Traps: a one-pixel ink edge crawls when the camera follows (stairs: ink 1.6, not 0.6); fonts drawn in a canvas must be loaded in `buildWorld` first; room walls get `castShadow` false; hits on single words (drums under "Boy saves town") must stay 8 dB under the voice.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
