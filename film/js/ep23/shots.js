@@ -4,12 +4,19 @@ import { DURATION as D0, WHO, T, WT, LIP } from './timing.js';
 import { lazy } from '../ink/play.js';
 import { shipStage } from '../ep22/ship3.js';
 import { cityStage } from './city3.js';
+import { hallStage, tunnelStage } from './rooms3.js';
+import { vase } from '../ep20/sets.js';
 import { captions } from './caps.js';
 import { looks } from './look.js';
+import { act0 } from './act0.js';
+import { act2 } from './act2.js';
+import { act3 } from './act3.js';
+import { act4 } from './act4.js';
+import { act5 } from './act5.js';
 
 const LOOKS = new URLSearchParams(location.search).get('look');
 export const DURATION = LOOKS ? 80 : D0, MSAA = 4;
-const B = { city: cityStage, day: () => shipStage({ mood: 'day', look: 'kestrel' }), gold: () => shipStage({ mood: 'gold', look: 'kestrel' }) };
+const B = { city: cityStage, day: () => shipStage({ mood: 'day', look: 'kestrel' }), gold: () => shipStage({ mood: 'gold', look: 'kestrel' }), hall: hallStage, tunnel: tunnelStage, vase: () => vase({ seed: 4 }), night: () => shipStage({ mood: 'night', look: 'dutch' }) };
 export const NEAR = Object.fromEntries(Object.keys(B).map((k) => [k, 0.1]));
 export const buildWorld = () => lazy(B, 3);
 
@@ -20,7 +27,7 @@ export function wd(id, w, n = 0) { let c = 0; for (const q of WT[id]) if ((nrm(q
 const word = (id, n) => { const w = WT[id]; return w[clamp(n < 0 ? w.length + n : n, 0, w.length - 1)][1]; }, after = (id) => T[id][0] + T[id][1];
 
 const S = [], K = { T, wd, word, after, lip, S, DUR: DURATION };
-if (LOOKS) looks(K);
+if (LOOKS) looks(K); else { for (const f of [act0, act2, act3, act4, act5]) f(K); if (!S.length) looks(K); }
 export const SHOTS = S;
 window.EV = Object.fromEntries(Object.entries(K).filter(([k, v]) => k !== 'S' && k !== 'T' && k !== 'WT' && (typeof v === 'number' || (Array.isArray(v) && v.every((q) => typeof q === 'number' || Array.isArray(q))))));
 { const G = { aces: 0, split: 0.18, contrast: 1.06, sat: 1.16, vignette: 0.16, grain: 0.012, bloom: 0.24, thresh: 0.88, bars: 0, aberr: 0.0004 };

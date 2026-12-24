@@ -14,6 +14,7 @@ CAST.atl2 = mk('greekw', '#e6b08a', '#ff9a86', '#fff0dc', 0.66, { hat: shells('#
 CAST.atl3 = mk('perseus', '#a86c48', '#f4e6b8', '#2f8fa8', 0.24, { back: null });
 CAST.atl4 = mk('girl', '#8a5638', '#8fd4e4', '#ff9a7a', 0.62, { hat: shells('#ffd166') });
 CAST.atl5 = mk('hunter', '#d9a077', '#b48ad8', '#ffe08a', 0.44, { back: null });
+CAST.cook = { ...CAST.atl5, shirt: '#fffaf0', sleeve: '#fffaf0', skirtF: robe('#fffaf0', '#ff9a7a', 0.44), hat: ({ pen, D, yw }) => { pen.push(yw * 0.08, 0.5, -D.hx * 0.05); pen.shape([[-0.85, -0.05, 1], [0.85, -0.05, 1], [0.88, 0.5, 1], [-0.88, 0.5, 1]], { fill: '#fffaf0' }); pen.shape([[-0.88, 0.45, 1], [-1.2, 0.8], [-0.9, 1.3], [-0.35, 1.25], [0, 1.5], [0.4, 1.25], [0.95, 1.3], [1.2, 0.8], [0.88, 0.45, 1]], { fill: '#fffaf0' }); pen.pop(); } };
 CAST.guard = { ...CAST.hoplite, shirt: '#2f9aa0', sleeve: '#2f9aa0', skirtF: robe('#2f9aa0', '#ffd166', 0.22) };
 
 // the king: round and rosy, a golden beard in rings, a purple robe, a cape like a wave, and the biggest hat in the whole city (a ship on a shell)

@@ -32,7 +32,7 @@
    "id": "o5",
    "who": "haldor",
    "hold": 0.3,
-   "text": "And why does it smell like fish?"
+   "text": "But Captain, why does this letter smell like fish?"
   },
   {
    "id": "o6",
@@ -88,7 +88,7 @@
    "id": "a6",
    "who": "finn",
    "hold": 1.6,
-   "text": "Look, Captain! That must be Atlantis!"
+   "text": "Captain, I think we just found Atlantis!"
   },
   {
    "id": "a7",
