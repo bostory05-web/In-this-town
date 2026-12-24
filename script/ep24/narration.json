@@ -881,7 +881,7 @@
    "id": "d8",
    "who": "finn",
    "hold": 0.6,
-   "text": "Haldor, please say something!"
+   "text": "Look, Captain, he is trying to say something!"
   },
   {
    "id": "d9",
@@ -980,7 +980,7 @@
    "id": "d23",
    "who": "finn",
    "hold": 0.8,
-   "text": "Captain, what is this place?"
+   "text": "Look, Captain, what happened to the world?"
   },
   {
    "id": "d24",
@@ -1016,7 +1016,7 @@
    "id": "d29",
    "who": "finn",
    "hold": 0.9,
-   "text": "There was a door! It was a small door!"
+   "text": "There was a door! And it was a very small one!"
   },
   {
    "id": "d30",
@@ -1126,7 +1126,7 @@
    "id": "f3",
    "who": "finn",
    "hold": 0.6,
-   "text": "That is our ship! And that is Haldor's voice!"
+   "text": "Captain, that is our ship! And I can hear Haldor's voice!"
   },
   {
    "id": "f4",
