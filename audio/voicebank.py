@@ -203,7 +203,7 @@ def say(cfg_path, out_dir, ids=None):
     only = set(filter(None, os.environ.get('WHO', '').split(',')))  # WHO=narrator,kid: just these actors (run two jobs side by side)
     m = ChatterboxTTS.from_pretrained(device='cpu'); SR = m.sr
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
-    NUM = {'1881': 'eighteen eighty one', '1926': 'nineteen twenty six', '1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '12': 'twelve', 'fin': 'finn', 'fins': 'finns',
+    NUM = {'2001': 'two thousand and one', 'halder': 'haldor', 'holder': 'haldor', 'holdor': 'haldor', 'helicke': 'helike', 'heliki': 'helike', 'heliky': 'helike', 'helica': 'helike', 'helicae': 'helike', 'helici': 'helike', 'play-doh': 'plato', 'playdoh': 'plato', '1881': 'eighteen eighty one', '1926': 'nineteen twenty six', '1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '12': 'twelve', 'fin': 'finn', 'fins': 'finns',
            '1814': 'eighteen fourteen', '1915': 'nineteen fifteen', '2022': 'twenty twenty two', '1658': 'sixteen fifty eight', '1795': 'seventeen ninety five', '10': 'ten', '100': 'a hundred', '0': 'zero',
            'centimeters': 'centimetres', 'kilometers': 'kilometres', 'defense': 'defence', 'mom': 'mum',
            '1666': 'sixteen sixty six', '1918': 'nineteen eighteen', '1875': 'eighteen seventy five', '2009': 'two thousand and nine', '2020': 'twenty twenty',
@@ -234,7 +234,7 @@ def say(cfg_path, out_dir, ids=None):
         others = [embed(os.path.join(out_dir, O['id'] + '.wav')) for O in lines_of(cfg_path)
                   if O['id'] != L['id'] and CAST['characters'].get(O['who'], O['who']) == who and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
                   and sf.info(os.path.join(out_dir, O['id'] + '.wav')).duration >= D['short_line_s']]
-        while k < D['max_candidates'] and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
+        while k < int(os.environ.get('MAXC', D['max_candidates'])) and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
             m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + int(os.environ.get('SEED', 0)) + 31 * k + sum(map(ord, L['id'])))  # SEED: a fresh round of takes, same voice
             with torch.inference_mode():
                 w = m.generate(L['text'], exaggeration=C['exaggeration'], cfg_weight=C['cfg_weight'], temperature=D['temperature']).squeeze(0).cpu().numpy()
@@ -264,6 +264,11 @@ def say(cfg_path, out_dir, ids=None):
             okp = [t for t in okw if t.get('dev', 0) <= D['max_f0_dev_semitones']] or okw
             best = (max(okp, key=lambda t: t['sim'] if t['pair_min'] == 1.0 else 0.5 * (t['sim'] + t['pair_min']))['k'], None)
             print(f"!! {L['id']}: no candidate passed; kept the closest (check it)")
+            if os.environ.get('MAXC'):  # MAXC=5: a line that fails that often gets new words; its closest take goes to failed/, so it can't spoil the comparison with the other lines
+                fd = os.path.join(out_dir, 'failed'); os.makedirs(fd, exist_ok=True); os.replace(os.path.join(out_dir, f"{L['id']}.cand{best[0]}.wav"), os.path.join(fd, L['id'] + '.wav'))
+                for f in os.listdir(out_dir):
+                    if f.startswith(L['id'] + '.cand'): os.remove(os.path.join(out_dir, f))
+                continue
         os.replace(os.path.join(out_dir, f"{L['id']}.cand{best[0]}.wav"), dst)
         for f in os.listdir(out_dir):
             if f.startswith(L['id'] + '.cand'): os.remove(os.path.join(out_dir, f))

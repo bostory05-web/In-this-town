@@ -1,0 +1,642 @@
+{
+ "title": "We Got a Letter From Atlantis",
+ "about": "Ep23 ATLANTIS. The question is 'who wrote the letter?': it comes from the sunken city, in Finn's own handwriting, and he never wrote it. Clues: the same paper and golden ink on the king's table (nobody there wrote it), the smell of fish, how short it is. The answer (last minute): nobody has written it YET. On the way up the words fade and the crew fades with them, so Finn writes it on deck, a fish lands on it (that is the smell), Crane says keep it short (that is why it is so short), and the bottle goes into the last hole of the closing sea; the dead mailmen of the Flying Dutchman (Ep22) find it. The clock is the city seen from above: three rings of land, and one ring goes under in every act, while the water climbs from boots to knees to necks.",
+ "tail": 4.5,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.2,
+   "text": "This city sank thousands of years ago. This morning, it wrote us a letter.",
+   "chapter": "A letter from Atlantis"
+  },
+  {
+   "id": "o2",
+   "who": "finn",
+   "hold": 0.3,
+   "text": "Captain, it says: come to Atlantis, please hurry!"
+  },
+  {
+   "id": "o3",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "Finn, this is your own handwriting."
+  },
+  {
+   "id": "o4",
+   "who": "finn",
+   "hold": 0.2,
+   "text": "Captain, I never wrote this letter!"
+  },
+  {
+   "id": "o5",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "And why does it smell like fish?"
+  },
+  {
+   "id": "o6",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And then the sea opened, right under our ship."
+  },
+  {
+   "id": "o7",
+   "who": "haldor",
+   "hold": 1.2,
+   "text": "Captain, somebody pulled the plug out of the ocean!"
+  },
+  {
+   "id": "o8",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "This is Lost Legends. Every legend has a true story."
+  },
+  {
+   "id": "a1",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Hold on to something, men! No, Haldor, not to me!",
+   "chapter": "Down the wall of water"
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "Round and round went the Kestrel, down a wall of water as high as a mountain."
+  },
+  {
+   "id": "a3",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Captain, there is a whale inside the wall!"
+  },
+  {
+   "id": "a4",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "He looks just as surprised as I am."
+  },
+  {
+   "id": "a5",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And at the bottom of the ocean, where there should only be sand, there was a city. And it was still dry.",
+   "chapter": "The city at the bottom of the sea"
+  },
+  {
+   "id": "a6",
+   "who": "finn",
+   "hold": 1.6,
+   "text": "Look, Captain! That must be Atlantis!"
+  },
+  {
+   "id": "a7",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "A ring of water, a ring of land, and another, and another. And in the middle, a palace of gold. Exactly like in the legend."
+  },
+  {
+   "id": "a8",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "The walls are made of gold, Captain. I live here now."
+  },
+  {
+   "id": "a9",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Look up first, Haldor. Then decide."
+  },
+  {
+   "id": "a10",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "The whole ocean was standing around that city, like a wall. And the wall was leaking."
+  },
+  {
+   "id": "a11",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, why is nobody here afraid of it?"
+  },
+  {
+   "id": "a18",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "The people of Atlantis were having a party. There was music, there was cake, and a small waterfall in the middle of the market."
+  },
+  {
+   "id": "a19",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Cake? I like this city more and more."
+  },
+  {
+   "id": "a12",
+   "who": "king",
+   "hold": 0.8,
+   "text": "Welcome to Atlantis, my friends, the greatest city in the world!",
+   "chapter": "The happiest king in the world"
+  },
+  {
+   "id": "a13",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "That was the king. He had the biggest smile, and the biggest hat, in the whole city."
+  },
+  {
+   "id": "a14",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Your Majesty, the sea is about to fall on your head."
+  },
+  {
+   "id": "a15",
+   "who": "king",
+   "hold": 0.3,
+   "text": "Oh, don't worry about that. It has been standing there since breakfast!"
+  },
+  {
+   "id": "a16",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Captain, there is water in my boots."
+  },
+  {
+   "id": "a17",
+   "who": "king",
+   "hold": 0.3,
+   "text": "That is not a flood, my friend. That is a free bath for everybody!"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Somebody in this city had asked them for help. So while the king showed them his palace, they looked for the one who wrote that letter.",
+   "chapter": "Who wrote the letter?"
+  },
+  {
+   "id": "b2",
+   "who": "king",
+   "hold": 0.4,
+   "text": "Six flying horses, and a god so big that his head touches the roof!"
+  },
+  {
+   "id": "b3",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "I feel sorry for the man who has to dust him."
+  },
+  {
+   "id": "b4",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Your Majesty, did you write us this letter?"
+  },
+  {
+   "id": "b5",
+   "who": "king",
+   "hold": 0.3,
+   "text": "Me? A king never asks anybody for help!"
+  },
+  {
+   "id": "b6",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, this paper is the same as ours!"
+  },
+  {
+   "id": "b7",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "The same paper, and the same golden ink. So the letter had come from this very table."
+  },
+  {
+   "id": "b16",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Then everybody in this room will write two words for me: please hurry.",
+   "chapter": "The handwriting test"
+  },
+  {
+   "id": "b17",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "The cook wrote like a cook. The guard wrote it upside down. And the king just wrote his own name."
+  },
+  {
+   "id": "b18",
+   "who": "king",
+   "hold": 0.4,
+   "text": "Isn't it beautiful? You may keep it."
+  },
+  {
+   "id": "b19",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "So the only one who writes like Finn is Finn."
+  },
+  {
+   "id": "b8",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Look what I found, Captain. A whole jar of olives."
+  },
+  {
+   "id": "b9",
+   "who": "crane",
+   "hold": 0.25,
+   "text": "Put that back, Haldor. We are guests here."
+  },
+  {
+   "id": "b10",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "Then the floor shook. And when they ran out to the balcony, a piece of Atlantis was missing.",
+   "chapter": "The first ring goes under"
+  },
+  {
+   "id": "b11",
+   "who": "finn",
+   "hold": 0.9,
+   "text": "Captain, there were houses there a minute ago!"
+  },
+  {
+   "id": "b12",
+   "who": "king",
+   "hold": 0.5,
+   "text": "I never really liked that part of the city."
+  },
+  {
+   "id": "b13",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Ring every bell you have. Everybody must get to the boats!"
+  },
+  {
+   "id": "b14",
+   "who": "king",
+   "hold": 0.4,
+   "text": "Nobody leaves the greatest city in the world! Close the golden gate!"
+  },
+  {
+   "id": "b15",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "And the king of Atlantis did not call his soldiers. He whistled for his bulls."
+  },
+  {
+   "id": "c1",
+   "who": "haldor",
+   "hold": 1.0,
+   "text": "That is a very big cow, Captain.",
+   "chapter": "The king's bulls"
+  },
+  {
+   "id": "c2",
+   "who": "crane",
+   "hold": 0.2,
+   "text": "That is not a cow, Haldor. Run!"
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "That part is in the old story too. Wild bulls lived in the temple of Atlantis, and only the kings were allowed to catch them."
+  },
+  {
+   "id": "c4",
+   "who": "finn",
+   "hold": 1.0,
+   "text": "Captain, Haldor is riding on the bull!"
+  },
+  {
+   "id": "c5",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "I am not riding him! He is stealing me!"
+  },
+  {
+   "id": "c6",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "The bull ran through the fish market. He ran through somebody's wedding. And then he ran straight through the golden gate."
+  },
+  {
+   "id": "c7",
+   "who": "crane",
+   "hold": 1.2,
+   "text": "Well done, Haldor! You have opened the gate!"
+  },
+  {
+   "id": "c8",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Yes. That was my plan the whole time."
+  },
+  {
+   "id": "c9",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Now the way to the harbour was open. The water was up to their knees. And still, nobody wanted to leave.",
+   "chapter": "Nobody wants to leave"
+  },
+  {
+   "id": "c10",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Captain, they believe the wall will hold forever!"
+  },
+  {
+   "id": "c11",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Then somebody has to show them that it won't."
+  },
+  {
+   "id": "c15",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "So he rang the biggest bell in the city. And everybody clapped, and asked for another song."
+  },
+  {
+   "id": "c12",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "And then somebody else did it for him."
+  },
+  {
+   "id": "c13",
+   "who": "haldor",
+   "hold": 1.7,
+   "text": "Oh, hello again, my friend!"
+  },
+  {
+   "id": "c14",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "A whale in the middle of the street is very hard to argue with. Now everybody ran."
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "There was only one way out: a tunnel, under the rings, just wide enough for one ship. And behind the Kestrel came every boat in Atlantis.",
+   "chapter": "The tunnel under the city"
+  },
+  {
+   "id": "d2",
+   "who": "crane",
+   "hold": 0.6,
+   "text": "Finn, go up to the front and be my eyes!"
+  },
+  {
+   "id": "d3",
+   "who": "finn",
+   "hold": 0.8,
+   "text": "Captain, the roof is falling down behind us!"
+  },
+  {
+   "id": "d4",
+   "who": "haldor",
+   "hold": 0.8,
+   "text": "I am holding up a whole city here! Please sail faster!"
+  },
+  {
+   "id": "d16",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And then the Kestrel stopped. The tunnel was wide enough for one ship. But nobody had measured ours.",
+   "chapter": "Stuck"
+  },
+  {
+   "id": "d17",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "We are stuck. Everybody breathe in!"
+  },
+  {
+   "id": "d18",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "Captain, this is me breathing in!"
+  },
+  {
+   "id": "d19",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Captain, something very big is coming up behind us!"
+  },
+  {
+   "id": "d20",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "It was the whale. He wanted to go home too. And we were in his way."
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "hold": 1.8,
+   "text": "They came out on the other side. And behind them, the second ring of Atlantis went under.",
+   "chapter": "The second ring"
+  },
+  {
+   "id": "d6",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Captain, the king is still in there!"
+  },
+  {
+   "id": "d7",
+   "who": "king",
+   "hold": 0.7,
+   "text": "Don't worry about me! It is only a little bit wet!",
+   "chapter": "The king who would not leave"
+  },
+  {
+   "id": "d8",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Your city is not the walls, Your Majesty. It is the people. And they are all in the boats."
+  },
+  {
+   "id": "d9",
+   "who": "king",
+   "hold": 1.3,
+   "text": "Is there room for my chair?"
+  },
+  {
+   "id": "d10",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "There is room for you, or for the chair."
+  },
+  {
+   "id": "d11",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "He looked at that golden chair for a long time. And then he jumped."
+  },
+  {
+   "id": "d12",
+   "who": "narrator",
+   "hold": 1.6,
+   "text": "And that was when the wall fell. The whole ocean came down on Atlantis at once.",
+   "chapter": "The wall falls"
+  },
+  {
+   "id": "d13",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "Captain, we can't sail through that!"
+  },
+  {
+   "id": "d14",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "We will not sail through it, Haldor. We will ride it!"
+  },
+  {
+   "id": "d15",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "The water filled that hole like a bathtub. And it carried the Kestrel up, higher and higher, all the way back to the sun."
+  },
+  {
+   "id": "d21",
+   "who": "king",
+   "hold": 0.8,
+   "text": "Look, there goes my chair! It can swim!"
+  },
+  {
+   "id": "e1",
+   "who": "haldor",
+   "hold": 2.2,
+   "text": "We are alive! So, who wrote that letter?",
+   "chapter": "Who wrote it?"
+  },
+  {
+   "id": "e2",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Captain, look at the letter! The words are disappearing!"
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "One by one, the words went away. And then, so did Haldor."
+  },
+  {
+   "id": "e4",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Captain, I can see the ocean through my own belly."
+  },
+  {
+   "id": "e5",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, nobody wrote the letter. Not yet!"
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "It was Finn's handwriting, because it was Finn's letter. If he didn't write it now, they would never have come, and nobody would have been saved."
+  },
+  {
+   "id": "e7",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "The hole is closing. Write, Finn, and keep it short!"
+  },
+  {
+   "id": "e8",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Dear Captain, come to Atlantis. Please hurry!"
+  },
+  {
+   "id": "e9",
+   "who": "haldor",
+   "hold": 1.6,
+   "text": "So that is why it smells like fish."
+  },
+  {
+   "id": "e10",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Into a bottle, and into the very last piece of Atlantis."
+  },
+  {
+   "id": "e11",
+   "who": "narrator",
+   "hold": 1.8,
+   "text": "And then the sea was flat, as if nothing had ever been there."
+  },
+  {
+   "id": "e12",
+   "who": "finn",
+   "hold": 0.8,
+   "text": "Captain, where did all the other boats go?"
+  },
+  {
+   "id": "e13",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "They went home, Finn. Thousands of years ago."
+  },
+  {
+   "id": "e14",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "The bottle drifted through the ocean for thousands of years. Until it was found by somebody who still delivers old letters."
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "hold": 1.6,
+   "text": "So was Atlantis real? Everything we know about it comes from one man, a Greek called Plato. And most experts think that he made it up.",
+   "chapter": "Was Atlantis real?"
+  },
+  {
+   "id": "f2",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "But while Plato was alive, a real Greek city sank in one single night. It was called Helike. And for more than two thousand years, nobody could find it."
+  },
+  {
+   "id": "f3",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "And Plato's story about Atlantis stops in the middle of a sentence. To this day, nobody knows how it was supposed to end."
+  },
+  {
+   "id": "f4",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "What would you have written in that letter? Tell me in the comments."
+  },
+  {
+   "id": "f5",
+   "who": "crane",
+   "hold": 0.7,
+   "text": "Haldor, is that the jar from the palace?",
+   "chapter": "Next legend"
+  },
+  {
+   "id": "f6",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "There are no olives in it. It only says: never open."
+  },
+  {
+   "id": "f7",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, something inside that jar is knocking."
+  }
+ ]
+}
