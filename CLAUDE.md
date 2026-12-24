@@ -324,6 +324,14 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   `BLUR=3` used to mix two shots in the one frame that holds a cut: `render.mjs` now shows only the new shot there. A camera tremble in a quiet talking shot reads as flicker: use `sf: 0.3` (slow) in `cam`, fast shake only in action.
   Full render with BLUR=3: about 80 min in 3 parts. Single bad frames or shots can be re-rendered and swapped in (decode, replace, encode once at crf 15).
 
+- Fifth video: **The Floor Is Lava** (`script/town/lava/`, `EP=lava`, `film/js/eplava/shots.js`, 92 shots, 96 s): at noon the street is lava, everybody lives on the furniture; the new girl stands in the road and eats a sandwich; "it's just a floor";
+  the rule book is written in crayon (Rule 2: no sisters); Miss Penny, 106: "I was bored". Then they miss it, and everybody jumps for fun. Cast: `kit` (9, goggles, orange vest), `wren` (afro, yellow), `gramps`, `penny`, `pen6`, `sis`, `maa`, `paa`, `mayor2`, `cook`, and older heroes in the crowd (Theo, Bea).
+  The viewer asked to "improve something you see bad in the last episode": video 4 had one yellow room, much standing talk, heads that looked alike and small crowds. So: action in every shot (climb, throw, leap, run), 12 people in one picture, new head shapes (`hs`, `big`, hair `quiff`, `afro`, `tufts` in `people.js`).
+  **Second look:** Miss Penny sits in the street with her feet IN the lava in every early shot, smiling, the only one who never climbs. The last picture is the first one (everybody in the air), so the Short loops.
+  Places and props `film/js/town/lava.js`: `buildSquare` + `makeTower` (live clock `set(minutes from noon)`, bell `swing`), `makeLava().at({front, holes: [[x, z, r]]})` (flows in, opens round somebody's feet), `makeLavaBubbles`, `makeEmbers`, `buildHomeL`, `buildRoad` + `makeBus`, `buildVault`, `makeRuleBook().turn(0..1)`. Sheet: `townlava.html` 0-8.
+  Traps: a background secret must be checked in the real frames (Penny first sat outside every picture); two hands that "hold" need the bodies 0.6 m apart; two end faces of the same width (roof and gutter, 5.05 m) fight: make one longer; the old street has its own far clock tower, so call `tower()` in every shot of the square; embers fade near the camera.
+  Order: `audio/lava_timing.py`, `render.mjs shots > build/eplava/shots.txt`, draft, flicker test, `render/lava_parts.sh` (BLUR=3), `audio/lava_audio.py`. Cover: `EXTRA=cover=1 EP=lava ... stills 2`.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
