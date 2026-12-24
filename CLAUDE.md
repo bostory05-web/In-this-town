@@ -313,6 +313,15 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Traps: things on the room's walls use `abs0`, not the shot's frame; a camera above a stair looks down at least 40 degrees or the steps hide everybody; a text line on a wall needs the whole width
   (dist ~3.5 for 1.35 m at fov 40); steam balls and near specks cover faces; two heads in a hug need 0.5 m between the bodies.
 
+- Fourth video: **The Town With No Lies** (`script/town/lies/`, `EP=lies`, `film/js/eplies/shots.js`, 80 shots, 95.5 s): every lie adds a room to your house; Dad's "I'm fine" sends the roof into the clouds; the truth takes the rooms off again.
+  A happy ending. Cast: `ollie` (10, sandy hair, green striped), `papa`, `mama`, `bea` (cream on her face: `P.cream`), `nan`, `mayor`, `boss`, a sausage dog. Places `film/js/town/lies.js` (the house that grows `makeHouse().at({n, bend, chim, slide, sq})`, one-room den, endless hall,
+  park, office, castle, dog house). Sheet: `townlies.html` 0-10. The viewer asked for "better acting, more scenes, more places, better retention, something new" and for every episode to improve on the one before.
+- **Acting engine `film/js/town/act.js` (use it for every new film):** `perform(Q, ctx, x, z, keys, o)`: keys `[time, {face, look, head, hand, lean, hip, x, z, ry...}]`; each change winds up, overshoots and settles, eyes first, hands last; moving x / z walks by itself;
+  `talk: [[from, to]]` moves the lips on the real loudness of the voice (`ENV` in `timing.js`); `hits` squash. Two or three keys in every shot, never one pose with a moving camera. Expressions: `FP`.
+- **Retention rules of this film:** something changes in the first 0.3 s, a shot is 1.2 s on average, a new place every 6 to 8 s, a small secret for a second look (the dog's sausages), and **the last picture is the first picture** (same camera, light, birds), so the Short loops without a visible seam.
+- Dust clouds go beside the thing that pops up, never in front of it. New set names must be added to `NEAR` or the picture is black. A canvas mouth needs its own `Path2D`, or the outline is drawn round the teeth.
+  Order: `audio/lies_timing.py`, `render.mjs shots > build/eplies/shots.txt`, a 270x480 draft at 10 fps (1.5 min) read as a sheet of 5 pictures a second, `render/slow_flicker.py`, `render/lies_parts.sh` (BLUR=3 for the whole film), `audio/lies_audio.py`. Cover: `EXTRA=cover=1 EP=lies ... stills 2`.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
