@@ -225,7 +225,7 @@ a('f28',c,.4,"It is good to hear you again, Haldor. I never thought I would say 
 a('g1',g,1.0,"I had a wonderful dream. Is the story over?",chapter="The two forbidden words")
 a('g2',h,.35,"Yes, my friend! And that was the end!")
 a('g3',n,1.4,"The sun was one minute away. And Haldor had just said the only two words that he was never allowed to say.")
-a('g4',c,.5,"Haldor, do you know what you have done?")
+a('g4',c,.5,"Haldor, what have you just done to all of us?")
 a('g5',g,.7,"Then you end too. I am sorry. But I gave my word.")
 a('g6',h,.6,"Captain, can I still take that back?")
 a('g7',f,.4,"Wait! That was not the end! I know what happens next!")
