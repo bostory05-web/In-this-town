@@ -594,7 +594,7 @@
    "id": "c9",
    "who": "finn",
    "hold": 0.8,
-   "text": "Look, you really don't have to finish us, you know."
+   "text": "Captain, maybe he does not have to finish us!"
   },
   {
    "id": "c10",
@@ -1016,7 +1016,7 @@
    "id": "d29",
    "who": "finn",
    "hold": 0.9,
-   "text": "There was a door. It was a small door."
+   "text": "There was a door! It was a small door!"
   },
   {
    "id": "d30",
@@ -1028,7 +1028,7 @@
    "id": "d31",
    "who": "finn",
    "hold": 0.5,
-   "text": "And behind that door it was warm, and nobody was a chicken."
+   "text": "And behind that door it was warm, and nobody was a chicken!"
   },
   {
    "id": "d32",
@@ -1071,7 +1071,7 @@
    "id": "e6",
    "who": "finn",
    "hold": 0.5,
-   "text": "That is why he always asks what happens next."
+   "text": "Captain, that is why he always asks what happens next!"
   },
   {
    "id": "e12",
@@ -1254,7 +1254,7 @@
    "id": "f21",
    "who": "finn",
    "hold": 1.6,
-   "text": "Something round. Something small. Something you should never open."
+   "text": "Something round! Something small! Something you should never open!"
   },
   {
    "id": "f22",
@@ -1273,7 +1273,7 @@
    "id": "f24",
    "who": "finn",
    "hold": 0.4,
-   "text": "All the stories that nobody has told yet."
+   "text": "All the stories that nobody has told yet!"
   },
   {
    "id": "f25",
@@ -1352,7 +1352,7 @@
    "id": "g9",
    "who": "finn",
    "hold": 0.6,
-   "text": "There was a jar, and it had only one rule. And a big man opened it in four seconds.",
+   "text": "There was a jar, and it had only one rule! And a big man opened it in four seconds!",
    "chapter": "The story without an end"
   },
   {
@@ -1371,7 +1371,7 @@
    "id": "g12",
    "who": "finn",
    "hold": 0.4,
-   "text": "Somebody who had been alone for three thousand years. So the big man told him a story."
+   "text": "Somebody who had been alone for three thousand years! So the big man told him a story!"
   },
   {
    "id": "g13",
@@ -1383,7 +1383,7 @@
    "id": "g14",
    "who": "finn",
    "hold": 0.7,
-   "text": "There was a jar, and it had only one rule."
+   "text": "There was a jar, and it had only one rule!"
   },
   {
    "id": "g15",
@@ -1401,7 +1401,7 @@
    "id": "g17",
    "who": "finn",
    "hold": 0.4,
-   "text": "Then you never have to finish us. And you did not break your word."
+   "text": "Then you never have to finish us! And you did not break your word!"
   },
   {
    "id": "g18",
@@ -1432,7 +1432,7 @@
    "id": "g20",
    "who": "finn",
    "hold": 0.8,
-   "text": "You can stay with us, if you want."
+   "text": "You can stay with us, if you want!"
   },
   {
    "id": "g21",
