@@ -112,7 +112,7 @@ shot(S('c2') - 0.1, 'home', 'the second lock', (w, t, k, cam, u) => {
   cm(cam, k, { tg: [-3.8, 1.56, 0.04], tg2: [-3.7, 1.5, 0.12], yaw: [PI - 0.5, PI - 0.3], pitch: [4, 0], dist: [1.1, 1.7], fov: 42, e: sm(0.4, 1) }); hand(cam, t); shake(cam, t, 0.35 * hit(t, Wd('c2', 5) + 0.02, 0.2)); return { vignette: 0.45 };
 });
 shot(S('c3') - 0.4, 'home', 'she cried all night', (w, t, k, cam, u) => { // the wall seen edge on: rain and Mom on the left, the boy on the right
-  const cut = 23.55, gone = t > cut, q = smooth(cut, cut + 0.9, t), L = w.home.L; w.home.open = false; use('home', [C.boy, C.it, ...(gone ? [] : [C.mom])]); L.room('night', 'dawn', q * 0.8); L.sunAt(-0.5, 40, V(-4, 0, 0.6), 3); L.hemi.intensity += bolt(t) * 1.6; L.pt2.position.set(-3.0, 1.5, 1.3); L.pt2.intensity = 2.2 * (1 - q); door(w, 0, 1, 1); if (!gone) { K.also('home', C.rain); C.rain.fall(t, [-6.3, 0, 0.6], 4.6, 5, 6, -0.18, (x, y, z) => x < -4.2 && (x < -5.75 || z < -0.75 || z > 1.55)); }
+  const cut = Wd('c3', 4) - 0.09, gone = t > cut, q = smooth(cut, cut + 0.9, t), L = w.home.L; w.home.open = false; use('home', [C.boy, C.it, ...(gone ? [] : [C.mom])]); L.room('night', 'dawn', q * 0.8); L.sunAt(-0.5, 40, V(-4, 0, 0.6), 3); L.hemi.intensity += bolt(t) * 1.6; L.pt2.position.set(-3.0, 1.5, 1.3); L.pt2.intensity = 2.2 * (1 - q); door(w, 0, 1, 1); if (!gone) { K.also('home', C.rain); C.rain.fall(t, [-6.3, 0, 0.6], 4.6, 5, 6, -0.18, (x, y, z) => x < -4.2 && (x < -5.75 || z < -0.75 || z > 1.55)); }
   if (!gone) act(C.mom, t, { at: [-4.42, 0, 0.62], ry: -PI / 2, ...huddle(C.mom), shiver: 1, head: [0.42, 0.75, 0.05] }, { ...WET, mouth: 'cry', tear: 0.8, open: 0.3 });
   act(C.boy, t, { at: [-3.68, 0, 0.62], ry: PI / 2, ...huddle(C.boy), head: [lerp(0.38, 0.1, q), -0.75, 0], shiver: 0.3 * (1 - q) }, { mouth: gone ? 'o' : 'wobble', brow: -1, wet: 1, tear: 0.5, open: 1, look: [-0.2, gone ? 0.2 : -0.4] }); pet(t, [-2.95, 0, 0.75], -1.25, { sit: 0.9, wag: 0.1, look: [0.15, 0] }); act(C.it, t, { at: [0.6, 0, -2.0], ry: -1.2, still: 1 }, IT);
   cm(cam, k, { tg: [-3.98, 0.82, 0.5], yaw: [0.012, 0.0], pitch: [5, 3], dist: [4.4, 3.8], fov: 42 }); hand(cam, t, 0.6); return { vignette: 0.4, flash: 0.25 * hit(t, cut - 0.03, 0.3) };
@@ -121,13 +121,13 @@ shot(S('c3') - 0.4, 'home', 'she cried all night', (w, t, k, cam, u) => { // the
 // ---- 4. the morning ------------------------------------------------------------------------------------------------------------------------------------
 const CK = [-5.0, 0.005, 0.42];
 shot(S('d1') - 0.12, 'home', 'a cake on the step', (w, t, k, cam, u) => {
-  use('home', [C.boy, C.cake, C.card]); dawn(w); const q = easeOut(clamp((u - 0.12) / 0.7)); door(w, 1.75 * q, 0, 0); K.put(C.cake, CK, 0.3); C.cake.burn(t, 0); K.put(C.card, [-5.32, 0.0, 0.66], [0, -1.2, 0]);
+  use('home', [C.boy, C.cake, C.card]); dawn(w); const q = easeOut(clamp((u - 0.12) / 0.7)); door(w, 1.75 * q, 0, 0); K.put(C.cake, CK, 0.3); C.cake.burn(t, 0); K.put(C.card, [-4.66, 0.004, 0.8], [0, -PI / 2 + 0.1, 0]);
   act(C.boy, t, { at: [-3.62 - 0.2 * smooth(0.5, 1.2, u), 0, 0.42], ry: -PI / 2, ...(u > 0.5 && u < 1.2 ? walk(C.boy, 0.2 * smooth(0.5, 1.2, u), 0.3) : {}), head: [lerp(-0.1, 0.48, smooth(0.75, 1.1, u)), 0, 0] }, { mouth: u > 0.95 ? 'o' : 'soft', look: [0, -0.8 * smooth(0.8, 1.1, u)], big: 1 + 0.12 * smooth(0.9, 1.1, u), brow: -0.4 });
   cm(cam, k, { tg: [-4.75, 0.32, 0.42], tg2: [-4.55, 0.62, 0.42], yaw: [-PI / 2 - 0.42, -PI / 2 + 0.1], pitch: [6, 13], dist: [1.55, 2.7], fov: 44, e: sm(0, 1) }); hand(cam, t); return { bloom: 0.5 };
 });
 shot(S('d2') - 0.1, 'home', 'it was my birthday', (w, t, k, cam, u) => {
-  use('home', [C.boy, C.cake, C.card]); dawn(w, V(-4.8, 0, 0.4), 2); door(w, 1.75, 0, 0); K.put(C.cake, CK, 0.3); C.cake.burn(t, 0); const q = smooth(0.25, 0.7, u);
-  act(C.boy, t, { at: [-4.28, 0, 0.42], ry: -PI / 2, ...kneel(C.boy, 1), lean: 0.35, world: { 1: V(-4.88, 0.12 + 0.18 * q, 0.72 - 0.12 * q), [-1]: V(-4.62, 0.2, 0.2) }, curl: { 1: 0.6 }, head: [0.42, 0, 0] }, { mouth: 'soft', brow: -0.8, wet: 1, look: [0, -0.9] }); K.put(C.card, [-4.93, 0.13 + 0.18 * q, 0.6 - 0.05 * q], [1.05 * q, -PI / 2 + 0.1, 0]);
+  use('home', [C.boy, C.cake, C.card]); dawn(w, V(-4.8, 0, 0.4), 2); door(w, 1.75, 0, 0); K.put(C.cake, CK, 0.3); C.cake.burn(t, 0); const q = smooth(0.05, 0.7, u);
+  act(C.boy, t, { at: [-4.28, 0, 0.42], ry: -PI / 2, ...kneel(C.boy, 1), lean: 0.35, world: { 1: V(lerp(-4.52, -4.62, q), lerp(0.26, 0.42, q), lerp(0.76, 0.66, q)), [-1]: V(-4.62, 0.2, 0.2) }, curl: { 1: 0.7 }, head: [0.42, 0, 0] }, { mouth: 'soft', brow: -0.8, wet: 1, look: [0, -0.9] }); const h = handW(C.boy, 1), a = 0.35 + 0.65 * q; C.card.root.rotation.order = 'YXZ'; K.put(C.card, [h.x - 0.085, h.y - 0.095 * a, h.z - 0.07], [a, -PI / 2 + 0.1, 0]);
   cm(cam, k, { tg: [-4.78, 0.42, 0.44], yaw: [-PI / 2 - 0.5, -PI / 2 + 0.1], pitch: [24, 11], dist: [2.3, 1.9], fov: 42 }); hand(cam, t); return { bloom: 0.5 };
 });
 shot(Wd('d2', 4) - 0.1, 'home', 'Mom had gone out to get it', (w, t, k, cam, u) => { // the evening before: she comes home, the box in her arms, and finds no key
@@ -174,7 +174,7 @@ const always = (w, t) => K.fish.swim(t);
 for (const n of ['the handle', 'three knocks', 'right behind me', 'the knocking got louder', 'the second lock']) bg(n, (w, t) => { always(w, t); });
 bg('Mom was making dinner', (w, t) => always(w, t));
 bg('a cake on the step', (w, t, u) => { K.LIFE.flock('home', u, [-22, 11, -22], 0.4, 6, 1.3); K.LIFE.butterflies('home', t, [[-5.6, 0.55, 1.35, 0.5]]); pet(t, [-3.3, 0, 0.95], -PI / 2, { wag: 1, look: [0.1, 0] }); });
-bg('it was my birthday', (w, t) => K.LIFE.butterflies('home', t, [[-5.35, 0.35, 0.75, 0.4]]));
+bg('it was my birthday', (w, t) => K.LIFE.butterflies('home', t, [[-4.35, 0.62, 1.12, 0.5]]));
 bg('the wrong one', (w, t) => K.LIFE.petals('home', t, [-4.9, 0, 0.4], { w: 2.4, d: 3, h: 2.6, gain: 0.4 }));
 bg('the door shuts', (w, t, u) => { K.LIFE.flock('home', u, [-16, 13, -30], 0.2, 6, 1.4); K.LIFE.leaves('home', t, [-5.3, 0, -1.4], { w: 1.8, d: 3.4, h: 2.6, gain: 0.35 }); });
 
