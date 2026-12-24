@@ -360,6 +360,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   **Doors (the viewer: "another door in he passes, that z fight"): a house whose door opens is built with `house2(..., {open: 1})`** (a real hole in the wall, a lit hall behind it) and the live leaf `makeLeaf().at(angle)`; never open a leaf in front of a painted door. Frames around a hole must stand 2 cm INTO it: a frame edge exactly on the wall's edge shimmered.
   Order: `audio/up_timing.py`, `render.mjs shots > build/epup/shots.txt`, stills of 4 moments a shot, flicker test on every shot, `render/up_parts.sh`, `audio/up_audio.py`. Cover: `EXTRA=cover=1 EP=up ... stills 5`.
   **Motion blur: `BLUR=4 SHUT=0.6`** (4 moments close together): `BLUR=3` alone spreads them over the whole frame, and fast hands show as three separate ghosts.
+  **Render time:** 3 parts at BLUR=4 take about 2 h 10 min and a background command is stopped after 2 h: cut the film into pieces of about 300 frames at shot starts (3 at a time, one command per hour of work).
+  A killed part has no index, but its frames are there: read the length-prefixed units after `mdat`, put the SPS / PPS of a finished part in front, and the `.h264` decodes (`render/salvage.py`); only the rest is rendered again.
   Traps: the open lid of the box blocks cameras behind it (lay it beside the box: `off`); frame a giant's FACE by lowering her (`y` -0.3 to -0.5), not by raising the camera into the lid; walkers near the picture's edge fall outside a vertical frame (keep |x| under ~1.4 at 3 m); a boom goes after the last word of its line.
 
 ## Granny & Biscuit (long form, Dec 2026)
