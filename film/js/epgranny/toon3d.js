@@ -32,7 +32,7 @@ export function inkMat(w = 1, color = 0x1b1022, b = 1) {
         float k = clamp(uNear / max(gl_Position.w, 1e-3), 0.35, 1.0);
         if (l > 1e-5) gl_Position.xy += cn.xy / l * (uPx * uW * k) * 2.0 / uRes * gl_Position.w;
         #ifndef USE_LOGDEPTHBUF
-        if (uBias > 0.0) { float vz = mvPosition.z - uBias * ${(b || 1).toFixed(2)} * (1.0 + 0.12 * gl_Position.w); gl_Position.z = (projectionMatrix[2][2] * vz + projectionMatrix[3][2]) / -vz * gl_Position.w; } // the line sits a little behind its shape: no slivers where shapes cross
+        if (uBias > 0.0 && gl_Position.w > 0.25) { float vz = mvPosition.z - uBias * ${(b || 1).toFixed(2)} * (1.0 + 0.12 * gl_Position.w); gl_Position.z = (projectionMatrix[2][2] * vz + projectionMatrix[3][2]) / -vz * gl_Position.w; } // the line sits a little behind its shape: no slivers where shapes cross (not for corners beside or behind the camera: dividing by ~0 threw the line of a long kerb over the road)
         #endif
       }`);
     s.fragmentShader = 'varying float vFar;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.22, 0.40), vFar * 0.75);'); // far lines soften, so they do not sparkle

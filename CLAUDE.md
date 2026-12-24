@@ -349,6 +349,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   Cast in `people.js`: `bo`, `mam`, `lily`, `opa`, `nico`, pajama versions of the old crowd (`PJ()`), `mayorU`. Places `film/js/town/dream.js`: `buildDream`, `buildRoofs` (night town from above), `makeBedD`, `makeWhale`, `makeHen().at()`, `makeDoorY().at(angle, glow)`, `buildStreetY`, `buildBreakfast`, `buildWard` + `makeCurtains`, `buildInside`, `makeMini`. Sheet: `towndream.html` 0-13.
   Order: `audio/dream_timing.py`, `render.mjs shots > build/epdream/shots.txt`, draft, flicker test, `render/dream_parts.sh` (BLUR=3), `audio/dream_audio.py`. Cover: `EXTRA=cover=1 EP=dream ... stills 21.9`.
   Traps: import paper.js, lies.js, forget.js before dream.js (moods); a door that opens inward goes through whoever stands behind it: he steps up after it is open; a sound hit on a whispered line ("on our street") must wait until the last word is over (check voice against bed word by word, at least 6 dB).
+  **Check the finished film for one-frame flashes** (found after the full render): shrink it to 36x64 and look for blocks that go A-B-A over 1 to 3 frames. Two causes, both fixed at the source: the ink line of a very long box (the 160 m kerb) jumped in front of the road when a corner
+  sat level with the camera (`toon3d.js`: no depth shift under w 0.25), and a ground made of one huge quad lost its light or shadow for a frame (`flat()` in `world2.js` now cuts it into 6 m tiles). To see which shots a shader fix touches, render the film at 270x480 before and after (1 min each) and compare.
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
