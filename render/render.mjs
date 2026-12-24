@@ -134,7 +134,7 @@ try {
     const to = +(rest[2] || dur);
     const out = path.join(BUILD, rest[3] || 'video.mp4');
     fs.mkdirSync(BUILD, { recursive: true });
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', process.env.X264 || 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round((to - from) * fps);
     const t0 = Date.now();
     for (let i = 0; i < n; i++) {
