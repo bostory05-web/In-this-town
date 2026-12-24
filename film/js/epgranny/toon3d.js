@@ -18,7 +18,7 @@ export function toon(color, o = {}) {
 
 // One shared set of outline uniforms: uPx is the line width in pixels at full strength, uNear the camera
 // distance under which the line is full width (farther things get thinner lines, down to 35%).
-export const INK = { uBias: { value: 0 }, uPx: { value: 6 }, uRes: { value: new THREE.Vector2(1080, 1920) }, uNear: { value: 4 } };
+export const INK = { uBias: { value: 0 }, uPx: { value: 6 }, uRes: { value: new THREE.Vector2(1080, 1920) }, uNear: { value: 4 }, uBig: { value: 0 } };
 const inkMats = new Map();
 export function inkMat(w = 1, color = 0x1b1022, b = 1) {
   const key = `${w}|${color}|${b}`;
@@ -26,10 +26,10 @@ export function inkMat(w = 1, color = 0x1b1022, b = 1) {
   const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, INK, { uW: { value: w } });
-    s.vertexShader = 'uniform float uPx, uNear, uW, uBias; uniform vec2 uRes; varying float vFar;\n' + s.vertexShader.replace('#include <project_vertex>', /* glsl */`#include <project_vertex>
+    s.vertexShader = 'uniform float uPx, uNear, uW, uBias, uBig; uniform vec2 uRes; varying float vFar;\n' + s.vertexShader.replace('#include <project_vertex>', /* glsl */`#include <project_vertex>
       { vec3 vn = normalize(normalMatrix * normal); vec4 cn = projectionMatrix * vec4(vn, 0.0);
-        float l = length(cn.xy); vFar = smoothstep(7.0, 26.0, gl_Position.w) * min(1.0, uBias * 1000.0);
-        float k = clamp(uNear / max(gl_Position.w, 1e-3), 0.35, 1.0);
+        float l = length(cn.xy); vFar = smoothstep(7.0, 26.0, gl_Position.w) * min(1.0, uBias * 1000.0) * (1.0 - uBig * smoothstep(38.0, 46.0, gl_Position.w));
+        float k = clamp(uNear / max(gl_Position.w, 1e-3), 0.35, 1.0); k = mix(k, 0.8, uBig * smoothstep(38.0, 46.0, gl_Position.w));
         if (l > 1e-5) gl_Position.xy += cn.xy / l * (uPx * uW * k) * 2.0 / uRes * gl_Position.w;
         #ifndef USE_LOGDEPTHBUF
         if (uBias > 0.0 && gl_Position.w > 0.25) { float vz = mvPosition.z - uBias * ${(b || 1).toFixed(2)} * (1.0 + 0.12 * gl_Position.w); gl_Position.z = (projectionMatrix[2][2] * vz + projectionMatrix[3][2]) / -vz * gl_Position.w; } // the line sits a little behind its shape: no slivers where shapes cross (not for corners beside or behind the camera: dividing by ~0 threw the line of a long kerb over the road)
