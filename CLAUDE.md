@@ -352,6 +352,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   **Check the finished film for one-frame flashes** (found after the full render): shrink it to 36x64 and look for blocks that go A-B-A over 1 to 3 frames. Two causes, both fixed at the source: the ink line of a very long box (the 160 m kerb) jumped in front of the road when a corner
   sat level with the camera (`toon3d.js`: no depth shift under w 0.25), and a ground made of one huge quad lost its light or shadow for a frame (`flat()` in `world2.js` now cuts it into 6 m tiles). To see which shots a shader fix touches, render the film at 270x480 before and after (1 min each) and compare.
 
+- **Retention graph of the shadow video (Dec 25 2026):** starts at ~137 % (replays), 96 % by second 9, then a slow fall to ~63 %; the last 3 s drop to 48 %. So: the rule and a SECOND surprise inside the first 9 s, and no line that sounds like an ending before the loop.
+- Eighth video (script written, waiting for the voice): **Don't Look Up** (`script/town/up/adam_script.txt`): the town lives in a box under a giant girl's bed, because "my mom said no pets". Loop: "And she said," runs into the first line, now about her own town.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
