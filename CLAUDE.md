@@ -213,6 +213,13 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Before the mix: a small script that evaluates every `w()`, `S()`, `shot()` and `EV[..][i]` of the sound file finds wrong words and indexes in 2 s (the score alone takes 3 minutes to play).
 - Captions cut by hand: `HAND` in `caps.js` (id: pieces with ` | ` between them). Print all splits and read them once.
 - Posters (`film/js/ep24/poster.js`): `genie()`, `jarP()`. KEEP TALKING! (genie against Haldor) / HE OPENED IT! (Finn).
+- Voices of a long film: when good tries fail only on "pair" (0.82-0.84), one EARLIER take of that actor is the odd one. Set that one aside, use the "failed" ones. Finn's lines pass when they start with
+  "Captain, ..." or "Look, Captain, ..."; short questions fail; a captain line that comes out too high gets calmer punctuation (no "!"). A line that got new words: check that the caption splits (`caps.js`) and every
+  `at(id, word)` in the shots still find their words, because a missing word stops every render that starts meanwhile.
+- `X264=faster` for ALL parts (one extradata hash). `Q=queueb.txt` gives fresh render runners their own list while the old ones finish: a runner is killed after 2 hours, and the part it is rendering is lost.
+- Nothing in a picture may pulse: an edge that goes back and forth (`sin(t * 9)` on the radius of the paper world) reads as flicker. Such an edge moves one way only.
+- The mix: a cap at -15 dB on hits + music (no crash is louder than the people) and a breath of air at -57 dB under everything (the pauses between the effects were digital silence).
+- Send copy of 20 minutes: x264 slow in two passes at 2400k is enough for this flat style (SSIM 0.989 against the master); HEVC was not better.
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
