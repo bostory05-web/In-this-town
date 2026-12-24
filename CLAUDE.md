@@ -310,6 +310,12 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     then the doubtful moments large; mistakes are fixed by making only their pieces again (`rm c05.ok`, `render/town_render.sh`).
   - *Flicker*: a door frame, a panel and the end of a wall must not lie in one plane: make the frame a few millimetres prouder on every side.
   - *Memory*: one render piece takes about 3 GB: 3 pieces (`JOBS=3 render/town_render.sh <ep>`) plus one light job at most; 4 recorders plus 3 browsers got one killed.
+  - **Story mistakes** (Dec 2026; the viewer: "check every video 2 times for these stupid mistakes"). Watch every film in motion at 5 pictures a second BEFORE the render, with these questions:
+    - Does the picture show what the words say? ("his haircut" needs a boy with a silly cut, "she pointed" a finger seen from the side, "then the flowers" flowers, "all night" the night.) Then show who or what it is about only when the word comes.
+    - Does anything move, float or stand up without a hand? A thing that is picked up is held from the first picture after a cut (`handW(P, 1)` + a small offset); a hand that cannot reach is listed as "short" by the arm check.
+    - Never a fixed second in a shot (`t > 23.55`): the voice timing changes and the scene is over before it begins. Use `Wd('c3', 4)`. `grep -nE "= [0-9]{2}\.[0-9]" film/js/ep<EP>/shots.js` finds them.
+    - A render piece starts fresh: every shot must place everything it shows. `EP=x node render/order_check.mjs` draws shots alone and after the others and lists differences. `EP=x node render/what_is.mjs <second> <x> <y>` tells what a strange thing in the picture is.
+    - After a change of the voice: list all shots shorter than 0.5 s. A lathe profile runs from bottom to top, or only its dark outline shows.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 
 ## Granny & Biscuit (long form, Dec 2026)
