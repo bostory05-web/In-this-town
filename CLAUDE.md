@@ -220,6 +220,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Nothing in a picture may pulse: an edge that goes back and forth (`sin(t * 9)` on the radius of the paper world) reads as flicker. Such an edge moves one way only.
 - The mix: a cap at -15 dB on hits + music (no crash is louder than the people) and a breath of air at -57 dB under everything (the pauses between the effects were digital silence).
 - Send copy of 20 minutes: x264 slow in two passes at 2400k is enough for this flat style (SSIM 0.989 against the master); HEVC was not better.
+- The send copy can be made in two halves at the same time (the first half while the last parts still render), but two-pass x264 writes another base quality number (`pic_init_qp`) into each half, and a phone
+  can show blocks after such a join. `render/stitch.py` gives both halves one header without a new encode; then compare the `framemd5` of the joined film with that of the halves (must be the same).
 
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
