@@ -753,7 +753,7 @@
    "id": "c33",
    "who": "finn",
    "hold": 1.8,
-   "text": "Captain, there are trees everywhere!"
+   "text": "Look, Captain, there are trees everywhere!"
   },
   {
    "id": "c34",
@@ -814,7 +814,7 @@
    "id": "c43",
    "who": "haldor",
    "hold": 1.0,
-   "text": "Why is everybody looking at me?"
+   "text": "Why is everybody looking at me like that?"
   },
   {
    "id": "c44",
@@ -863,7 +863,7 @@
    "id": "d5",
    "who": "haldor",
    "hold": 0.5,
-   "text": "All of it? Which word do you want?"
+   "text": "That is a lot of gold! Which word do you want?"
   },
   {
    "id": "d6",
