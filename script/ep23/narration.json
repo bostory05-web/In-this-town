@@ -26,8 +26,7 @@
    "id": "o4",
    "who": "finn",
    "hold": 0.2,
-   "text": "Captain, I never wrote this letter!",
-   "pin": 10.912
+   "text": "Captain, I never wrote this letter!"
   },
   {
    "id": "o5",
@@ -40,7 +39,8 @@
    "who": "narrator",
    "hold": 0.5,
    "text": "And then the sea opened, right under our ship.",
-   "pin": 18.03
+   "pin": 18.488333,
+   "gap": 0.1
   },
   {
    "id": "o7",
@@ -97,7 +97,8 @@
    "who": "narrator",
    "hold": 0.5,
    "text": "A ring of water, a ring of land, and another, and another. And in the middle, a palace of gold. Exactly like in the legend.",
-   "pin": 56.06
+   "pin": 56.518333,
+   "gap": 0.1
   },
   {
    "id": "a8",
@@ -195,14 +196,15 @@
    "id": "b4",
    "who": "crane",
    "hold": 0.4,
-   "text": "Your Majesty, was it you who sent us this letter?"
+   "text": "Your Majesty, did you send this letter to our ship?"
   },
   {
    "id": "b5",
    "who": "king",
    "hold": 0.3,
    "text": "Me? A king never asks anybody for help!",
-   "pin": 138.746
+   "pin": 139.204333,
+   "gap": 0.1
   },
   {
    "id": "b6",
@@ -233,14 +235,15 @@
    "id": "b18",
    "who": "king",
    "hold": 0.4,
-   "text": "Isn't it beautiful? You may keep it."
+   "text": "It is a beautiful name. You may keep it."
   },
   {
    "id": "b19",
    "who": "haldor",
    "hold": 0.4,
    "text": "So the only one who writes like Finn is Finn.",
-   "pin": 164.329
+   "pin": 164.787333,
+   "gap": 0.1
   },
   {
    "id": "b8",
@@ -351,7 +354,7 @@
    "id": "c10",
    "who": "finn",
    "hold": 0.4,
-   "text": "Captain, they all think that this wall will hold forever!"
+   "text": "Look, Captain, they are not afraid of the wall at all!"
   },
   {
    "id": "c11",
@@ -364,7 +367,8 @@
    "who": "narrator",
    "hold": 0.5,
    "text": "So he rang the biggest bell in the city. And everybody clapped, and asked for another song.",
-   "pin": 257.226
+   "pin": 257.684333,
+   "gap": 0.1
   },
   {
    "id": "c12",
@@ -451,14 +455,16 @@
    "id": "d6",
    "who": "finn",
    "hold": 0.7,
-   "text": "Captain, the king is still in there!"
+   "text": "Look, Captain, the king is still in his palace!"
   },
   {
    "id": "d7",
    "who": "king",
    "hold": 0.7,
    "text": "Don't worry about me! It is only a little bit wet!",
-   "chapter": "The king who would not leave"
+   "chapter": "The king who would not leave",
+   "pin": 333.05,
+   "gap": 0.1
   },
   {
    "id": "d8",
@@ -520,7 +526,9 @@
    "who": "haldor",
    "hold": 2.2,
    "text": "We are alive! So, who wrote that letter?",
-   "chapter": "Who wrote it?"
+   "chapter": "Who wrote it?",
+   "pin": 384.95,
+   "gap": 0.1
   },
   {
    "id": "e2",
@@ -586,13 +594,15 @@
    "id": "e12",
    "who": "finn",
    "hold": 0.8,
-   "text": "Captain, where did all the other boats go?"
+   "text": "Look, Captain, all the other boats are gone!"
   },
   {
    "id": "e13",
    "who": "crane",
    "hold": 0.5,
-   "text": "They went home, Finn. Thousands of years ago."
+   "text": "They went home, Finn. Thousands of years ago.",
+   "pin": 439.6,
+   "gap": 0.1
   },
   {
    "id": "e14",
@@ -642,7 +652,7 @@
    "id": "f7",
    "who": "finn",
    "hold": 0.6,
-   "text": "Captain, something inside that jar is knocking."
+   "text": "Captain, I can hear somebody knocking inside that jar!"
   }
  ]
 }
