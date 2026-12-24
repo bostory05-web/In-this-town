@@ -74,7 +74,7 @@ shot(S('b1') - 0.12, 'home', 'Mom was making dinner', (w, t, k, cam, u) => {
   cm(cam, k, { tg: [0.15, 0.95, 0.1], tg2: [0.5, 0.98, -0.4], yaw: [-0.5, -0.3], pitch: [13, 7], dist: [4.9, 4.4], fov: 46 }); hand(cam, t); return { vignette: 0.32 };
 });
 shot(S('b2') - 0.08, 'home', 'three knocks', (w, t, k, cam, u) => {
-  use('home', [C.boy, C.it]); inN(w, t, V(-1.8, 0, 0.5), 3.6); door(w, 0, 1, 0, 0.6 * beat(t, KNOCK), t); const q = smooth(KNOCK[0] + 0.06, KNOCK[0] + 0.36, t), j = t - KNOCK[0] - 0.04; draw(t, { stop: j > 0, head: [lerp(0.38, -0.05, q), 1.3 * q, 0], twist: 0.55 * q, face: j > 0 ? { mouth: 'o', big: 1.1, look: [0.7, 0], browUp: 0.8, noblink: 1 } : undefined }); pet(t, [-1.75, 0, 0.0], -1.4, { wag: 0.1, bark: barks(t, [S('b3') - 0.47, S('b3') - 0.23]), hop: hop(t - S('b3') + 0.49, 0.06, 0.2), look: [0, 0] });
+  use('home', [C.boy, C.it]); inN(w, t, V(-1.8, 0, 0.5), 3.6); door(w, 0, 1, 0, 0.6 * beat(t, KNOCK), t); cook(w, t); const q = smooth(KNOCK[0] + 0.06, KNOCK[0] + 0.36, t), j = t - KNOCK[0] - 0.04; draw(t, { stop: j > 0, head: [lerp(0.38, -0.05, q), 1.3 * q, 0], twist: 0.55 * q, face: j > 0 ? { mouth: 'o', big: 1.1, look: [0.7, 0], browUp: 0.8, noblink: 1 } : undefined }); pet(t, [-1.75, 0, 0.0], -1.4, { wag: 0.1, bark: barks(t, [S('b3') - 0.47, S('b3') - 0.23]), hop: hop(t - S('b3') + 0.49, 0.06, 0.2), look: [0, 0] });
   fly(cam, k, { at: [1.15, 1.5, 1.35], at2: [0.45, 1.4, 1.2], tg: [-1.6, 0.92, 0.55], tg2: [-2.6, 0.98, 0.4], fov: 46, e: sm(0.3, 0.9) }); hand(cam, t); shake(cam, t, 0.5 * beat(t, KNOCK)); return { vignette: 0.36 };
 });
 shot(S('b3') - 0.1, 'home', 'through the peephole', (w, t, k, cam, u) => {

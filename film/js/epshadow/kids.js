@@ -208,6 +208,7 @@ function addHair(L, head, hair, P) {
     for (let i = 0; i < 8; i++) clump(-1.05 + i * 0.3, 0.86 + (i % 2) * 0.08, R * 0.2, R * (m ? 0.5 + 0.12 * (i % 3) : 0.4), 0.2);
     for (let i = 0; i < 9; i++) clump(Math.PI - 1.5 + i * 0.375, 1.5 + (i % 2) * 0.12, R * 0.22, R * 0.5, 0.2);
     for (let i = 0; i < 6; i++) clump(Math.PI - 0.95 + i * 0.38, 1.98, R * 0.19, R * 0.4, 0.15);
+    for (const s of [-1, 1]) M(new THREE.SphereGeometry(R * 1.035, 16, 10, Math.PI / 2 + (s > 0 ? 1.1 : -2.4), 1.3, 0.8, 0.62), hair, { parent: head, ink: 0 }); // (hair under the locks: no skin between them)
     for (const s of [-1, 1]) for (const [a, th, r, l] of [[1.2, 1.0, 0.24, 0.62], [1.5, 1.12, 0.24, 0.66], [1.85, 1.3, 0.24, 0.6]]) clump(s * a, th, R * r, R * l, 0.12); // the temples: no straight edge from the side
     for (let i = 0; i < 7; i++) clump(i * 0.9 + 0.3, 0.5, R * 0.25, R * (m ? 0.62 : 0.4), m ? 0.6 : 0.35);
   } else if (L.hairStyle === 'bob' || L.hairStyle === 'long' || L.hairStyle === 'tails') { // women and girls: a round cap of hair, a fringe to one side
@@ -233,7 +234,7 @@ export function makePerson(id, over = {}) {
   const body = toon(0xffffff, { map: topTex(L) });
   M(lathe([[0.001, -0.02], [sw * 0.86, -0.02], [sw * 1.02 * B, T * 0.1], [sw * 1.0 * B, T * 0.35], [sw * 0.96, T * 0.62], [sw * 0.84, T * 0.82], [sw * 0.55, T * 0.95], [0.001, T * 0.98]], 40), body, { parent: torso, scale: [1, 1, 0.78] });
   M(new THREE.SphereGeometry(sw * 0.84, 24, 14), pants, { parent: hips, pos: [0, -0.01, 0], scale: [1, 0.62, 0.8] });
-  if (L.top === 'dress') M(lathe([[sw * 0.9, T * 0.16], [sw * 1.05, 0], [sw * 1.42, -L.hip * 0.42], [sw * 1.36, -L.hip * 0.43], [0.001, -L.hip * 0.3]], 40), sleeve, { parent: hips, scale: [1, 1, 0.82] });
+  if (L.top === 'dress') M(lathe((L.gown ? [[0.001, -L.hip * 0.5], [sw * 1.62, -L.hip * 0.71], [sw * 1.68, -L.hip * 0.7], [sw * 1.3, -L.hip * 0.3], [sw * 1.05, 0], [sw * 0.9, T * 0.16]] : [[0.001, -L.hip * 0.3], [sw * 1.36, -L.hip * 0.43], [sw * 1.42, -L.hip * 0.42], [sw * 1.05, 0], [sw * 0.9, T * 0.16]]), 40), sleeve, { parent: hips, scale: [1, 1, 0.82] });
   if (L.top === 'hoodie') M(new THREE.TorusGeometry(sw * 0.62, sw * 0.26, 10, 24), sleeve, { parent: torso, pos: [0, T * 0.93, -sw * 0.12], rot: [Math.PI / 2 - 0.35, 0, 0], ink: 0.8 });
   if (L.top === 'jacket' || L.top === 'coat') M(new THREE.TorusGeometry(sw * 0.5, sw * 0.16, 8, 24), sleeve, { parent: torso, pos: [0, T * 0.93, 0], rot: [Math.PI / 2 - 0.2, 0, 0], ink: 0.8 });
   M(new THREE.CylinderGeometry(L.R * 0.3, L.R * 0.34, 0.1, 14), skin, { parent: torso, pos: [0, T + 0.01, 0], ink: 0.6 });

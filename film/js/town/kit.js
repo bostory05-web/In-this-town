@@ -112,8 +112,8 @@ export function kit({ T, WT, DURATION, hot = [], soft = {}, tail = 0.35 }) {
   // cast({ name: figure or thing }): everything that comes and goes; only what use() names is on
   K.cast = (o) => { Object.assign(K.C, o); K.ALL = Object.values(K.C); return K.C; };
   K.people = (o) => K.cast(Object.fromEntries(Object.entries(o).map(([k, v]) => { const P = Array.isArray(v) ? makePerson(...v) : makePerson(v); flatShade(P); return [k, P]; })));
-  K.world = (w) => { W0 = w; K.LIFE = buildLife(w); return w; };
-  K.use = (set, list) => { const sc = W0[set].scene; for (const q of K.ALL) { const on = list.includes(q); q.root.visible = on; if (q.flat) { q.flat.visible = false; q.shade(true); } if (on && q.root.parent !== sc) sc.add(q.root); } if (W0[set].L) W0[set].L.U.uT.value = K.NOW; };
+  K.world = (w) => { W0 = w; K.LIFE = buildLife(w); if (QS.has('qa')) { K.worlds = w; globalThis.KIT = K; } return w; }; // (KIT: for render/order_check.mjs)
+  K.use = (set, list) => { const sc = W0[set].scene; for (const q of K.ALL) { const on = list.includes(q); q.root.visible = on; if (q.flat) { q.flat.visible = false; q.shade(true); } if (on && q.root.parent !== sc) sc.add(q.root); } const L = W0[set].L; if (L) L.U.uT.value = K.NOW; if (L?.pt) { L.pt.userData.home ||= L.pt.position.clone(); L.pt.position.copy(L.pt.userData.home); } }; // (the lamp back in its place: no shot takes the light of the shot before it)
   K.also = (set, q) => { const sc = W0[set].scene; if (q.root.parent !== sc) sc.add(q.root); q.root.visible = true; return q; };
   K.put = (q, at, ry = 0, k) => { q.root.position.set(...at); if (Array.isArray(ry)) q.root.rotation.set(...ry); else q.root.rotation.set(0, ry, 0); if (k) q.root.scale.setScalar(k); return q; };
   K.hold = (q, P, s, off = [0, 0, 0], rot) => { const h = P.arms[s].hand, p = V(...off).applyQuaternion(h.getWorldQuaternion(new THREE.Quaternion())).add(h.getWorldPosition(V())); q.root.position.copy(p); if (rot) { q.root.quaternion.copy(h.getWorldQuaternion(new THREE.Quaternion())); q.root.rotateX(rot[0]); q.root.rotateY(rot[1]); q.root.rotateZ(rot[2]); } }; // a thing in a hand
