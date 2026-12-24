@@ -100,7 +100,7 @@ a('c3',n,.6,"And then somebody sat down next to Finn. He had made himself very s
 a('c4',g,.5,"You can see much more from down here.")
 a('c5',f,.6,"What did you do in there for three thousand years?")
 a('c6',g,.5,"I counted the days. And sometimes I talked to the wall.")
-a('c7',f,.4,"And did your friends on the wall ever answer you?")
+a('c7',f,.4,"Captain, ask him if the wall ever answered!")
 a('c8',g,.6,"Not yet. But it is a very good listener.")
 a('c9',f,.8,"Look, you really don't have to finish us, you know.")
 a('c10',g,.5,"I gave my word, boy. A genie cannot break his word.")
