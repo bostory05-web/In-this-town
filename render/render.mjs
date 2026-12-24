@@ -138,8 +138,9 @@ try {
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps * B), '-c:v', 'mjpeg', '-i', '-', ...(B > 1 ? ['-vf', `tmix=frames=${B},select='eq(mod(n,${B}),${B - 1})',setpts=N/(${fps}*TB)`, '-r', String(fps)] : []), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round((to - from) * fps);
     const t0 = Date.now();
+    const cuts = B > 1 ? await page.evaluate(() => (window.FILM.SHOTS || []).map((s) => s.t0)) : []; // a frame that holds a cut shows only the new shot, never a mix of two
     for (let i = 0; i < n; i++) {
-      for (let j = 0; j < B; j++) { const buf = await grab(page, from + (i + j / B) / fps); if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r)); }
+      for (let j = 0; j < B; j++) { const f0 = from + i / fps, f1 = f0 + (B - 1) / B / fps, buf = await grab(page, cuts.some((c) => c > f0 && c <= f1) ? f1 : from + (i + j / B) / fps); if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r)); }
       if (i % 48 === 0) console.log(`frame ${i}/${n}  ${(from + i / fps).toFixed(2)}s  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)}s/frame`);
     }
     ff.stdin.end();

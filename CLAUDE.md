@@ -321,6 +321,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - **Retention rules of this film:** something changes in the first 0.3 s, a shot is 1.2 s on average, a new place every 6 to 8 s, a small secret for a second look (the dog's sausages), and **the last picture is the first picture** (same camera, light, birds), so the Short loops without a visible seam.
 - Dust clouds go beside the thing that pops up, never in front of it. New set names must be added to `NEAR` or the picture is black. A canvas mouth needs its own `Path2D`, or the outline is drawn round the teeth.
   Order: `audio/lies_timing.py`, `render.mjs shots > build/eplies/shots.txt`, a 270x480 draft at 10 fps (1.5 min) read as a sheet of 5 pictures a second, `render/slow_flicker.py`, `render/lies_parts.sh` (BLUR=3 for the whole film), `audio/lies_audio.py`. Cover: `EXTRA=cover=1 EP=lies ... stills 2`.
+  `BLUR=3` used to mix two shots in the one frame that holds a cut: `render.mjs` now shows only the new shot there. A camera tremble in a quiet talking shot reads as flicker: use `sf: 0.3` (slow) in `cam`, fast shake only in action.
+  Full render with BLUR=3: about 80 min in 3 parts. Single bad frames or shots can be re-rendered and swapped in (decode, replace, encode once at crf 15).
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
