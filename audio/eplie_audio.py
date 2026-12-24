@@ -129,7 +129,7 @@ def fx(a):
     put(a, lay(stomp(140), rustle(.3)), Wd('e3', 5) - .08, .24); put(a, lay(rustle(.18), (knock(1700) * .5, .12)), Wd('e3', 5) + .22, .22); put(a, giggle(1.3), S('e5') + .1, .12)
     put(a, boom(1.8, 42), WHO, .40); put(a, back(.5), WHO - .5, .16); put(a, tone([(0, 2900), (1.6, 2890)], 1.6, (1,)) * env(int(1.6 * SR), [(0, 0), (.5, 1), (1.6, 0)]), WHO + .3, .022)
     put(a, sob(.5, 300), E('e7', .3), .20)
-    for i in range(5): put(a, stomp(230), E('e7', .66) + i * .25, .20)
+    for i in range(5): put(a, stomp(230), E('e7', .36) + i * .24, .20)
     # night; pictures; the cookie; the shadow
     put(a, cricket(S('f2') - S('f1')), S('f1') - .1, .05); FB = S('f1b'); ticks(a, FB - .1, S('f2') - .2, .09); put(a, sob(.5, 260), FB + .05, .24); put(a, sob(.45, 250), FB + .75, .18); feet(a, FB - .1, .1, .78, Wd('f1b', 4), .3, .16, 260); put(a, rustle(.6), Wd('f1b', 4) + .05, .30); put(a, rustle(.3), Wd('f1b', 6), .18); put(a, breath(), S('f1') + .3, .13); put(a, breath(), S('f1') + 1.4, .10); put(a, creak(.6, 8, 16, 260), S('f1') + 1.1, .13)
     ticks(a, S('f2') - .1, S('f3') - .2, .09); put(a, creak(.4, 10, 18, 320), S('f2', .7), .07); put(a, lay(knock(1300) * .4, rustle(.2)), S('f2b') + .5, .24); put(a, bird(), S('f2b') + .2, .10); put(a, stomp(240), S('f2b') + 1.0, .16); put(a, stomp(240), S('f2b') + 1.25, .14)

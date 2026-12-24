@@ -123,7 +123,7 @@ def fx(a):
     put(a, rustle(.4), Wd('d5', 4), .34); put(a, sob(.4, 420), S('d5') + 1.0, .16); put(a, breath(), S('d6') + .2, .14); put(a, sob(.35, 300), Wd('d6', 10) + .35, .20)
     # her light
     put(a, still_(S('e2') - S('e1') + .2), S('e1') - .3, .12); put(a, flame(.6), PF - .7, .24); put(a, puff_(), PF - .06, .80); put(a, fizz(1.2), PF + .05, .20); put(a, sob(.5, 420), PF + .55, .24)
-    for q in (S('e2') - .12, Wd('e2', 1) - .12, Wd('e2', 3) - .12): put(a, whoosh(.35, 400, 3000), q - .15, .34); put(a, tick_(1200), q + .02, .30)
+    for q in (S('e2') - .4, S('e2') + .14, S('e2') + .7): put(a, whoosh(.35, 400, 3000), q - .15, .34); put(a, tick_(1200), q + .02, .30)
     A = Wd('e2', 5) - .1; crackle_(a, A, S('e3') - .2, .16); put(a, breath(), A + .8, .24)
     A, Z = S('e3') - .1, Wd('e3', 4) - .1; waves(a, A, Z, .16); put(a, gull(), A + .25, .16); put(a, gasp_(), A + .3, .20); A, Z = Z, Wd('e3', 8) - .1; put(a, cricket(Z - A), A, .05); [put(a, laugh(270 - 6 * i), A + .45 + i * .16, .30) for i in range(3)]; put(a, tick_(1900), A + .2, .10)
     A, Z = Z, S('f1') - .25; claps(a, A + .1, Wd('e3', 14), .30, .31); street(A, Z); put(a, bell(hz(81), 1.2), A + .1, .20); put(a, bell(hz(77), 1.2), A + .5, .18); put(a, swish(.35), A + .6, .16); put(a, giggle(.9), A + .7, .14); put(a, creak(.5, 9, 16, 300), Wd('e3', 17), .16); put(a, gust(1.2), Wd('e3', 15), .20)

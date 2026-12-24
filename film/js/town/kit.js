@@ -92,7 +92,7 @@ export function act(P, t, p, f = { mouth: 'soft' }, seed = P.L.hip * 10) {
 export const walk = (P, m, stride = P.L.hip * 0.9, o = {}) => ({ gait: gait(P, step(P, m, stride) + (o.ph || 0), { stride, ...o }) });
 export const run = (P, m, stride = P.L.hip * 1.55, o = {}) => ({ gait: gait(P, step(P, m, stride, 1) + (o.ph || 0), { stride, run: 1, ...o }) });
 export const crouch = (P, k = 1, o = {}) => ({ hipY: P.L.hip * 0.62 * k, lean: 0.12 + 0.5 * k, foot: { [-1]: [-P.L.sh * 0.7, 0, 0.1 * k, 0], 1: [P.L.sh * 0.7, 0.0, -0.12 * k, 0.6 * k] }, hipZ: -0.06 * k, ...o });
-export const kneel = (P, k = 1) => ({ hipY: P.L.hip * 0.5 * k, hipZ: -0.1 * k, foot: { [-1]: [-P.L.sh * 0.55, 0, -P.L.hip * 0.5 * k, 1.2 * k], 1: [P.L.sh * 0.55, 0, -P.L.hip * 0.5 * k, 1.2 * k] }, knee: { [-1]: [-0.1, -0.35, 1], 1: [0.1, -0.35, 1] } });
+export const kneel = (P, k = 1) => ({ hipY: P.L.hip * 0.5 * k, hipZ: -0.1 * k, foot: { [-1]: [-P.L.sh * 0.55, P.L.leg * 2.1 * k, -P.L.hip * 0.57 * k, 1.2 * k], 1: [P.L.sh * 0.55, P.L.leg * 2.1 * k, -P.L.hip * 0.57 * k, 1.2 * k] }, knee: { [-1]: [-0.1, -0.35, 1], 1: [0.1, -0.35, 1] } });
 // on a chair or a bed edge: y = the seat's height, p.at = the point on the floor under the hips
 export const sit = (P, t = 0, y = 0.475) => { const h = y + 0.055, fy = Math.max(0, h - P.L.hip * 0.52 - 0.06), sw = fy > 0.02 ? 0.05 : 0, z = P.L.hip * 0.47; return { hipY: P.L.hip + 0.03 - h, lean: 0.05, foot: { [-1]: [-P.L.sh * 0.6, fy, z + sw * Math.sin(t * 2.6), 0.15 * (sw ? 1 : 0)], 1: [P.L.sh * 0.6, fy, z + sw * Math.sin(t * 2.6 + 2.4), 0.15 * (sw ? 1 : 0)] }, knee: { [-1]: [-0.1, 0.6, 1], 1: [0.1, 0.6, 1] } }; };
 // on the floor, knees drawn up, arms round them
