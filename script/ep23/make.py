@@ -88,7 +88,7 @@ a('d12',n,2.2,"And that was when the wall fell. The whole ocean came down on Atl
 a('d13',h,1.8,"Captain, we can't sail through that!")
 a('d14',c,.3,"We will not sail through it, Haldor. We will ride it!")
 a('d15',n,.7,"The water filled that hole like a bathtub. And it carried the Kestrel up, higher and higher, all the way back to the sun.")
-a('d21',k,1.6,"Look, there goes my chair! It can swim!")
+a('d21',k,1.6,"Oh, there goes my chair. It swims better than I do!")
 # act 5: the letter
 a('e1',h,2.2,"We are alive! So, who wrote that letter?",chapter="Who wrote it?")
 a('e2',f,.5,"Captain, look at the letter! The words are disappearing!")

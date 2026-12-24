@@ -184,6 +184,20 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - Length: 8:04. Pins (`"pin"`) before the last lines were recorded let the picture be finished while three lines were still missing; a line that came out longer got a smaller `hold` so that nothing after it moved.
 - Posters (`film/js/ep22/poster.js`): DON'T TAKE IT! (the ghost captain holds out a letter "to: YOU") / HE TOOK IT! (Finn, half ghost).
 
+## Ep23 "We Got a Letter From Atlantis" (Dec 2026): a bright, funny city under the sea
+- Code: `film/js/ep23/` (city3 = the ring city in a hole in the sea, hall3, tunnel3, sea3, props, beasts, act0..5), `audio/ep23_*.py`, `script/ep23/make.py` (writes `narration.json`).
+  Day light and strong colours again. The king of Atlantis (`atking`, voice `host`) thinks that everything is fine; the clock is the rings of the city that go under one by one.
+- The question ("who wrote the letter?") is answered in the last minute with something the film showed all along (same handwriting, same paper, the smell of fish).
+- **Voices, faster**: one thread per job (`THREADS=1 OMP_NUM_THREADS=1`), `CANDS=1 MAXC=5`; a line that fails 5 tries is left out and the job goes on. When an actor's good takes keep
+  failing the pair test (0.82-0.84) with a fine sim and pitch, one EARLY take is the odd one out: make a table of all pairs, set that take aside, and the "failed" ones pass. Do this before re-recording.
+- After every edit of film code draw one small still and print page errors: an import error makes `render.mjs shots` hang without a word.
+- `FRAMES=1 EP=N node render/render.mjs shots` prints the exact first frame of every shot: use it for `queue.txt` and for the splice plan (the printed seconds are rounded).
+- Pin the line after every line that has no take yet, then render all the rest while the voices record.
+- `DP(x, z)` already contains the height of the raised decks. Two raised arms: the near hand at negative x, the far one at positive x, or they cross in front of the face.
+- Neighbouring pieces of a curved wall need different sizes (a few cm), or their overlapping ends flicker (the bridges).
+- A sheet that a figure holds must end above the caption line; check every sheet at the size of the real frame.
+- Posters (`film/js/ep23/poster.js`): the king up to his chin in water, THIS IS FINE! / Finn with the letter, I DIDN'T WRITE IT!
+
 ## Characters — consistent
 - A character's look (model, colours, clothes) and voice actor stay the same for every shot and every episode they appear in.
 - Hair covers the whole scalp, no gaps (Ep7: the viewer saw Finn's curls as clumpy and patchy and the 12-year-old as
