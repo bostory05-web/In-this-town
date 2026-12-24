@@ -14,7 +14,7 @@
    "id": "o2",
    "who": "finn",
    "hold": 0.5,
-   "text": "Captain, Haldor opened the jar!"
+   "text": "Look, Captain! Haldor just opened that jar!"
   },
   {
    "id": "o3",
@@ -362,7 +362,7 @@
    "id": "b11",
    "who": "haldor",
    "hold": 0.4,
-   "text": "And the chief said: open, sesame!"
+   "text": "And the chief looked at the rock and said: open, sesame!"
   },
   {
    "id": "b12",
@@ -411,7 +411,7 @@
    "id": "b19",
    "who": "haldor",
    "hold": 0.7,
-   "text": "I think it was: open, potato!"
+   "text": "I think the two words were: open, potato!"
   },
   {
    "id": "b20",
@@ -472,7 +472,7 @@
    "id": "b29",
    "who": "finn",
    "hold": 0.5,
-   "text": "Haldor, why would you say that?"
+   "text": "Captain, why did he have to say that?"
   },
   {
    "id": "b30",
@@ -527,7 +527,7 @@
    "id": "b38",
    "who": "finn",
    "hold": 1.7,
-   "text": "Haldor, say that it was bigger!"
+   "text": "Quick, Haldor! Tell him that the hole was bigger!"
   },
   {
    "id": "b39",
@@ -582,7 +582,7 @@
    "id": "c7",
    "who": "finn",
    "hold": 0.4,
-   "text": "Did the wall ever answer you?"
+   "text": "And did your friends on the wall ever answer you?"
   },
   {
    "id": "c8",
@@ -594,7 +594,7 @@
    "id": "c9",
    "who": "finn",
    "hold": 0.8,
-   "text": "You don't have to finish us, you know."
+   "text": "Look, you really don't have to finish us, you know."
   },
   {
    "id": "c10",
@@ -636,7 +636,7 @@
    "id": "c16",
    "who": "haldor",
    "hold": 0.5,
-   "text": "It was as small as a ship.",
+   "text": "It was only about as small as a ship.",
    "chapter": "The giant bird"
   },
   {
@@ -667,7 +667,7 @@
    "id": "c21",
    "who": "crane",
    "hold": 0.4,
-   "text": "Whose side are you on, genie?"
+   "text": "I would like to know whose side you are on."
   },
   {
    "id": "c22",
@@ -710,7 +710,7 @@
    "id": "c28",
    "who": "haldor",
    "hold": 1.0,
-   "text": "Listen to me, bird. I am not your mother."
+   "text": "Little bird, please listen to me. I am not your mother."
   },
   {
    "id": "c29",
