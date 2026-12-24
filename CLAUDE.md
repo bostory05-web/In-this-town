@@ -302,6 +302,13 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     **Always run `EP=<name> node render/arm_check.mjs` (10 s: every arm, hand, leg and head in every frame, by numbers) before a render and look at what it lists at 30 pictures a second (`FPS=30 render/town_move.sh`).**
     3-picture-a-second sheets do not show such glitches. After the render, watch the finished film twice (sheets of the whole film at 6 a second, then the listed spots frame by frame).
   - *Before a render*: arm check, `render/shadow_zfight.mjs` (`FROM=`/`TO=` in halves, blocks of 48+ px are real), the whole film in motion, the cover still. *After*: `render/town_finish.sh <ep> <name>`.
+  - *Hands* (Dec 2026): hanging and lifted hands roll by themselves so the thumb leads (`handTurn` in `kids.js`; palms up looked like a waiter); a shot that sets `wrist` for a hand counts from the plain hand. `cross: { 1: k }` = crossed fingers,
+    `point: { 1: k }` = one finger up (0 = a fist), the cuff stays on the arm. Long hair has no ears under it (they came through as a jagged spot). A hand on something to the LEFT of a figure is the left hand (1), or the arm runs across its own chest and only the shoulder ball shows.
+    `EP=x node render/try_pose.mjs <second> '[json, json]'` draws one shot with several values (`window.TRY`) side by side. Things a hand must touch: read the "short" lines in `build/ep<EP>/arms.txt`.
+  - *Stops*: 0.43 s at every full stop, 0.18 s at every comma; `audio/stop_check.py <ep>` measures them in the finished voice track, `audio/town_words.py <file>` lets a listener write down every word of the mix.
+  - *Rendering while working*: render from a frozen copy of the project (tar without build/output/.git, `build` as a link), so the next film can be edited meanwhile; next to 3 render pieces only ONE other browser at a time. A finished film is watched whole, 6 pictures a second,
+    then the doubtful moments large; mistakes are fixed by making only their pieces again (`rm c05.ok`, `render/town_render.sh`).
+  - *Flicker*: a door frame, a panel and the end of a wall must not lie in one plane: make the frame a few millimetres prouder on every side.
   - *Memory*: one render piece takes about 3 GB: 3 pieces (`JOBS=3 render/town_render.sh <ep>`) plus one light job at most; 4 recorders plus 3 browsers got one killed.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 

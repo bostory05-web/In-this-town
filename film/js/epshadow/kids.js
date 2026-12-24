@@ -157,9 +157,10 @@ function buildHand(skin, s, k) { // palm, four fingers that can curl, a thumb; f
     const p = new THREE.Group(); p.position.set((i - 1.5) * 0.0205 * k, -0.045 * k, 0); g.add(p);
     M(fg, skin, { parent: p, pos: [0, -0.02 * k, 0], ink: 0.8 }); F.push(p);
   }
-  const th = new THREE.Group(); th.position.set(-s * 0.036 * k, -0.012 * k, 0.008 * k); g.add(th); M(fg, skin, { parent: th, pos: [0, -0.018 * k, 0], ink: 0.8 });
-  g.curl = (c, spread = 0.12) => { F.forEach((p, i) => { p.rotation.set(-c * 1.9, 0, (i - 1.5) * spread); }); th.rotation.set(-c * 0.8, 0, -s * (0.75 - c * 0.5)); };
-  g.cross = (k = 1) => { g.curl(0.95); const a = s > 0 ? 0 : 3, b = s > 0 ? 1 : 2; F[a].rotation.set(-0.3 * k, 0, s * 0.62 * k); F[b].rotation.set(0.1 * k, 0, -s * 0.34 * k); th.rotation.set(-0.45, 0, s * 1.1); }; // two fingers crossed: a lie
+  const th = new THREE.Group(); th.position.set(s * 0.036 * k, -0.012 * k, 0.008 * k); g.add(th); M(fg, skin, { parent: th, pos: [0, -0.018 * k, 0], ink: 0.8 });
+  g.curl = (c, spread = 0.12) => { F.forEach((p, i) => { p.rotation.set(-c * 1.9, 0, (i - 1.5) * spread); p.scale.setScalar(1); p.position.z = 0; }); th.rotation.set(-c * 0.8, 0, s * (0.75 - c * 0.5)); };
+  g.cross = (k2 = 1) => { g.curl(0.95); const a = s > 0 ? 3 : 0, b = s > 0 ? 2 : 1, m = (x, y) => x + (y - x) * k2; for (const [f, z, r] of [[a, 1, -0.44], [b, -1, 0.26]]) { F[f].rotation.set(m(-1.8, 0.06), 0, s * r * k2); F[f].scale.set(m(1, 1.12), m(1, 1.62), m(1, 1.12)); F[f].position.z = z * 0.0115 * k * k2; } th.rotation.set(m(-0.76, -0.6), 0, s * m(0.27, -0.9)); }; // two fingers crossed: a lie (0 = a fist)
+  g.point = (k2 = 1) => { g.curl(0.98); const f = F[s > 0 ? 3 : 0], m = (x, y) => x + (y - x) * k2; f.rotation.set(m(-1.86, 0.02), 0, s * -0.05 * k2); f.scale.set(m(1, 1.06), m(1, 1.5), m(1, 1.06)); th.rotation.set(m(-0.78, -0.95), 0, s * m(0.26, -0.55)); }; // one finger up, the others in the fist
   g.curl(0.35); return g;
 }
 function addHair(L, head, hair, P) {
@@ -242,7 +243,7 @@ export function makePerson(id, over = {}) {
   const faceMat = figure(0xffffff, { map: faceTex(P.id, { mouth: 'smile' }, L) }, true); P.faceMat = faceMat;
   M(new THREE.SphereGeometry(L.R, 64, 44, -Math.PI / 2), faceMat, { parent: head, scale: [1.02, 0.97, 0.97] });
   M(new THREE.SphereGeometry(L.R * 0.15, 28, 20), figure(new THREE.Color(L.skin).multiplyScalar(0.95).offsetHSL(-0.012, 0.08, 0), {}, true), { parent: head, pos: [0, -L.R * 0.24, L.R * 0.965], scale: [1, 0.82, 0.8], ink: 0 }); // (its line is drawn on the face)
-  for (const s of [-1, 1]) M(new THREE.SphereGeometry(L.R * 0.21, 16, 12), skin, { parent: head, pos: [s * L.R * 1.0, -L.R * 0.1, 0], scale: [0.55, 1, 0.8], ink: 0.8 });
+  if (L.hairStyle !== 'long') for (const s of [-1, 1]) M(new THREE.SphereGeometry(L.R * 0.21, 16, 12), skin, { parent: head, pos: [s * L.R * 1.0, -L.R * 0.1, 0], scale: [0.55, 1, 0.8], ink: 0.8 }); // (long hair lies over the ears: there they came through it as a jagged spot)
   if (L.mustache) for (const s of [-1, 1]) M(new THREE.SphereGeometry(L.R * 0.24, 14, 10), hair, { parent: head, pos: [s * L.R * 0.17, -L.R * 0.39, L.R * 0.92], scale: [1.15, 0.5, 0.5], rot: [0, 0, -s * 0.35], ink: 0.7 });
   addHair(L, head, hair, P);
   // arms and legs
@@ -251,7 +252,7 @@ export function makePerson(id, over = {}) {
   for (const s of [-1, 1]) {
     const up = M(new THREE.CapsuleGeometry(L.armR, ua, 8, 24), sleeve, { parent: root }), fo = M(new THREE.CapsuleGeometry(L.armR * 0.95, fa * 0.82, 8, 24), sleeve, { parent: root });
     const hk = L.R / 0.2 * 1.18, hand = buildHand(skin, s, hk); root.add(hand);
-    M(new THREE.TorusGeometry(L.armR * 0.82, L.armR * 0.3, 8, 18), sleeve, { parent: hand, pos: [0, 0.045 * hk, 0], rot: [Math.PI / 2, 0, 0], ink: 0.7 });
+    const cuff = new THREE.Group(); hand.add(cuff); M(new THREE.TorusGeometry(L.armR * 0.82, L.armR * 0.3, 8, 18), sleeve, { parent: cuff, pos: [0, 0.045 * hk, 0], rot: [Math.PI / 2, 0, 0], ink: 0.7 }); hand.cuff = cuff;
     P.arms[s] = { up, fo, hand }; if (L.bandage) for (const f of hand.children) if (f.isGroup && f.children[0]?.geometry?.type === 'CapsuleGeometry') (P.bands ||= []).push(M(new THREE.CylinderGeometry(0.0162 * hk, 0.0162 * hk, 0.026 * hk, 14), mat(0xfffaf0), { parent: f, pos: [0, -0.022 * hk, 0], ink: 0.6 }));
     const thg = M(new THREE.CapsuleGeometry(L.leg * 1.12, th, 8, 24), pants, { parent: root }), shn = M(new THREE.CapsuleGeometry(L.leg * (L.shorts ? 0.78 : 0.98), sn * 0.86, 8, 24), L.shorts ? skin : pants, { parent: root });
     const foot = new THREE.Group(); root.add(foot); const fk = L.leg / 0.06;
@@ -286,9 +287,9 @@ const cap = (m, a, b) => { m.position.addVectors(a, b).multiplyScalar(0.5); m.qu
 // Arms without a blind spot. A fixed pole for the elbow has a direction where the elbow swings round (hand up and forward: the face!), and the shortest turn from
 // "fingers down" to the forearm spins the hand when the forearm points straight up. Here both are turned from a pose in front of the body instead, so the only blind spot
 // is behind the shoulder blade, where no hand ever goes; everything else is an extra turn round the arm by smooth amounts.
-const D0 = V(0, -0.6, 0.8), F0 = V(0, -0.35, 0.9367).normalize(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion(), DOWN = V(0, -1, 0), QF0 = new THREE.Quaternion().setFromUnitVectors(DOWN, F0), sstep = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+const _hq = new THREE.Quaternion(), D0 = V(0, -0.6, 0.8), F0 = V(0, -0.35, 0.9367).normalize(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion(), DOWN = V(0, -1, 0), QF0 = new THREE.Quaternion().setFromUnitVectors(DOWN, F0), sstep = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 function elbowDir(d, s) { const e = V(s * 0.5, -0.8, -0.6).applyQuaternion(_q.setFromUnitVectors(D0, d)); e.addScaledVector(d, -e.dot(d)).normalize(); const a = 0.95 * sstep(-0.1, 0.85, d.y) * s; return e.clone().multiplyScalar(Math.cos(a)).add(V().crossVectors(d, e).multiplyScalar(Math.sin(a))); }
-function handTurn(q, f, s) { q.setFromUnitVectors(F0, f).multiply(QF0); return q.premultiply(_r.setFromAxisAngle(f, -0.8 * s * sstep(0.35, 0.95, -f.x * s) * (1 - sstep(0.3, 0.8, f.y)))); } // (an arm across the chest: the palm turns in)
+function handTurn(q, f, s, set = 0) { q.setFromUnitVectors(F0, f).multiply(QF0); return q.premultiply(_r.setFromAxisAngle(f, set * -0.8 * s * sstep(0.35, 0.95, -f.x * s) * (1 - sstep(0.3, 0.8, f.y)) + (1 - set) * s * (0.3 + 1.05 * (1 - sstep(0.1, 0.75, f.y))))); } // (a hanging or a stretched arm: the palm faces the body, the thumb is in front or on top; a raised hand: the palm faces the face. Shots that turn the wrist themselves (set, 0..1) count from the plain hand; the two are mixed, never switched)
 // a hand that would sink into the head or the chest stays on its surface
 function outside(P, tg, s) { const { L, root, torso, head } = P, w = root.localToWorld(tg.clone()), h = head.worldToLocal(w.clone()), R = L.R * 1.0 + L.armR * 0.55, n = h.length(); let hit = 0;
   if (n < R) { const b = (R - n) * 1.6; h.x += b * 0.5 * s; h.y -= b * 0.25; h.z += b; h.setLength(R - (R - n) * 0.12); // (from deep inside it always comes out at the front: a hand passing by goes round the face)
@@ -317,9 +318,9 @@ function pose(P, p) {
     const pole = V(...q['e' + s]).normalize(), { elbow, end } = ik2(sh, tg, lens.ua, lens.fa, pole), A = P.arms[s];
     cap(A.up, sh, elbow); cap(A.fo, elbow, end); A.hand.position.copy(end);
     if (globalThis.ARMQA) (P.qa ||= {})[s] = { sh: sh.clone(), el: elbow.clone(), end: end.clone(), tg: tg.clone(), world: !!p.world?.[s], far: P.far[s] };
-    _w.subVectors(end, elbow).normalize(); handTurn(A.hand.quaternion, _w.applyQuaternion(tq().invert()), s); A.hand.quaternion.premultiply(tq());
-    const wr = q['w' + s]; if (wr[0] || wr[1] || wr[2]) { A.hand.rotateY(wr[0]); A.hand.rotateX(wr[1]); A.hand.rotateZ(wr[2]); }
-    if (p.cross?.[s]) A.hand.cross(p.cross[s]); else A.hand.curl(...q['c' + s]);
+    _w.subVectors(end, elbow).normalize(); handTurn(A.hand.quaternion, _w.applyQuaternion(tq().invert()), s, sstep(0, 0.5, Math.hypot(...q['w' + s]))); A.hand.quaternion.premultiply(tq());
+    const wr = q['w' + s]; if (wr[0] || wr[1] || wr[2]) { _hq.copy(A.hand.quaternion); A.hand.rotateY(wr[0]); A.hand.rotateX(wr[1]); A.hand.rotateZ(wr[2]); A.hand.cuff.quaternion.copy(A.hand.quaternion).invert().multiply(_hq); } else A.hand.cuff.quaternion.identity(); // (the cuff stays on the arm)
+    if (p.cross?.[s]) A.hand.cross(p.cross[s]); else if (p.point?.[s]) A.hand.point(p.point[s]); else A.hand.curl(...q['c' + s]);
     const hip = V(q.hip[0] + s * L.sh * 0.48, hy - 0.02, q.hip[2]), f = q['f' + s], legs = P.legs;
     const ank = V(f[0], f[1] + L.leg * 1.35, f[2]), m = f[5], g = ik2(hip, ank, lens.th * m, lens.sn * m, V(...q['k' + s]).normalize());
     cap(legs[s].th, hip, g.elbow); cap(legs[s].sh, g.elbow, g.end);

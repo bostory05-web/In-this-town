@@ -56,10 +56,10 @@
   {
    "id": "c1",
    "who": "adam",
-   "hold": 0.5,
+   "hold": 0.7,
    "text": "The knocking got louder. Please, baby. It's so cold.",
    "beat": {
-    "4": 0.4
+    "4": 1.0
    }
   },
   {
@@ -119,7 +119,7 @@
    "hold": 0.4,
    "text": "Close the door, sweetie. It's cold.",
    "beat": {
-    "4": 0.3
+    "4": 0.9
    }
   }
  ],

@@ -4,7 +4,7 @@
 Never count the people at the table
 
 Backups (swap only one thing at a time):
-1. Grandma sat in the empty chair. Everybody stopped chewing.
+1. Grandma sat in the empty chair. Everybody stopped eating.
 2. Dad said: son, you don't have a sister
 3. In this town, you always leave one chair empty
 

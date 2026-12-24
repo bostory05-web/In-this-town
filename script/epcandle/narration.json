@@ -1,7 +1,7 @@
 {
  "title": "The Candle",
  "speed": 1.25,
- "tail": 3.4,
+ "tail": 2.8,
  "voice_dir": "voice_clear",
  "lines": [
   {
@@ -104,13 +104,13 @@
   {
    "id": "d1",
    "who": "adam",
-   "hold": 0.8,
+   "hold": 0.68,
    "text": "So one night, I stayed awake."
   },
   {
    "id": "d2",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "I saw her tip her candle over mine. Drop by drop.",
    "feel": "low"
   },
@@ -129,46 +129,46 @@
   {
    "id": "d4",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "I cried, stop. I tried to give it back. But wax doesn't go back."
   },
   {
    "id": "d5",
    "who": "adam",
-   "hold": 0.7,
+   "hold": 0.58,
    "text": "She said, it's okay. It's what moms do.",
    "feel": "warm"
   },
   {
    "id": "d6",
    "who": "adam",
-   "hold": 0.7,
+   "hold": 0.58,
    "text": "She said, do you know how many mornings you gave me?",
    "feel": "warm"
   },
   {
    "id": "e1",
    "who": "adam",
-   "hold": 1.5,
+   "hold": 1.38,
    "text": "That winter, her light went out. Mine didn't.",
    "feel": "low"
   },
   {
    "id": "e2",
    "who": "adam",
-   "hold": 0.9,
+   "hold": 0.78,
    "text": "It burned for thirty years. And not one of those days was mine."
   },
   {
    "id": "e3",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "I saw the sea. I fell in love. I danced at my wedding, next to an empty chair."
   },
   {
    "id": "f1",
    "who": "adam",
-   "hold": 1.0,
+   "hold": 0.88,
    "text": "I'm forty now. My daughter was born with a tiny candle."
   },
   {
@@ -180,14 +180,14 @@
   {
    "id": "f3",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "She asked me why I always have bandages on my fingers.",
    "feel": "warm"
   },
   {
    "id": "f4",
    "who": "adam",
-   "hold": 0.9,
+   "hold": 0.78,
    "text": "I said, I burned them cooking.",
    "feel": "low"
   }

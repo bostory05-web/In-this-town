@@ -32,7 +32,7 @@ export async function buildWorld() {
   Object.assign(K, { fish }); return w;
 }
 // ---- light, weather, the two Moms ---------------------------------------------------------------------------------------------------------------
-const bolt = (t) => { const L = [0.9, 14.9, 17.05, 23.52]; return Math.max(...L.map((x) => (t < x ? 0 : Math.max(Math.exp(-(t - x) * 13), t - x > 0.13 ? 0.7 * Math.exp(-(t - x - 0.13) * 10) : 0)))); }; // lightning
+const bolt = (t) => { const L = [0.9, S('b5') + 0.66, S('c1') + 0.13, Wd('c3', 4) - 0.12]; return Math.max(...L.map((x) => (t < x ? 0 : Math.max(Math.exp(-(t - x) * 13), t - x > 0.13 ? 0.7 * Math.exp(-(t - x - 0.13) * 10) : 0)))); }; // lightning
 const inN = (w, t, c = V(0, 0, 0), r = 4.6, o) => { const L = w.home.L, b = bolt(t); L.room('night', 'night', 0, o); L.sunAt(0.55, 50, c, r); L.hemi.intensity += b * 1.2; };
 const outN = (w, t, c = V(-5, 0, 0.4), r = 4) => { const L = w.home.L, b = bolt(t); L.room('night'); L.sun.color.set(0xa8c0ff); L.sun.intensity = 1.0 + 3 * b; L.sunAt(-PI / 2 + 0.75, 42, c, r); L.hemi.color.set(0x6f86d8); L.hemi.intensity = 1.1 + 1.4 * b; L.pt2.position.set(-5.3, 2.0, 0.75); L.pt2.intensity = 1.5; L.pt.intensity = 5; };
 const dawn = (w, c = V(-4.6, 0, 0.4), r = 3.4, k = 1, o) => { const L = w.home.L; L.room('night', 'dawn', k, o); L.sunAt(-PI / 2 - 0.35, 24, c, r); };
@@ -44,7 +44,7 @@ const talk = (id, t, base = 'soft') => { const W = WT[id]; for (let i = 0; i < W
 const IT = { mouth: 'smile', mk: 1.25, noblink: 1, big: 1.08, pupil: 0.72, browUp: 0.4 };
 const cook = (w, t, o = {}) => { const a = t * 3.1, x = 2.42 + 0.06 * Math.cos(a), z = -2.86 + 0.05 * Math.sin(a), h = V(x, 1.34, z + 0.1); act(C.it, t, { at: [2.36, 0, -2.3], ry: PI + (o.ry || 0), still: 1, lean: 0.1, twist: o.twist || 0, world: { 1: h, [-1]: V(2.12, 1.02, -2.56) }, curl: { 1: 0.8, [-1]: 0.6 }, head: o.head || [0.22, 0, 0] }, { ...IT, look: o.look || [0, -0.4], ...(o.face || {}) }); K.put(K.also('home', C.ladle), [x - 0.005, 1.06, z], [0.32, 0, 0.12 * Math.cos(a)]); K.put(K.also('home', C.steam), [2.42, 1.1, -2.86]); C.steam.up(t, 1, 0.9); };
 const pet = (t, at, ry, o) => K.LIFE.dog('home', t, at, ry, o), barks = (t, L) => Math.max(0, ...L.map((x) => (t < x ? 0 : Math.exp(-(t - x) * 11))));
-const POUND = [0.12, 0.42, 0.72, 1.26, 1.5, 1.74], KNOCK = [8.36, 8.63, 8.9], BANG = [16.95, 17.2, 17.45, 17.78, 18.0, 18.22, 18.44];
+const POUND = [0.12, 0.42, 0.72, 1.26, 1.5, 1.74], KNOCK = [0.89, 0.62, 0.35].map((x) => S('b3') - x), BANG = [-0.42, -0.2, 0.45, 1.04, 1.24, 1.44, 1.64].map((x) => S('c1') + x);
 export const CUES = { POUND, KNOCK, BANG };
 const beat = (t, L, d = 0.11) => Math.max(0, ...L.map((x) => (t < x - 0.07 || t > x + d * 2.4 ? 0 : t < x ? (t - x + 0.07) / 0.07 : Math.exp(-(t - x) / d * 1.6))));
 const knockPose = (t, L) => { const b = beat(t, L); return { hand: { 1: [0.16, 1.5, lerp(0.3, 0.52, b)], [-1]: [-0.2, 1.42, 0.46] }, curl: { 1: 1, [-1]: 0.05 }, elbow: { 1: [0.8, -0.6, -0.3] }, lean: 0.08 + 0.07 * b }; };
@@ -74,7 +74,7 @@ shot(S('b1') - 0.12, 'home', 'Mom was making dinner', (w, t, k, cam, u) => {
   cm(cam, k, { tg: [0.15, 0.95, 0.1], tg2: [0.5, 0.98, -0.4], yaw: [-0.5, -0.3], pitch: [13, 7], dist: [4.9, 4.4], fov: 46 }); hand(cam, t); return { vignette: 0.32 };
 });
 shot(S('b2') - 0.08, 'home', 'three knocks', (w, t, k, cam, u) => {
-  use('home', [C.boy, C.it]); inN(w, t, V(-1.8, 0, 0.5), 3.6); door(w, 0, 1, 0, 0.6 * beat(t, KNOCK), t); const q = smooth(8.42, 8.72, t), j = t - 8.4; draw(t, { stop: j > 0, head: [lerp(0.38, -0.05, q), 1.3 * q, 0], twist: 0.55 * q, face: j > 0 ? { mouth: 'o', big: 1.1, look: [0.7, 0], browUp: 0.8, noblink: 1 } : undefined }); pet(t, [-1.75, 0, 0.0], -1.4, { wag: 0.1, bark: barks(t, [8.78, 9.02]), hop: hop(t - 8.76, 0.06, 0.2), look: [0, 0] });
+  use('home', [C.boy, C.it]); inN(w, t, V(-1.8, 0, 0.5), 3.6); door(w, 0, 1, 0, 0.6 * beat(t, KNOCK), t); const q = smooth(KNOCK[0] + 0.06, KNOCK[0] + 0.36, t), j = t - KNOCK[0] - 0.04; draw(t, { stop: j > 0, head: [lerp(0.38, -0.05, q), 1.3 * q, 0], twist: 0.55 * q, face: j > 0 ? { mouth: 'o', big: 1.1, look: [0.7, 0], browUp: 0.8, noblink: 1 } : undefined }); pet(t, [-1.75, 0, 0.0], -1.4, { wag: 0.1, bark: barks(t, [S('b3') - 0.47, S('b3') - 0.23]), hop: hop(t - S('b3') + 0.49, 0.06, 0.2), look: [0, 0] });
   fly(cam, k, { at: [1.15, 1.5, 1.35], at2: [0.45, 1.4, 1.2], tg: [-1.6, 0.92, 0.55], tg2: [-2.6, 0.98, 0.4], fov: 46, e: sm(0.3, 0.9) }); hand(cam, t); shake(cam, t, 0.5 * beat(t, KNOCK)); return { vignette: 0.36 };
 });
 shot(S('b3') - 0.1, 'home', 'through the peephole', (w, t, k, cam, u) => {
@@ -98,7 +98,7 @@ shot(S('b5') - 0.08, 'home', 'and she smiled', (w, t, k, cam, u) => {
 shot(S('c1') - 0.18, 'home', 'the knocking got louder', (w, t, k, cam, u) => {
   use('home', [C.boy]); inN(w, t, V(-3.4, 0, 0.6), 2.8); const b = beat(t, BANG); door(w, 0.035 * b, 1, 0, 1.6 * b + 0.3, t);
   act(C.boy, t, { at: [-3.5 + 0.09 * b, 0, 0.55], ry: -PI / 2, lean: 0.34 - 0.2 * b, foot: { [-1]: [-0.1, 0, 0.0, 0], 1: [0.1, 0, -0.3, 0.6] }, world: { [-1]: V(-3.93, 0.82, 0.36), 1: V(-3.93, 0.82, 0.76) }, curl: { [-1]: 0, 1: 0 }, head: [-0.1, 0.95, 0.1] }, { mouth: b > 0.45 ? 'O' : 'grit', big: 1.15, pupil: 0.65, brow: -0.9, wet: 1, noblink: 1 });
-  pet(t, [-3.12, 0, -0.25], -1.25, { bark: barks(t, [17.1, 17.5, 17.9, 18.3]), hop: hop((t - 17.05) % 0.42, 0.06, 0.2), wag: 0 });
+  pet(t, [-3.12, 0, -0.25], -1.25, { bark: barks(t, [1.1, 1.38, 1.66].map((x) => S('c1') + x)), hop: hop(Math.max(0, t - S('c1')) % 0.42, 0.06, 0.2), wag: 0 });
   cm(cam, k, { tg: [-3.62, 0.98, 0.42], yaw: [0.5, 0.22], pitch: [2, 10], dist: [2.9, 2.3], fov: 46, e: lin }); shake(cam, t, 0.95 * b + 0.12); return { vignette: 0.4 };
 });
 shot(Wd('c1', 4) - 0.14, 'home', "it's so cold", (w, t, k, cam, u) => {
@@ -108,7 +108,7 @@ shot(Wd('c1', 4) - 0.14, 'home', "it's so cold", (w, t, k, cam, u) => {
 });
 shot(S('c2') - 0.1, 'home', 'the second lock', (w, t, k, cam, u) => {
   use('home', [C.boy, C.stool]); K.put(C.stool, [-3.52, 0, 0.24], -PI / 2 + 0.1); inN(w, t, V(-3.6, 0.6, 0.2), 1.8); w.home.L.pt2.position.set(-2.9, 2.0, -1.2); w.home.L.pt2.intensity = 0.8; const q = smooth(Wd('c2', 5) - 0.28, Wd('c2', 5) + 0.12, t); door(w, 0, 1, q, 0.5 * (1 - q), t); const h = V(-3.86 + 0.0, 1.6 + 0.035 * Math.cos(q * PI / 2), 0.02 + 0.035 * Math.sin(q * PI / 2));
-  act(C.boy, t, { at: [-3.55, 0.475, 0.2], ry: -PI / 2, lean: 0.06, world: { [-1]: h }, hand: { 1: [0.2, 0.4, 0.06] }, curl: { [-1]: 0.75, 1: 0.5 }, head: [-0.05, -0.5, 0] }, { mouth: 'wobble', brow: -1, wet: 1, big: 1.1, look: [0, 0.6], tear: 0.4 * q });
+  act(C.boy, t, { at: [-3.6, 0.475, 0.16], ry: -PI / 2, lean: 0.16, world: { [-1]: h }, hand: { 1: [0.2, 0.4, 0.06] }, curl: { [-1]: 0.75, 1: 0.5 }, head: [-0.05, -0.5, 0] }, { mouth: 'wobble', brow: -1, wet: 1, big: 1.1, look: [0, 0.6], tear: 0.4 * q });
   cm(cam, k, { tg: [-3.8, 1.56, 0.04], tg2: [-3.7, 1.5, 0.12], yaw: [PI - 0.5, PI - 0.3], pitch: [4, 0], dist: [1.1, 1.7], fov: 42, e: sm(0.4, 1) }); hand(cam, t); shake(cam, t, 0.35 * hit(t, Wd('c2', 5) + 0.02, 0.2)); return { vignette: 0.45 };
 });
 shot(S('c3') - 0.4, 'home', 'she cried all night', (w, t, k, cam, u) => { // the wall seen edge on: rain and Mom on the left, the boy on the right

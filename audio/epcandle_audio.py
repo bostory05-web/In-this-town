@@ -101,7 +101,7 @@ def fx(a):
     N = Wd('a4', 8) - .12; put(a, swish(.4) * .5, N + .05, .16); [put(a, gasp_() * (.6 + .2 * i), N + .1 + i * .18, .24 + .05 * i) for i in range(2)]; put(a, squeak(), N + .42, .30); put(a, squeak(), N + .72, .26); put(a, sigh_(), N + 1.15, .34)
     A, Z = S('a4b') - .1, S('b1') - .1; street(A, Z, .02); put(a, giggle(1.2), A + .2, .20); put(a, giggle(1.0), A + 1.3, .18); put(a, bark(440), A + .5, .20); put(a, bark(450), A + 1.7, .18); [put(a, thump(210, .08), A + .1 + i * 1.2, .24) for i in range(3)]; [put(a, squeak(), Wd('a4b', 5) + .1 + i * .3, .12) for i in range(3)]
     # night and morning
-    A, Z = S('b1') - .1, S('b2') - .1; bed(a, A, Z, 'dusk', .03); put(a, breath(), A + .3, .16); put(a, rustle(.4), A + .9, .16); crackle_(a, A, Z, .10); put(a, hum_(1.6, 208, 196), A + .4, .13)
+    A, Z = S('b1') - .1, S('b2') - .1; bed(a, A, Z, 'town', .03); put(a, breath(), A + .3, .16); put(a, rustle(.4), A + .9, .16); crackle_(a, A, Z, .10); put(a, hum_(1.6, 208, 196), A + .4, .13)
     J = Wd('b2', 4) - .05; [put(a, bird(), S('b2') + d, .16) for d in (.05, .5, 1.3)]; put(a, lay(boing(230, .4) * .5, rustle(.3)), J, .44); put(a, gasp_(), J + .05, .20)
     put(a, scratch(.2), S('b2b') + .15, .30); put(a, scratch(.2), Wd('b2b', 3), .34); put(a, tick_(1500), Wd('b2b', 4), .24); put(a, pop(420), Wd('b2b', 6), .16)
     A = S('b3') - .1; put(a, still_(Wd('b3', 3) - A), A, .10); put(a, snowstep(170), A + .12, .34); put(a, snowstep(150), A + .5, .34); put(a, giggle(1.2), A + .4, .24); A = Wd('b3', 3) - .1; street(A, Wd('b3', 6) - .1); put(a, bird(), A + .1, .18); put(a, bird(), A + .6, .16); put(a, rustle(.4), A + .2, .12)

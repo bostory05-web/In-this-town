@@ -3,8 +3,8 @@
 the Mom at the stove hums. It is warm in the kitchen, cold when we know her, and it plays once in major when the cake is on the step."""
 import os; os.environ['EP'] = 'knock'
 from town_audio import *
-POUND, KNOCK, BANG = [0.12, 0.42, 0.72, 1.26, 1.5, 1.74], [8.36, 8.63, 8.9], [16.95, 17.2, 17.45, 17.78, 18.0, 18.22, 18.44]  # as in shots.js
-LOCK, GONE, SHUT = Wd('c2', 5) + .02, 23.55, Wd('f2', 3) - .12 + .74
+POUND, KNOCK, BANG = [0.12, 0.42, 0.72, 1.26, 1.5, 1.74], [S('b3') - x for x in (.89, .62, .35)], [S('c1') + x for x in (-.42, -.2, .45, 1.04, 1.24, 1.44, 1.64)]  # as in shots.js
+LOCK, GONE, SHUT = Wd('c2', 5) + .02, Wd('c3', 4) - .09, Wd('f2', 3) - .12 + .74
 HUM = [(74, 1), (77, 1), (76, 1), (74, 1.5), (69, 1.5), (70, 1), (74, 1), (73, 1), (74, 3)]; SUN = [(74, 1), (78, 1), (76, 1), (74, 1.5), (69, 1.5), (71, 1), (74, 1), (73, 1), (74, 3)]
 def hum(m, t0, beat, gain, notes=HUM, inst=music_box, oct_=0, upto=99):
     t = t0
@@ -38,7 +38,7 @@ def fx(a):
     out = [(0, Wd('a1', 7) - .12), (S('b3') - .1, S('b4') - .06), (Wd('c1', 4) - .14, S('c2') - .1)]; ins = [(Wd('a1', 7) - .12, S('b3') - .1), (S('b4') - .06, Wd('c1', 4) - .14), (S('c2') - .1, GONE)]
     for t0, t1 in out: rain(a, t0, t1, .16)
     for t0, t1 in ins: rain(a, t0, t1, .10, inside=True)
-    for t, g in ((.86, .55), (14.86, .34), (17.02, .30), (23.5, .30)): put(a, thunder_(), t, g)
+    for t, g in ((.86, .55), (S('b5') + .62, .34), (S('c1') + .10, .30), (Wd('c3', 4) - .16, .30)): put(a, thunder_(), t, g)
     for t in POUND: put(a, doorknock(1.3), t, .62)
     put(a, handle(9, .8), Wd('a1', 7) - .05, .32); put(a, handle(6, .5), Wd('a1', 9), .24); put(a, squeak(), Wd('a1', 7) + .55, .08); put(a, swish(.3), S('a2') + .1, .14); put(a, swish(.5), S('a2') + .55, .12); put(a, spoon(), S('a2', .85), .12)
     # the kitchen
@@ -53,8 +53,8 @@ def fx(a):
     put(a, creak(.7, 9, 22, 260), Wd('b4', 4) - .1, .26); put(a, flat(np.asarray(thump(50, .4))), Wd('b4', 6), .4); heartbeat_(a, Wd('b4', 6) + .4, S('c1') - .2, .30)
     put(a, creak(.5, 30, 70, 700), Wd('b5', 5) + .1, .16)
     # the night
-    for i, t in enumerate(BANG): put(a, doorknock(2.0, 128), t, .58); put(a, handle(3, .15), t + .03, .2)
-    for t in (17.1, 17.5, 17.9, 18.3): put(a, bark(455), t, .26)
+    for i, t in enumerate(BANG): g = .22 if i == 2 else .62; put(a, doorknock(2.0, 128), t, g); put(a, handle(3, .15), t + .03, g * .35)  # (loud before and after the words, soft under them)
+    for t in [S('c1') + x for x in (1.1, 1.38, 1.66)]: put(a, bark(455), t, .26)
     for t in (S('c1', .55), S('c1', .74)): put(a, sob(.5), t + .1, .09)
     put(a, scrape(.5, 400, 1800), Wd('c1', 6), .10); put(a, creak(.35, 20, 40, 420), S('c2') - .05, .14); put(a, handle(4, .4), S('c2') + .1, .10); put(a, clack(), LOCK - .02, .80)
     for t in (S('c3') - .25, S('c3', .22), S('c3', .42)): put(a, sob(.55, 330), t, .15)

@@ -1,7 +1,7 @@
 {
  "title": "The Empty Chair",
  "speed": 1.25,
- "tail": 3.4,
+ "tail": 2.8,
  "voice_dir": "voice_clear",
  "lines": [
   {
@@ -73,44 +73,44 @@
   {
    "id": "c1",
    "who": "adam",
-   "hold": 0.8,
+   "hold": 0.68,
    "text": "Then Grandma came to visit. And she sat down in it."
   },
   {
    "id": "c1b",
    "who": "adam",
-   "hold": 0.7,
-   "text": "Everybody stopped chewing."
+   "hold": 0.58,
+   "text": "Everybody stopped eating."
   },
   {
    "id": "c2",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "Dad turned white. He whispered, nobody count.",
    "feel": "low"
   },
   {
    "id": "c3",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "So I counted. Five of us."
   },
   {
    "id": "c4",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "But six forks were moving."
   },
   {
    "id": "c4b",
    "who": "adam",
-   "hold": 0.65,
+   "hold": 0.53,
    "text": "I looked at Mom. She was staring at her plate. Everybody was."
   },
   {
    "id": "d1",
    "who": "adam",
-   "hold": 0.9,
+   "hold": 0.78,
    "text": "Grandma pointed, and said, who's the little girl?"
   },
   {
@@ -134,74 +134,74 @@
   {
    "id": "d4",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "Dad said, son. You don't have a sister.",
    "feel": "low"
   },
   {
    "id": "d5",
    "who": "adam",
-   "hold": 0.65,
+   "hold": 0.53,
    "text": "I tried to say her name. I couldn't find it."
   },
   {
    "id": "d6",
    "who": "adam",
-   "hold": 0.65,
+   "hold": 0.53,
    "text": "She looked at me, and put one finger on her lips."
   },
   {
    "id": "e1",
    "who": "adam",
-   "hold": 1.0,
+   "hold": 0.88,
    "text": "Then the lights went out. One second. Two. Three."
   },
   {
    "id": "e2",
    "who": "adam",
-   "hold": 0.9,
+   "hold": 0.78,
    "text": "When they came back, five forks were moving."
   },
   {
    "id": "e3",
    "who": "adam",
-   "hold": 0.65,
+   "hold": 0.53,
    "text": "And my brother's chair was empty."
   },
   {
    "id": "e4",
    "who": "adam",
-   "hold": 0.6,
+   "hold": 0.5,
    "text": "I said, where is he? Mom said, where is who?"
   },
   {
    "id": "e5",
    "who": "adam",
-   "hold": 0.7,
+   "hold": 0.58,
    "text": "I ran upstairs. His room was a closet. It had always been a closet."
   },
   {
    "id": "f1",
    "who": "adam",
-   "hold": 1.1,
+   "hold": 0.98,
    "text": "Now there are two empty chairs at our table."
   },
   {
    "id": "f2",
    "who": "adam",
    "hold": 0.5,
-   "text": "Nobody tells you who they're for."
+   "text": "Nobody tells you who they are for."
   },
   {
    "id": "f3",
    "who": "adam",
-   "hold": 0.75,
+   "hold": 0.63,
    "text": "Go back to the start. Count the people at the table."
   },
   {
    "id": "f4",
    "who": "adam",
-   "hold": 0.85,
+   "hold": 0.73,
    "text": "She was there the whole time.",
    "feel": "low"
   }

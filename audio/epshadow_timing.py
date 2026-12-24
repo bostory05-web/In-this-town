@@ -127,13 +127,15 @@ def main():
             p = os.path.join(AUD, L['id'] + '.wav'); sf.write(p, y, SR, subtype='PCM_16')
             key = f"{src}:{os.path.getmtime(os.path.join(VD, src + '.wav')):.0f}:{L['text']}"
             if key not in cache:
-                asr = asr or WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4)
+                asr = asr or WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('THREADS', 1)))  # (one core: with four it fights the render for them and takes ten times as long)
                 segs, _ = asr.transcribe(p, word_timestamps=True, language='en'); cache[key] = align(words_of(L['text']), [w for g in segs for w in g.words], len(y) / SR)
                 cache[key] = [[w, float(a), float(b)] for w, a, b in cache[key]]; json.dump(cache, open(cp, 'w'))
             wt = [list(w) for w in cache[key]]
             if sp != 1: y = librosa.resample(y, orig_sr=round(SR * sp), target_sr=SR, res_type='soxr_vhq'); wt = [[w, a / sp, b / sp] for w, a, b in wt]
             if 'stop' in cfg: y, wt = stops(y, wt, L, cfg['stop'], cfg.get('comma', .2))
-            y, wt = beats(y, wt, L); sf.write(p, y, SR, subtype='PCM_16')
+            y, wt = beats(y, wt, L)
+            for k in range(1, len(wt)): wt[k][1] = max(wt[k][1], wt[k - 1][1] + .09); wt[k - 1][2] = min(max(wt[k - 1][2], wt[k - 1][1] + .06), wt[k][1])  # (a short word after a comma: the listener may put it too early)
+            wt[-1][2] = max(wt[-1][2], wt[-1][1] + .06); sf.write(p, y, SR, subtype='PCM_16')
             d = round(len(y) / SR, 3); m, r = mouth(y, SR); wt = [[w, round(t + a, 3), round(t + b, 3)] for w, a, b in wt]
         T[L['id']] = [round(t, 3), d]; WT[L['id']] = wt; WHO[L['id']] = L['who']
         if L['who'] not in NARR: LIP[L['id']] = {'m': m, 'r': r}
