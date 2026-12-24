@@ -243,7 +243,7 @@ a('g18',n,1.2,"And then the sun came up over the sea. The genie had not seen a s
 a('g19',g,1.6,"I had forgotten that it is warm.")
 a('g27',h,1.0,"Captain, I think the genie is crying.")
 a('g28',c,.4,"Then give him a minute, Haldor. Look at the sea.")
-a('g20',f,.8,"You can stay with us, if you want!")
+a('g20',f,.8,"Captain, can he stay here on the ship with us?")
 a('g21',g,.7,"No, boy. I want to go and see what happens next.")
 a('g22',g,.6,"But I still owe you one wish.")
 a('g23',h,.3,"Captain, let me do this! I know exactly what to wish for!")
