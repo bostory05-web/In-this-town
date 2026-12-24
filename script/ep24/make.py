@@ -140,7 +140,7 @@ a('c41',n,.6,"And there was only one way out. In the old story, men throw big pi
 a('c42',c,.4,"So all we need is a very big piece of meat.")
 a('c43',h,1.0,"Why is everybody looking at me like that?")
 a('c44',h,1.0,"And the handsome man smelled like a wonderful ham!")
-a('c45',f,.6,"Captain, now the snakes can smell him too!")
+a('c45',f,.6,"Captain, now every snake in the valley is coming!")
 a('c46',n,1.4,"The snakes were fast. But a hungry mother is always faster.")
 # ---- act 4: the voice is gone; the thief tells the story
 a('d1',n,1.0,"She put them down high above the clouds. And somebody was already waiting there.",chapter="All my gold for one word")
