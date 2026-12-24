@@ -6,7 +6,7 @@ h=open(S+'/h.h264','rb').read()
 # keep SPS + PPS only
 nal=[n for n in h.replace(b'\0\0\0\1',b'\0\0\1').split(b'\0\0\1') if n]
 hd=b''.join(b'\0\0\0\1'+n for n in nal if n[0]&31 in(7,8))
-for p insys.argv[4:]:
+for p in sys.argv[4:]:
     d=open(B+p+'.mp4','rb').read(); i=d.index(b'mdat')+4
     # 64-bit placeholder is a 'free' atom before mdat, so data starts right here
     out=[hd]; n=0; key=[]
