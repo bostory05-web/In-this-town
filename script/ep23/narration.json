@@ -26,7 +26,8 @@
    "id": "o4",
    "who": "finn",
    "hold": 0.2,
-   "text": "Captain, I never wrote this letter!"
+   "text": "Captain, I never wrote this letter!",
+   "pin": 10.912
   },
   {
    "id": "o5",
@@ -38,7 +39,8 @@
    "id": "o6",
    "who": "narrator",
    "hold": 0.5,
-   "text": "And then the sea opened, right under our ship."
+   "text": "And then the sea opened, right under our ship.",
+   "pin": 18.03
   },
   {
    "id": "o7",
@@ -94,7 +96,8 @@
    "id": "a7",
    "who": "narrator",
    "hold": 0.5,
-   "text": "A ring of water, a ring of land, and another, and another. And in the middle, a palace of gold. Exactly like in the legend."
+   "text": "A ring of water, a ring of land, and another, and another. And in the middle, a palace of gold. Exactly like in the legend.",
+   "pin": 56.06
   },
   {
    "id": "a8",
@@ -198,7 +201,8 @@
    "id": "b5",
    "who": "king",
    "hold": 0.3,
-   "text": "Me? A king never asks anybody for help!"
+   "text": "Me? A king never asks anybody for help!",
+   "pin": 138.746
   },
   {
    "id": "b6",
@@ -235,7 +239,8 @@
    "id": "b19",
    "who": "haldor",
    "hold": 0.4,
-   "text": "So the only one who writes like Finn is Finn."
+   "text": "So the only one who writes like Finn is Finn.",
+   "pin": 164.329
   },
   {
    "id": "b8",
@@ -346,19 +351,20 @@
    "id": "c10",
    "who": "finn",
    "hold": 0.4,
-   "text": "Captain, they believe the wall will hold forever!"
+   "text": "Captain, they all think that this wall will hold forever!"
   },
   {
    "id": "c11",
    "who": "crane",
    "hold": 0.4,
-   "text": "Then somebody has to show them that it won't."
+   "text": "Then we have to show them, Finn, that it will not hold."
   },
   {
    "id": "c15",
    "who": "narrator",
    "hold": 0.5,
-   "text": "So he rang the biggest bell in the city. And everybody clapped, and asked for another song."
+   "text": "So he rang the biggest bell in the city. And everybody clapped, and asked for another song.",
+   "pin": 257.226
   },
   {
    "id": "c12",

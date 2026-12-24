@@ -80,7 +80,7 @@ try {
       console.log(f);
     }
   } else if (mode === 'shots') { // the shot list: t0 t1 set name, one a line
-    for (const s of await page.evaluate(() => window.FILM.SHOTS)) console.log(`${s.t0.toFixed(2)}\t${s.t1.toFixed(2)}\t${s.set}\t${s.name}`);
+    for (const s of await page.evaluate(() => window.FILM.SHOTS)) console.log(process.env.FRAMES ? `${Math.ceil(s.t0 * 24 - 1e-6)}\t${s.name}` : `${s.t0.toFixed(2)}\t${s.t1.toFixed(2)}\t${s.set}\t${s.name}`);
     const ev = await page.evaluate(() => window.EV || null); if (ev) fs.writeFileSync(path.join(BUILD, 'events.json'), JSON.stringify(ev)); // exact times of doors, hits, jumps for the sound
   } else if (mode === 'ref') {
     const dir = path.join(ROOT, 'output', process.env.REFDIR || 'reference'); fs.mkdirSync(dir, { recursive: true });
