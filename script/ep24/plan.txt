@@ -1,0 +1,6 @@
+# part, first film frame: the finished picture of Ep24, joined by render/splice.py
+p0 0
+p837 837
+p1631 1631
+p2463 2463
+p3264 3264
