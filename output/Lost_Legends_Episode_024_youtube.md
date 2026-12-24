@@ -1,6 +1,6 @@
 # Lost Legends Ep24: THE GENIE
 
-Horizontal 1920x1080, 20:21 (`Lost_Legends_Episode_024.mp4`, send copy `Lost_Legends_Episode_024_send.mp4`).
+Horizontal 1920x1080, 20:13 (`Lost_Legends_Episode_024.mp4`, send copy `Lost_Legends_Episode_024_send.mp4`).
 
 ## Title
 **If Haldor Stops Talking, We Die**   ← main
@@ -23,30 +23,30 @@ Your turn: write the FIRST sentence of your story in the comments 👇 (somebody
 
 Chapters
 0:00 Never open this jar
-1:16 Once upon a time
-2:04 He stopped talking!
-2:40 Forty thieves
-3:32 The flying carpet
-4:06 A camel with wings
-4:41 Open, sesame!
-5:45 The voice in the cave
-7:21 What the genie did for 3,000 years
-8:18 A very small bird
-9:06 Somebody was at home
-9:39 Half an egg is a sledge
-10:01 The valley of diamonds
-10:59 The thief takes Haldor's voice
-11:38 The captain is a chicken
-12:43 Outside the story
-13:36 Inside the jar
-14:33 The storytelling duel
-15:28 Forty thieves, one cake
-15:59 The biggest chicken in the world
-16:47 The oldest trick in the book
-17:17 One minute to sunrise
-18:26 The sun comes up
-19:19 Is any of this true?
-19:55 Next legend
+1:11 Once upon a time
+1:58 He stopped talking!
+2:33 Forty thieves
+3:25 The flying carpet
+3:58 A camel with wings
+4:33 Open, sesame!
+5:37 The voice in the cave
+7:13 What the genie did for 3,000 years
+8:05 A very small bird
+8:49 Somebody was at home
+9:23 Half an egg is a sledge
+9:46 The valley of diamonds
+10:47 The thief takes Haldor's voice
+11:28 The captain is a chicken
+12:33 Outside the story
+13:24 Inside the jar
+14:22 The storytelling duel
+15:19 Forty thieves, one cake
+15:50 The biggest chicken in the world
+16:44 The oldest trick in the book
+17:14 One minute to sunrise
+18:17 The sun comes up
+19:11 Is any of this true?
+19:48 Next legend
 
 What the old stories say, and what is real:
 • One Thousand and One Nights is a real book, and nobody knows who wrote it. It grew for hundreds of years, from many countries.
@@ -54,7 +54,7 @@ What the old stories say, and what is real:
 • Aladdin was never in the old Arabic book. A French writer, Antoine Galland, added him about 300 years ago, after he heard the story from Hanna Diyab, a storyteller from Aleppo in Syria. Ali Baba and the forty thieves came to the book the same way.
 • The genie who is tricked back into his jar is one of the very first stories in the book: The Fisherman and the Jinni.
 • The giant bird that carries elephants is the roc. Sinbad the Sailor finds its egg, and he leaves the valley of diamonds and snakes on a piece of meat.
-• The night on which she tells the king his own story? A famous writer, Jorge Luis Borges, wrote about it. Most people who looked for that page never found it.
+• The night on which she tells the king his own story? The writer Jorge Luis Borges tells about it in one of his essays.
 
 Haldor's part of the story is made up. He says that it is all true.
 
