@@ -319,6 +319,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     - Watch the finished film at 10 pictures a second: at 6 a hand going through a leg for 3 frames slips by (The Last Call, Dad's hand). `arm_check.mjs` lists hands inside the own leg (`leg`) and inside somebody else (`other`), and
       every `jump`: look at each of them at 30 a second, also the small ones. A thing that comes into the picture (the coin) needs the fingers around it from its first frame.
     - Hand in hand: the big hand goes in front (z +0.08 of the small one) with `wrist: [0.5, 1, 0]`, and travels in front of the leg.
+    - Somebody under a blanket: `lie()` hides the legs and feet (`tucked`), knees came through it; hands lie on the chest or under it, never half in. Somebody who eats needs a spoon or fork that goes to the MOUTH (big heads: the mouth is low, a
+      hand lifted "to the face" lands on the eye), the bowl rests on the hand, and the caption may not cover the mouth.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 
 ## Granny & Biscuit (long form, Dec 2026)
