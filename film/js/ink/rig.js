@@ -223,14 +223,14 @@ function nose(pen, C, F, H) {
 export function head(pen, id, k, P, D) {
   const { C } = k, R = C.headR, H = headFrame(C, P), { F, y: yw } = H, fc = P.face, S0 = pen.S, col = mix(C.skin, pen.ink, 0.86);
   // the neck
-  { const a = k.T(0, 0.96), nx = k.head[0] - Math.sin(P.roll) * R * 0.5 - yw * R * 0.18, ny = k.head[1] - R * 0.62; pen.tube([a, [lerp(a[0], nx, 0.5), lerp(a[1], ny, 0.5)], [nx, ny]], [C.neckW ?? 0.05, (C.neckW ?? 0.05) * 0.9, (C.neckW ?? 0.05) * 0.95], { fill: mixHex(C.skin, '#5a2a4a', 0.12), w: 0.9, capS: 0, capE: 0, sw: 0.03 }); if (C.neckwear) C.neckwear(pen, k, P, D); }
+  if (!C.noNeck) { const a = k.T(0, 0.96), nx = k.head[0] - Math.sin(P.roll) * R * 0.5 - yw * R * 0.18, ny = k.head[1] - R * 0.62; pen.tube([a, [lerp(a[0], nx, 0.5), lerp(a[1], ny, 0.5)], [nx, ny]], [C.neckW ?? 0.05, (C.neckW ?? 0.05) * 0.9, (C.neckW ?? 0.05) * 0.95], { fill: mixHex(C.skin, '#5a2a4a', 0.12), w: 0.9, capS: 0, capE: 0, sw: 0.03 }); if (C.neckwear) C.neckwear(pen, k, P, D); }
   pen.push(k.head[0], k.head[1], -P.roll, R, R); pen.S = S0 * R;
   const X = { pen, F, H, P, D, C, fc, yw };
   if (C.hairBack) C.hairBack(X);
   const ear = (a) => { const e = F(a, -0.02), front = e.z > 0.12; return { a, e, front }; };
   const ears = [ear(-1.08), ear(1.08)], dEar = (q) => { const s = q.a < 0 ? -1 : 1, x = q.front ? q.e.x : s * 0.93 + yw * 0.1, y = q.e.y; pen.shape([[x - s * 0.06, y + 0.17], [x + s * 0.13, y + 0.2], [x + s * 0.2, y + 0.02], [x + s * 0.1, y - 0.17], [x - s * 0.05, y - 0.16]], { fill: C.skin, col, w: 0.9 }); pen.line([[x + s * 0.02, y + 0.1], [x + s * 0.11, y + 0.06], [x + s * 0.05, y - 0.05]], { w: 0.6, col }); if (C.earring && (q.front || Math.abs(yw) < 0.3)) { const g = pen.ctx, ey = y - 0.27 + D.hy * 0.06, ex = x + s * 0.06 - D.hx * 0.25; g.beginPath(); g.arc(ex, ey, C.earring, 0, 7); g.lineWidth = 0.05; g.strokeStyle = '#7a4a12'; g.stroke(); g.lineWidth = 0.032; g.strokeStyle = '#ffcf4a'; g.stroke(); } };
   if (!C.noEars) for (const q of ears) if (!q.front && q.e.z > -0.75) dEar(q);
-  pen.shape(H.skull, { fill: C.skin, col, shade: 0.75, rim: 0.7, sw: 0.3, rw: 0.09, inside: (c) => { if (C.stubble) { const m = F(0, -0.8); c.save(); c.translate(m.x, m.y - 0.08); c.scale(1.05, 0.74); const g = c.createRadialGradient(0, 0, 0.1, 0, 0, 0.98); g.addColorStop(0, alpha(C.stubble, 0.42)); g.addColorStop(0.62, alpha(C.stubble, 0.3)); g.addColorStop(1, alpha(C.stubble, 0)); c.fillStyle = g; c.fillRect(-1.4, -1.4, 2.8, 2.8); c.restore(); } // soft on every side: never a straight edge across the face
+  if (!C.noSkull) pen.shape(H.skull, { fill: C.skin, col, shade: 0.75, rim: 0.7, sw: 0.3, rw: 0.09, inside: (c) => { if (C.stubble) { const m = F(0, -0.8); c.save(); c.translate(m.x, m.y - 0.08); c.scale(1.05, 0.74); const g = c.createRadialGradient(0, 0, 0.1, 0, 0, 0.98); g.addColorStop(0, alpha(C.stubble, 0.42)); g.addColorStop(0.62, alpha(C.stubble, 0.3)); g.addColorStop(1, alpha(C.stubble, 0)); c.fillStyle = g; c.fillRect(-1.4, -1.4, 2.8, 2.8); c.restore(); } // soft on every side: never a straight edge across the face
     if (C.cheek) for (const a of [-0.62, 0.62]) { const e = F(a, -0.3); if (e.z > 0.1) { const g = c.createRadialGradient(e.x, e.y, 0.02, e.x, e.y, 0.27); g.addColorStop(0, alpha(C.cheek, 0.55)); g.addColorStop(1, alpha(C.cheek, 0)); c.fillStyle = g; c.fillRect(e.x - 0.3, e.y - 0.3, 0.6, 0.6); } } } });
   if (C.stubble) for (let i = 0; i < 26; i++) { const a = noise1(i * 3.1 + 5) * 0.75, b = -0.62 - Math.abs(noise1(i * 7.7)) * 0.34, e = F(a, b); if (e.z > 0.2 && Math.abs(a) + 0 > 0.1) pen.line([[e.x, e.y], [e.x + 0.012, e.y - 0.035]], { w: 0.55, col: alpha(C.stubble, 0.9), ta: 0, tb: 0.5 }); }
   if (C.freckles) for (const s of [-1, 1]) for (const [a, b] of [[0.42, -0.24], [0.54, -0.3], [0.48, -0.36], [0.62, -0.2]]) { const e = F(a * s, b); if (e.z > 0.15) pen.dot(e.x, e.y, 0.021, alpha('#b0582a', 0.7)); }
@@ -260,7 +260,7 @@ export function figure(pen, id, P, D, dirX = 1, hooks = {}) {
   coatBack(pen, k, P, D);
   const farBehind = P.turn > 0.22 && !(P.fA.front > 0.5);
   if (farBehind) { drawArm(pen, C, k.fA, P.fA.h, false, id); if (hooks.far) hooks.far(k); }
-  drawLeg(pen, C, k.fL, false, P.turn, D); drawLeg(pen, C, k.nL, true, P.turn, D);
+  if (!C.noLegs) { drawLeg(pen, C, k.fL, false, P.turn, D); drawLeg(pen, C, k.nL, true, P.turn, D); }
   if (C.skirtF) C.skirtF(pen, k, P, D);
   torso(pen, id, k, P, D); coatFront(pen, k, P, D);
   if (C.front) C.front(pen, k, P, D);

@@ -1,0 +1,1530 @@
+{
+ "title": "If Haldor Stops Talking, We Die",
+ "about": "Ep24 THE GENIE. 'If Haldor stops talking, we die.' The jar of Ep23 holds a genie who swore that whoever frees him never sees the sun again (the oath of the real tale of the fisherman and the jinni). Haldor buys time with a story. The genie makes it real: it is there as long as Haldor talks, and when he stops the world turns back into white paper. So the teller changes the world live, and everybody in his story speaks with his voice. Then the chief of the forty thieves speaks by himself, steals the voice, tells the crew out of the story and himself into the real world. Finn, who has corrected the story all night, has to tell it. Questions kept open: who ends in the jar (the thief), what did Finn draw on the wall (the genie with three friends), how can a story never end (it is the story of the jar itself). Clock: the moon with the genie's face sinks, the sky gets lighter.",
+ "tail": 5.0,
+ "lines": [
+  {
+   "id": "o1",
+   "who": "narrator",
+   "hold": 0.2,
+   "text": "This jar has only one rule. And Haldor needed four seconds to break it.",
+   "chapter": "Never open"
+  },
+  {
+   "id": "o2",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Captain, Haldor opened the jar!"
+  },
+  {
+   "id": "o3",
+   "who": "genie",
+   "hold": 1.3,
+   "text": "Finally! I have been in there for three thousand years."
+  },
+  {
+   "id": "o4",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "I told you, Captain. There are no olives in it."
+  },
+  {
+   "id": "o5",
+   "who": "genie",
+   "hold": 0.4,
+   "text": "For the first hundred years, I said: whoever lets me out gets all the gold in the world."
+  },
+  {
+   "id": "o6",
+   "who": "genie",
+   "hold": 0.25,
+   "text": "Then I said: whoever lets me out gets three wishes. But nobody came."
+  },
+  {
+   "id": "o7",
+   "who": "genie",
+   "hold": 0.4,
+   "text": "So I made a new promise. Whoever lets me out will never see the sun again."
+  },
+  {
+   "id": "o8",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "It was him. The big one. We hardly know him."
+  },
+  {
+   "id": "o9",
+   "who": "haldor",
+   "hold": 0.25,
+   "text": "Wait! If you finish us now, you will never hear the end of my story!"
+  },
+  {
+   "id": "o10",
+   "who": "genie",
+   "hold": 0.7,
+   "text": "A story? Nobody has told me a story in three thousand years."
+  },
+  {
+   "id": "o11",
+   "who": "genie",
+   "hold": 0.35,
+   "text": "Then talk until the sun comes up, little man. But when your story ends, you end too."
+  },
+  {
+   "id": "o12",
+   "who": "finn",
+   "hold": 0.3,
+   "text": "Captain, if Haldor stops talking, we all die!"
+  },
+  {
+   "id": "o13",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And that was not even the worst part. The worst part was that Haldor did not have a story."
+  },
+  {
+   "id": "o14",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Before the sun comes up, somebody will be locked inside that jar forever. And it is not the one you think."
+  },
+  {
+   "id": "o15",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "This is Lost Legends. Every legend has a true story."
+  },
+  {
+   "id": "a1",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "Once upon a time there was a man. And he was very handsome.",
+   "chapter": "The very handsome man"
+  },
+  {
+   "id": "a2",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, is that supposed to be Haldor?"
+  },
+  {
+   "id": "a3",
+   "who": "crane",
+   "hold": 0.25,
+   "text": "He is telling it himself, Finn. That explains the muscles."
+  },
+  {
+   "id": "a4",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "I want to see this story with my own eyes."
+  },
+  {
+   "id": "a5",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "The genie clapped his hands. And the ship was gone. They were inside the story now. But the story was still very empty."
+  },
+  {
+   "id": "a6",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "There was a city! It had towers, and lanterns, and a thousand golden roofs!",
+   "chapter": "A city made of words"
+  },
+  {
+   "id": "a7",
+   "who": "finn",
+   "hold": 1.4,
+   "text": "Captain, everything he says comes true!"
+  },
+  {
+   "id": "a8",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "And right in front of the handsome man, there was a table full of food."
+  },
+  {
+   "id": "a9",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "And then Haldor made a mistake. He put a whole honey cake in his mouth. And he stopped talking."
+  },
+  {
+   "id": "a10",
+   "who": "finn",
+   "hold": 1.1,
+   "text": "Captain, the city is disappearing!"
+  },
+  {
+   "id": "a11",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Swallow it, Haldor! Tell us about the floor!"
+  },
+  {
+   "id": "a12",
+   "who": "haldor",
+   "hold": 0.8,
+   "text": "There was a floor! It was an excellent floor!"
+  },
+  {
+   "id": "a31",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Do not stop again, Haldor. Not even to breathe."
+  },
+  {
+   "id": "a13",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "So that was how it worked. Everything was real, as long as Haldor was talking. And when he stopped, it was gone. And so was everybody who was standing on it."
+  },
+  {
+   "id": "a14",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Look, Captain, the moon has a face!"
+  },
+  {
+   "id": "a15",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "I am watching from up here. And I am already bored."
+  },
+  {
+   "id": "a16",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "But we are just coming to the good part! We are coming to the thieves!"
+  },
+  {
+   "id": "a17",
+   "who": "genie",
+   "hold": 0.35,
+   "text": "I like thieves. How many of them are there?"
+  },
+  {
+   "id": "a18",
+   "who": "crane",
+   "hold": 0.25,
+   "text": "Please say a small number, Haldor."
+  },
+  {
+   "id": "a19",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "Forty! There were forty thieves, and they were all very angry!",
+   "chapter": "Forty thieves"
+  },
+  {
+   "id": "a20",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "Forty, Haldor? You could have said two of them!"
+  },
+  {
+   "id": "a21",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "So forty thieves rode straight through the market. And Haldor had to run and talk at the same time."
+  },
+  {
+   "id": "a22",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "The handsome man ran like the wind, and he was not tired at all!"
+  },
+  {
+   "id": "a32",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Haldor, tell them that we are invisible!"
+  },
+  {
+   "id": "a33",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "But the handsome man was far too beautiful to be invisible!"
+  },
+  {
+   "id": "a23",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Haldor, the street stops here! You forgot to tell the rest of it!"
+  },
+  {
+   "id": "a24",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "And at the end of the street, there was a carpet shop!"
+  },
+  {
+   "id": "a25",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "How is a carpet shop going to help us, Haldor?"
+  },
+  {
+   "id": "a26",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "Sit down, Captain. It is a very special carpet."
+  },
+  {
+   "id": "a27",
+   "who": "narrator",
+   "hold": 1.3,
+   "text": "And the carpet flew. Over the walls, over the towers, over all the golden roofs of the city.",
+   "chapter": "The flying carpet"
+  },
+  {
+   "id": "a28",
+   "who": "genie",
+   "hold": 1.8,
+   "text": "Oh, I like this carpet. Keep going, little man."
+  },
+  {
+   "id": "a29",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "Captain, Haldor is the best storyteller in the world!"
+  },
+  {
+   "id": "a30",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "And the best storyteller in the world opened his mouth to say thank you. And a fly flew in."
+  },
+  {
+   "id": "b1",
+   "who": "finn",
+   "hold": 1.0,
+   "text": "Captain, the carpet is gone!",
+   "chapter": "Haldor stops talking"
+  },
+  {
+   "id": "b2",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Say something, Haldor! Say anything at all!"
+  },
+  {
+   "id": "b3",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "And then there was a camel!"
+  },
+  {
+   "id": "b4",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "What are we supposed to do with a camel?"
+  },
+  {
+   "id": "b5",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "It was a camel with very big wings!"
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "hold": 1.3,
+   "text": "It is not easy to land a camel. But he was very brave, and he never wanted to talk about it again."
+  },
+  {
+   "id": "b7",
+   "who": "genie",
+   "hold": 0.8,
+   "text": "I have seen many camels. None of them had wings."
+  },
+  {
+   "id": "b8",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "Then you have seen the wrong camels."
+  },
+  {
+   "id": "b9",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Look, Captain, there are lights in the desert!"
+  },
+  {
+   "id": "b10",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Forty thieves, and forty torches. They stopped in front of a big rock, and their chief lifted his hand.",
+   "chapter": "Open, sesame"
+  },
+  {
+   "id": "b11",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "And the chief said: open, sesame!"
+  },
+  {
+   "id": "b12",
+   "who": "finn",
+   "hold": 1.6,
+   "text": "Captain, the chief is talking with Haldor's voice!"
+  },
+  {
+   "id": "b13",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Of course he is, Finn. Haldor is telling the story."
+  },
+  {
+   "id": "b14",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "They waited until the thieves rode away again. And then they went inside."
+  },
+  {
+   "id": "b15",
+   "who": "haldor",
+   "hold": 2.6,
+   "text": "There was gold, and more gold, and a small sandwich, because the handsome man was hungry.",
+   "chapter": "The cave of the forty thieves"
+  },
+  {
+   "id": "b16",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, the door is closing behind us!"
+  },
+  {
+   "id": "b17",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "Then say the magic word again, Haldor."
+  },
+  {
+   "id": "b18",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "Of course, Captain. It was something you can eat."
+  },
+  {
+   "id": "b19",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "I think it was: open, potato!"
+  },
+  {
+   "id": "b20",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "That is in the old story too. A man gets very rich in that cave. Then he forgets the word, and the door stays closed."
+  },
+  {
+   "id": "b21",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "I know the word. But I will not tell you."
+  },
+  {
+   "id": "b22",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "So Haldor tried every food he had ever eaten. And Haldor has eaten a lot of food."
+  },
+  {
+   "id": "b23",
+   "who": "finn",
+   "hold": 1.0,
+   "text": "Captain, somebody is opening it from the other side!"
+  },
+  {
+   "id": "b24",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "The thieves are back! Everybody hide inside the big jars!"
+  },
+  {
+   "id": "b25",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "And now Haldor had a real problem. If he talked, the thieves would hear him. And if he didn't talk, there would be no jar to hide in.",
+   "chapter": "Forty jars"
+  },
+  {
+   "id": "b26",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "The handsome man was hiding in a jar, and nobody could hear him."
+  },
+  {
+   "id": "b27",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "And because he said it, nobody could hear him. It was the first clever thing he had done all night."
+  },
+  {
+   "id": "b28",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "And then, suddenly, the handsome man had to sneeze."
+  },
+  {
+   "id": "b29",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Haldor, why would you say that?"
+  },
+  {
+   "id": "b30",
+   "who": "narrator",
+   "hold": 2.0,
+   "text": "Forty thieves turned around. But their chief did not look at the jar. He was listening."
+  },
+  {
+   "id": "b31",
+   "who": "chief",
+   "hold": 0.7,
+   "text": "I know that voice. It is the voice in my own mouth.",
+   "chapter": "The thief who woke up"
+  },
+  {
+   "id": "b32",
+   "who": "haldor",
+   "hold": 0.7,
+   "text": "Captain, I did not say that."
+  },
+  {
+   "id": "b33",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And Haldor was right. For the first time, somebody in his story was talking all by himself."
+  },
+  {
+   "id": "b34",
+   "who": "chief",
+   "hold": 0.5,
+   "text": "So you are the one who tells me what to do."
+  },
+  {
+   "id": "b35",
+   "who": "chief",
+   "hold": 0.4,
+   "text": "Give me that voice, and I will tell a much better story."
+  },
+  {
+   "id": "b36",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "The roof, Haldor! Quick, tell us about the roof!"
+  },
+  {
+   "id": "b37",
+   "who": "haldor",
+   "hold": 0.4,
+   "text": "There was a hole in the roof! It was exactly as big as the handsome man!"
+  },
+  {
+   "id": "b38",
+   "who": "finn",
+   "hold": 1.7,
+   "text": "Haldor, say that it was bigger!"
+  },
+  {
+   "id": "b39",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "It was a little bit bigger than that!"
+  },
+  {
+   "id": "b40",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "And so they got away. But the chief of the forty thieves now knew the biggest secret in the world. He was only a story. And he wanted to get out."
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "They had four hours left until sunrise. So Haldor told the easiest thing he could think of.",
+   "chapter": "Four hours until sunrise"
+  },
+  {
+   "id": "c2",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "There was a star. And next to it there was another star. And next to that one, there was a small one."
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And then somebody sat down next to Finn. He had made himself very small, because he wanted a better seat."
+  },
+  {
+   "id": "c4",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "You can see much more from down here."
+  },
+  {
+   "id": "c5",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "What did you do in there for three thousand years?"
+  },
+  {
+   "id": "c6",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "I counted the days. And sometimes I talked to the wall."
+  },
+  {
+   "id": "c7",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Did the wall ever answer you?"
+  },
+  {
+   "id": "c8",
+   "who": "genie",
+   "hold": 0.6,
+   "text": "Not yet. But it is a very good listener."
+  },
+  {
+   "id": "c9",
+   "who": "finn",
+   "hold": 0.8,
+   "text": "You don't have to finish us, you know."
+  },
+  {
+   "id": "c10",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "I gave my word, boy. A genie cannot break his word."
+  },
+  {
+   "id": "c11",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "And there was another star. Captain, I am running out of stars."
+  },
+  {
+   "id": "c12",
+   "who": "genie",
+   "hold": 0.4,
+   "text": "Enough with the stars! Now I want to see something big!"
+  },
+  {
+   "id": "c13",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "Careful, Haldor. Tell him about something very small."
+  },
+  {
+   "id": "c14",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "There was a bird. It was a very small bird."
+  },
+  {
+   "id": "c15",
+   "who": "genie",
+   "hold": 0.4,
+   "text": "I said big. How big was that bird?"
+  },
+  {
+   "id": "c16",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "It was as small as a ship.",
+   "chapter": "The giant bird"
+  },
+  {
+   "id": "c17",
+   "who": "narrator",
+   "hold": 1.5,
+   "text": "That bird is in the old stories. It is called the roc. And it carries elephants home, for its children to eat."
+  },
+  {
+   "id": "c18",
+   "who": "finn",
+   "hold": 0.3,
+   "text": "Captain, it thinks that we are the elephants!"
+  },
+  {
+   "id": "c19",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "But the bird was friendly! It only ate grass!"
+  },
+  {
+   "id": "c20",
+   "who": "genie",
+   "hold": 0.8,
+   "text": "No. I like the bird better when it is hungry."
+  },
+  {
+   "id": "c21",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Whose side are you on, genie?"
+  },
+  {
+   "id": "c22",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "It carried them to the top of the highest mountain in the world. And it dropped them right into its nest."
+  },
+  {
+   "id": "c23",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Captain, somebody built a round white house up here!",
+   "chapter": "The round white house"
+  },
+  {
+   "id": "c24",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "That is not a house, Finn. Nobody touch it."
+  },
+  {
+   "id": "c25",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "Hello? Is anybody at home?"
+  },
+  {
+   "id": "c26",
+   "who": "narrator",
+   "hold": 1.6,
+   "text": "Somebody was at home."
+  },
+  {
+   "id": "c27",
+   "who": "narrator",
+   "hold": 1.3,
+   "text": "The first thing a baby bird sees is its mother. And the first thing this baby bird saw was Haldor."
+  },
+  {
+   "id": "c28",
+   "who": "haldor",
+   "hold": 1.0,
+   "text": "Listen to me, bird. I am not your mother."
+  },
+  {
+   "id": "c29",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Haldor, she has your eye!"
+  },
+  {
+   "id": "c47",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Congratulations, Haldor. She looks just like you."
+  },
+  {
+   "id": "c30",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And then the real mother came home."
+  },
+  {
+   "id": "c31",
+   "who": "crane",
+   "hold": 0.9,
+   "text": "There is only one way down. Into the egg, everybody!"
+  },
+  {
+   "id": "c32",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "And half an egg is an excellent sledge!",
+   "chapter": "Half an egg"
+  },
+  {
+   "id": "c48",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "An egg has no brakes. That was something they learned very quickly."
+  },
+  {
+   "id": "c33",
+   "who": "finn",
+   "hold": 1.8,
+   "text": "Captain, there are trees everywhere!"
+  },
+  {
+   "id": "c34",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "There were no trees on that mountain! Not a single one!"
+  },
+  {
+   "id": "c35",
+   "who": "crane",
+   "hold": 1.3,
+   "text": "And what about the end of the mountain, Haldor?"
+  },
+  {
+   "id": "c36",
+   "who": "narrator",
+   "hold": 2.2,
+   "text": "At the bottom of the mountain there was a valley. The whole ground was covered with diamonds. And nobody had ever picked them up.",
+   "chapter": "The valley of diamonds"
+  },
+  {
+   "id": "c37",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "Captain, I take back everything I said about that bird."
+  },
+  {
+   "id": "c38",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "Ask yourself why nobody ever picked them up, Haldor."
+  },
+  {
+   "id": "c39",
+   "who": "finn",
+   "hold": 1.0,
+   "text": "Captain, that hill just opened its eyes!"
+  },
+  {
+   "id": "c40",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "The snakes in this valley are so big that they eat elephants too. It is a very bad story for elephants."
+  },
+  {
+   "id": "c41",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "And there was only one way out. In the old story, men throw big pieces of meat into the valley. The diamonds stick to the meat, and the birds carry it up to their nests."
+  },
+  {
+   "id": "c42",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "So all we need is a very big piece of meat."
+  },
+  {
+   "id": "c43",
+   "who": "haldor",
+   "hold": 1.0,
+   "text": "Why is everybody looking at me?"
+  },
+  {
+   "id": "c44",
+   "who": "haldor",
+   "hold": 1.0,
+   "text": "And the handsome man smelled like a wonderful ham!"
+  },
+  {
+   "id": "c45",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Captain, now the snakes can smell him too!"
+  },
+  {
+   "id": "c46",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "The snakes were fast. But a hungry mother is always faster."
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "She put them down high above the clouds. And somebody was already waiting there.",
+   "chapter": "All my gold for one word"
+  },
+  {
+   "id": "d2",
+   "who": "chief",
+   "hold": 0.6,
+   "text": "Good evening. I have walked a very long way to hear you again."
+  },
+  {
+   "id": "d3",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "Not one word, Haldor. Do not even say good evening."
+  },
+  {
+   "id": "d4",
+   "who": "chief",
+   "hold": 0.4,
+   "text": "All of my gold, for just one word."
+  },
+  {
+   "id": "d5",
+   "who": "haldor",
+   "hold": 0.5,
+   "text": "All of it? Which word do you want?"
+  },
+  {
+   "id": "d6",
+   "who": "chief",
+   "hold": 0.7,
+   "text": "The last one you will ever say."
+  },
+  {
+   "id": "d7",
+   "who": "narrator",
+   "hold": 1.7,
+   "text": "And Haldor's voice went into a little bottle. And everything he had told them began to shake."
+  },
+  {
+   "id": "d8",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "Haldor, please say something!"
+  },
+  {
+   "id": "d9",
+   "who": "narrator",
+   "hold": 1.3,
+   "text": "But nothing came out. And now the story belonged to somebody else."
+  },
+  {
+   "id": "d10",
+   "who": "chief",
+   "hold": 0.6,
+   "text": "Once upon a time there was a king. And everything belonged to him.",
+   "chapter": "The thief tells the story"
+  },
+  {
+   "id": "d11",
+   "who": "genie",
+   "hold": 1.6,
+   "text": "Wait. Who is telling this now? This one is much better."
+  },
+  {
+   "id": "d12",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "Captain, he is listening to the wrong one!"
+  },
+  {
+   "id": "d13",
+   "who": "chief",
+   "hold": 0.4,
+   "text": "The captain had no sword. He had no beard. And he was a chicken.",
+   "chapter": "The captain is a chicken"
+  },
+  {
+   "id": "d14",
+   "who": "crane",
+   "hold": 1.0,
+   "text": "Nobody will ever talk about this. That is an order."
+  },
+  {
+   "id": "d15",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Haldor wanted to laugh so badly. And he had no voice to do it with."
+  },
+  {
+   "id": "d16",
+   "who": "chief",
+   "hold": 0.5,
+   "text": "And in the palace there was a tiger. And the tiger loved chicken."
+  },
+  {
+   "id": "d17",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "Pick me up, Finn! And run!"
+  },
+  {
+   "id": "d18",
+   "who": "chief",
+   "hold": 1.2,
+   "text": "There were a hundred doors. And behind every door, there was the tiger."
+  },
+  {
+   "id": "d19",
+   "who": "finn",
+   "hold": 1.6,
+   "text": "Captain, we were already in this room!"
+  },
+  {
+   "id": "d20",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Don't be angry, Finn. I think I just laid an egg."
+  },
+  {
+   "id": "d33",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "The captain's first egg hit the tiger right between the eyes. He was very proud of it, and he never told anybody."
+  },
+  {
+   "id": "d21",
+   "who": "chief",
+   "hold": 1.8,
+   "text": "And behind the last door, there was nothing at all."
+  },
+  {
+   "id": "d22",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "And they ran right out of the story. No sky, no floor, no colours. Only white paper, as far as they could see.",
+   "chapter": "Nothing at all"
+  },
+  {
+   "id": "d23",
+   "who": "finn",
+   "hold": 0.8,
+   "text": "Captain, what is this place?"
+  },
+  {
+   "id": "d24",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "This is what a story looks like before somebody tells it."
+  },
+  {
+   "id": "d25",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "I would love to help them now. But I am only the narrator. In here, nobody can hear me."
+  },
+  {
+   "id": "d26",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "Somebody has to tell us a way out, Finn. And it has to be you."
+  },
+  {
+   "id": "d27",
+   "who": "finn",
+   "hold": 0.35,
+   "text": "But Captain, I don't know how to tell a story!"
+  },
+  {
+   "id": "d28",
+   "who": "crane",
+   "hold": 0.35,
+   "text": "You have been fixing Haldor's story the whole night. Start with something small."
+  },
+  {
+   "id": "d29",
+   "who": "finn",
+   "hold": 0.9,
+   "text": "There was a door. It was a small door."
+  },
+  {
+   "id": "d30",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "It was not a very good door. But it was his."
+  },
+  {
+   "id": "d31",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "And behind that door it was warm, and nobody was a chicken."
+  },
+  {
+   "id": "d32",
+   "who": "crane",
+   "hold": 1.2,
+   "text": "Thank you, Finn. That was a very good sentence."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Behind the door there was a small round room. And it was not part of any story. They were inside the jar.",
+   "chapter": "Inside the jar"
+  },
+  {
+   "id": "e2",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Look, Captain, he counted every single day!"
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "Three thousand years of little lines. And between the lines, he had drawn people. A baker, an old lady, a man with a dog. And they all had names."
+  },
+  {
+   "id": "e4",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Captain, he drew himself some friends."
+  },
+  {
+   "id": "e5",
+   "who": "crane",
+   "hold": 0.6,
+   "text": "He did not want a story, Finn. He wanted somebody to stay."
+  },
+  {
+   "id": "e6",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "That is why he always asks what happens next."
+  },
+  {
+   "id": "e12",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "There was one small bed in that room. And there were two chairs. Nobody had ever sat on the second one."
+  },
+  {
+   "id": "e7",
+   "who": "narrator",
+   "hold": 0.7,
+   "text": "Finn picked up the chalk, and he drew something next to them. He did not tell anybody what it was."
+  },
+  {
+   "id": "e8",
+   "who": "chief",
+   "hold": 1.2,
+   "text": "And the ship belonged to me, and the sea belonged to me too."
+  },
+  {
+   "id": "e9",
+   "who": "finn",
+   "hold": 0.5,
+   "text": "Captain, I can hear Haldor outside!"
+  },
+  {
+   "id": "e10",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Haldor is standing right next to you, Finn."
+  },
+  {
+   "id": "e11",
+   "who": "narrator",
+   "hold": 0.9,
+   "text": "The chief of the thieves had told himself a way out. And now he was on their ship. The real one.",
+   "chapter": "The thief gets out"
+  },
+  {
+   "id": "f1",
+   "who": "chief",
+   "hold": 0.6,
+   "text": "And the genie fell asleep, because the story was so beautiful."
+  },
+  {
+   "id": "f2",
+   "who": "narrator",
+   "hold": 0.8,
+   "text": "Without the genie, nobody could stop him. There was one hour left until sunrise. And the thief had the best voice on the whole ship."
+  },
+  {
+   "id": "f3",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "That is our ship! And that is Haldor's voice!"
+  },
+  {
+   "id": "f4",
+   "who": "chief",
+   "hold": 0.5,
+   "text": "Then tell me a better story, boy.",
+   "chapter": "Boy against thief"
+  },
+  {
+   "id": "f5",
+   "who": "chief",
+   "hold": 0.5,
+   "text": "The sea turned into sand, and the ship could not move."
+  },
+  {
+   "id": "f6",
+   "who": "finn",
+   "hold": 1.0,
+   "text": "But the ship had wheels, and it rolled down the hill!"
+  },
+  {
+   "id": "f7",
+   "who": "crane",
+   "hold": 1.4,
+   "text": "Hold on, men! I have never driven a ship before!"
+  },
+  {
+   "id": "f8",
+   "who": "chief",
+   "hold": 0.6,
+   "text": "At the bottom of the hill, there was a wall of stone!"
+  },
+  {
+   "id": "f9",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "And the wall was made of cake!"
+  },
+  {
+   "id": "f10",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Haldor had waited for that sentence his whole life."
+  },
+  {
+   "id": "f11",
+   "who": "chief",
+   "hold": 2.0,
+   "text": "And the cake belonged to forty hungry thieves!"
+  },
+  {
+   "id": "f12",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "But the forty thieves only wanted to dance!"
+  },
+  {
+   "id": "f29",
+   "who": "chief",
+   "hold": 1.8,
+   "text": "Then it started to rain, and the ship was only made of paper!"
+  },
+  {
+   "id": "f30",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "And everybody knows that a paper ship can fly!"
+  },
+  {
+   "id": "f31",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "Nobody knows that. But he said it with so much confidence that it worked."
+  },
+  {
+   "id": "f13",
+   "who": "chief",
+   "hold": 2.0,
+   "text": "And the captain was a chicken again!"
+  },
+  {
+   "id": "f14",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "Not again! Finn, do something!"
+  },
+  {
+   "id": "f15",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "He was a chicken. But he was the biggest chicken in the world!",
+   "chapter": "The biggest chicken in the world"
+  },
+  {
+   "id": "f16",
+   "who": "crane",
+   "hold": 1.7,
+   "text": "Now I am starting to like it."
+  },
+  {
+   "id": "f17",
+   "who": "chief",
+   "hold": 1.8,
+   "text": "And then the boy forgot what he wanted to say!"
+  },
+  {
+   "id": "f18",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "And Finn opened his mouth. And there was nothing there."
+  },
+  {
+   "id": "f19",
+   "who": "crane",
+   "hold": 0.8,
+   "text": "Finn, look at Haldor! He is trying to tell you something!"
+  },
+  {
+   "id": "f20",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Haldor had no voice. But he still had his hands."
+  },
+  {
+   "id": "f21",
+   "who": "finn",
+   "hold": 1.6,
+   "text": "Something round. Something small. Something you should never open."
+  },
+  {
+   "id": "f22",
+   "who": "finn",
+   "hold": 0.8,
+   "text": "And the greatest treasure in the world was inside that little jar!",
+   "chapter": "The oldest trick in the book"
+  },
+  {
+   "id": "f23",
+   "who": "chief",
+   "hold": 0.6,
+   "text": "What kind of treasure is it?"
+  },
+  {
+   "id": "f24",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "All the stories that nobody has told yet."
+  },
+  {
+   "id": "f25",
+   "who": "chief",
+   "hold": 0.7,
+   "text": "Then they belong to me!"
+  },
+  {
+   "id": "f26",
+   "who": "narrator",
+   "hold": 2.2,
+   "text": "That is the oldest trick in the book. And I mean that book. In one of the very first stories, a fisherman catches a genie the same way. And it still works."
+  },
+  {
+   "id": "f27",
+   "who": "haldor",
+   "hold": 1.4,
+   "text": "I have so much to say! First of all, that cake was wonderful!"
+  },
+  {
+   "id": "f28",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "It is good to hear you again, Haldor. I never thought I would say that."
+  },
+  {
+   "id": "g1",
+   "who": "genie",
+   "hold": 1.0,
+   "text": "I had a wonderful dream. Is the story over?",
+   "chapter": "The two forbidden words"
+  },
+  {
+   "id": "g2",
+   "who": "haldor",
+   "hold": 0.35,
+   "text": "Yes, my friend! And that was the end!"
+  },
+  {
+   "id": "g3",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "The sun was one minute away. And Haldor had just said the only two words that he was never allowed to say."
+  },
+  {
+   "id": "g4",
+   "who": "crane",
+   "hold": 0.5,
+   "text": "Haldor, what have you done?"
+  },
+  {
+   "id": "g5",
+   "who": "genie",
+   "hold": 0.7,
+   "text": "Then you end too. I am sorry. But I gave my word."
+  },
+  {
+   "id": "g6",
+   "who": "haldor",
+   "hold": 0.6,
+   "text": "Captain, can I still take that back?"
+  },
+  {
+   "id": "g7",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Wait! That was not the end! I know what happens next!"
+  },
+  {
+   "id": "g8",
+   "who": "genie",
+   "hold": 0.7,
+   "text": "What happens next? Tell me, boy."
+  },
+  {
+   "id": "g9",
+   "who": "finn",
+   "hold": 0.6,
+   "text": "There was a jar, and it had only one rule. And a big man opened it in four seconds.",
+   "chapter": "The story without an end"
+  },
+  {
+   "id": "g10",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "It was only three seconds, Finn."
+  },
+  {
+   "id": "g11",
+   "who": "genie",
+   "hold": 0.4,
+   "text": "And who was inside the jar?"
+  },
+  {
+   "id": "g12",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Somebody who had been alone for three thousand years. So the big man told him a story."
+  },
+  {
+   "id": "g13",
+   "who": "genie",
+   "hold": 0.5,
+   "text": "And how did that story begin?"
+  },
+  {
+   "id": "g14",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "There was a jar, and it had only one rule."
+  },
+  {
+   "id": "g15",
+   "who": "narrator",
+   "hold": 1.0,
+   "text": "And then the genie understood. It was a story about a genie, who hears a story about a genie. Every time it stops, it starts again."
+  },
+  {
+   "id": "g16",
+   "who": "genie",
+   "hold": 0.6,
+   "text": "But then this story never ends."
+  },
+  {
+   "id": "g17",
+   "who": "finn",
+   "hold": 0.4,
+   "text": "Then you never have to finish us. And you did not break your word."
+  },
+  {
+   "id": "g18",
+   "who": "narrator",
+   "hold": 1.2,
+   "text": "And then the sun came up. He had not seen it for three thousand years.",
+   "chapter": "Sunrise"
+  },
+  {
+   "id": "g19",
+   "who": "genie",
+   "hold": 1.6,
+   "text": "I had forgotten that it is warm."
+  },
+  {
+   "id": "g27",
+   "who": "haldor",
+   "hold": 1.0,
+   "text": "Captain, I think the genie is crying."
+  },
+  {
+   "id": "g28",
+   "who": "crane",
+   "hold": 0.4,
+   "text": "Then look at the sea, Haldor."
+  },
+  {
+   "id": "g20",
+   "who": "finn",
+   "hold": 0.8,
+   "text": "You can stay with us, if you want."
+  },
+  {
+   "id": "g21",
+   "who": "genie",
+   "hold": 0.7,
+   "text": "No, boy. I want to go and see what happens next."
+  },
+  {
+   "id": "g22",
+   "who": "genie",
+   "hold": 0.6,
+   "text": "But I still owe you one wish."
+  },
+  {
+   "id": "g23",
+   "who": "haldor",
+   "hold": 0.3,
+   "text": "Captain, let me do this! I know exactly what to wish for!"
+  },
+  {
+   "id": "g24",
+   "who": "crane",
+   "hold": 0.3,
+   "text": "I wish for one minute without Haldor talking."
+  },
+  {
+   "id": "g25",
+   "who": "genie",
+   "hold": 0.6,
+   "text": "That is the best wish I have ever heard."
+  },
+  {
+   "id": "g26",
+   "who": "narrator",
+   "hold": 3.6,
+   "text": "And then he was gone. In the jar there is a thief now, and a new picture on the wall. It is a genie, with three friends. And this time, they are real."
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "hold": 1.4,
+   "text": "So is any of this true? The book is real. It is called One Thousand and One Nights, and nobody knows who wrote it.",
+   "chapter": "What is true?"
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "It begins with a young woman. Every night she tells a king a story, and she always stops at the best part. Because when the story ends, she dies."
+  },
+  {
+   "id": "h3",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "But Aladdin was never in that book. A French writer added him three hundred years ago, after he heard the story from a traveller from Syria."
+  },
+  {
+   "id": "h4",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "And one famous writer said that on one of those nights, she tells the king his own story. The one that never ends. Most people who looked for that page never found it."
+  },
+  {
+   "id": "h5",
+   "who": "narrator",
+   "hold": 0.5,
+   "text": "Now it is your turn. Write the first sentence of your story in the comments."
+  },
+  {
+   "id": "h6",
+   "who": "haldor",
+   "hold": 0.9,
+   "text": "Captain, she followed us home. Can I keep her?",
+   "chapter": "Next legend"
+  },
+  {
+   "id": "h7",
+   "who": "crane",
+   "hold": 0.6,
+   "text": "She is bigger than the ship, Haldor."
+  },
+  {
+   "id": "h8",
+   "who": "finn",
+   "hold": 0.7,
+   "text": "Captain, there is a house on that beach. And it has legs!"
+  },
+  {
+   "id": "h9",
+   "who": "haldor",
+   "hold": 1.2,
+   "text": "Look, Captain, she found her mother!"
+  }
+ ]
+}

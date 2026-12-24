@@ -64,6 +64,7 @@ def f0(path, home=None):
     return float(np.median(y)) if len(y) >= 10 else float('nan')
 
 
+PAIR_NEAR = 10  # take against take: the ten lines of the same actor before and the ten after (Ep24 has 60 lines of one actor)
 _HOME = {}
 def home_pitch(who):
     """the actor's own speaking pitch: the locked f0_hz, else that of the reference clip"""
@@ -124,7 +125,7 @@ def report(cfg_path, d, verbose=True):
         # take against take: only lines long enough for a steady voice print (a 1 s "Welcome aboard." is too short to
         # compare with another single take; it is held to the actor's print instead)
         short = np.array([sf.info(p).duration < D['short_line_s'] or nv for _, p, nv in takes])
-        El = E[~short]; pair = (El @ El.T)[np.triu_indices(len(El), 1)] if len(El) > 1 else np.array([1.0])
+        ix = np.where(~short)[0]; El = E[~short]; S2 = El @ El.T; pair = np.array([S2[i, j] for i in range(len(ix)) for j in range(i + 1, len(ix)) if ix[j] - ix[i] <= PAIR_NEAR] or [1.0])
         fs = [x for x, (_, _, nv) in zip(F, takes) if np.isfinite(x) and not nv]  # barks: no pitch check
         spread = st(max(fs), min(fs)) if len(fs) > 1 else 0.0
         lock_f0 = CAST['actors'][who].get('f0_hz')
@@ -218,7 +219,7 @@ def say(cfg_path, out_dir, ids=None):
     m = ChatterboxTTS.from_pretrained(device='cpu'); SR = m.sr
     if not os.environ.get('FP32'): fast(m)
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
-    NUM = {'2001': 'two thousand and one', 'halder': 'haldor', 'holder': 'haldor', 'holdor': 'haldor', 'kaldor': 'haldor', 'aldor': 'haldor', 'helicke': 'helike', 'heliki': 'helike', 'heliky': 'helike', 'helica': 'helike', 'helicae': 'helike', 'helici': 'helike', 'play-doh': 'plato', 'playdoh': 'plato', '1881': 'eighteen eighty one', '1926': 'nineteen twenty six', '1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '12': 'twelve', 'fin': 'finn', 'fins': 'finns',
+    NUM = {'roc': 'rock', '40': 'forty', '1001': 'one thousand and one', '300': 'three hundred', '1000': 'a thousand', 'sled': 'sledge', 'sleigh': 'sledge', 'ok': 'okay', 'colors': 'colours', 'grey': 'gray', '2001': 'two thousand and one', 'halder': 'haldor', 'holder': 'haldor', 'holdor': 'haldor', 'kaldor': 'haldor', 'aldor': 'haldor', 'helicke': 'helike', 'heliki': 'helike', 'heliky': 'helike', 'helica': 'helike', 'helicae': 'helike', 'helici': 'helike', 'play-doh': 'plato', 'playdoh': 'plato', '1881': 'eighteen eighty one', '1926': 'nineteen twenty six', '1716': 'seventeen sixteen', '1718': 'seventeen eighteen', '1720s': 'seventeen twenties', '1720': 'seventeen twenty', '1691': 'sixteen ninety one', '1891': 'eighteen ninety one', '200': 'two hundred', '20': 'twenty', '17': 'seventeen', '11th': 'eleventh', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '12': 'twelve', 'fin': 'finn', 'fins': 'finns',
            '1814': 'eighteen fourteen', '1915': 'nineteen fifteen', '2022': 'twenty twenty two', '1658': 'sixteen fifty eight', '1795': 'seventeen ninety five', '10': 'ten', '100': 'a hundred', '0': 'zero',
            'centimeters': 'centimetres', 'kilometers': 'kilometres', 'defense': 'defence', 'mom': 'mum',
            '1666': 'sixteen sixty six', '1918': 'nineteen eighteen', '1875': 'eighteen seventy five', '2009': 'two thousand and nine', '2020': 'twenty twenty',
@@ -227,7 +228,7 @@ def say(cfg_path, out_dir, ids=None):
            '88': 'eighty eight', '30': 'thirty', '1747': 'seventeen forty seven', '24': 'twenty four', '28': 'twenty eight', 'drebble': 'drebbel', 'drebel': 'drebbel', 'hundley': 'hunley', 'oy': 'oi', 'harbour': 'harbor', 'seawater': 'sea water', '340': 'three hundred and forty', '170': 'a hundred and seventy',
            '1699': 'sixteen ninety nine', '1536': 'fifteen thirty six', '1545': 'fifteen forty five', '1580': 'fifteen eighty', '1969': 'nineteen sixty nine', '1965': 'nineteen sixty five', '3000': 'three thousand', '2000': 'two thousand', '1500': 'fifteen hundred', '800': 'eight hundred', 'colored': 'coloured', 'raliegh': 'raleigh', 'rollie': 'raleigh', 'rally': 'raleigh', 'bogotá': 'bogota', 'rookie': 'rook', 'rooke': 'rook', '1678': 'sixteen seventy eight', '1883': 'eighteen eighty three', '1721': 'seventeen twenty one', '600': 'six hundred', '500': 'five hundred', '19': 'nineteen', '8': 'eight',
            'tons': 'tonnes', '1913': 'nineteen thirteen', '132': 'a hundred and thirty two', '9': 'nine', '11': 'eleven', '70': 'seventy', '94': 'ninety four', 'angler': 'angler', 'marianas': 'mariana', 'merry': 'merry', 'kid': 'kidd', 'vain': 'vane', 'vein': 'vane', 'halder': 'haldor', 'youtubers': 'youtuber'}  # (and the names the recogniser can't spell)
-    PRE = {'king minus': 'king minos', 'king midas': 'king minos', 'canossus': 'knossos', 'knosses': 'knossos', 'kenosis': 'knossos', 'canosses': 'knossos', 'gnossos': 'knossos', 'nosos': 'knossos', 'knossus': 'knossos', 'cnossus': 'knossos', 'canossos': 'knossos', 'kanasas': 'knossos', 'asterian': 'asterion', 'astarion': 'asterion', 'asturion': 'asterion', 'asterium': 'asterion', 'bogotá': 'bogota', '3,000': 'three thousand', '2,000': 'two thousand', '1,500': 'fifteen hundred', '2 million': 'two million', 'seraphos': 'serifos', 'serafos': 'serifos', 'cerifos': 'serifos', 'serifus': 'serifos', 'sarifos': 'serifos', 'seriphos': 'serifos', 'persius': 'perseus', '2,500': 'two and a half thousand', '3.5': 'three and a half', 't. rex': 't rex', 'tyrannosaurus rex': 't rex', 'james i ': 'james the first ', 'fox fire': 'foxfire', 'tinface': 'tin face', 'ishowspeed': 'i show speed', 'swabbing': 'swabbing', 'mr. beast': 'mrbeast', 'mr beast': 'mrbeast', 'one hundred': 'a hundred', '56.7': 'fifty six point seven', '1,000': 'a thousand', 'angler fish': 'anglerfish', 'fish bowls': 'fishbowls', 'merry go round': 'merry-go-round', 'deep-sea': 'deep sea'}  # what the recogniser writes as digits or names
+    PRE = {'1,001': 'one thousand and one', '1,000': 'a thousand', "o'clock": 'oclock', 'story teller': 'storyteller', 'king minus': 'king minos', 'king midas': 'king minos', 'canossus': 'knossos', 'knosses': 'knossos', 'kenosis': 'knossos', 'canosses': 'knossos', 'gnossos': 'knossos', 'nosos': 'knossos', 'knossus': 'knossos', 'cnossus': 'knossos', 'canossos': 'knossos', 'kanasas': 'knossos', 'asterian': 'asterion', 'astarion': 'asterion', 'asturion': 'asterion', 'asterium': 'asterion', 'bogotá': 'bogota', '3,000': 'three thousand', '2,000': 'two thousand', '1,500': 'fifteen hundred', '2 million': 'two million', 'seraphos': 'serifos', 'serafos': 'serifos', 'cerifos': 'serifos', 'serifus': 'serifos', 'sarifos': 'serifos', 'seriphos': 'serifos', 'persius': 'perseus', '2,500': 'two and a half thousand', '3.5': 'three and a half', 't. rex': 't rex', 'tyrannosaurus rex': 't rex', 'james i ': 'james the first ', 'fox fire': 'foxfire', 'tinface': 'tin face', 'ishowspeed': 'i show speed', 'swabbing': 'swabbing', 'mr. beast': 'mrbeast', 'mr beast': 'mrbeast', 'one hundred': 'a hundred', '56.7': 'fifty six point seven', '1,000': 'a thousand', 'angler fish': 'anglerfish', 'fish bowls': 'fishbowls', 'merry go round': 'merry-go-round', 'deep-sea': 'deep sea'}  # what the recogniser writes as digits or names
     def pre(s):
         s = s.lower()
         for k, v in PRE.items(): s = s.replace(k, v)
@@ -246,8 +247,10 @@ def say(cfg_path, out_dir, ids=None):
             conds[who] = m.conds
         A = anchor(who); lock_f0 = C.get('f0_hz'); best = None; t0 = time.time(); k = 0; tried = []
         # the character's other lines already in this episode (full-length ones): a new take must sound like them too
-        others = [embed(os.path.join(out_dir, O['id'] + '.wav')) for O in lines_of(cfg_path)
-                  if O['id'] != L['id'] and CAST['characters'].get(O['who'], O['who']) == who and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
+        # (a long film: against the PAIR_NEAR lines before and after it, which is what a listener hears next to each other)
+        same = [O for O in lines_of(cfg_path) if CAST['characters'].get(O['who'], O['who']) == who]; me = [O['id'] for O in same].index(L['id'])
+        others = [embed(os.path.join(out_dir, O['id'] + '.wav')) for O in same[max(0, me - PAIR_NEAR):me + PAIR_NEAR + 1]
+                  if O['id'] != L['id'] and not nonverbal(O) and os.path.exists(os.path.join(out_dir, O['id'] + '.wav'))
                   and sf.info(os.path.join(out_dir, O['id'] + '.wav')).duration >= D['short_line_s']]
         while k < int(os.environ.get('MAXC', D['max_candidates'])) and (k < int(os.environ.get('CANDS', D['candidates'])) or best is None):
             m.conds = copy.copy(conds[who]); torch.manual_seed(7000 + int(os.environ.get('SEED', 0)) + 31 * k + sum(map(ord, L['id'])))  # SEED: a fresh round of takes, same voice
