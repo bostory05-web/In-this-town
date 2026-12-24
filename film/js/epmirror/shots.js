@@ -2,7 +2,7 @@
 // The clue is on screen the whole time: the tin robot over the toy shop's door leans a little further in every shot of the street, and its bolts turn.
 // Everything seen in glass is drawn a second time from behind the glass (town/mirror.js), with the people of ten seconds later standing in it.
 import { T, WT, DURATION as DUR } from './timing.js';
-import { kit, cm, fly, hand, shake, hit, lin, sm, act, sit, kneel, crouch, walk, run, V, MEMORY, clamp, lerp, smooth, ease, easeOut, easeIn, noise1, handW, headW } from './../town/kit.js';
+import { kit, cm, fly, hand, shake, hit, lin, sm, act, sit, kneel, crouch, walk, run, V, lie, MEMORY, clamp, lerp, smooth, ease, easeOut, easeIn, noise1, handW, headW } from './../town/kit.js';
 import { buildBedroom, roomLight, wall, windowIn, outside, makeRain, cyl, paper, tiles, makePhone } from './../town/rooms.js';
 import { buildToyShop, SHOP, makeBall, makeBoard, makeCap } from './../town/street.js';
 import { makeMirror } from './../town/mirror.js';
@@ -113,8 +113,8 @@ shot(S('a5b') - 0.12, 'bath', 'a black eye', (w, t, k, cam, u) => {
   const h = C.eTee.head, R = C.eTee.L.R, p = h.localToWorld(V(-R * 0.4, R * 0.02, R * 0.945)); C.shiner.root.position.copy(p); C.shiner.root.quaternion.copy(h.getWorldQuaternion(new THREE.Quaternion())); C.shiner.root.rotateY(-0.42); C.shiner.root.scale.set(1.35, 1.5, 1); bmir(w, t, [C.tee], [C.eTee, C.shiner]); fly(cam, k, { at: [0.98, 1.6, 1.85], at2: [0.86, 1.62, 1.55], tg: [0.1, 1.24, 0.2], tg2: [0.16, 1.26, 0.1], fov: [42, 34], e: lin }); hand(cam, t); return {};
 });
 shot(Wd('a5b', 6) - 0.14, 'bed', 'stay in bed', (w, t, k, cam, u) => { // two eyes over the edge of the quilt
-  use('bed', [C.tee]); const L = w.bed.L; L.room('day', 'day', 0, { hI: 1.35 }); L.sunAt(0.3, 46, V(-0.6, 0.4, -0.6), 2.4); w.bed.lay(t, 1, 0.17); act(C.tee, t, { at: [0.06, 0.53, -1.5], ry: PI / 2, rx: -PI / 2 + 0.12, hipY: 0, lean: 0, foot: { [-1]: [-0.07, 0, 0, 0], 1: [0.07, 0, 0, 0] }, head: [-0.35, 0.35 * Math.sin(u * 5), 0] }, { mouth: 'wobble', big: 1.15, look: [0.5 * Math.sin(u * 5), -0.2] }); K.LIFE.dog('bed', t, [-0.12, 0.6, -1.5], -PI / 2, { sit: 1, wag: 1, look: [0, 0.1] });
-  fly(cam, k, { at: [0.55, 1.35, 0.25], at2: [0.1, 1.25, -0.25], tg: [-1.05, 0.68, -1.45], fov: [44, 38], e: easeOut }); hand(cam, t); return {};
+  use('bed', [C.tee]); const L = w.bed.L; L.room('day', 'day', 0, { hI: 1.35 }); L.sunAt(0.3, 46, V(-0.6, 0.4, -0.6), 2.4); w.bed.lay(t, 1, 0.17); act(C.tee, t, { ...lie(C.tee, [-0.98, 0.6, -1.5]), head: [0.28, 0.3 + 0.35 * Math.sin(u * 5), 0], hand: { 1: [0.09, 0.56, 0.16], [-1]: [-0.09, 0.56, 0.16] }, curl: { 1: 0.85, [-1]: 0.85 } }, { mouth: 'wobble', big: 1.15, look: [0.5 * Math.sin(u * 5), -0.2] }); K.LIFE.dog('bed', t, [0.42, 0.56, -1.42], -PI / 2 + 0.3, { sit: 1, wag: 1, look: [0, 0.1] });
+  fly(cam, k, { at: [0.5, 1.4, 0.3], at2: [0.05, 1.32, -0.2], tg: [-1.2, 0.7, -1.45], fov: [44, 38], e: easeOut }); hand(cam, t); return {};
 });
 // ---- the street of mirrors --------------------------------------------------------------------------------------------------------------------------
 const hm = (i) => ({ hand: { 1: [0.13, 0.98 + 0.02 * i, 0.3] }, curl: { 1: 0.85 } });
