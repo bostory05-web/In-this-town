@@ -1,6 +1,6 @@
 # Lost Legends Ep23: ATLANTIS
 
-Horizontal 1920x1080, LENGTH (`Lost_Legends_Episode_023.mp4`, send copy `Lost_Legends_Episode_023_send.mp4`).
+Horizontal 1920x1080, 8:15 (`Lost_Legends_Episode_023.mp4`, send copy `Lost_Legends_Episode_023_send.mp4`).
 
 ## Title
 **We Got a Letter From Atlantis**   ← main
@@ -22,7 +22,21 @@ This is Lost Legends. Every legend has a true story.
 What would YOU have written in that letter? Tell us in the comments 👇
 
 Chapters
-CHAPTERS
+0:00 The letter from the sunken city
+0:29 Down the hole in the sea
+0:49 Atlantis is still dry
+1:22 The king who is never worried
+1:59 Who wrote the letter?
+2:56 A piece of Atlantis is missing
+3:21 Haldor rides the bull
+4:02 Nobody wants to leave
+4:35 The tunnel under the city
+5:22 The king and his chair
+5:55 The ocean comes down
+6:22 The words are disappearing
+6:55 The answer
+7:28 Was Atlantis real?
+7:58 Next legend
 
 What the old story says, and what is real:
 • Everything we know about Atlantis comes from one Greek writer, Plato. In his story it is a city of rings: water, land, water, land, with a palace in the middle and walls covered in shining metal.
