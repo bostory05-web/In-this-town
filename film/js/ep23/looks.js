@@ -1,0 +1,31 @@
+// Ep23 looks: the people of Atlantis (sea colours, shell and coral jewellery) and the happiest king in the world
+import { clamp, lerp } from '../util.js';
+import { CAST, bigBeard, moustache } from '../ink/cast.js';
+import { mix, mixHex } from '../ink/pen.js';
+
+// a long robe or a short tunic with a wave border; len = how far it hangs below the hip
+const robe = (col, band, len = 0.5, flare = 0.05) => (pen, k, P, D) => { const b = k.T(-1.08, 0.1), f = k.T(1.08, 0.1), y = k.H[1] - len, d = -D.bx * (0.5 + len), kn = Math.max(k.nL.J[0], k.fL.J[0]), kb = Math.min(k.nL.J[0], k.fL.J[0]), xb = Math.min(b[0] - flare, kb - 0.07) + d, xf = Math.max(f[0] + flare, kn + 0.06) + d;
+  pen.shape([[...b, 1], [lerp(b[0], xb, 0.7), lerp(b[1], y, 0.55)], [xb, y, 1], [lerp(xb, xf, 0.25), y - 0.022], [lerp(xb, xf, 0.5), y - 0.006], [lerp(xb, xf, 0.75), y - 0.022], [xf, y, 1], [lerp(f[0], xf, 0.7), lerp(f[1], y, 0.55)], [...f, 1]], { fill: col, inside: (c) => { c.fillStyle = band; c.fillRect(-1, y + 0.02, 2, 0.02); c.beginPath(); for (let i = -9; i < 10; i++) { c.moveTo(i * 0.07, y + 0.05); c.arc(i * 0.07 + 0.035, y + 0.05, 0.03, 0, Math.PI); } c.fill(); } });
+  for (const u of [-0.55, -0.1, 0.4]) pen.line([k.T(u, 0.08), [lerp(b[0], f[0], (u + 1) / 2) + d * 0.4, lerp(b[1], y, 0.5)], [lerp(xb, xf, (u + 1.05) / 2.1), y + 0.03]], { w: 0.55, col: mix(col, pen.ink, 0.45) }); };
+const shells = (col) => (X) => { const { pen, yw } = X; for (let i = -3; i <= 3; i++) { const a = i * 0.36, x = Math.sin(a) * 0.92 + yw * 0.05, y = 0.62 + Math.cos(a) * 0.36; pen.push(x, y, -a); pen.shape([[-0.15, -0.06, 1], [-0.17, 0.1], [0, 0.2], [0.17, 0.1], [0.15, -0.06, 1], [0, -0.1]], { fill: i % 2 ? col : '#fff0dc', w: 0.75, rim: 1 }); for (const q of [-0.07, 0, 0.07]) pen.line([[q * 0.5, -0.06], [q, 0.12]], { w: 0.45 }); pen.pop(); } };
+const mk = (b, skin, shirt, band, len, o = {}) => ({ ...CAST[b], skin, legSkin: skin, trousers: skin, boot: { col: skin }, shirt, sleeve: shirt, sash: { col: band, v: 0, h: 0.08 }, skirtF: robe(shirt, band, len), ...o });
+CAST.atl1 = mk('greekm', '#cf9468', '#5fc4b8', '#ffd166', 0.42, { hat: shells('#ff9a7a') });
+CAST.atl2 = mk('greekw', '#e6b08a', '#ff9a86', '#fff0dc', 0.66, { hat: shells('#7fd0dc') });
+CAST.atl3 = mk('perseus', '#a86c48', '#f4e6b8', '#2f8fa8', 0.24, { back: null });
+CAST.atl4 = mk('girl', '#8a5638', '#8fd4e4', '#ff9a7a', 0.62, { hat: shells('#ffd166') });
+CAST.atl5 = mk('hunter', '#d9a077', '#b48ad8', '#ffe08a', 0.44, { back: null });
+CAST.guard = { ...CAST.hoplite, shirt: '#2f9aa0', sleeve: '#2f9aa0', skirtF: robe('#2f9aa0', '#ffd166', 0.22) };
+
+// the king: round and rosy, a golden beard in rings, a purple robe, a cape like a wave, and the biggest hat in the whole city (a ship on a shell)
+const G = '#ffcf4a', GD = '#d8942a';
+export function kingHat({ pen, D, yw }) { pen.push(yw * 0.1, 0.45, -D.hx * 0.05); const d = -D.hx * 0.12;
+  pen.shape([[-0.98, -0.06, 1], [-1.06, 0.36, 1], [0, 0.5], [1.06, 0.36, 1], [0.98, -0.06, 1], [0, 0.1]], { fill: G, rim: 1.4 }); for (const [x, c] of [[-0.62, '#e2574a'], [-0.2, '#2fa8a0'], [0.24, '#e2574a'], [0.66, '#2fa8a0']]) pen.oval(x + yw * 0.1, 0.24 - Math.abs(x) * 0.08, 0.12, 0.12, { fill: c, w: 0.8, rim: 1.2 });
+  const P = [[-0.9, 0.4, 1]]; for (let i = 0; i <= 6; i++) { const a = lerp(2.75, 0.39, i / 6), r = 1.5, x = Math.cos(a) * r + d, y = 0.45 + Math.sin(a) * r * 1.02; P.push([x, y]); if (i < 6) { const b = lerp(2.75, 0.39, (i + 0.5) / 6); P.push([Math.cos(b) * r * 0.88 + d, 0.45 + Math.sin(b) * r * 0.9, 1]); } } P.push([0.9, 0.4, 1]); pen.shape(P, { fill: '#ff9a7a', rim: 1.3, rw: 0.06 }); for (let i = 1; i < 6; i++) { const a = lerp(2.75, 0.39, i / 6); pen.line([[Math.cos(a) * 0.3, 0.5], [Math.cos(a) * 1.3 + d, 0.45 + Math.sin(a) * 1.3]], { w: 0.8, col: '#b8484a' }); }
+  pen.push(d * 1.3, 1.92, -D.hx * 0.05 + 0.05 * Math.sin(pen.t * 1.7), 1.15, 1.15); pen.line([[0.02, 0], [0.02, 0.95]], { w: 2.2, col: GD }); pen.shape([[0.05, 0.86, 1], [0.52, 0.5], [0.05, 0.2, 1]], { fill: '#fff4dc', w: 0.9 }); pen.shape([[-0.02, 0.76, 1], [-0.4, 0.46], [-0.02, 0.22, 1]], { fill: '#7fd0dc', w: 0.9 }); pen.shape([[-0.62, 0.16, 1], [-0.42, -0.14], [0.4, -0.14], [0.7, 0.2, 1], [0, 0.06]], { fill: G, rim: 1.3 }); pen.pop(); pen.pop(); }
+CAST.atking = { ...CAST.basileus, skin: '#e8b48c', legSkin: '#e8b48c', trousers: '#7a3a9a', hair: '#e8a83a', brow: '#c8842a', browT: 0.085, iris: '#3a7a9a', hip: 0.72, torso: 0.6, neck: 0.02, headR: 0.215, hipW: 0.2, foot: 0.19, armU: 0.3, armL: 0.27, armW: 0.062, belly: 1, body: { f: [0.22, 0.31, 0.33, 0.3, 0.25, 0.09], pf: [0.22, 0.35, 0.36, 0.28, 0.19, 0.09], pb: [0.19, 0.23, 0.25, 0.26, 0.22, 0.1] },
+  shirt: '#8a48b0', sleeve: '#8a48b0', cuff: { col: G, w: 1.3, len: 0.05 }, sash: { col: G, v: 0, h: 0.1, buckle: 1 }, skirtF: robe('#8a48b0', G, 0.6, 0.07), wrist: G, nose: { len: 0.26, r: 0.2, y: -0.12, blush: '#ee7a62' }, cheek: '#f0725a', jaw: 1.1, mouthPatch: 1, mouthY: -0.56, mouthW: 0.42, eyeH: 0.3, eyeW: 0.22, stubble: null,
+  back: (pen, k, P, D) => { const a = k.T(-0.8, 0.96), b = k.T(0.75, 0.96), dx = -D.bx * 1.6, y = k.H[1] - 0.62; pen.shape([[...a, 1], [a[0] - 0.2 + dx * 0.4, lerp(a[1], y, 0.5)], [a[0] - 0.34 + dx, y, 1], [a[0] - 0.2 + dx, y + 0.05], [a[0] - 0.1 + dx, y - 0.02, 1], [a[0] + 0.05 + dx, y + 0.05], [(a[0] + b[0]) / 2 + dx, y - 0.02, 1], [b[0] - 0.05 + dx, y + 0.05], [b[0] + 0.1 + dx * 0.6, y, 1], [b[0] + 0.05, lerp(b[1], y, 0.5)], [...b, 1]], { fill: '#2f9aa8', rim: 1 }); },
+  neckwear: (pen, k) => { const a = k.T(0.1, 0.92); for (let i = -3; i <= 3; i++) pen.oval(a[0] + i * 0.058, a[1] - 0.09 + i * i * 0.011, 0.034, 0.034, { fill: i ? '#fff6e4' : '#ff7a6a', w: 0.75, rim: 1.2 }); },
+  beard: (X) => { const { pen, yw, D, P } = X, o = Math.max(P.mo ?? 0, 0) * 0.08, dx = -D.hx * 0.16; bigBeard('#f0b440', 1.5, 0.3)(X); for (const [x, y, r] of [[-0.62, -0.92, 0.17], [-0.24, -1.2, 0.17], [0.2, -1.22, 0.17], [0.6, -0.92, 0.17]]) { const cx = x * 0.95 + yw * 0.18 + dx, cy = y - o, L = []; for (let i = 0; i <= 9; i++) { const q = i / 9 * 7.5, R = r * (1 - i / 11); L.push([cx + Math.cos(q) * R, cy + Math.sin(q) * R]); } pen.line(L, { w: 0.9, col: '#a8641a' }); } },
+  moustache: moustache('#ffc85a', 0.72, -0.12, 0.1), hat: kingHat };
+void clamp; void mixHex;
