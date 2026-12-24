@@ -193,6 +193,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - After every edit of film code draw one small still and print page errors: an import error makes `render.mjs shots` hang without a word.
 - `FRAMES=1 EP=N node render/render.mjs shots` prints the exact first frame of every shot: use it for `queue.txt` and for the splice plan (the printed seconds are rounded).
 - Pin the line after every line that has no take yet, then render all the rest while the voices record.
+- A pin must leave room: the late takes were longer than the estimates and two rendered parts no longer fitted. Way out without a new render: move every later pin by a WHOLE number of
+  frames (11/24 s) and give the parts their new first frame in the splice plan; captions, lips and effects move with the pins, only the waves stand at another moment. Next time pin 0.4 s later than estimated.
+- After the voices: the full mix takes 4 minutes with `MIXW=1` next to three renders. Look at the loudest quarter seconds without a voice: the last hit was 10 dB over the voices (the end fade-up doubled it).
+- Writing in the hands of a figure that faces left was mirrored: `readable(g)` in `props.js` turns it back.
+- Length 8:15; from the script (09:28) to the joined film (12:35) about 3 hours, the 103 voice lines about 2 of them (Ep21: a whole day).
 - `DP(x, z)` already contains the height of the raised decks. Two raised arms: the near hand at negative x, the far one at positive x, or they cross in front of the face.
 - Neighbouring pieces of a curved wall need different sizes (a few cm), or their overlapping ends flicker (the bridges).
 - A sheet that a figure holds must end above the caption line; check every sheet at the size of the real frame.
