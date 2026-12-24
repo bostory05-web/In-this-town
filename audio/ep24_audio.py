@@ -398,6 +398,8 @@ if __name__ == '__main__':
     te = np.arange(mus.shape[1]) / SR; mus = mus * np.interp(te, [CFG['lines'][-1]['at'] + CFG['lines'][-1]['dur'], DUR - 3.4], [1.0, 1.35])  # nobody talks any more: the last picture belongs to the music
     low = B.sidechain(mus * G_MUS * (1 - 0.25 * act) + beds * 0.9, vo, act, margin_db=12)  # music and air stay well below the voice
     hits = B.sidechain(np.tanh(ev * G_FX * 1.05) / 1.05, vo, act, margin_db=7)                 # the real sounds sit closer, and are free between the lines
+    e = np.sqrt(np.clip(signal.sosfiltfilt(signal.butter(2, 2.2, 'lowpass', fs=SR, output='sos'), ((low + hits) ** 2).mean(0)), 1e-10, None)); cap = np.clip(10 ** (-15.2 / 20) / e, 0.4, 1.0); hits *= cap; low *= cap; print('hits held back: %.1f s, at most %.1f dB' % ((cap < 0.98).sum() / SR, 20 * np.log10(cap.min())))  # no crash is much louder than the people
+    rng = np.random.default_rng(24); air = B.sos('lowpass', 700); air = signal.sosfilt(air, rng.standard_normal((2, N)) * 0.5 + rng.standard_normal(N) * 0.7); low += air * (10 ** (-57 / 20) / air.std())  # a breath of air under everything: a pause is quiet, never dead
     mix = np.tanh((vo + low + hits) * 1.05) / 1.05; f = int(1.0 * SR); mix[:, -f:] *= np.linspace(1, 0, f)
     raw, final = os.path.join(BUILD, 'soundtrack_raw.wav'), os.path.join(BUILD, 'soundtrack.wav'); write(raw, mix)
     lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-nostats', '-i', raw, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
