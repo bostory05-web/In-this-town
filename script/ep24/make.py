@@ -217,7 +217,7 @@ a('f21',f,1.6,"Something round! Something small! Something you should never open
 a('f22',f,1.3,"And the greatest treasure in the world was inside that little jar!",chapter="The oldest trick in the book")
 a('f23',k,.6,"Tell me what kind of treasure it is, boy!")
 a('f24',f,.4,"All the stories that nobody has told yet!")
-a('f25',k,.7,"Then all of them belong to me!")
+a('f25',k,.7,"Then all of those stories will belong to me, boy!")
 a('f26',n,2.2,"That is the oldest trick in the book. And I mean that book. In one of the very first stories, a fisherman catches a genie the same way. And it still works.")
 a('f27',h,1.4,"I have so much to say! First of all, that cake was wonderful!")
 a('f28',c,.4,"It is good to hear you again, Haldor. I never thought I would say that.")
