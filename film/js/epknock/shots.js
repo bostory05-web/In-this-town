@@ -159,7 +159,7 @@ shot(S('f1') - 0.18, 'home', 'right behind me again', (w, t, k, cam, u) => {
 shot(S('f2') - 0.1, 'home', 'close the door, sweetie', (w, t, k, cam, u) => {
   use('home', [C.boy, C.cake, C.it]); dawn(w, V(-4.2, 0.8, 0.4), 1.7, 1, { hI: 0.95 }); door(w, 1.75, 0, 0); const q = smooth(0, 0.45, u);
   act(C.boy, t, { at: [-4.12, 0, 0.42], ry: -PI / 2, hand: { [-1]: [-0.2, 0.6, 0.3], 1: [0.2, 0.6, 0.3] }, head: [-0.02, 0, 0], shiver: 1, jolt: u - 0.3, hop: 0.02 }, { mouth: u > 0.3 ? 'cry' : 'wobble', brow: -1, wet: 1, tear: 0.95, big: 1.2, pupil: 0.55, look: [0.8, 0.2], noblink: 1 }); K.put(C.cake, [-4.44, 0.6, 0.42], 0.3); C.cake.burn(t, 0);
-  act(C.it, t, { at: [-3.6, 0, 0.24], ry: -PI / 2, still: 1, lean: 0.62 * q, hipZ: -0.05, head: [-0.3 * q, 0.1, 0.14], world: { 1: V(-4.05, lerp(1.3, 0.83, q), 0.24), [-1]: V(-4.08, lerp(1.3, 0.83, q), 0.6) }, curl: { 1: 0.45, [-1]: 0.45 } }, { ...IT, mouth: talk('f2', t, 'smile'), mk: 1.6, look: [0, 0] });
+  act(C.it, t, { at: [-3.6, 0, 0.24], ry: -PI / 2, still: 1, lean: 0.62 * q, hipZ: -0.05, head: [-0.3 * q, 0.1, 0.14], world: { 1: V(-4.1, 0.8, 0.31).add(V(0.12 * (1 - q), 0.42 * (1 - q), -0.16 * Math.sin(PI * q))), [-1]: V(-4.06, lerp(1.25, 0.82, q), 0.54 + 0.16 * Math.sin(PI * q)) }, curl: { 1: 0.45, [-1]: 0.45 } }, { ...IT, mouth: talk('f2', t, 'smile'), mk: 1.6, look: [0, 0] });
   cm(cam, k, { tg: [-4.06, 1.12, 0.38], tg2: [-4.02, 1.2, 0.36], yaw: [-PI / 2 - 0.1, -PI / 2 + 0.06], pitch: [-1, 1], dist: [1.7, 1.2], fov: 42, e: lin }); hand(cam, t); return { vignette: 0.6 };
 });
 shot(Wd('f2', 3) - 0.12, 'home', 'the door shuts', (w, t, k, cam, u) => { // the last hit: the door closes by itself, both locks turn, and the dog is outside
