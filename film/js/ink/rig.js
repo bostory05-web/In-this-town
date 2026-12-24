@@ -266,7 +266,7 @@ export function figure(pen, id, P, D, dirX = 1, hooks = {}) {
   if (C.front) C.front(pen, k, P, D);
   if (hooks.mid) hooks.mid(k);
   const headFirst = P.nA.front > 1.5 || (P.nA.ik > 0.5 && P.nA.y > k.head[1] - C.headR);
-  if (C.poncho) { if (!farBehind) drawArm(pen, C, k.fA, P.fA.h, true, id); drawArm(pen, C, k.nA, P.nA.h, true, id); poncho(pen, k, P, D); if (P.nA.ik > 0.5 || P.nA.a + P.nA.e > 1.2) { const C2 = C; hand(pen, C2, k.nA, P.nA.h, true); } head(pen, id, k, P, D); if (hooks.front) hooks.front(k); pen.pop(); pen.pop(); pen.mir = 1; return k; }
+  if (C.poncho) { if (!farBehind) drawArm(pen, C, k.fA, P.fA.h, true, id); drawArm(pen, C, k.nA, P.nA.h, true, id); poncho(pen, k, P, D); if (P.nA.ik > 0.5 || P.nA.a + P.nA.e > 1.2) { const C2 = C; hand(pen, C2, k.nA, P.nA.h, true); } head(pen, id, k, P, D); if (hooks.front) hooks.front(k); pen.pop(); pen.pop(); pen.mir = 1; k.dir = dirX; return k; }
   const fr = () => { if (!farBehind) { drawArm(pen, C, k.fA, P.fA.h, P.turn < 0.3, id); if (hooks.far) hooks.far(k); } };
   if (!farBehind && P.fA.front < 0.5) fr();
   if (!headFirst) { drawArm(pen, C, k.nA, P.nA.h, true, id); if (hooks.near) hooks.near(k); }
@@ -274,5 +274,5 @@ export function figure(pen, id, P, D, dirX = 1, hooks = {}) {
   if (!farBehind && P.fA.front >= 0.5) fr();
   if (headFirst) { drawArm(pen, C, k.nA, P.nA.h, true, id); if (hooks.near) hooks.near(k); }
   if (hooks.front) hooks.front(k);
-  pen.pop(); pen.pop(); pen.mir = 1; return k;
+  pen.pop(); pen.pop(); pen.mir = 1; k.dir = dirX; return k;
 }
