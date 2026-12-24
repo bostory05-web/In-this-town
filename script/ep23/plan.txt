@@ -1,0 +1,23 @@
+# part, first film frame: the finished picture of Ep23, joined by render/splice.py
+a0 0
+a1 205
+a2 441
+m0 1280
+a3 1354
+a4 2262
+m1 3250
+a5 3338
+m2 3879
+a6 3952
+a7 4846
+a8 5725
+c1 5988
+c2 6612
+c3 7402
+c4 7980
+c5 8589
+c6 9186
+c7 9906
+c8 10568
+c9 11209
+END 11881
