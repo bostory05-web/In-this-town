@@ -211,7 +211,7 @@ a('f15',f,.4,"He was a chicken. But he was the biggest chicken in the world!",ch
 a('f16',c,1.7,"Now I am starting to like it.")
 a('f17',k,1.8,"But the boy forgot every single word of his story!")
 a('f18',n,1.0,"And Finn opened his mouth. And there was nothing there.")
-a('f19',c,.8,"Finn, look at Haldor! He is trying to tell you something!")
+a('f19',c,.8,"Look at Haldor, Finn. He wants to tell you something.")
 a('f20',n,.5,"Haldor had no voice. But he still had his hands.")
 a('f21',f,1.6,"Something round! Something small! Something you should never open!")
 a('f22',f,1.3,"And the greatest treasure in the world was inside that little jar!",chapter="The oldest trick in the book")
