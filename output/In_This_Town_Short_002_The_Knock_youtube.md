@@ -23,8 +23,7 @@ What rule should the next town have? Tell me in the comments 👇
 #shorts #story #animation #scarystories #plottwist #storytime #horror
 
 ## Tags
-in this town, the knock, mom knocks at night, never open the door, scary story, animated story, short story, plot twist, horror
-animation, storytime, creepy story, twist ending, 3d animation, animated short film, scary animation, dont open the door, shorts story
+in this town, the knock, mom knocks at night, never open the door, scary story, animated story, short story, plot twist, horror animation, storytime, creepy story, twist ending, 3d animation, animated short film, scary animation, dont open the door, shorts story
 
 ## Pinned comment
 The dog knew the whole time. At what second did YOU know? 👀
