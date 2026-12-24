@@ -296,7 +296,7 @@ shot(E('e7', 0.34), 'hosp', 'nobody knows him', (w, t, k, cam, u) => {
 
 // ---- 6. she is fine -----------------------------------------------------------------------------------------------------------------------------------------------
 shot(S('f1') - 0.12, 'bed', "she doesn't miss me", (w, t, k, cam, u) => {
-  use('bed', [C.sis2]); const L = w.bed.L; L.room('dark', 'dark', 0, { hI: 1.15 }); L.sunAt(-0.25, 44, V(-0.5, 0.3, 0), 2.6); L.pt2.position.set(0.62, 0.78, -1.62); L.pt2.intensity = 1.5; w.bed.lay(t, 1); act(C.sis2, t, { ...lie(C.sis2, [-0.98, 0.63, -1.5]), head: [0.2, 0.35, 0], hand: { 1: [0.12, 0.34, -0.16], [-1]: [-0.12, 0.34, -0.16] } }, { mouth: 'smile', open: 0, shut: 'calm' });
+  use('bed', [C.sis2]); const L = w.bed.L; L.room('dark', 'dark', 0, { hI: 1.15 }); L.sunAt(-0.25, 44, V(-0.5, 0.3, 0), 2.6); L.pt2.position.set(0.62, 0.78, -1.62); L.pt2.intensity = 1.5; w.bed.lay(t, 1); act(C.sis2, t, { ...lie(C.sis2, [-0.98, 0.63, -1.5]), head: [0.1, -0.52, 0], hand: { 1: [0.12, 0.34, -0.16], [-1]: [-0.12, 0.34, -0.16] } }, { mouth: 'smile', open: 0, shut: 'calm' });
   fly(cam, k, { at: [-0.95, 1.4, -0.35], at2: [-0.2, 2.0, 3.3], tg: [-1.38, 0.68, -1.5], tg2: [-0.55, 0.42, 0.3], fov: [40, 44], e: sm(0.2, 1) }); hand(cam, t); return { vignette: 0.45 };
 });
 shot(S('f1b') - 0.12, 'home', 'when Mom cries', (w, t, k, cam, u) => { // the hoodie in Mom's lap; a blanket round her; why?
