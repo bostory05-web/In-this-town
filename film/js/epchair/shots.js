@@ -208,5 +208,5 @@ shot(F4, 'home', 'she was there the whole time', (w, t, k, cam, u) => { // the h
 });
 export const CUES = { SITS, OFF, C1, C2, C3, BACK, DO, DR, TURN, LAST, BLK };
 const COVER = { set: 'home', run: (w, t, k, cam) => { t = 1; use('home', [...T6(), ...people(FAM), C.she, C.stache, ...forks(FAM)]); HR(w, 'evening', 'night', 0.4); set(t); FAM.forEach((n) => eat(n, t, { still: 0, p: { head: [0.4, 0, 0] } }, { look: [0, -0.6] })); she(t, { hand: { [-1]: [-0.14, TY + 0.03, 0.27], 1: SHH(1) }, elbow: { 1: [1, -0.4, 0] }, curl: { [-1]: 0.3 }, point: { 1: 1 }, head: [0.03, 0, 0.05] }, { mouth: 'smile', noblink: 1, big: 1.08 }, 0); finger(1); fly(cam, 0, { at: [0.36, 1.5, 0.15], tg: [0.35, 1.02, 1.72], fov: 46 }); return { vignette: 0.35, sat: 1.05 }; } };
-export const SHOTS = K.film({ cover: COVER }), DURATION = K.duration(), overlay = K.overlay([["DON'T COUNT", 0.11, '#ffffff', 118], ['THE PEOPLE.', 0.21, '#ffe600', 122]]);
+export const SHOTS = K.film({ cover: COVER }), DURATION = K.duration(), overlay = K.overlay([["DON'T COUNT", 0.105, '#ffffff', 108], ['THE PEOPLE.', 0.208, '#ffe600', 114]]);
 void crouch; void noise1; void shh;

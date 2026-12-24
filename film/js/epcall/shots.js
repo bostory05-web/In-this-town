@@ -274,5 +274,5 @@ shot(E('g4', 0.12), 'town', 'hand in hand', (w, t, k, cam, u) => { // down the w
 });
 export const CUES = { UPK, RNG, SLID, QT, WK };
 const COVER = { set: 'home', run: (w, t, k, cam) => { t = 0.4; use('home', room(C.kid, C.snow2)); set(t); NGT(w, V(3.2, 0.6, 1), 2.2, { lI: 5 }); w.home.L.pt.position.set(2.1, 1.7, 0.6); K.put(C.chP, CH, -PI / 2); win(2.2); sill(0.6); inside(4, 1, [2.8, 0, 0.8]); calls(t, KP, -PI / 2 - 0.42, { head: [-0.05, 0.02, 0.1], hand: { [-1]: [-0.05, 0.92, 0.2] }, curl: { [-1]: 0.5 } }, { mouth: 'O', big: 1.18, browUp: 0.9, wet: 1, tear: 0.8, noblink: 1, look: [-0.1, 0.05] }); fly(cam, 0, { at: [1.95, 1.3, 0.05], tg: [3.16, 1.17, 0.97], fov: 42 }); return { vignette: 0.35, sat: 1.15 }; } };
-export const SHOTS = K.film({ cover: COVER }), DURATION = K.duration(), overlay = K.overlay([['THE DEAD GET', 0.1, '#ffffff', 118], ['ONE CALL.', 0.2, '#ffe600', 160]]);
+export const SHOTS = K.film({ cover: COVER }), DURATION = K.duration(), overlay = K.overlay([['THE DEAD GET', 0.1, '#ffffff', 90], ['ONE CALL.', 0.23, '#ffe600', 148]]);
 void lin; void PI; void MEMORY; void cyl; void end; void lift; void SLID;

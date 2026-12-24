@@ -277,4 +277,4 @@ shot(DOWN + 1.45, 'town', 'it winks', (w, t, k, cam, u) => { // the robot on the
 });
 export const CUES = { DK, JP, UM, RN, SQ, FALL, PSH, HO, DOWN, WK, CH, L1, L2, ONE };
 const COVER = { set: 'town', run: (w, t, k, cam) => ({ ...K.find('in the window I was alone').run(w, Wd('b3', 5) + 0.6, 1, cam, 1.6), vignette: 0.3, sat: 1.08 }) };
-export const SHOTS = K.film({ cover: COVER }), DURATION = K.duration(), overlay = K.overlay([["HE'S NOT", 0.112, '#ffffff'], ['IN THERE.', 0.222, '#ffe600']]);
+export const SHOTS = K.film({ cover: COVER }), DURATION = K.duration(), overlay = K.overlay([["HE'S NOT", 0.1, '#ffffff', 112], ['IN THERE.', 0.198, '#ffe600', 112]]);
