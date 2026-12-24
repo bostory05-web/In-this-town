@@ -326,6 +326,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     - **The large look** is the second check of every film: `EP=x K=0.25,0.8 node render/big_look.mjs` before the render, `render/big_look.sh <ep> <mp4>` after it (one big still of every shot, 12 on a sheet, 20 s). Small sheets hid all of these: a fist in the soup and
       a spoon at the cheek, knees through a blanket, a head sunk in the pillow, a glass over an eye, a caption over the eyes, a shelf that cut a face in two, a scarf that hung beside its chair, a flame in front of a baby's face, a roof brace that
       ended in the air, a lamp so warm that green eyes turned brown. Questions for each picture: does everything rest on, hang from or stay in something? Is the face free? Same eye and hair colour as before?
+    - The face fits the moment: `mouth: 'O'` and `'yell'` read as HAPPY (tongue, upturned corners, most of all on a bent head); fear and sorrow use `cry` / `wobble` / `grit`. (The Knock's last scene had a smiling boy pulled
+      in by the false Mom; The Empty Chair a smiling "Where is he?".)
+    - Nothing pops into the picture: `grep -n "visible = [^;]*[<>]" film/js/ep<EP>/shots.js` lists everything that appears in the middle of a shot. A thing to be picked up lies there from the first frame, the hand really reaches it (lean and
+      step closer until the arm check no longer says "short"), then it follows `handW()`. A phone at the ear must follow the lean of the body. A thing that falls lands ON the ground, not in it.
+    - An open tube (boots, jar, bucket) needs a lining 4 mm inside it (`ink: 0`): the ink of its far wall lies exactly in the wall and shows as a dark slit that comes and goes.
     - Eating: the spoon points from the hand to the soup or to the mouth (`S0.lookAt(dip.lerp(mouth, k))`, One Lie 'is my soup good'), the fist stays above the bowl. Small things in sand or grass are set 1-2 cm into it, or their late shadow makes them hover.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 
