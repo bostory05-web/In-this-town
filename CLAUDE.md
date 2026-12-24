@@ -316,6 +316,9 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     - Never a fixed second in a shot (`t > 23.55`): the voice timing changes and the scene is over before it begins. Use `Wd('c3', 4)`. `grep -nE "= [0-9]{2}\.[0-9]" film/js/ep<EP>/shots.js` finds them.
     - A render piece starts fresh: every shot must place everything it shows. `EP=x node render/order_check.mjs` draws shots alone and after the others and lists differences. `EP=x node render/what_is.mjs <second> <x> <y>` tells what a strange thing in the picture is.
     - After a change of the voice: list all shots shorter than 0.5 s. A lathe profile runs from bottom to top, or only its dark outline shows.
+    - Watch the finished film at 10 pictures a second: at 6 a hand going through a leg for 3 frames slips by (The Last Call, Dad's hand). `arm_check.mjs` lists hands inside the own leg (`leg`) and inside somebody else (`other`), and
+      every `jump`: look at each of them at 30 a second, also the small ones. A thing that comes into the picture (the coin) needs the fingers around it from its first frame.
+    - Hand in hand: the big hand goes in front (z +0.08 of the small one) with `wrist: [0.5, 1, 0]`, and travels in front of the leg.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 
 ## Granny & Biscuit (long form, Dec 2026)
