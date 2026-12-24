@@ -937,7 +937,7 @@
    "id": "d17",
    "who": "crane",
    "hold": 0.8,
-   "text": "Pick me up, Finn! And run!"
+   "text": "Pick me up, Finn, and run as fast as you can!"
   },
   {
    "id": "d18",
@@ -1211,7 +1211,7 @@
    "id": "f14",
    "who": "crane",
    "hold": 0.8,
-   "text": "Not again! Finn, do something!"
+   "text": "Not again! Finn, tell him that I am not a chicken!"
   },
   {
    "id": "f15",
@@ -1322,7 +1322,7 @@
    "id": "g4",
    "who": "crane",
    "hold": 0.5,
-   "text": "Haldor, what have you done?"
+   "text": "Haldor, do you know what you have done?"
   },
   {
    "id": "g5",
