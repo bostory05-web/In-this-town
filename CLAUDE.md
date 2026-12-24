@@ -341,6 +341,15 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   Order: `audio/paper_timing.py`, `render.mjs shots > build/eppaper/shots.txt`, 270x480 draft at 10 fps in 3 parts (2 min), `render/slow_flicker.py`, `render/paper_parts.sh` (BLUR=3), `audio/paper_audio.py`. Cover: `EXTRA=cover=1 EP=paper ... stills 5`.
   Traps: a one-pixel ink edge crawls when the camera follows (stairs: ink 1.6, not 0.6); fonts drawn in a canvas must be loaded in `buildWorld` first; room walls get `castShadow` false; hits on single words (drums under "Boy saves town") must stay 8 dB under the voice.
 
+- Seventh video: **The Shared Dream** (`script/town/dream/`, `EP=dream`, `film/js/epdream/shots.js`, 65 shots, 90.7 s): everybody has the same dream with a girl nobody knows; she asks "Is it morning yet?" by a yellow door; the door is on our street; it is HER dream (Lily, asleep for a year, the new kid nobody
+  ever knocked for); the whole town runs to the hospital in pajamas; "this time, I said yes". A new boy moves in, everybody knocks: "What's it like here?" "And I said," runs into the first line, "In this town, everybody has the same dream", so the Short loops in the middle of a sentence.
+  **Numbers from YouTube Studio (Dec 24 2026):** "your shadow disappears on the day you die" 83 % stayed to watch, 1:18 average view of 1:39, 15.2K views in 26 h; "The Last Words" 62 % stayed, 0:50. The shadow film opens on ONE man, ONE impossible thing, one unbroken 2.3 s shot, danger and a big face by second 3;
+  The Last Words opened on small people in a wide street with tiny numbers. **Hook rule for every next film: one big simple picture, one impossible thing, one unbroken shot that already moves in frame 1, a face and a mystery by second 3.**
+  **Second look:** the yellow door and her red ball are in the real street from his first search on. Dream = pink and violet, floating; the real town = normal daylight.
+  Cast in `people.js`: `bo`, `mam`, `lily`, `opa`, `nico`, pajama versions of the old crowd (`PJ()`), `mayorU`. Places `film/js/town/dream.js`: `buildDream`, `buildRoofs` (night town from above), `makeBedD`, `makeWhale`, `makeHen().at()`, `makeDoorY().at(angle, glow)`, `buildStreetY`, `buildBreakfast`, `buildWard` + `makeCurtains`, `buildInside`, `makeMini`. Sheet: `towndream.html` 0-13.
+  Order: `audio/dream_timing.py`, `render.mjs shots > build/epdream/shots.txt`, draft, flicker test, `render/dream_parts.sh` (BLUR=3), `audio/dream_audio.py`. Cover: `EXTRA=cover=1 EP=dream ... stills 21.9`.
+  Traps: import paper.js, lies.js, forget.js before dream.js (moods); a door that opens inward goes through whoever stands behind it: he steps up after it is open; a sound hit on a whispered line ("on our street") must wait until the last word is over (check voice against bed word by word, at least 6 dB).
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
