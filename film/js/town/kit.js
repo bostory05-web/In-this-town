@@ -78,6 +78,7 @@ export function idle(P, t, seed = 0, a = 1) {
 }
 // p: see pose() in epshadow/kids.js, plus gait, jolt (seconds since a scare), still, shiver (0..1); f: a face, plus noblink
 export function act(P, t, p, f = { mouth: 'soft' }, seed = P.L.hip * 10) {
+  if (!!p.tucked !== !!P.tucked) { P.tucked = p.tucked; for (const s of [-1, 1]) for (const m of [P.legs[s].th, P.legs[s].sh, P.legs[s].foot]) m.visible = !p.tucked; }
   const i = idle(P, t, seed, p.still ? 0.25 : 1), q = { ...i, ...(p.gait || {}), ...p }; if (p.head) q.head = [0, 1, 2].map((j) => (p.head[j] || 0) + i.head[j] * 0.6); if (p.gait && p.lean === undefined) q.lean = p.gait.lean;
   if (p.gait && p.hand) q.hand = { ...p.gait.hand, ...p.hand };
   if (p.jolt !== undefined) { q.squash = (q.squash || 1) + spring(p.jolt); if (p.at) q.at = [p.at[0], p.at[1] + hop(p.jolt - 0.03, p.hop ?? 0.07), p.at[2]]; }
@@ -98,7 +99,7 @@ export const sit = (P, t = 0, y = 0.475) => { const h = y + 0.055, fy = Math.max
 // on the floor, knees drawn up, arms round them
 export const huddle = (P) => { const L = P.L; return { hipY: L.hip - 0.09, lean: 0.12, foot: { [-1]: [-L.sh * 0.5, 0, L.hip * 0.62, 0], 1: [L.sh * 0.5, 0, L.hip * 0.62, 0] }, knee: { [-1]: [-0.05, 1, 0.5], 1: [0.05, 1, 0.5] }, hand: { [-1]: [-0.035, L.hip * 0.52, L.hip * 0.62], 1: [0.05, L.hip * 0.47, L.hip * 0.63] }, elbow: { [-1]: [-1, -0.2, 0.2], 1: [1, -0.2, 0.2] } }; };
 // lying on the back along +x..: at = where the pelvis lies, head toward -x (ry = PI/2 turns the feet to +x)
-export const lie = (P, at, ry = PI / 2) => ({ at: [at[0] + Math.sin(ry) * (P.L.hip + 0.03), at[1], at[2] + Math.cos(ry) * (P.L.hip + 0.03)], ry, rx: -PI / 2, hipY: 0, lean: 0, foot: { [-1]: [-P.L.sh * 0.6, 0, 0, 0], 1: [P.L.sh * 0.6, 0, 0, 0] } });
+export const lie = (P, at, ry = PI / 2) => ({ at: [at[0] + Math.sin(ry) * (P.L.hip + 0.03), at[1], at[2] + Math.cos(ry) * (P.L.hip + 0.03)], ry, rx: -PI / 2, hipY: 0, lean: 0, foot: { [-1]: [-P.L.sh * 0.6, 0, 0, 0], 1: [P.L.sh * 0.6, 0, 0, 0] }, tucked: 1 }); // tucked: under a blanket no knee or foot is drawn (they came through it)
 
 // ---- the film --------------------------------------------------------------------------------------------------------------------------------------
 const base = { aces: 0, split: 0, bloom: 0.28, thresh: 0.98, vignette: 0.26, grain: 0.018, contrast: 1.04, sat: 1.06, bars: 0, aberr: 0.0008 };
