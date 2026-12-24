@@ -1,7 +1,7 @@
 // Every arm, hand, leg and head of a Short, in every frame, by numbers (no picture is drawn, a 90 s film takes about a minute):
 //   EP=lie node render/arm_check.mjs [from] [to]   -> build/ep<EP>/arms.txt (and the worst ones on the screen)
 // jump = the arm, elbow or hand leaps from one frame to the next · spin = the hand turns round its own arm · flip = the elbow swings round while the hand hardly moves
-// body / head = an arm or hand inside the body or the head · short = the hand does not get to the thing it should touch · up = an elbow above the shoulder with the hand below it
+// body / head / leg = an arm or hand inside the body, the head or a leg · other = a hand inside somebody else · short = the hand does not get to the thing it should touch · up = an elbow above the shoulder with the hand below it
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), FILM = path.join(ROOT, 'film'), EP = process.env.EP || 'shadow', [from = 0, to = 1e9] = process.argv.slice(2).map(Number);
@@ -44,6 +44,11 @@ for (const s of S) {
             const T = P.torso, hc = P.head, pts = [[0.45, q.el, q.end], [0.7, q.el, q.end], [1, q.el, q.end]].map(([m, a, z]) => a.clone().lerp(z, m)); let bd = 0, hd = 0;
             pts.forEach((p, i) => { const W = P.root.localToWorld(p.clone()), u = T.worldToLocal(W.clone()), v = hc.worldToLocal(W.clone()); if (u.y > 0.02 && u.y < L.tor * 0.9) { const rr = L.sh * (L.belly || 1) * (u.y < L.tor * 0.62 ? 0.98 : 0.84), e = Math.hypot(u.x, u.z / 0.78); bd = Math.max(bd, (rr - e) - (i === 2 ? 0 : 0)); } hd = Math.max(hd, L.R * 0.97 - v.length()); });
             if (bd > 0.035) add(key('body'), t, bd * 100); if (hd > 0.03) add(key('head'), t, hd * 100);
+            // a hand inside a leg: his own ('leg') or somebody else's leg or body ('other')
+            const HW = H.getWorldPosition(H.position.clone()); let ld = 0, od = 0; const seg = (p, a, b) => { const d = b.clone().sub(a), m = Math.max(0, Math.min(1, p.clone().sub(a).dot(d) / Math.max(1e-6, d.lengthSq()))); return p.distanceTo(a.clone().addScaledVector(d, m)); };
+            for (const O of window.ARMQA) { if (!near(O.root) || O.flatOnly) continue; for (const j of [-1, 1]) { const G = O.legs[j]; if (!G) continue; const w0 = G.th.getWorldPosition(G.th.position.clone()), w1 = G.sh.getWorldPosition(G.sh.position.clone()), w2 = G.foot.getWorldPosition(G.foot.position.clone()), e = O.L.leg + 0.022 - Math.min(seg(HW, w0, w1), seg(HW, w1, w2)); if (O === P) ld = Math.max(ld, e); else od = Math.max(od, e); }
+              if (O !== P) { const u = O.torso.worldToLocal(HW.clone()); if (u.y > 0.02 && u.y < O.L.tor * 0.9) od = Math.max(od, O.L.sh * (O.L.belly || 1) * 0.9 - Math.hypot(u.x, u.z / 0.78)); od = Math.max(od, O.L.R * 0.97 - O.head.worldToLocal(HW.clone()).length()); } }
+            if (ld > 0.0) add(key('leg'), t, ld * 100); if (od > 0.03) add(key('other'), t, od * 100);
             const gap = q.far; if (q.world && gap > 0.05) add(key('short'), t, gap * 100);
             if (q.el.y > q.sh.y + 0.03 && q.end.y < q.sh.y - 0.02) add(key('up'), t, (q.el.y - q.sh.y) * 100);
             if (q.el.x * k < -0.01) add(key('in'), t, -q.el.x * k * 100);
