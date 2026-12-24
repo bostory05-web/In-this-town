@@ -321,6 +321,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
     - Hand in hand: the big hand goes in front (z +0.08 of the small one) with `wrist: [0.5, 1, 0]`, and travels in front of the leg.
     - Somebody under a blanket: `lie()` hides the legs and feet (`tucked`), knees came through it; hands lie on the chest or under it, never half in. Somebody who eats needs a spoon or fork that goes to the MOUTH (big heads: the mouth is low, a
       hand lifted "to the face" lands on the eye), the bowl rests on the hand, and the caption may not cover the mouth.
+    - Faces must be free: `EP=x node render/eye_check.mjs` (a hand or the caption over the eyes) and `EP=x node render/front_check.mjs` (a thing or a person in front of eyes or mouth) take 20 seconds each and list the shots; look at every entry.
+      They found a glass over an eye, a caption across a crying boy's eyes, and a shelf that cut a face in two (hair above, mouth below: lift the figure). The caption sits at 73.5% of the height: keep the eyes above 65%.
   - *Light*: faces must not whiten: lamps and candle glow low (`K.gf`), flakes near the lens hidden. Two flat ends in one plane fight (the shop window): make one 1 cm longer.
 
 ## Granny & Biscuit (long form, Dec 2026)
