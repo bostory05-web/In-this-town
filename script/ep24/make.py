@@ -256,7 +256,7 @@ a('h2',n,.35,"It begins with a young woman. Every night she tells a king a story
 a('h3',n,.35,"But Aladdin was never in that book. A French writer added him three hundred years ago, after he heard the story from a traveller from Syria.")
 a('h4',n,.35,"And one famous writer said that on one of those nights, she tells the king his own story. The one that never ends. Most people who looked for that page never found it.")
 a('h5',n,.5,"Now it is your turn. Write the first sentence of your story in the comments.")
-a('h6',h,.9,"Captain, she followed us home. Can I keep her?",chapter="Next legend")
+a('h6',h,.9,"Captain, she followed us home. So now we can keep her.",chapter="Next legend")
 a('h7',c,.6,"She is bigger than the ship, Haldor.")
 a('h8',f,.7,"Captain, there is a house on that beach. And it has legs!")
 a('h9',h,1.2,"Look, Captain, she found her mother!")
