@@ -1,0 +1,9 @@
+// Ep24: the flying carpet, a soft sheet that waves in 3D
+import { THREE, tex, mk, picture } from './world.js';
+import { rug } from './city4.js';
+export function carpet(st, i = 0, w = 5.2, d = 3.0) { const q = picture(st, { p: [0, 0, 0], w: 1, h: 1, order: -5800, both: 1 }, (g, W, H) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }); const [c, g] = mk(1300, 760); rug(g, 1300, 760, i); q.U.map.value = tex(c); const NX = 26, NZ = 14, geo = new THREE.PlaneGeometry(w, d, NX, NZ).rotateX(-Math.PI / 2), P = geo.attributes.position, B = Float32Array.from(P.array); q.mesh.geometry = geo; q.mesh.material.depthWrite = true; q.mesh.material.transparent = false; q.mesh.visible = false; st.items.push({ upd: () => { q.mesh.visible = false; } });
+  // the fringe: a second, darker sheet just under it gives the edge a line
+  const m2 = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#2a1230', side: THREE.DoubleSide, toneMapped: false })); m2.scale.set(1.018, 1, 1.03); m2.position.y = -0.035; m2.frustumCulled = false; q.mesh.add(m2);
+  const h = (x, z, t, a) => a * (0.13 * Math.sin(x * 1.5 - t * 5.2) + 0.05 * Math.sin(z * 2.4 + t * 4.1)) * (0.25 + 0.75 * Math.min(1, Math.abs(x) / (w / 2)) ** 1.4) + 0.05 * a * Math.abs(z / d) * Math.sin(t * 6 + x);
+  // lay it down at p, heading yaw (its long side points that way), a = how much it waves; returns a function (x along, z across) -> world point on it
+  return (p, yaw, t, a = 1, { pitch = 0, roll = 0 } = {}) => { for (let j = 0; j < P.count; j++) P.setY(j, h(B[j * 3], B[j * 3 + 2], t, a)); P.needsUpdate = true; geo.computeVertexNormals(); q.mesh.visible = true; q.mesh.position.set(...p); q.mesh.rotation.order = 'YZX'; q.mesh.rotation.set(roll, yaw, pitch); q.mesh.updateMatrixWorld(true); return (x, z = 0, y = 0) => { const v = new THREE.Vector3(x, h(x, z, t, a) + y + 0.01, z).applyMatrix4(q.mesh.matrixWorld); return [v.x, v.y, v.z]; }; }; }

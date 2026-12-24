@@ -16,8 +16,8 @@ export const GRIP = [0.86, 0.88, 0.9, 0, 0.5], PI = Math.PI;
 const LIPID = { craneN: 'crane', haldorF: 'haldor', haldorB: 'haldor', haldorN: 'haldor' };
 export const kit = (K) => { const { S } = K; return { ...K, A: (id, keys, o = {}) => actor(id, keys, { lip: (i, t) => K.lip(LIPID[i] ?? i, t), ...o }), add: (t0, set, name, cam, run) => S.push({ t0, set, name, cam, run }), W: (id) => (w, n) => K.wd(id, w, n) }; };
 // cameras: D orbits, cranes and pulls; FL flies along points
-export const D = (o, e = 'soft') => (cam, t, k, u, st) => drone(cam, t, ez[e](k), typeof o === 'function' ? o(t, k, u, st) : o);
-export const FL = (P, L, o = {}, e = 'soft') => (cam, t, k, u) => fly(cam, t, ez[e](k), typeof P === 'function' ? P(t, k, u) : P, typeof L === 'function' ? L(t, k, u) : L, o);
+export const D = (o, e = 'soft') => (cam, t, k, u, st) => drone(cam, t, (typeof e === 'function' ? e : ez[e])(k), typeof o === 'function' ? o(t, k, u, st) : o);
+export const FL = (P, L, o = {}, e = 'soft') => (cam, t, k, u) => fly(cam, t, (typeof e === 'function' ? e : ez[e])(k), typeof P === 'function' ? P(t, k, u) : P, typeof L === 'function' ? L(t, k, u) : L, o);
 export const right = (cam) => { const e = cam.matrixWorld.elements, l = Math.hypot(e[0], e[2]) || 1; return [e[0] / l, e[2] / l]; };
 export const onCam = (st, at, x, y, z = 0) => { const r = right(st.cam); return [at[0] + r[0] * x - r[1] * -z * 1, at[1] + y, at[2] + r[1] * x + r[0] * z]; }; // x to the right of the picture, y up, z towards the camera
 // the front door's string runs along this way (RT.at(s): s metres from the door); the last cell is 315 m in

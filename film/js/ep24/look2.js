@@ -1,3 +1,5 @@
+import * as B from './beasts.js';
+import { carpet } from './props3.js';
 export const LK2 = { 3: ({ add, D, F, people, h, c, f, he, g, g2, ch, m, lamp, thing, moonFace, TAIL, A }) => { const lit = (st) => { lamp(st, 0, [0, 3.4, 1.5], 13, '#ffc07a', 0.03, 1.1); lamp(st, 1, [0, 4, -14], 15, '#ffb070', 0.03, 1); };
   const g3 = A('genie', [[0, { face: 'grin', turn: 0.4, yaw: 0.3, nA: { a: 0.9, e: 1.2, h: 'open' } }]], { seed: 6 }), h3 = A('hero', [[0, { face: 'laugh', turn: 0.4, yaw: 0.35, nA: { a: 0.62, e: -1.5, h: 'fist' } }]], { seed: 7 });
   add('city', F([0, 1.6, 3.4], [0, 1.5, 0], 38), (st, t) => { lit(st); people(st, t, [[g3, -0.95], [g2, 0.7]], 0, 0.4); });
@@ -15,4 +17,33 @@ export const LK2 = { 3: ({ add, D, F, people, h, c, f, he, g, g2, ch, m, lamp, t
   add('mount', D({ tg: [0, -14, 44], yaw: 0.5, pitch: 0.3, dist: 26, f: 50 }), (st, t) => { st.sled(44); });
   add('valley', D({ tg: [0, 2, -10], yaw: 0.2, pitch: 0.14, dist: 20, f: 50 }), (st, t) => { lamp(st, 0, [0, 4, 0], 12, '#a8f0ff'); people(st, t, [[h, -2.4], [c, -1], [f, 0.4]], 0, 0); });
   add('valley', D({ tg: [0, 0, -20], yaw: 0.1, pitch: 0.8, dist: 60, f: 50 }), () => {}, 1);
-} };
+}, 5: ({ add, D, F, people, h, c, f, lamp }) => {
+  const three = (st, t, y = 0, z = 0) => people(st, t, [[h, -1.6], [c, -0.3], [f, 0.9]], y, z);
+  add('high', D({ tg: [0, 1.6, 0], yaw: 0.3, pitch: 0.12, dist: 15, f: 46 }), (st, t) => three(st, t, 0, 1));
+  add('high', D({ tg: [0, 0, 0], yaw: -0.4, pitch: 0.3, dist: 60, f: 46 }), () => {}, 1);
+  add('palace', D({ tg: [0, 2.6, -2], yaw: 0.2, pitch: 0.1, dist: 11, f: 58 }), (st, t) => { lamp(st, 0, [0, 6, 0], 16, '#ffb06a', 0.02, 1.2); st.door(0, 8, 1); three(st, t, 0, 0); });
+  add('palace', D({ tg: [0, 0, 0], yaw: 0.2, pitch: 1.25, dist: 24, f: 60 }), (st, t) => { lamp(st, 0, [0, 9, 0], 20, '#ffb06a', 0.02, 1.2); });
+  add('page', D({ tg: [0, 1.0, -1], yaw: 0.2, pitch: 0.1, dist: 7, f: 46 }), (st, t) => { lamp(st, 0, [0, 1, -3], 4, '#ffb060'); st.leafK(0.6); three(st, t, 0, 0); });
+  add('page', D({ tg: [0, 0, 8], yaw: 0, pitch: 0.7, dist: 34, f: 50 }), (st, t) => { st.P.door.visible = st.P.glow.visible = false; three(st, t, 0, 3); }, 0.5);
+  add('jar', D({ tg: [0, 1.5, 0], yaw: 0.0, pitch: 0.08, dist: 4, f: 66 }), (st, t) => { lamp(st, 0, [0, 4, 0], 8, '#ffd9a0'); three(st, t, 0, 0.4); });
+  add('jar', D({ tg: [0, 2.4, -1], yaw: 0.6, pitch: -0.12, dist: 4, f: 70 }), (st, t) => { lamp(st, 0, [0, 4, 0], 8, '#ffd9a0'); st.drawn(1); });
+}, 6: ({ add, D, F, people, h, c, f, lamp, DP }) => {
+  const w = (st) => { lamp(st, 0, [2, 5, 2], 14, '#ffb060'); };
+  add('duel', D({ tg: [0, 1, 0], yaw: 0.6, pitch: 0.2, dist: 46, f: 46 }), (st) => { w(st); st.ground('sand'); }, 0.5);
+  add('duel', D({ tg: [0, 1, 0], yaw: 0.6, pitch: 0.12, dist: 44, f: 46 }), (st) => { w(st); st.ground('hill', 20); st.P.wheels.visible = true; st.wallAt('stone', 30); }, 0.5);
+  add('duel', D({ tg: [14, 3, 0], yaw: -0.5, pitch: 0.12, dist: 34, f: 46 }), (st) => { w(st); st.ground('hill', 20); st.P.wheels.visible = true; st.wallAt('cake', 26); }, 0.5);
+  add('duel', D({ tg: [0, 1, 0], yaw: 0.5, pitch: 0.35, dist: 50, f: 46 }), (st) => { st.ground('cloud', 0); st.told([0, 0, 0], -5, 1e4); }, 0.5);
+  for (const n of ['king', 'lamp', 'write', 'mirror']) add('book', D({ tg: [0, 2.6, -1], yaw: 0.15, pitch: 0.22, dist: 24, f: 46 }), (st, t) => { for (const q of ['king', 'lamp', 'write', 'mirror']) st.P[q].visible = q === n; lamp(st, 0, [-19, 5, -8], 26, '#ffb060', 0.04, 1.3); lamp(st, 1, [19, 6, -7], 26, '#ffb060', 0.04, 1.3); lamp(st, 2, [0, 8, 10], 22, '#ffd0a0', 0.01, 0.9); });
+  add('beach', D({ tg: [20, 0, -14], yaw: -0.5, pitch: 0.16, dist: 70, f: 46 }), () => {}, 1);
+  add('beach', D({ tg: [48, 1, -26], yaw: 0.1, pitch: 0.12, dist: 34, f: 46 }), () => {}, 0.5);
+}, 7: ({ add, F, A, people, h, c, f, thing, lamp }) => { const T = (fn, d = 9, y = 1.6, x = 0) => add('page', F([x, y, d], [x, y, 0], 40), (st, t) => { st.P.ink.visible = st.P.door.visible = st.P.glow.visible = false; fn(st, t); }), th = (st, t, x, fn, e = 12) => thing(st, 'q' + x, [x, 0, 0], [-e, e, -e, e], (pen, g) => fn(pen, g, t), { tint: '#ffffff', n: x }); const r1 = A('thief1', [[0, { ...B.RIDE, face: 'angry' }]], { seed: 2 }), hs = A('haldor', [[0, { ...B.RIDE, face: 'scared' }]], { seed: 2 });
+  T((st, t) => { th(st, t, -3, (pen) => B.rider(pen, t, r1, {})); th(st, t, 2, (pen) => { B.camel(pen, t, { wings: 1, shock: 1, dangle: 1 }); }); });
+  T((st, t) => th(st, t, 0, (pen) => B.roc(pen, t, { claws: 1, mo: 0.5 }), 14), 22, 0.5);
+  T((st, t) => { th(st, t, -2.2, (pen) => B.chick(pen, t, { mo: 0.6, shell: 1, flap: 1 })); th(st, t, 1.8, (pen) => { pen.push(0, 1.6); B.rocHead(pen, t, { mo: 0.5 }); pen.pop(); }, 6); });
+  T((st, t) => { th(st, t, -2.3, (pen) => B.tiger(pen, t, { mo: 0.8 })); th(st, t, 2.2, (pen) => { pen.push(0, 1.6); B.tigerHead(pen, t, { mo: 0.7 }); pen.pop(); }, 6); });
+  T((st, t) => { th(st, t, 1, (pen) => B.snake(pen, t, { mo: 0.7, h: 3 })); th(st, t, 4, (pen) => { pen.push(0, 1.6); B.tigerHead(pen, t, { egg: 1 }); pen.pop(); }, 6); }, 10, 2);
+  T((st, t) => { th(st, t, -0.8, (pen) => B.chickenC(pen, t, { mo: 0.7, ang: 0.8 })); th(st, t, 0.5, (pen) => B.chickenC(pen, t, { shock: 1, ang: -0.6, flap: 1, run: 1 })); th(st, t, 1.4, (pen, g) => { B.vbottle(pen, g, 0, 0.9); B.honeyCake(pen, 0, 0.3); B.fly(pen, 0.0, 1.4, t); B.sandwich(pen, 0.0, 0); }, 3); }, 3.2, 0.75, 0.2);
+  T((st, t) => th(st, t, 0, (pen) => B.hut(pen, t, { step: 1 })), 13, 4);
+  T((st, t) => { st.rug ??= carpet(st, 0); const W = st.rug([0, 0.6, 0], 0.3, t); people(st, t, []); for (const [a, x] of [[h, -1.4], [c, 0], [f, 1.4]]) { const p = W(x); thing(st, 'z' + x, p, [-2, 2, -1, 3], (pen) => a.draw(pen, t, 0, 0, 1), { tint: '#ffffff' }); } }, 8, 2);
+}, 8: ({ add, F, A, people }) => { const G = [[{ a: -2.3, e: -0.4, h: 'open', front: 2 }, { a: 2.3, e: 0.4, h: 'open' }], [{ a: -1.2, e: -1.0, h: 'claw', front: 2 }, { a: 1.2, e: 1.0, h: 'claw' }], [{ a: -0.9, e: -0.9, h: 'open', front: 2 }, { a: 0.9, e: 0.9, h: 'open' }], [{ a: -1.2, e: -1.6, h: 'point', front: 2 }, { a: 0.3, e: 0.6, h: 'fist' }], [{ a: 0.5, e: 1.9, h: 'fist', front: 2 }, { a: 0.3, e: 1.2, h: 'rest' }], [{ a: 0.3, e: 1.5, h: 'flat', front: 2 }, { a: 0.3, e: 1.5, h: 'flat', front: 2 }], [{ a: 0.5, e: 0.4, h: 'claw', front: 2 }, { a: 1.4, e: 0.3, h: 'claw' }], [{ a: 0.75, e: 0.75, h: 'point', front: 2 }, { a: -0.3, e: 0.5, h: 'fist' }], [{ a: -0.6, e: 1.5, h: 'fist', front: 2 }, { a: 0.62, e: 1.7, h: 'fist' }], [{ a: 1.1, e: 0.2, h: 'open', front: 2 }, { a: 2.5, e: 0.2, h: 'point' }]].map(([nA, fA], i) => A('genie', [[0, { face: 'angry', turn: 0.4, yaw: 0.2, nA, fA }]], { seed: i }));
+  for (const o of [0, 5]) add('page', F([0, 1.4, 9], [0, 1.4, 0], 36), (st, t) => { st.P.ink.visible = st.P.door.visible = st.P.glow.visible = false; people(st, t, G.slice(o, o + 5).map((a, i) => [a, (i - 2) * 1.9])); }); } };
