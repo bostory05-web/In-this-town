@@ -154,13 +154,13 @@ shot(S('f1') - 0.18, 'home', 'right behind me again', (w, t, k, cam, u) => {
   use('home', [C.boy, C.cake, C.it]); dawn(w, V(-4.3, 0.5, 0.4), 2, 1, { hI: 0.95 }); door(w, 1.75, 0, 0); const q = smooth(0.1, 1.55, u), x = lerp(-0.6, -3.42, q);
   act(C.boy, t, { at: [-4.12, 0, 0.42], ry: -PI / 2, hand: { [-1]: [-0.2, 0.6, 0.3], 1: [0.2, 0.6, 0.3] }, curl: { 1: 0.3, [-1]: 0.3 }, head: [-0.04, 0, 0], shiver: 0.6 }, { mouth: 'wobble', brow: -1, wet: 1, tear: 0.8, big: 1.16, pupil: 0.62, look: [0.75 * smooth(0.6, 0.9, u), 0], noblink: 1 }); K.put(C.cake, [-4.44, 0.6, 0.42], 0.3); C.cake.burn(t, 0);
   act(C.it, t, { at: [x, 0, 0.3], ry: -PI / 2, still: 1, ...walk(C.it, (x + 0.6) * -1, 0.5, { arms: 0.15 }), head: [0.12, 0, 0.12] }, IT);
-  fly(cam, k, { at: [-5.35, 1.05, 0.62], at2: [-5.2, 1.22, 0.78], tg: [-4.1, 1.08, 0.42], tg2: [-3.9, 1.22, 0.36], fov: 44, e: lin }); hand(cam, t); return { vignette: 0.5, ...K.focus(cam, C.boy, 0.35 * (1 - q)) };
+  fly(cam, k, { at: [-5.35, 1.05, 0.62], at2: [-5.2, 1.22, 0.78], tg: [-4.1, 0.98, 0.42], tg2: [-3.9, 1.1, 0.36], fov: 46, e: lin }); hand(cam, t); return { vignette: 0.5, ...K.focus(cam, C.boy, 0.35 * (1 - q)) };
 });
 shot(S('f2') - 0.1, 'home', 'close the door, sweetie', (w, t, k, cam, u) => {
   use('home', [C.boy, C.cake, C.it]); dawn(w, V(-4.2, 0.8, 0.4), 1.7, 1, { hI: 0.95 }); door(w, 1.75, 0, 0); const q = smooth(0, 0.45, u);
   act(C.boy, t, { at: [-4.12, 0, 0.42], ry: -PI / 2, hand: { [-1]: [-0.2, 0.6, 0.3], 1: [0.2, 0.6, 0.3] }, head: [-0.02, 0, 0], shiver: 1, jolt: u - 0.3, hop: 0.02 }, { mouth: u > 0.3 ? 'cry' : 'wobble', brow: -1, wet: 1, tear: 0.95, big: 1.2, pupil: 0.55, look: [0.8, 0.2], noblink: 1 }); K.put(C.cake, [-4.44, 0.6, 0.42], 0.3); C.cake.burn(t, 0);
   act(C.it, t, { at: [-3.6, 0, 0.24], ry: -PI / 2, still: 1, lean: 0.62 * q, hipZ: -0.05, head: [-0.3 * q, 0.1, 0.14], world: { 1: V(-4.1, 0.8, 0.31).add(V(0.12 * (1 - q), 0.42 * (1 - q), -0.16 * Math.sin(PI * q))), [-1]: V(-4.06, lerp(1.25, 0.82, q), 0.54 + 0.16 * Math.sin(PI * q)) }, curl: { 1: 0.45, [-1]: 0.45 } }, { ...IT, mouth: talk('f2', t, 'smile'), mk: 1.6, look: [0, 0] });
-  cm(cam, k, { tg: [-4.06, 1.12, 0.38], tg2: [-4.02, 1.2, 0.36], yaw: [-PI / 2 - 0.1, -PI / 2 + 0.06], pitch: [-1, 1], dist: [1.7, 1.2], fov: 42, e: lin }); hand(cam, t); return { vignette: 0.6 };
+  cm(cam, k, { tg: [-4.06, 1.06, 0.38], tg2: [-4.02, 1.08, 0.36], yaw: [-PI / 2 - 0.1, -PI / 2 + 0.06], pitch: [-1, 1], dist: [1.75, 1.36], fov: 42, e: lin }); hand(cam, t); return { vignette: 0.6 };
 });
 shot(Wd('f2', 3) - 0.12, 'home', 'the door shuts', (w, t, k, cam, u) => { // the last hit: the door closes by itself, both locks turn, and the dog is outside
   use('home', [C.boy, C.cake, C.it].filter((q) => q !== C.boy || u < 0.62)); dawn(w, V(-5, 0, 0.6), 3.2); const q = easeIn(clamp((u - 0.12) / 0.62)); door(w, 1.75 * (1 - q), smooth(0.95, 1.05, u), smooth(1.25, 1.35, u)); const f = clamp((u - 0.05) / 0.32);
