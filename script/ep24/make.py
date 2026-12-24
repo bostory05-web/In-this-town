@@ -90,7 +90,7 @@ a('b34',k,.5,"So you are the man who always tells me what to do!")
 a('b35',k,.4,"Give me that voice, and I will tell a much better story.")
 a('b36',c,.3,"The roof, Haldor! Quick, tell us about the roof!")
 a('b37',h,.4,"There was a hole in the roof! It was exactly as big as the handsome man!")
-a('b38',f,1.7,"Captain, he has to say that the hole was bigger!")
+a('b38',f,1.7,"Captain, Haldor is too big for that hole!")
 a('b39',h,.3,"It was a little bit bigger than that!")
 a('b40',n,1.2,"And so they got away. But the chief of the forty thieves now knew the biggest secret in the world. He was only a story. And he wanted to get out.")
 # ---- act 3: the stars, the bird, the nest, the valley of diamonds
