@@ -86,7 +86,7 @@ a('b30',n,2.0,"Forty thieves turned around. But their chief did not look at the 
 a('b31',k,.7,"I know that voice. It is the voice in my own mouth.",chapter="The thief who woke up")
 a('b32',h,.7,"Captain, I did not say that.")
 a('b33',n,.6,"And Haldor was right. For the first time, somebody in his story was talking all by himself.")
-a('b34',k,.5,"So you are the one who tells me what to do.")
+a('b34',k,.5,"So you are the man who always tells me what to do!")
 a('b35',k,.4,"Give me that voice, and I will tell a much better story.")
 a('b36',c,.3,"The roof, Haldor! Quick, tell us about the roof!")
 a('b37',h,.4,"There was a hole in the roof! It was exactly as big as the handsome man!")

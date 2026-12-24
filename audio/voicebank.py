@@ -240,6 +240,11 @@ def say(cfg_path, out_dir, ids=None):
         if L.get('same'): continue  # a callback: the timeline reuses that line's take
         if only and actor(L['who']) not in only: continue
         if os.path.exists(dst) and not ids: continue
+        if os.environ.get('CLAIM'):  # several jobs share one list: each takes the next line that nobody has recorded or is recording, with the words as they are now
+            if os.path.exists(dst): continue
+            try: os.close(os.open(dst + '.claim', os.O_CREAT | os.O_EXCL))
+            except FileExistsError: continue
+            L = next(iter(lines_of(cfg_path, [L['id']])))
         who = actor(L['who']); C = CAST['actors'][who]
         if any(k in L for k in ('exaggeration', 'cfg_weight', 'temperature')): sys.exit(f"{L['id']}: per-line voice settings are not allowed")
         if who not in conds:
