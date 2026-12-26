@@ -1,6 +1,6 @@
-// Drawing kit of the spotlight-pictogram look: everything is plain canvas 2D in a 1920x1080 space.
+// Drawing kit of the spotlight-pictogram look: everything is plain canvas 2D in a 1080x1920 space (TikTok: nothing important above y 150, below 1530, or right of 960 in the lower half).
 export const C = { white: '#fbfaf6', green: '#7ed58c', deep: '#2c7a43', red: '#ea4f52', gold: '#f5cb55', grey: '#8d8d8d', dim: '#5c5c5c' };
-export const GY = 850; // the ground
+export const GY = 1380; // the ground
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const lerp = (a, b, k) => a + (b - a) * k;
 export const seg = (t, a, b) => clamp((t - a) / (b - a));
