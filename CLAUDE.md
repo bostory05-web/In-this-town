@@ -414,3 +414,7 @@ Develop on the session branch given in the task; commit with the attribution lin
     still, a pose that "falls" without moving, a beard that reads as a mask at phone size.
   - `gtr(m, d, bright)` in `snd.py`: `bright` is in Hz (2400-4600), not 0..1. A background render dies with the call that started it unless it runs with `run_in_background`.
   - To fix one shot: render only its part again (`FILM=... node kit/render.mjs video .../p0.mp4 0 720`) and join with the same `l.txt` and `mix.wav`.
+- **The first two seconds decide (Dec 2026, first real numbers: "Talent vs Hard Work" on YouTube, 27 minutes after posting: 124 engaged views, 38.9 % stayed, 61.1 % swiped away, average 0:21 of 0:36)**. So every film now starts with a
+  **cold open** (`kit/open.js`, `<film>/open.json`): 2 s, three close cuts (0.6-0.8 s each) out of the film's own strongest moments (a hit, a fall, a fire), under one sentence as wide as the picture; at 2.0 s the story runs on from there.
+  Each cut is `[start, source time, rate, x, y, zoom from, zoom to]`. Never the twist. Its sound is `kit/openmix.py` (the real effects of those moments, a hit on every cut, a rise). Build: `kit/mix.sh`, `kit/render.mjs`, `kit/join.sh`.
+  Look at it as a strip at phone size (`T="0.02 0.4 0.8 ..."` in `sheet.sh`): the first frame alone must say what the film is about. Videos 3-5 were too dark: `VF` in their `render.mjs` lifts them.

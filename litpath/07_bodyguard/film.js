@@ -67,4 +67,4 @@ ev(31, 'street2', 1, 5); ev(31, 'walk', 0.8, 0.5); ev(31.6, 'open'); ev(32.2, 'w
 // K. and you?
 function sK(t) { cam(0.02, 1.42, tw(t, [[34, 530], [36, 505]])); stage(0); const fx1 = tw(t, [[34, 2.0], [34.55, 0.76, 'o'], [36, 0.76]]); const yx = tw(t, [[34.6, -1.6], [35.6, -0.72, 'o']]); if (t > 34.6) { const w = walk(yx), k = E.s(sg(t, 35.45, 35.95)); const q = YA(); you(bl({ ...w, wR: [yx + 0.1, 0.9] }, q, k)); } fear(fx1, { step: t < 34.55 ? 0.06 * Math.sin(t * 24) : 0, R: [mix(fx1 - 0.2, 0.42, sg(t, 34.6, 35.6)), 0.95], L: [fx1 + 0.34, 0.98], lean: 0, look: -1 }); shake(t, 34.55, 0.7); hook(['WHICH DOOR DOES', '*YOUR FEAR BLOCK?'], pp(t, 34.05, 35.5), { size: 98 }); hook(['HE HIRED FEAR', '*AS A BODYGUARD.'], pp(t, 35.6)); }
 ev(34, 'whoosh'); ev(34.5, 'thud'); ev(34.6, 'walk', 0.8, 1);
-play([[0, sA], [3.5, sB], [6.5, sC], [9, sD], [11, sE], [15, sF], [20, sG], [24, sH], [27.5, sI], [31, sJ], [34, sK]]);
+play([[0, sA], [3.5, sB], [6.5, sC], [9, sD], [11, sE], [15, sF], [20, sG], [24, sH], [27.5, sI], [31, sJ], [34, sK]], [], 36, await (await fetch(new URL('./open.json', import.meta.url))).json());

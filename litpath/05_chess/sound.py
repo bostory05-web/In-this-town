@@ -101,6 +101,7 @@ sneak(33.0, 35.9, .24, 0, 2); [mu.add(t, piano(m, 1.2), .14, .3, .4) for t, m in
 Lr = int(1.5 * SR); ir = np.stack([R.standard_normal(Lr), R.standard_normal(Lr)], 1) * np.exp(-np.arange(Lr) / SR * 4.5)[:, None]; ir = F(F(ir, 4500, o=1), 250, 'high', 1); ir[:int(.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
 room = lambda b: (b.d + np.stack([signal.fftconvolve(b.w[:, i], ir[:, i])[:len(b.d)] for i in (0, 1)], 1))[:N]
 m, f, a = room(mu), room(fx), room(am); db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print('music %.1f effects %.1f places %.1f' % (db(m), db(f), db(a)))
+__import__('os').environ.get('STEM') and np.save(__import__('os').environ['STEM'], (f + a * 1.1).astype(np.float32))
 a = F(a, 90, 'high'); air = wide(S('wind', 0, 6, .5))[:N]; air = np.tile(air, (4, 1))[:N] * .006
 y = F(m * .40 + f * 1.0 + a * 1.1 + air, 32, 'high'); y += .4 * F(y, 2500, 'high', 1); t = np.arange(N) / SR; y *= np.clip((DUR - t) / .04, 0, 1)[:, None]; 
 # a smooth limiter with a look ahead of 4 ms: small hits keep their point, big ones stay bigger

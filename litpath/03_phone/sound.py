@@ -115,6 +115,7 @@ mu.add(35.1, cello(38, .9, .8), .26); mu.add(35.1, cello(39, .9, .8), .2)
 Lr = int(1.6 * SR); ir = np.stack([R.standard_normal(Lr), R.standard_normal(Lr)], 1) * np.exp(-np.arange(Lr) / SR * 4)[:, None]; ir = F(F(ir, 4800, o=1), 220, 'high', 1); ir[:int(.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
 room = lambda b: (b.d + np.stack([signal.fftconvolve(b.w[:, i], ir[:, i])[:len(b.d)] for i in (0, 1)], 1))[:N]
 m, f = room(mu), room(fx); db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print('music %.1f effects %.1f' % (db(m), db(f)))
+__import__('os').environ.get('STEM') and np.save(__import__('os').environ['STEM'], (f).astype(np.float32))
 rm = F(np.stack([nz(DUR), nz(DUR)], 1), 300) * .012
 y = F(m * .8 + f * .95 + rm, 32, 'high'); y += .6 * F(y, 2200, 'high', 1); y *= np.clip((DUR - tt) / .04, 0, 1)[:, None]; y = np.tanh(y / np.percentile(np.abs(y), 99.6) * .85) * .85
 wf.write(sys.argv[2] + '.raw.wav', SR, y.astype(np.float32)); subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', sys.argv[2] + '.raw.wav', '-af', 'loudnorm=I=-15:TP=-3:LRA=13,aresample=48000', '-ac', '2', '-c:a', 'pcm_s24le', sys.argv[2]], check=True)

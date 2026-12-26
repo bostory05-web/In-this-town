@@ -1,8 +1,8 @@
 # The Lit Path 05: Smart vs Consistent
 
-**File:** The_Lit_Path_05_Smart_vs_Consistent.mp4 (1080x1920, 36 s, 60 fps, loops)
+**File:** The_Lit_Path_05_Smart_vs_Consistent_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
 
-**Title / on-screen hook:** Smart vs Consistent
+**Title:** He Lost 499 Times to the Same Guy
 
 **Caption:**
 He lost 499 times. He wrote down every single one. ♟️

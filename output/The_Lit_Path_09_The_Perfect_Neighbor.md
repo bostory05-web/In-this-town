@@ -1,6 +1,6 @@
 # The Lit Path 09: His Neighbor Has the Perfect Life
 
-**File:** The_Lit_Path_09_The_Perfect_Neighbor.mp4 (1080x1920, 36 s, 60 fps, loops)
+**File:** The_Lit_Path_09_The_Perfect_Neighbor_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
 
 **Title:** His Neighbor Has the Perfect Life
 

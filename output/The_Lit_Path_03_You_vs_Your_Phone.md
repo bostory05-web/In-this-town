@@ -1,6 +1,8 @@
 # The Lit Path, video 3
 
-**Title (YouTube Shorts):** You vs Your Phone (Look at His Back)
+**File:** The_Lit_Path_03_You_vs_Your_Phone_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+
+**Title:** His Phone Is Stealing His Life
 
 **Caption (TikTok):**
 "Just 5 minutes." 📱 Watch it again and look at his back from the first second.

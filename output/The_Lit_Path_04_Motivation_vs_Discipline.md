@@ -1,6 +1,8 @@
 # The Lit Path, video 4
 
-**Title (YouTube Shorts):** Motivation vs Discipline (Look at His Boot)
+**File:** The_Lit_Path_04_Motivation_vs_Discipline_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+
+**Title:** Motivation or Discipline? Who Lasts Longer?
 
 **Caption (TikTok):**
 Motivation scored first. ⚽ Watch it again and look at his boot from day 1.

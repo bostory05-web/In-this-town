@@ -1,6 +1,6 @@
 # The Lit Path 07: He Hired Fear as a Bodyguard
 
-**File:** The_Lit_Path_07_Your_Bodyguard.mp4 (1080x1920, 36 s, 60 fps, loops)
+**File:** The_Lit_Path_07_Your_Bodyguard_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
 
 **Title:** He Hired Fear as a Bodyguard
 

@@ -133,6 +133,7 @@ win(33.5, 35.5); theme(33.5, brass, .20, 0, maj=1); theme(33.5, pizz, .28, 12, m
 L = int(1.3 * SR); ir = np.stack([R.standard_normal(L), R.standard_normal(L)], 1) * np.exp(-np.arange(L) / SR * 4.6)[:, None]; ir = F(F(ir, 5500, o=1), 250, 'high', 1); ir[:int(.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
 room = lambda b: (b.d + np.stack([signal.fftconvolve(b.w[:, i], ir[:, i])[:len(b.d)] for i in (0, 1)], 1))[:N]
 m, f, c = room(mu), room(fx), room(cr); db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print('music %.1f effects %.1f crowd %.1f' % (db(m), db(f), db(c)))
+__import__('os').environ.get('STEM') and np.save(__import__('os').environ['STEM'], (f + c * 2).astype(np.float32))
 y = F(m * .54 + f * 1.0 + c * 2.0, 32, 'high'); y += .5 * F(y, 2500, 'high', 1); y *= np.clip((DUR - tt) / .06, 0, 1)[:, None]
 y = np.tanh(y / np.percentile(np.abs(y), 99.6) * .85) * .85; wf.write(sys.argv[2] + '.raw.wav', SR, y.astype(np.float32))
 subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', sys.argv[2] + '.raw.wav', '-af', 'loudnorm=I=-14:TP=-2:LRA=11,aresample=48000', '-ac', '2', '-c:a', 'pcm_s24le', sys.argv[2]], check=True)

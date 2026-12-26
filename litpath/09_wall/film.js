@@ -92,4 +92,4 @@ ev(28.4, 'warm', 1, 5); ev(29.0, 'chew'); ev(30.0, 'headoff', 0.6); ev(30.6, 'fo
 // K. next door
 function sK(t) { setA(t, tw(t, [[33.4, 0.4], [33.95, -0.6, 'o'], [36, -0.6]]), 500); const s = t - 36; leak(s); you(peek({ lean: 0.5 + 0.008 * Math.sin(s * 2.4), np: -0.42 + 0.05 * Math.sin(s * 1.7) })); slab(); label('MEANWHILE, NEXT DOOR...', 0.5, 0.155, pp(t, 33.7, 35.15), { scr: 1, size: 70 }); hook(HOOK, pp(t, 35.2)); label('YOU', -0.62, 1.98, pp(t, 35.3)); const w = 1 - E.o(sg(t, 33.4, 33.7)); if (w > 0) streak(w, 1); }
 ev(33.4, 'room', 1, 2.6); ev(33.6, 'laughfar', 1, 2.3);
-play([[0, sA], [2.9, sB], [5.9, sC], [8.6, sD], [12.7, sE], [17.7, sF], [20.4, sG], [22.1, sH], [26.4, sI], [28.4, sJ], [33.4, sK]], [9.7, 10.7, 11.7]);
+play([[0, sA], [2.9, sB], [5.9, sC], [8.6, sD], [12.7, sE], [17.7, sF], [20.4, sG], [22.1, sH], [26.4, sI], [28.4, sJ], [33.4, sK]], [9.7, 10.7, 11.7], 36, await (await fetch(new URL('./open.json', import.meta.url))).json());
