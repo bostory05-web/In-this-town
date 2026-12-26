@@ -51,16 +51,16 @@ async function open() {
 const MB = +(process.env.MB || 1);
 async function grab(page, t, type = 'jpeg') {
   if (MB > 1) {
-    const data = await page.evaluate(({ t, n, type }) => {
+    const data = await page.evaluate(({ t, n, type, sh }) => {
       const c = document.getElementById('c');
       const acc = window.__acc || (window.__acc = document.createElement('canvas'));
       acc.width = c.width; acc.height = c.height; const x = acc.getContext('2d');
       for (let i = 0; i < n; i++) {
-        window.FILM.renderAt(t + ((i + 0.5) / n - 0.5) * 0.5 / 24);
+        window.FILM.renderAt(t + ((i + 0.5) / n - 0.5) * sh);
         x.globalAlpha = 1 / (i + 1); x.drawImage(c, 0, 0);
       }
       return acc.toDataURL(type === 'png' ? 'image/png' : 'image/jpeg', 0.95);
-    }, { t, n: MB, type });
+    }, { t, n: MB, type, sh: +(process.env.SHUTTER || 0.5 / 24) }); // SHUTTER: seconds the shutter is open
     return Buffer.from(data.split(',')[1], 'base64');
   }
   await page.evaluate((t) => window.FILM.renderAt(t), t);

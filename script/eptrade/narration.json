@@ -1,0 +1,94 @@
+{
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "hold": 0.0,
+   "text": "Anyone can open a trading account in five minutes."
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "But most people who day trade lose money, because of one mistake."
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "They think trading is about being right."
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "You can win nine trades in a row, and lose everything on the tenth."
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "hold": 0.75,
+   "text": "In one study, ninety seven percent of persistent day traders lost money."
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "So how do you stay in the game?"
+  },
+  {
+   "id": "d0",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "You follow three simple rules."
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "hold": 0.3,
+   "text": "Rule one. Never risk more than one percent on a trade."
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Lose ten in a row, and you still have ninety percent."
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "hold": 0.4,
+   "text": "Rule two. Choose your exit before you enter."
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "hold": 1.45,
+   "text": "Rule three is the one everyone skips."
+  },
+  {
+   "id": "f2",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Make your wins bigger than your losses."
+  },
+  {
+   "id": "f3",
+   "who": "narrator",
+   "hold": 0.25,
+   "text": "Then you can be wrong six times out of ten, and still grow."
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "hold": 0.6,
+   "text": "A year from now, only one of these accounts is still open."
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "hold": 0.35,
+   "text": "So protect your money first, because"
+  }
+ ]
+}

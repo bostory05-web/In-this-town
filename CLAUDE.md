@@ -367,3 +367,12 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
+
+## Trading explainer in the spotlight-pictogram style (Dec 2026, from a reference video the viewer sent)
+- "Can you do this type of video but with trading things, code it": 16:9, ~57 s, black stage, one lamp, a white pictogram called YOU, the account balance in the corner,
+  one picture per sentence, keywords in sans + serif italic, red / green / gold only; the last words ("because") run into the first line, so it loops. No crew, no captions.
+- Code: `film/trade.html`, `film/js/eptrade/` (`draw.js` = the kit, `film.js` = scenes, poses, sound events), `script/eptrade/make.py`, `audio/eptrade_timing.py`, `audio/eptrade_audio.py`.
+  Every move hangs on a spoken word (`W(line, word)`), so a new take only needs: timing, `shots` (events), audio, render. Plain canvas 2D: 0.1 s a frame at 1080p60 with
+  `MB=4 SHUTTER=0.011 EP=trade PAGE=trade.html W=1920 H=1080 node render/render.mjs video 60`. Opening `trade.html` on a static server plays it as a loop.
+- No profit promises: a named study for the 97 %, made-up example numbers with a line that says so on screen.
+- Two voicebank jobs started at the same moment can break librosa's numba cache (segfault in `yin`): give each its own `NUMBA_CACHE_DIR`.
