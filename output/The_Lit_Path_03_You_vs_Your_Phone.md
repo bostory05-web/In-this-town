@@ -9,4 +9,4 @@
 
 **Hashtags:** #motivation #discipline #screentime #phoneaddiction #animation
 
-Vertical 1080x1920, 60 fps, 36 s, no voice. Music and all sounds were made for this video, so there is nothing to license.
+Vertical 1080x1920, 60 fps, 36 s, no voice. The music was made for this video; the effects are real CC0 recordings (free to use, no credit needed), only the phone itself buzzes.

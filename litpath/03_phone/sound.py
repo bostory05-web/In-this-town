@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Sound of "You vs Your Phone", made here with numpy: a dark ticking score, a phone that buzzes, stretches and pulls. python sound.py <events.json> <out.wav>"""
-import json, sys, subprocess, numpy as np
+"""Sound of "You vs Your Phone", a dark ticking score and real recordings (audio/sfx, CC0). Only the phone itself buzzes. python sound.py <events.json> <out.wav>"""
+import json, os, sys, subprocess, numpy as np
 from scipy import signal
 import scipy.io.wavfile as wf
 SR = 48000; DUR = 36.0; N = int(DUR * SR); R = np.random.default_rng(11); EV = json.load(open(sys.argv[1])); tt = np.arange(N) / SR; PI2 = 2 * np.pi
@@ -29,12 +29,19 @@ def rub(a, b, d): t = T(d) / d; f = a * (b / a) ** t * (1 + .03 * np.sin(PI2 * 1
 def creak(d=.55): t = T(d); f = 95 + 60 * np.sin(np.pi * t / d) + 18 * np.sin(PI2 * 5 * t); p = np.cumsum(f) / SR; g = (p % 1 < .12) * nz(d); return edge(F(g * 3, [500, 2800], 'band') * np.sin(np.pi * t / d), .01, .05)
 def scr(d=.13): t = T(d); return edge(F(nz(d), [2300, 7000], 'band') * np.sin(np.pi * t / d) ** 1.2)
 def talk(m, n): return np.concatenate([edge(np.tanh(2 * sweep(hz(m + R.choice([0, 3, 5, 7, -2])) * (1 + .15 * np.linspace(0, 1, int(.075 * SR))))) * .5, .006, .02) for _ in range(n)])
+CL = {}
+def S(n, a=0., b=None, pitch=1., fi=.003, fo=.05):
+    """a piece a..b of a recording in audio/sfx, loudest point at 1; pitch < 1 = lower and slower"""
+    if n not in CL: CL[n] = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'audio', 'sfx', n + '.flac'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
+    x = CL[n][int(a * SR):None if b is None else int(b * SR)]; x = x / (np.abs(x).max() + 1e-9)
+    if pitch != 1: x = np.interp(np.arange(0, len(x) - 1, pitch), np.arange(len(x)), x)
+    t = np.arange(len(x)) / SR; return x * np.clip(t / fi, 0, 1) * np.clip((len(x) / SR - t) / fo, 0, 1)
 def heart(): x = np.tanh(2.4 * thud(92, 46, .28, 14)) * .7; o = np.zeros(int(.55 * SR)); o[:len(x)] += x; j = int(.19 * SR); o[j:j + len(x)] += x * .7; return o
 for e in EV:
     t, n, v, p = e['t'], e['n'], e['v'], e['p']
-    if n == 'tug': fx.add(t, rub(130, 230, .42), .40); fx.add(t + .1, thud(90, 60, .2), .35)
-    elif n == 'snap': fx.add(t - .02, edge(nz(.05) * ex(.05, 70)), .5); fx.add(t, thud(170, 45, .5), .9, 0, .3); fx.add(t, whoosh(.4, 3000, 500, .2), .5)
-    elif n == 'suck': fx.add(t - .12, edge(sweep(np.geomspace(300, 1400, int(.13 * SR))) * np.linspace(0, 1, int(.13 * SR))), .22); fx.add(t, wood(700), .2)
+    if n == 'tug': fx.add(t, S('strain', 0, .5), .34); fx.add(t + .1, thud(90, 60, .2), .35)
+    elif n == 'snap': fx.add(t, S('twang'), .30); fx.add(t, S('punch'), .5); fx.add(t, S('whoosh'), .35)
+    elif n == 'suck': fx.add(t - .05, S('cork'), .35)
     elif n == 'write':
         q = t
         while q < t + p - .1: d = R.uniform(.09, .2); fx.add(q, scr(d), .075 * R.uniform(.7, 1.2), -.2, .05); q += d + R.uniform(.02, .09)
@@ -42,37 +49,37 @@ for e in EV:
     elif n == 'ding': fx.add(t, ping(88), .17, .2, .3); fx.add(t + .09, ping(93), .17, .2, .3)
     elif n == 'grab': fx.add(t, wood(420), .35); fx.add(t - .12, whoosh(.2, 800, 2500), .2)
     elif n == 'slide': fx.add(t, edge(F(nz(.25), [250, 1800], 'band') * np.sin(np.pi * T(.25) / .25)), .28)
-    elif n == 'slam': fx.add(t, wood(190), .9, .1, .25); fx.add(t, thud(150, 50, .5), .9)
+    elif n == 'slam': fx.add(t, S('slam', 0, .8), .7, .1, .2); fx.add(t, thud(150, 50, .5), .5)
     elif n == 'rattle': [fx.add(t + i * .06, wood(R.uniform(230, 330)), .10 + .035 * i, .15) for i in range(int(p / .06))]; [fx.add(t + i * .25, buzz(.18), .16) for i in range(2)]
-    elif n == 'burst': fx.add(t, wood(160), 1.0, .1, .4); fx.add(t, thud(190, 38, .9, 12), 1.0, 0, .4); fx.add(t, F(nz(.7), 5000) * ex(.7, 8), .32, 0, .3)
-    elif n == 'rise': fx.add(t, whoosh(.75, 200, 1800, .7), .5); fx.add(t, edge(sweep(np.geomspace(70, 260, int(.7 * SR))) * np.linspace(0, 1, int(.7 * SR))), .25)
-    elif n == 'stomp': fx.add(t, thud(110, 34, 1.0, 12), 1.2, 0, .35)
-    elif n == 'say': fx.add(t, talk(57, 5), .15, .3, .2)
+    elif n == 'burst': fx.add(t, S('plank1'), .7, .1, .3); fx.add(t, S('jarbreak'), .40, .1, .3); fx.add(t, thud(190, 38, .9, 12), .8, 0, .3)
+    elif n == 'rise': fx.add(t, S('whoosh2', pitch=.7), .5)
+    elif n == 'stomp': fx.add(t, S('thud2', pitch=.7), .8, 0, .35); fx.add(t, thud(110, 34, 1.0, 12), .7, 0, .3)
+    elif n == 'say': [fx.add(t + i * .13, S('cork2', pitch=.8 + .12 * (i % 2)), .16, .3, .2) for i in range(3)]
     elif n == 'wait': fx.add(t, ping(75, .8), .15, -.2, .3)
-    elif n == 'clasp': fx.add(t, thud(210, 80, .22, 30), .6); fx.add(t, edge(F(nz(.08), 3500) * ex(.08, 45)), .5)
-    elif n == 'sit': fx.add(t, F(nz(.4), 700) * ex(.4, 12), .6)
+    elif n == 'clasp': fx.add(t, S('punch', pitch=1.2), .55); fx.add(t, S('thump'), .3)
+    elif n == 'sit': fx.add(t, S('mattress'), .5)
     elif n == 'swipe': fx.add(t, whoosh(.16, 1200, 3800, .4), .17); fx.add(t + .07, edge(np.sin(PI2 * 1400 * T(.03)) * ex(.03, 90)), .08)
     elif n == 'tick': fx.add(t, thud(100 - 7 * p, 38, .8, 12), .5 + .1 * p, 0, .35); fx.add(t, ping(91 - 3 * p, 1.4), .13, 0, .5)
     elif n == 'rush': d = p; q = T(d) / d; fx.add(t, np.stack([F(nz(d), [500, 3500], 'band', 1), F(nz(d), [500, 3500], 'band', 1)], 1) * (q ** 2.4)[:, None], .16); ph = np.cumsum(2 + 16 * q ** 1.7) / SR; [fx.add(t + i / SR, edge(F(nz(.03), 3000, 'high') * ex(.03, 160)), .20, .3 * (-1) ** k) for k, i in enumerate(np.where(np.diff(np.floor(ph)) > 0)[0])]
     elif n == 'stop': fx.add(t, thud(80, 30, 1.6, 10), .9, 0, .5)
     elif n == 'beard': fx.add(t, scr(.3), .06); fx.add(t + .4, scr(.3), .06)
-    elif n == 'step': fx.add(t, thud(95, 50, .16), .55 * v); fx.add(t, wood(140), .16 * v)
-    elif n == 'shoot': fx.add(t - .05, whoosh(.36, 500, 3400, .7), .5, .3); fx.add(t - .05, rub(110, 340, .33), .26, .2)
-    elif n == 'alarm': [fx.add(t + i * .16, edge(np.tanh(2 * np.sin(PI2 * f * T(.13)))), .10, .3, .2) for i, f in enumerate((880, 660, 880, 660))]
-    elif n == 'fall': fx.add(t, thud(125, 40, .6), 1.1 * v, 0, .25); fx.add(t + .04, wood(150), .4 * v); fx.add(t + .16, thud(100, 48, .3), .4 * v)
-    elif n == 'creak': fx.add(t, creak(), .55, -.3, .15); fx.add(t, edge(F(nz(.35), [200, 900], 'band') * np.sin(np.pi * T(.35) / .35)), .5, -.2)
+    elif n == 'step': q = R.integers(1, 5); fx.add(t, S(f'step{q}'), .30 * v); fx.add(t, thud(95, 50, .16), .35 * v)
+    elif n == 'shoot': fx.add(t - .05, S('whoosh2'), .5, .3); fx.add(t, S('strain', 0, .35, 1.2), .22, .2)
+    elif n == 'alarm': [fx.add(t + i * .3, S('bell', 0, .6, 1.3, .002, .3), .16, .3, .2) for i in range(2)]
+    elif n == 'fall': fx.add(t, S('thud'), .8 * v, 0, .2); fx.add(t + .03, S('mattress'), .4 * v); fx.add(t + .16, S('thump'), .4 * v)
+    elif n == 'creak': fx.add(t, S('creaks', 0, .6), .35, -.3, .15); fx.add(t, S('mattress'), .25, -.2)
     elif n == 'slip': fx.add(t, whoosh(.25, 2600, 700), .3); fx.add(t + .4, wood(330), .3)
     elif n == 'pan': fx.add(t, whoosh(2.2, 180, 1400, .8), .28)
     elif n == 'reveal': fx.add(t, thud(75, 28, 2.2, 8), 1.1, 0, .5); [fx.add(t + .02 * i, ping(m, 2.6, 1.6), .10, 0, .6) for i, m in enumerate((60, 66, 73))]
     elif n == 'heart': fx.add(t, heart(), 1.0, 0, .1)
-    elif n == 'unplug': fx.add(t, edge(nz(.7) * ex(.7, 11) * (R.random(int(.7 * SR)) > .5), .0005), .42, 0, .4); fx.add(t, thud(200, 30, 1.5, 10), 1.2, 0, .5); [fx.add(t + R.uniform(.03, .5), edge(F(nz(.05), 2500, 'high') * ex(.05, 60)), .22, R.uniform(-.6, .6)) for _ in range(14)]
-    elif n == 'down': d = 1.35; q = T(d) / d; pc = np.cumsum(330 * 2 ** (-3.6 * q ** 1.2)) / SR; fx.add(t, edge(F(2 * (pc % 1) - 1, 1800) * (1 - q) ** .4, .02, .1), .24, .2, .35)
-    elif n == 'morning': [fx.add(t + a, edge(sweep(f0 * (1 + .22 * np.sin(PI2 * 13 * T(.15)))) * np.sin(np.pi * T(.15) / .15)), .035, pan, .5) for a, f0, pan in ((.9, 3300, .5), (1.12, 3700, .5), (1.32, 3400, .5), (2.0, 4100, -.5), (2.2, 3900, -.5), (3.6, 3500, .4), (3.8, 3800, .4))]
-    elif n == 'creep': fx.add(t, rub(120, 300, .4), .42); fx.add(t, thud(85, 30, .5, 10), 1.0)
+    elif n == 'unplug': fx.add(t, S('crack1'), .7, 0, .4); fx.add(t, S('chaindrop', 0, .5), .3, .1, .3); fx.add(t, thud(200, 30, 1.5, 10), 1.0, 0, .5)
+    elif n == 'down': fx.add(t, S('moan', pitch=.75, fo=.5), .16, .2, .35); fx.add(t, S('whoosh2', pitch=.45), .4, .2, .3)
+    elif n == 'morning': pass
+    elif n == 'creep': fx.add(t, S('scrape', 0, .4), .22); fx.add(t, thud(85, 30, .5, 10), .8)
 # ---- the score: D minor, a clock that never stops
 def saw(m, d, cut, a=.01, r=.08, det=.08, n=4):
     t = T(d); o = np.zeros((len(t), 2))
-    for i in range(n): s = 2 * ((t * hz(m + det * (i - (n - 1) / 2)) + R.random()) % 1) - 1; w = i / (n - 1); o[:, 0] += s * (1 - .7 * w); o[:, 1] += s * (.3 + .7 * w)
+    for i in range(n): ph = t * hz(m + det * (i - (n - 1) / 2)) + R.random(); s = 1.3 * sum(np.sin(PI2 * k * ph) / k ** 1.9 for k in range(1, 6)); w = i / (n - 1); o[:, 0] += s * (1 - .7 * w); o[:, 1] += s * (.3 + .7 * w)
     return edge(F(o / n, cut), a, r)
 def cello(m, d, b=1.): t = T(d); return saw(m, d, 500 + 900 * b, .035, .1, .05) * (1 + .12 * np.sin(PI2 * 5.2 * t))[:, None]
 def piano(m, d=2.6): t = T(d); return edge(sum(np.sin(PI2 * hz(m) * k * (1 + .0004 * k * k) * t) * np.exp(-t * (1.1 + .8 * k)) * (.8 if k == 1 else .55 / k) for k in range(1, 9)), .004, .3)
