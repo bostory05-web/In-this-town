@@ -24,7 +24,7 @@ for e in EV:
     elif n == 'fray': [fx.add(t + .1 + .11 * i, S('crack1' if i % 2 else 'crack2', 0, .12, 1.7), .22, .3, .2) for i in range(4)]
     elif n == 'snap': fx.add(t, S('crack2', 0, .5, 1.), .8, .2, .2); fx.add(t, S('twang', 0, .7, .65), .5, .2, .3); mu.add(t, drum(160, 34, .9), .75)
     elif n == 'collapse': [fx.add(t + .5 + .13 * i, F(S(('thud', 'thud2', 'mattress', 'thump')[i % 4], pitch=R.uniform(.75, 1.)), 1100), .42 * .93 ** i, R.uniform(-.5, .2), .8) for i in range(9)]; fx.add(t, F(S('crowdaww', 0, 1.6, .9, .1, .6), 1800), .28, -.2, .7)
-    elif n == 'scramble': [fx.add(t + q, S('scrape', .1 + q * .4, .28 + q * .4, 1.1, .01, .06), .30 * v, .2) for q in np.arange(0, p, .27)]; fx.add(t + .1, S('strain', .2, 1.1, 1.05), .13 * v)
+    elif n == 'scramble': [fx.add(t + q, F(S('scrape2', .05 + q * .1, .25 + q * .1, 1.2, .03, .08), 3500), .24 * v, .2) for q in np.arange(0, p, .27)]; fx.add(t + .1, S('strain', .2, 1.1, 1.05), .13 * v)
     elif n == 'out': am.add(t - .6, wide(F(S('wind', 1, 7, 1.15, 1., 2.), 2500)), .12); am.add(t + 5, wide(F(S('wind', 1, 7, 1.15, 1., 2.), 2500)), .08)
     elif n == 'step': fx.add(t, S(f'step{p % 4 + 1}', pitch=1.05), .42 * v)
     elif n == 'wait': fx.add(t, F(S('moan', 0, .7, 1.05, .05, .4), 1400), .24, -.6, .9); mu.add(t, piano(52, 2.4), .24, 0, .6)
