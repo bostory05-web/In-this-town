@@ -26,7 +26,8 @@ for e in EV:
     std(t, n, v, p)
 # the clock of the one who sits
 for q in np.arange(1.2, 18.6, .5): fx.add(q, S('clocktick', 0, .1, 1. + .08 * (int(q * 2) % 2)), .2, -.35, .1)
-RT = (38, 41, 36, 43)
+# air over the gap
+for i in range(11): fx.add(i * 3.3, far(S('wind', .3 * (i % 3), .3 * (i % 3) + 4.2, .85, .9, .9), 900), .05, .1)
 # he waits: two plucked notes, going nowhere
 for i, q in enumerate(np.arange(0., 8.5, 1.)): mu.add(q, bass((38, 38, 36, 36)[i % 4], .6), .24, 0, .05); mu.add(q + .5, pluck((62, 65, 60, 64)[i % 4], .35), .14, .2, .2); mu.add(q + .75, pluck((57, 57, 55, 55)[i % 4], .3), .1, -.2, .2)
 mel(2.4, ((0, 69), (.5, 65), (1., 62)), .14, 1.); mel(6.3, ((0, 65), (.5, 62), (1., 57)), .13, 1.)
