@@ -1,6 +1,6 @@
 // The one-take style (from video 11 on): white hero, grey people, small labels, dark speech bubbles. Everything a film needs besides its own place and story.
 import { cl, mix, sg, sm, E, rnd, tw, at, bl, keys, walk, run, joints } from './man.js';
-import { W, H, Z, INK, g, C, P, U, poly, R, LN, L2, glow, lerpC, label, say, pp, fig, shadow, ev, T } from './core.js';
+import { W, H, Z, INK, g, C, P, U, poly, R, LN, L2, glow, lerpC, label, say, pp, fig, shadow, ev, T, late } from './core.js';
 export const WH = { w: '#f4f6fb', b: '#b4bdd3', shade: 0.24 }, GR = { w: '#7a839f', b: '#4c546d', shade: 0.34 };
 export const tone = (h, k) => '#' + [1, 3, 5].map((a) => Math.min(255, Math.round(parseInt(h.slice(a, a + 2), 16) * k)).toString(16).padStart(2, '0')).join('');
 export const tint = (i, a = 0.8, b = 0.35) => { const k = a + b * rnd(i, 21); return { w: tone(GR.w, k), b: tone(GR.b, k), shade: 0.34 }; };
@@ -69,3 +69,6 @@ export const scarf = (c, sw = 0) => (J, pr, u) => { const n = J.N, D = J.D, q = 
 export const halo = (J, k = 1, r = 1.15) => glow(J.C[0], J.C[1], r, '190,210,255', 0.2 * k);
 /** steps that are heard: x(t) between a and b */
 export const steps = (f, a, b, v = 1, L = 0.64, n = 'step') => { let last = null, i = 0; for (let t = a; t < b; t += 1 / 240) { const q = Math.floor(f(t) / L + 0.5); if (last !== null && q !== last) ev(t, n, v, i++ % 4); last = q; } };
+
+/** the question of the film: readable on the very first frame (two short lines, the second yellow), then it shrinks and stays at the top until the film answers it */
+export const ask = (a, b, t, to, o = {}) => { if (t > to + 0.3) return; late.f = () => { const k = E.s(sg(t, o.at ?? 2.7, (o.at ?? 2.7) + 0.45)), al = (1 - sg(t, to, to + 0.3)) * mix(1, 0.86, k), pop = 1 + 0.07 * Math.exp(-t * 9) * Math.cos(t * 22), z0 = o.size || 100; let y = mix(o.y0 ?? 0.08, o.y1 ?? 0.08, k) * H; g.save(); g.globalAlpha = al; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; try { g.letterSpacing = 1.5 * Z + 'px'; } catch { } [[a, '#fff'], [b, o.c || '#ffd23e']].forEach(([s, c]) => { g.font = '600 100px Lab'; const z = Math.min(z0, 97500 / g.measureText(s).width) * Z * mix(1, 0.5, k) * pop; g.font = `600 ${z}px Lab`; g.lineWidth = z * 0.26; g.strokeStyle = 'rgba(4,4,9,.95)'; y += z * 0.5; g.strokeText(s, W / 2, y); g.fillStyle = c; g.fillText(s, W / 2, y); y += z * 0.62; }); try { g.letterSpacing = '0px'; } catch { } g.restore(); }; };
