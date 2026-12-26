@@ -1,0 +1,807 @@
+[
+{
+"id": "bus",
+"ch": "MIDNIGHT",
+"emo": "m",
+"text": "In this town, a bus comes at midnight.",
+"gap": 0.0
+},
+{
+"id": "back",
+"ch": "MIDNIGHT",
+"emo": "m",
+"text": "Nobody knows where it goes. We only know that nobody ever comes back.",
+"gap": 0.4
+},
+{
+"id": "took",
+"ch": "MIDNIGHT",
+"emo": "d",
+"text": "On Tuesday, it took my little brother.",
+"gap": 0.5
+},
+{
+"id": "stop",
+"ch": "MIDNIGHT",
+"emo": "n",
+"text": "So on Wednesday, I was standing at the bus stop, in my pajamas.",
+"gap": 0.5
+},
+{
+"id": "name",
+"ch": "MIDNIGHT",
+"emo": "s",
+"text": "The doors opened, and the driver said my name.",
+"gap": 0.5
+},
+{
+"id": "never",
+"ch": "MIDNIGHT",
+"emo": "m",
+"text": "I had never seen him before in my life.",
+"gap": 0.5
+},
+{
+"id": "max",
+"ch": "MY BROTHER",
+"emo": "n",
+"text": "My name is Max. I was eleven. My brother Leo was eight, and he was afraid of everything.",
+"gap": 0.8
+},
+{
+"id": "soup",
+"ch": "MY BROTHER",
+"emo": "f",
+"text": "He was afraid of the dark, and of pigeons, and of soup.",
+"gap": 0.35
+},
+{
+"id": "fight",
+"ch": "MY BROTHER",
+"emo": "d",
+"text": "On Tuesday, we had a fight. I told him, I wish you would just go away.",
+"gap": 0.5
+},
+{
+"id": "did",
+"ch": "MY BROTHER",
+"emo": "m",
+"text": "And that night, he did.",
+"gap": 0.6
+},
+{
+"id": "sock",
+"ch": "MY BROTHER",
+"emo": "d",
+"text": "In the morning, there was only one green sock, lying in the middle of the road.",
+"gap": 0.5
+},
+{
+"id": "candle",
+"ch": "MY BROTHER",
+"emo": "d",
+"text": "My mom put a candle in the window, so he could find the way home.",
+"gap": 0.45
+},
+{
+"id": "ink",
+"ch": "MY BROTHER",
+"emo": "n",
+"text": "I put the sock in my pocket, and I wrote the time on my hand. Tuesday, midnight.",
+"gap": 0.45
+},
+{
+"id": "driver",
+"ch": "MY BROTHER",
+"emo": "m",
+"text": "The driver was very old. He had a white beard and a big blue cap.",
+"gap": 0.7
+},
+{
+"id": "long",
+"ch": "MY BROTHER",
+"emo": "m",
+"text": "He looked at me for a long time. Then he gave me a ticket.",
+"gap": 0.35
+},
+{
+"id": "rules",
+"ch": "MY BROTHER",
+"emo": "n",
+"text": "There were three rules on the wall.",
+"gap": 0.45
+},
+{
+"id": "r1",
+"ch": "MY BROTHER",
+"emo": "m",
+"text": "Rule one. Never talk to the driver.",
+"gap": 0.35
+},
+{
+"id": "r2",
+"ch": "MY BROTHER",
+"emo": "m",
+"text": "Rule two. The bus never turns around.",
+"gap": 0.35
+},
+{
+"id": "r3",
+"ch": "MY BROTHER",
+"emo": "m",
+"text": "Rule three. Every ticket can pull the cord only once.",
+"gap": 0.35
+},
+{
+"id": "ask",
+"ch": "MY BROTHER",
+"emo": "n",
+"text": "I asked the driver if he had seen a little boy with one sock.",
+"gap": 0.4
+},
+{
+"id": "point",
+"ch": "MY BROTHER",
+"emo": "f",
+"text": "He pointed at rule one.",
+"gap": 0.35
+},
+{
+"id": "three",
+"ch": "MY BROTHER",
+"emo": "n",
+"text": "There were three other people on the bus.",
+"gap": 0.45
+},
+{
+"id": "clown",
+"ch": "MY BROTHER",
+"emo": "f",
+"text": "There was a clown who was crying. There was a man with a very important briefcase.",
+"gap": 0.25
+},
+{
+"id": "lady",
+"ch": "MY BROTHER",
+"emo": "n",
+"text": "And there was an old lady with two tickets.",
+"gap": 0.3
+},
+{
+"id": "tower",
+"ch": "MY BROTHER",
+"emo": "s",
+"text": "Then the bus drove straight at the clock tower. And it didn't slow down.",
+"gap": 0.5
+},
+{
+"id": "morning",
+"ch": "THE TOWN THAT SMILES",
+"emo": "h",
+"text": "We came out on the other side, and it was morning.",
+"gap": 1.0
+},
+{
+"id": "first",
+"ch": "THE TOWN THAT SMILES",
+"emo": "n",
+"text": "First stop, said the driver.",
+"gap": 0.4
+},
+{
+"id": "smile",
+"ch": "THE TOWN THAT SMILES",
+"emo": "h",
+"text": "It was a beautiful town, and everybody was smiling. The baker, the babies, even the fish.",
+"gap": 0.35
+},
+{
+"id": "piano",
+"ch": "THE TOWN THAT SMILES",
+"emo": "f",
+"text": "A man dropped a piano on his foot. He smiled.",
+"gap": 0.35
+},
+{
+"id": "photo",
+"ch": "THE TOWN THAT SMILES",
+"emo": "n",
+"text": "I showed them a picture of Leo. They all smiled, and they all said no.",
+"gap": 0.4
+},
+{
+"id": "poster",
+"ch": "THE TOWN THAT SMILES",
+"emo": "m",
+"text": "Then I saw the signs on the wall. Smile, or else.",
+"gap": 0.5
+},
+{
+"id": "notme",
+"ch": "THE TOWN THAT SMILES",
+"emo": "s",
+"text": "And somebody noticed that I wasn't smiling.",
+"gap": 0.45
+},
+{
+"id": "police",
+"ch": "THE TOWN THAT SMILES",
+"emo": "s",
+"text": "The smile police came on very small bicycles. And they had a bucket of glue.",
+"gap": 0.4
+},
+{
+"id": "iran",
+"ch": "THE TOWN THAT SMILES",
+"emo": "s",
+"text": "I ran as fast as I could. But the clown didn't run.",
+"gap": 0.35
+},
+{
+"id": "cried",
+"ch": "THE TOWN THAT SMILES",
+"emo": "d",
+"text": "He sat down in the middle of the street, and he cried as loud as he could.",
+"gap": 0.4
+},
+{
+"id": "joined",
+"ch": "THE TOWN THAT SMILES",
+"emo": "d",
+"text": "And one by one, everybody sat down and cried with him. They had waited so long.",
+"gap": 0.45
+},
+{
+"id": "need",
+"ch": "THE TOWN THAT SMILES",
+"emo": "h",
+"text": "So the clown stayed. Somebody finally needed him.",
+"gap": 0.45
+},
+{
+"id": "second",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "n",
+"text": "At the second stop, the children were in charge.",
+"gap": 0.8
+},
+{
+"id": "mayor",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "f",
+"text": "The mayor was six. The grown-ups had to hold hands when they crossed the street.",
+"gap": 0.35
+},
+{
+"id": "veg",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "f",
+"text": "And broccoli was against the law.",
+"gap": 0.35
+},
+{
+"id": "horse",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "f",
+"text": "A girl with a moustache wanted to see my papers. I gave her a drawing of a horse.",
+"gap": 0.4
+},
+{
+"id": "fine",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "f",
+"text": "She looked at it very carefully, and she said, everything seems to be fine.",
+"gap": 0.3
+},
+{
+"id": "book",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "n",
+"text": "I asked her about my brother, and she looked in a very big book.",
+"gap": 0.4
+},
+{
+"id": "other",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "f",
+"text": "She said, we don't have a Leo. But you can have a different brother.",
+"gap": 0.35
+},
+{
+"id": "mine",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "d",
+"text": "I said, I only want mine.",
+"gap": 0.45
+},
+{
+"id": "case",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "m",
+"text": "Then the man opened his very important briefcase. There was only a toy train inside.",
+"gap": 0.5
+},
+{
+"id": "forty",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "d",
+"text": "He had waited forty years for somebody to play with.",
+"gap": 0.4
+},
+{
+"id": "stayed2",
+"ch": "THE TOWN OF CHILDREN",
+"emo": "h",
+"text": "He sat down in the sand with the mayor, and he stayed too.",
+"gap": 0.4
+},
+{
+"id": "third",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "m",
+"text": "At the third stop, everything went backwards.",
+"gap": 0.8
+},
+{
+"id": "rain",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "m",
+"text": "The rain fell up into the clouds.",
+"gap": 0.35
+},
+{
+"id": "dog",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "f",
+"text": "A dog threw a stick, and a man ran to bring it back.",
+"gap": 0.3
+},
+{
+"id": "always",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "m",
+"text": "In this town, it is always yesterday.",
+"gap": 0.4
+},
+{
+"id": "tues",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "s",
+"text": "And yesterday was Tuesday.",
+"gap": 0.5
+},
+{
+"id": "saw",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "h",
+"text": "And there he was. A little boy with a big suitcase. It was Leo.",
+"gap": 0.5
+},
+{
+"id": "after",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "s",
+"text": "I ran after him. But he was walking backwards, and every step took him further away.",
+"gap": 0.4
+},
+{
+"id": "touch",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "d",
+"text": "The old lady held my arm. She said, you can look at yesterday, but you can't touch it.",
+"gap": 0.5
+},
+{
+"id": "bench",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "n",
+"text": "She had come for somebody too. He was sitting on a bench, feeding the birds.",
+"gap": 0.5
+},
+{
+"id": "husband",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "d",
+"text": "Her husband had been gone for ten years. But yesterday, he was still here.",
+"gap": 0.4
+},
+{
+"id": "ticket",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "d",
+"text": "She gave me her second ticket. She said, this one was for going home. I don't need it anymore.",
+"gap": 0.5
+},
+{
+"id": "sat",
+"ch": "THE TOWN OF YESTERDAY",
+"emo": "d",
+"text": "Then she sat down next to him, and she stayed.",
+"gap": 0.5
+},
+{
+"id": "two",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "m",
+"text": "Now there was only me and the driver.",
+"gap": 0.9
+},
+{
+"id": "family",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "n",
+"text": "I broke rule one. I asked him, do you have a family?",
+"gap": 0.4
+},
+{
+"id": "half",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "n",
+"text": "He didn't answer. But he gave me half of his sandwich.",
+"gap": 0.6
+},
+{
+"id": "float",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "s",
+"text": "And then my sandwich floated away.",
+"gap": 0.5
+},
+{
+"id": "fourth",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "s",
+"text": "At the fourth stop, everything was falling up.",
+"gap": 0.4
+},
+{
+"id": "cows",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "f",
+"text": "The houses were tied down with ropes. The cows were on strings, like balloons.",
+"gap": 0.35
+},
+{
+"id": "fell",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "s",
+"text": "Then the door opened. And I fell out, into the sky.",
+"gap": 0.4
+},
+{
+"id": "hold",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "s",
+"text": "There was nothing to hold on to. There was only the cord.",
+"gap": 0.4
+},
+{
+"id": "pulled",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "s",
+"text": "So I pulled it. That was my one time.",
+"gap": 0.35
+},
+{
+"id": "caught",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "s",
+"text": "The bus stopped in the air. And a hand caught my arm.",
+"gap": 0.5
+},
+{
+"id": "got",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "h",
+"text": "The driver had left his seat. He said, I've got you, Max. I've got you.",
+"gap": 0.45
+},
+{
+"id": "green",
+"ch": "THE TOWN THAT FELL UP",
+"emo": "m",
+"text": "And then I saw his feet. He was wearing one green sock.",
+"gap": 0.6
+},
+{
+"id": "quiet",
+"ch": "THE LAST STOP",
+"emo": "m",
+"text": "I didn't say anything. I was too scared to ask.",
+"gap": 1.0
+},
+{
+"id": "last",
+"ch": "THE LAST STOP",
+"emo": "m",
+"text": "The last stop was very dark, and very quiet. There was nobody there.",
+"gap": 0.5
+},
+{
+"id": "fountain",
+"ch": "THE LAST STOP",
+"emo": "m",
+"text": "There was a fountain, and there was a clock tower. And I knew them.",
+"gap": 0.45
+},
+{
+"id": "ours",
+"ch": "THE LAST STOP",
+"emo": "s",
+"text": "It was our town.",
+"gap": 0.5
+},
+{
+"id": "every",
+"ch": "THE LAST STOP",
+"emo": "m",
+"text": "It had been our town at every single stop. We just came at different times.",
+"gap": 0.45
+},
+{
+"id": "posters",
+"ch": "THE LAST STOP",
+"emo": "d",
+"text": "There were old posters on all the walls. Have you seen this boy? It was Leo.",
+"gap": 0.6
+},
+{
+"id": "me",
+"ch": "THE LAST STOP",
+"emo": "d",
+"text": "And next to him, there was another boy. It was me.",
+"gap": 0.5
+},
+{
+"id": "window",
+"ch": "THE LAST STOP",
+"emo": "d",
+"text": "In our window, there was still a candle. It had burned all the way down.",
+"gap": 0.5
+},
+{
+"id": "sixty",
+"ch": "THE LAST STOP",
+"emo": "m",
+"text": "The driver turned off the engine. He said, you have been gone for sixty years.",
+"gap": 0.6
+},
+{
+"id": "cap",
+"ch": "THE LAST STOP",
+"emo": "m",
+"text": "Then he took off his cap, and his hair stood up on one side. It always did.",
+"gap": 0.6
+},
+{
+"id": "leo",
+"ch": "THE LAST STOP",
+"emo": "w",
+"text": "I said, Leo?",
+"gap": 0.6
+},
+{
+"id": "came",
+"ch": "THE LAST STOP",
+"emo": "d",
+"text": "And the old man started to cry. He said, you came to get me.",
+"gap": 0.8
+},
+{
+"id": "sorry",
+"ch": "SIXTY YEARS",
+"emo": "d",
+"text": "He told me that he was only angry for five minutes. Then he wanted to go home.",
+"gap": 0.8
+},
+{
+"id": "turn",
+"ch": "SIXTY YEARS",
+"emo": "n",
+"text": "But the bus never turns around. And the old driver was very tired.",
+"gap": 0.4
+},
+{
+"id": "handup",
+"ch": "SIXTY YEARS",
+"emo": "n",
+"text": "He asked, who wants to look for the way back? And Leo put up his hand.",
+"gap": 0.4
+},
+{
+"id": "pedals",
+"ch": "SIXTY YEARS",
+"emo": "f",
+"text": "He was eight years old. He couldn't even reach the pedals.",
+"gap": 0.35
+},
+{
+"id": "drove",
+"ch": "SIXTY YEARS",
+"emo": "d",
+"text": "So he drove, every night, for sixty years. And every night, he came to our stop in a different year.",
+"gap": 0.5
+},
+{
+"id": "night",
+"ch": "SIXTY YEARS",
+"emo": "d",
+"text": "He was looking for one night. The night when I was standing there.",
+"gap": 0.45
+},
+{
+"id": "why",
+"ch": "SIXTY YEARS",
+"emo": "n",
+"text": "I asked him, why didn't you tell me it was you?",
+"gap": 0.5
+},
+{
+"id": "angry",
+"ch": "SIXTY YEARS",
+"emo": "d",
+"text": "He said, I thought you were still angry.",
+"gap": 0.6
+},
+{
+"id": "hand",
+"ch": "TUESDAY",
+"emo": "m",
+"text": "I looked at my hand. The ink was almost gone, but I could still read it. Tuesday, midnight.",
+"gap": 0.9
+},
+{
+"id": "drive",
+"ch": "TUESDAY",
+"emo": "n",
+"text": "Leo said, I can drive us there. But a driver can't stop the bus. Only a ticket can.",
+"gap": 0.45
+},
+{
+"id": "used",
+"ch": "TUESDAY",
+"emo": "d",
+"text": "And I had already used mine.",
+"gap": 0.4
+},
+{
+"id": "remember",
+"ch": "TUESDAY",
+"emo": "h",
+"text": "Then I remembered the old lady. I had one more ticket.",
+"gap": 0.5
+},
+{
+"id": "fast",
+"ch": "TUESDAY",
+"emo": "h",
+"text": "So we drove, faster than any bus has ever gone.",
+"gap": 0.4
+},
+{
+"id": "through",
+"ch": "TUESDAY",
+"emo": "h",
+"text": "We flew past the cows on their strings. We drove past yesterday. The mayor saluted, and the clown waved.",
+"gap": 0.3
+},
+{
+"id": "street",
+"ch": "TUESDAY",
+"emo": "s",
+"text": "And then I saw our street. It was Tuesday, one minute before midnight.",
+"gap": 0.5
+},
+{
+"id": "small",
+"ch": "TUESDAY",
+"emo": "d",
+"text": "And a very small boy was standing at the stop, with a very big suitcase.",
+"gap": 0.4
+},
+{
+"id": "what",
+"ch": "TUESDAY",
+"emo": "d",
+"text": "I held the cord. I asked the old man, if he doesn't get on, what happens to you?",
+"gap": 0.5
+},
+{
+"id": "eight",
+"ch": "TUESDAY",
+"emo": "h",
+"text": "He thought about it. And he said, I get to be eight.",
+"gap": 0.7
+},
+{
+"id": "pull",
+"ch": "TUESDAY",
+"emo": "h",
+"text": "So I pulled the cord.",
+"gap": 0.7
+},
+{
+"id": "irun",
+"ch": "TUESDAY",
+"emo": "s",
+"text": "I ran. The doors were opening, and Leo lifted his foot.",
+"gap": 0.4
+},
+{
+"id": "grab",
+"ch": "TUESDAY",
+"emo": "h",
+"text": "And I grabbed him so hard, that he lost one sock.",
+"gap": 0.4
+},
+{
+"id": "away",
+"ch": "TUESDAY",
+"emo": "d",
+"text": "He said, I thought you wanted me to go away.",
+"gap": 0.6
+},
+{
+"id": "wrong",
+"ch": "TUESDAY",
+"emo": "d",
+"text": "I said, that was the worst thing I ever said.",
+"gap": 0.45
+},
+{
+"id": "empty",
+"ch": "TUESDAY",
+"emo": "m",
+"text": "Behind us, the bus closed its doors. And when I looked up, nobody was driving.",
+"gap": 0.6
+},
+{
+"id": "seat",
+"ch": "TUESDAY",
+"emo": "m",
+"text": "There was only a blue cap on the seat.",
+"gap": 0.45
+},
+{
+"id": "thirty",
+"ch": "MIDNIGHT AGAIN",
+"emo": "n",
+"text": "I'm thirty now. My brother is twenty-seven, and he's still afraid of soup.",
+"gap": 1.0
+},
+{
+"id": "dream",
+"ch": "MIDNIGHT AGAIN",
+"emo": "n",
+"text": "He says I dreamed the whole thing. But I still have the ticket.",
+"gap": 0.4
+},
+{
+"id": "school",
+"ch": "MIDNIGHT AGAIN",
+"emo": "h",
+"text": "Leo drives the school bus now. And he always waits for the kids who are late.",
+"gap": 0.4
+},
+{
+"id": "hear",
+"ch": "MIDNIGHT AGAIN",
+"emo": "m",
+"text": "And sometimes, at midnight, we hear an engine outside. It slows down in front of our house.",
+"gap": 0.6
+},
+{
+"id": "waves",
+"ch": "MIDNIGHT AGAIN",
+"emo": "m",
+"text": "My brother always goes to the window, and he waves.",
+"gap": 0.45
+},
+{
+"id": "know",
+"ch": "MIDNIGHT AGAIN",
+"emo": "w",
+"text": "He doesn't know why.",
+"gap": 0.6
+}
+]
