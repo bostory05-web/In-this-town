@@ -377,3 +377,8 @@ Develop on the session branch given in the task; commit with the attribution lin
 - TikTok safe area: nothing important above y 150, below y 1530; the ground is at y 1380. A 16:9 layout of the same scenes is in the git history (first commit of `film/js/eptrade/`).
 - No profit promises: a named study for the 97 %, made-up example numbers with a line that says so on screen.
 - Two voicebank jobs started at the same moment can break librosa's numba cache (segfault in `yin`): give each its own `NUMBA_CACHE_DIR`.
+
+## The Lit Path (motivation channel, Dec 2026)
+- The viewer picked the name THE LIT PATH from samples; tagline "You only need to see the next step." Look: the spotlight pictogram of the trading explainer, on gold steps that light up one at a time
+  (lit behind, one lit ahead, dark after that). Art: `film/js/litpath/art.js` (kit: `film/js/eptrade/draw.js`), files `output/The_Lit_Path_Profile.png` (800x800, round-crop safe) and
+  `_Banner.png` (2560x1440, name inside the 1546x423 safe area). Render: `PAGE=trade.html EP=trade THUMBPAGE=litpath.html node render/render.mjs thumb profile banner safe`.

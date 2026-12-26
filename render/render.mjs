@@ -92,7 +92,7 @@ try {
     }
   } else if (mode === 'thumb') {
     const dir = path.join(BUILD0, 'thumb'); fs.mkdirSync(dir, { recursive: true });
-    await page.goto(page.url().replace(/index\.html.*/, process.env.THUMBPAGE || 'thumbnail.html'), { timeout: 600000 });
+    await page.goto(page.url().replace(/\w+\.html.*/, process.env.THUMBPAGE || 'thumbnail.html'), { timeout: 600000 });
     await page.waitForFunction(() => window.THUMB && window.THUMB.ready, null, { timeout: 600000 });
     const names = rest.length ? rest : await page.evaluate(() => window.THUMB.variants);
     for (const n of names) {
