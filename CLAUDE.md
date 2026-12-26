@@ -379,6 +379,7 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 - **Free voices with emotion tags:** Chatterbox Turbo (`ResembleAI/chatterbox-turbo`, `chatterbox.tts_turbo`) understands `[whispering] [gasp] [laugh] [sigh] [crying] [happy] [fear] [angry] [surprised] [sarcastic] [dramatic]`.
   `audio/emotion_say.py turbo|old <voices>` records the test lines, `audio/emotion_join.py kind:voice ...` checks the words and joins them at 1.25x. Samples `output/samples/Emotion_Voice_01..08.mp3`:
   1 old narrator, 2 turbo narrator, 3 old teller, 4 turbo teller, 5 turbo host, 6 turbo captain, 7 turbo mate (woman), 8 turbo bosun.
+  The viewer then asked for **normal speed and natural pitch** (no 1.25x) for the long film: `Emotion_Voice_0N_normal.mp3`.
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
