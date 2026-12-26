@@ -79,6 +79,9 @@ try {
       fs.writeFileSync(f, await grab(page, t, 'png'));
       console.log(f);
     }
+  } else if (mode === 'flick') { // flicker test in one browser: 5 pictures 1/3000 s apart at every given time (render/flick.py reads them)
+    const dir = path.join(BUILD, process.env.STILLS || 'flick'); fs.mkdirSync(dir, { recursive: true });
+    for (const t of rest.map(Number)) for (let i = 0; i < 5; i++) fs.writeFileSync(path.join(dir, `f${t.toFixed(2).padStart(6, '0')}_${i}.png`), await grab(page, t + i / 3000, 'png'));
   } else if (mode === 'shots') { // the shot list: t0 t1 set name, one a line
     for (const s of await page.evaluate(() => window.FILM.SHOTS)) console.log(`${s.t0.toFixed(2)}\t${s.t1.toFixed(2)}\t${s.set}\t${s.name}`);
     const ev = await page.evaluate(() => window.EV || null); if (ev) fs.writeFileSync(path.join(BUILD, 'events.json'), JSON.stringify(ev)); // exact times of doors, hits, jumps for the sound
