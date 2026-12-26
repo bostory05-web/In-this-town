@@ -105,3 +105,19 @@ All clips are CC0 (public domain) recordings by Freesound users, taken from the 
 | sails | [280205](https://freesound.org/s/280205/) | flapping cloth.wav | memuse |
 | ignite | [386385](https://freesound.org/s/386385/) | Torch - Ignite flame on soft | ldezem |
 | gull | [263786](https://freesound.org/s/263786/) | Seagull single call | isteak |
+| ball1 | [88499](https://freesound.org/s/88499/) | ball tap catch basketball.wav | shakaharu |
+| ball2 | [88499](https://freesound.org/s/88499/) | ball tap catch basketball.wav | shakaharu |
+| ball3 | [88499](https://freesound.org/s/88499/) | ball tap catch basketball.wav | shakaharu |
+| balldrop | [330523](https://freesound.org/s/330523/) | Ball dropping on bench.wav | casemundy |
+| net1 | [75536](https://freesound.org/s/75536/) | swish Bamboo pole w insect net 04.wav | ra_gun |
+| net2 | [75544](https://freesound.org/s/75544/) | swish Bamboo pole w insect net 12.wav | ra_gun |
+| grassrun | [127955](https://freesound.org/s/127955/) | Running on grass with wet feet.aif | nathanaelsams |
+| grasswalk | [429802](https://freesound.org/s/429802/) | Pasos Tierra.wav | Camilo_Vargas13 |
+| sizzle | [405756](https://freesound.org/s/405756/) | sizzle1-water-into-hot-pan.wav | davidh4976 |
+| goalcrowd | [113698](https://freesound.org/s/113698/) | goalloop.wav | huubjeroen |
+| maracana | [369419](https://freesound.org/s/369419/) | Maraca_05.aif | _vk |
+| crowdroar | [130568](https://freesound.org/s/130568/) | RoaringCrowd.wav | benfree |
+| crowdclap | [410868](https://freesound.org/s/410868/) | crowd_cheering_and_clapping.wav | djnicke |
+| crowdaww | [124996](https://freesound.org/s/124996/) | aww.wav | phmiller42 |
+| crowdlaugh | [324894](https://freesound.org/s/324894/) | Crowd laugh.wav | Adam_N |
+| chant | [426761](https://freesound.org/s/426761/) | Académica | cgoulao |

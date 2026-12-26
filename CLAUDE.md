@@ -367,3 +367,38 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
 
 ## Git
 Develop on the session branch given in the task; commit with the attribution lines the session specifies.
+
+## Trading explainer in the spotlight-pictogram style (Dec 2026, from a reference video the viewer sent)
+- "Can you do this type of video but with trading things, code it", then "vertical version for TikTok, not YouTube": 1080x1920, 58 s, black stage, one lamp, a white pictogram called YOU, the account balance in the corner,
+  one picture per sentence, keywords in sans + serif italic, red / green / gold only; the last words ("because") run into the first line, so it loops. No crew, no captions.
+- Code: `film/trade.html`, `film/js/eptrade/` (`draw.js` = the kit, `film.js` = scenes, poses, sound events), `script/eptrade/make.py`, `audio/eptrade_timing.py`, `audio/eptrade_audio.py`.
+  Every move hangs on a spoken word (`W(line, word)`), so a new take only needs: timing, `shots` (events), audio, render. Plain canvas 2D: 0.1 s a frame at 60 fps with
+  `MB=4 SHUTTER=0.011 EP=trade PAGE=trade.html W=1080 H=1920 node render/render.mjs video 60`. Opening `trade.html` on a static server plays it as a loop.
+- TikTok safe area: nothing important above y 150, below y 1530; the ground is at y 1380. A 16:9 layout of the same scenes is in the git history (first commit of `film/js/eptrade/`).
+- No profit promises: a named study for the 97 %, made-up example numbers with a line that says so on screen.
+- Two voicebank jobs started at the same moment can break librosa's numba cache (segfault in `yin`): give each its own `NUMBA_CACHE_DIR`.
+
+## The Lit Path (motivation channel, Dec 2026)
+- The viewer picked the name THE LIT PATH from samples; tagline "You only need to see the next step." Look: the spotlight pictogram of the trading explainer, on gold steps that light up one at a time
+  (lit behind, one lit ahead, dark after that). Art: `film/js/litpath/art.js` (kit: `film/js/eptrade/draw.js`), files `output/The_Lit_Path_Profile.png` (800x800, round-crop safe) and
+  `_Banner.png` (2560x1440, name inside the 1546x423 safe area). Render: `PAGE=trade.html EP=trade THUMBPAGE=litpath.html node render/render.mjs thumb profile banner safe`.
+- **Videos (viewer: "Do not reuse anything. Make it better")**: story without a voice, one idea, the hero acts it out (reference for the format: @simplyanimatedvisuals; never copy its scenes or look). Nothing from the
+  other films is used. Code: `litpath/01_next_step/`: `body.js` (pose -> two-bone IK -> one smooth skin, a blended distance field meshed every frame), `world.js` (three.js: floating slabs, crowd, gate, light, bloom), `film.js`
+  (keys, cameras, events; 120 beats a minute, cuts and steps on the beat), `sound.py` (score and effects from numpy alone, run with `/root/cb/bin/python`), `render.mjs`, `sheet.sh` / `strip.sh` (stills / motion sheets).
+- The hero: smooth white figure, two dark oval eyes, a gold scarf (simulated once for the whole film; reset it at every cut where the pose jumps). Others are grey; whoever dares to step turns white. Unlit abyss, warm gold light only from steps and the gate.
+- Traps: a pose key at a cut must start 2 ms before it, or one frame shows the old pose; glow sprites need a depth bias of 1.1 m or they cut into the stone; bloom needs tent upsampling or the glow turns blocky; check the sound above 250 Hz (phones).
+- **The viewer dropped the light idea** after video 1 ("Stop with the light"): no more light/dark/glowing-step stories. Study of all 219 videos of @simplyanimatedvisuals (Dec 26, 2026): 677M views, median only 0.47M, the top 7 have
+  44 %. What the biggest hits share: one everyday fight that people argue about in the comments (money or hard work?), two sides with 1-2 word labels over their heads, danger or a clash already on the first frame, one place, a new obstacle
+  every few seconds, a white hero among grey people, a twist at the end, 32-43 s, no voice. Weak ones: a quote without an opponent, many abstract labels at once, bigger 3D monsters. Likes per view do not predict views; luck is large.
+- **Video 2 "Talent vs Hard Work" (`litpath/02_talent/`)**: the viewer asked for less 3D, close to @simplyanimatedvisuals, but better where that channel looks low effort. So: flat 2D inked stickmen (`man.js`: pose -> joints -> shapes,
+  faces with eyes, brows and mouths, headband ribbons) on one running track in side view (`film.js`: true perspective by depth, crowd, weather, a new age and place every few seconds), big labels, no voice, 36 s at 120 beats a minute.
+  0.1 s a frame at 1080x1920. A runner's step comes from the distance he covers, so feet never slide. The third runner (green = yellow + blue) is in the background from the first frame; the end shows it (`REP`): a reason to watch twice.
+  `sound.py`: crowd of single synthetic voices (cheer, laugh), steps from the film's own events, a tune that turns from minor to major when he wins.
+- **Video 3 "You vs Your Phone" (`litpath/03_phone/`)**: on video 2 the viewer said "better animation, too much AI, copy that channel as much as possible". So the look of @simplyanimatedvisuals (never its scenes, name or watermark): one dark room,
+  faceless white figure with a thick black outline, light from a lamp and a screen, small white Inter capitals over the heads, dark speech bubbles, no cute faces, no bright cartoon colours. This is the look from now on.
+  `man.js`: poses in metres with planted feet, `act()` lets the chest, arms and head follow the hips a few frames late, `pin()` holds a hand on a thing. `film.js`: the room, `phoneMan`, `reach` (arms out of the screen), `cable`.
+  `SUB=3` averages three pictures per frame (motion blur), about 0.2 s a frame with three renders at once. The clue (a cable in his back) is visible from the first frame; the twist explains it.
+- **Sound rule (the viewer: "change that buzzing sfx not for the phone for others")**: every effect is a real recording from `audio/sfx/` (`S(name, from, to, pitch)` in `sound.py`); only a phone may buzz. Music without saw waves (piano, soft strings, drums).
+  Video 3 was mixed again this way. The football recordings are cut by `litpath/clips.py` (kicks, net, Maracanã, goal crowd, groan, laugh, grass steps, sizzle).
+- **Video 4 "Motivation vs Discipline" (`litpath/04_football/`, soccer)**: same look as video 3. MOTIVATION has a red shirt and a fire on the head that rain puts out; DISCIPLINE shoots at the same corner from the same spot every day. Clue: the spark at the boot
+  from the first frame ("the fire came after"). Kit: `pitch(mood)`, `stands`, `goalBack/goalFront`, `ball`, `flame`, `KICK(ballX, t0)`. The last pose runs into the first frame. In side view keep the keeper's gloves clearly under the ball, or it reads as a save.
