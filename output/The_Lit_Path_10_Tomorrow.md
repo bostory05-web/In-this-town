@@ -1,6 +1,6 @@
 # The Lit Path 10: He Gives All His Work to Tomorrow
 
-**File:** The_Lit_Path_10_Tomorrow_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+**File:** The_Lit_Path_10_Tomorrow.mp4 (1080x1920, 36 s, 60 fps)
 
 **Title:** He Gives All His Work to Tomorrow
 

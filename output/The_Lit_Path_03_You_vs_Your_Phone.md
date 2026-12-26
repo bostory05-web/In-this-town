@@ -1,6 +1,6 @@
 # The Lit Path, video 3
 
-**File:** The_Lit_Path_03_You_vs_Your_Phone_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+**File:** The_Lit_Path_03_You_vs_Your_Phone.mp4 (1080x1920, 36 s, 60 fps)
 
 **Title:** His Phone Is Stealing His Life
 

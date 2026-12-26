@@ -1,6 +1,6 @@
 # The Lit Path, video 4
 
-**File:** The_Lit_Path_04_Motivation_vs_Discipline_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+**File:** The_Lit_Path_04_Motivation_vs_Discipline.mp4 (1080x1920, 36 s, 60 fps)
 
 **Title:** Motivation or Discipline? Who Lasts Longer?
 

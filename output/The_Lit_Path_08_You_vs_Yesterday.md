@@ -1,6 +1,6 @@
 # The Lit Path 08: Every Day He Races Who He Was Yesterday
 
-**File:** The_Lit_Path_08_You_vs_Yesterday_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+**File:** The_Lit_Path_08_You_vs_Yesterday.mp4 (1080x1920, 36 s, 60 fps)
 
 **Title:** He Races Himself From Yesterday
 

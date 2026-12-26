@@ -1,6 +1,6 @@
 # The Lit Path 06: This Shop Sells Excuses
 
-**File:** The_Lit_Path_06_The_Excuse_Shop_v2.mp4 (1080x1920, 36 s, 60 fps). Version 2: a new first 2 seconds.
+**File:** The_Lit_Path_06_The_Excuse_Shop.mp4 (1080x1920, 36 s, 60 fps)
 
 **Title:** This Shop Sells Excuses. See What He Paid
 
