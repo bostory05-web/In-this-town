@@ -121,3 +121,16 @@ All clips are CC0 (public domain) recordings by Freesound users, taken from the 
 | crowdaww | [124996](https://freesound.org/s/124996/) | aww.wav | phmiller42 |
 | crowdlaugh | [324894](https://freesound.org/s/324894/) | Crowd laugh.wav | Adam_N |
 | chant | [426761](https://freesound.org/s/426761/) | Académica | cgoulao |
+| piece1 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| piece2 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| piece3 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| piece4 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| desk1 | [250139](https://freesound.org/s/250139/) | Tapping on Desk | Hephaestus |
+| desk2 | [250139](https://freesound.org/s/250139/) | Tapping on Desk | Hephaestus |
+| woodhit | [217391](https://freesound.org/s/217391/) | Tapping Wood1.wav | 18hiltc |
+| pencil | [337089](https://freesound.org/s/337089/) | writing - pencil 01.wav | Anthousai |
+| page | [211246](https://freesound.org/s/211246/) | PageRustle | Tomoyo Ichijouji |
+| news | [429508](https://freesound.org/s/429508/) | Crumpling Newspaper.aif | settings |
+| flutter | [382654](https://freesound.org/s/382654/) | Paper Fluttering.wav | bbrocer |
+| flutter2 | [382654](https://freesound.org/s/382654/) | Paper Fluttering.wav | bbrocer |
+| clocktick | [418896](https://freesound.org/s/418896/) | Clock Tick-Tock.wav | Lynx_5969 |
