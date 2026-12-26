@@ -406,3 +406,11 @@ Develop on the session branch given in the task; commit with the attribution lin
   is the trunk with 499 notebooks and the pawn that answers "the same move". Kit in `film.js`: `TP`/`SP` (tilted table, square -> world), `fen`, `board(pos, moves, t, {fall, wob, hide})`, `reach` + `seat` (a player's hand carries the piece, he leans or stands up for
   far squares). Positions are legal and the mates real: check every new one with python-chess, and keep "LOST IN n MOVES" believable for the number of pieces left. The mix ends in a smooth limiter plus a fixed gain (`loudnorm` made every hit equally loud).
 - A pose blend needs the same fields on both sides (`wR`/`wL` in one pose and not in the other stops the render): run a motion strip over the whole film before the render.
+- **The kit and videos 6-10 (the viewer, Dec 2026: "do all 5 ... improve everything that looks low effort ... the hook must tell the person what it is about")**: shared code in `litpath/kit/` (`man.js` figure, `core.js` drawing + `play`,
+  `snd.py` sound, `make.sh <film> <out.mp4>` = events, mix, 3 parts at once, join, checks; about 5 minutes). A film is only `film.js` + `sound.py`: `06_excuses`, `07_bodyguard`, `08_yesterday`, `09_wall`, `10_tomorrow`.
+  - **The hook is one full sentence on the first frame, two lines, the second yellow** ("HE HIRED FEAR / AS A BODYGUARD."), it stays about 2.4 s and says who and what; a one-word title does not explain the film.
+  - Shape that worked: hook, 3-5 quick examples on the beat, it gets worse, the reveal at about 20 s (the clue was visible from the first frame), what he does now, a question to the viewer, back into the first frame.
+  - Always two rounds: stills of every scene (`kit/sheet.sh`), then motion strips over the whole film (`kit/strip.sh`). Found that way every time: a figure cut off by the frame at the start of a shot, a sign behind the title, an opening that stands
+    still, a pose that "falls" without moving, a beard that reads as a mask at phone size.
+  - `gtr(m, d, bright)` in `snd.py`: `bright` is in Hz (2400-4600), not 0..1. A background render dies with the call that started it unless it runs with `run_in_background`.
+  - To fix one shot: render only its part again (`FILM=... node kit/render.mjs video .../p0.mp4 0 720`) and join with the same `l.txt` and `mix.wav`.
