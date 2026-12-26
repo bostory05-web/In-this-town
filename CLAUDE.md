@@ -375,6 +375,11 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   Places `film/js/town/mirror.js`: `buildBathM().at({closet, rev, cut})`, `makeBay` (bakery window), `buildCanteen`, `makeSpoonBig`, `makeWC`, `buildBusIn().at({hole, flat})`, `makePiano`, `buildLakeM({late})`, `makeBreak().at(u)`. Sheet: `townmirror.html` 0-11. A hero seen from behind needs hair down the neck (`nape: 1` in `people.js`), or he looks bald.
   Traps: a mirror picture shows the boy at the frame's edge: keep him within x 0.1 to 0.3 or his back falls outside a vertical frame; a figure under the ice reads only from above, lying flat (`flatK`), head to the top of the picture; two voice jobs (4.7 GB each) leave room for two renders, not three.
 
+- **The viewer picks the idea and hears the voices first** ("chill ... the ideas I am gonna choose"): a new film starts with ideas and samples, never with a finished script. Next: a 7-minute long-form "In this town" film (16:9).
+- **Free voices with emotion tags:** Chatterbox Turbo (`ResembleAI/chatterbox-turbo`, `chatterbox.tts_turbo`) understands `[whispering] [gasp] [laugh] [sigh] [crying] [happy] [fear] [angry] [surprised] [sarcastic] [dramatic]`.
+  `audio/emotion_say.py turbo|old <voices>` records the test lines, `audio/emotion_join.py kind:voice ...` checks the words and joins them at 1.25x. Samples `output/samples/Emotion_Voice_01..08.mp3`:
+  1 old narrator, 2 turbo narrator, 3 old teller, 4 turbo teller, 5 turbo host, 6 turbo captain, 7 turbo mate (woman), 8 turbo bosun.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
