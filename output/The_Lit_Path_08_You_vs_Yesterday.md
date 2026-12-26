@@ -19,3 +19,11 @@ What is one thing you do better than a year ago?
 **Sound:** the video has its own sound. If you add a trending track, keep it at about 10-15 %.
 
 **What a second watch shows:** the dark crowd all have his hair from the first frame, because they are all him.
+
+**YouTube description:**
+He lost the day he looked at someone else. One step more than yesterday, that is the whole race.
+#motivation #discipline #animation
+
+**Tags:** you vs you, better than yesterday, stop comparing yourself, running motivation, discipline, consistency, stickman animation, motivational animation, animated story, self improvement
+
+**Settings:** Public, not made for kids, category Film & Animation, language English, comments on, remix allowed, no AI label (it is an animation).

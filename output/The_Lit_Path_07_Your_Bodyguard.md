@@ -19,3 +19,11 @@ What did fear stop you from doing this year?
 **Sound:** the video has its own sound. If you add a trending track, keep it at about 10-15 %.
 
 **What a second watch shows:** the red children's shoes under the big coat are visible from the first frame.
+
+**YouTube description:**
+He hired Fear to keep him safe. It worked too well.
+#motivation #fear #animation
+
+**Tags:** fear, overcome fear, fear of failure, confidence, comfort zone, courage, stickman animation, motivational animation, animated story, mindset, self improvement
+
+**Settings:** Public, not made for kids, category Film & Animation, language English, comments on, remix allowed, no AI label (it is an animation).

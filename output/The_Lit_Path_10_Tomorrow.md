@@ -19,3 +19,11 @@ What is ONE thing you will do today instead of tomorrow?
 **Sound:** the video has its own sound. If you add a trending track, keep it at about 10-15 %.
 
 **What a second watch shows:** there is a quiet knock before he even closes the door, and TOMORROW has a plaster on his knocking hand.
+
+**YouTube description:**
+He threw all his work through the door called TOMORROW. Then somebody knocked.
+#motivation #procrastination #animation
+
+**Tags:** procrastination, stop procrastinating, do it today, tomorrow, lazy, discipline, take action, stickman animation, motivational animation, animated story, self improvement
+
+**Settings:** Public, not made for kids, category Film & Animation, language English, comments on, remix allowed, no AI label (it is an animation).

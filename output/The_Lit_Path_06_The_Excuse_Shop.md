@@ -19,3 +19,11 @@ Be honest: TOO TIRED, TOO LATE or NO TIME?
 **Sound:** the video has its own sound. If you add a trending track, keep it at about 10-15 %.
 
 **What a second watch shows:** the guitar stays on his back in every scene, and he gets older with every jar.
+
+**YouTube description:**
+Every excuse in this shop is free. Until you see the bill.
+#motivation #excuses #animation
+
+**Tags:** excuses, no excuses, stop making excuses, discipline, too tired, no time, wasted time, stickman animation, motivational animation, animated story, self improvement
+
+**Settings:** Public, not made for kids, category Film & Animation, language English, comments on, remix allowed, no AI label (it is an animation).

@@ -19,3 +19,11 @@ Be honest: have you ever posted a "cardboard" moment?
 **Sound:** the video has its own sound. If you add a trending track, keep it at about 10-15 %.
 
 **What a second watch shows:** the neighbor has paint on his hands and every car and friend has a brown cardboard edge in the very first look.
+
+**YouTube description:**
+He built a whole fake life to keep up with his neighbor. Out of cardboard.
+#motivation #comparison #animation
+
+**Tags:** comparison, stop comparing yourself, fake life, social media vs reality, jealousy, perfect life, stickman animation, motivational animation, animated story, mindset, life lesson
+
+**Settings:** Public, not made for kids, category Film & Animation, language English, comments on, remix allowed, no AI label (it is an animation).
