@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The Late Mirror: every note of the tune comes back one second later, softer (the late reflection). After the goodbye on the ice the echo is gone; with Dad behind the frame it comes back low and clumsy,
-and one single note answers in the last second of the film. Writes build/epmirror/mix.wav."""
-import json, subprocess, numpy as np, soundfile as sf
+and one single note answers in the last second of the film. Writes build/epmirror/mix.wav. NOMUSIC=1 writes mix_nomusic.wav: voice, effects and air only, no notes and no pitched shimmers."""
+import os, json, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 48000; B = 'build/epmirror/'; J = json.load(open(B + 'timing.json')); T = J['T']; WT = J['WT']; D = J['D']; N = int(D * SR) + 1; r = np.random.default_rng(3)
+SR = 48000; B = 'build/epmirror/'; J = json.load(open(B + 'timing.json')); T = J['T']; WT = J['WT']; D = J['D']; N = int(D * SR) + 1; NOMU = os.environ.get('NOMUSIC') == '1'; r = np.random.default_rng(3)
 at = lambda i: T[i][0]; end = lambda i: T[i][0] + T[i][1]; w = lambda i, n: WT[i][n][1]; hz = lambda n: 440 * 2 ** ((n - 69) / 12); db = lambda x: 10 ** (x / 20)
 SH = {l.split('\t')[3].strip(): (float(l.split('\t')[0]), float(l.split('\t')[1])) for l in open('build/epmirror/shots.txt') if l[:1].isdigit()}
 s0 = lambda n: SH[n][0]; s1 = lambda n: SH[n][1]
@@ -61,6 +61,7 @@ def mur(a, b, g):  # the town talks: soft, wordless, far away
         f0 = 110 * (1 + c * 0.23); q = np.arange(n) / SR; f = f0 * (1 + 0.08 * np.sin(q * (5 + c) + c) + 0.05 * np.sin(q * 11 + 2 * c)); z = ((np.cumsum(f) / SR) % 1) * 2 - 1; am = np.interp(q, np.arange(0, b - a + 0.3, 0.11), r.random(len(np.arange(0, b - a + 0.3, 0.11))) ** 2); x += filt(z * am, 250, 1100)
     fx.add(x * env(n, [(0, 0), (0.1, 1), (b - a - 0.15, 1), (b - a, 0)]), a, g)
 def orb(t, g=0.05, d=1.5, up=1.0):  # a memory leaves: a glassy, rising shimmer
+    if NOMU: return
     n = int(d * SR); q = np.arange(n) / SR; x = sum(np.sin(2 * np.pi * np.cumsum(hz(k) * (1 + 0.10 * up * q / d + 0.004 * np.sin(q * (9 + k % 5)))) / SR) / (1 + i) for i, k in enumerate((79, 86, 91, 98))); fx.add(x * np.sin(np.pi * np.clip(q / d, 0, 1)) ** 1.2, t, g)
 def tick(t, g=0.18, rate=1.5): fx.add(X('paper', rate, dur=0.22, hi=5000), t, g)
 def scrib(t, d, g=0.10):  # a pencil
@@ -174,11 +175,12 @@ pad(S('smile') - 0.1, S('late1') + 0.3, (41, 48, 57, 60, 64), 0.030, att=0.5); p
 tune(S('itwas') + 0.34, S('hug'), 0.20, 0.054, 0, 0.020, 5, 0, 0.050); pad(S('hug') - 0.1, S('t1') + 0.4, (48, 55, 64, 67, 72), 0.030, att=0.2); [note(S('t1') + 0.2 + 0.42 * k, n, 0.040, 0, 2.6) for k, n in enumerate((72, 76, 79, 77, 76, 72, 74, 71, 72, 76, 79, 77)) if S('t1') + 0.2 + 0.42 * k < S('end')]; pad(S('t1') + 0.2, S('end') + 0.2, (45, 52, 57, 60, 64), 0.018, att=0.6)
 pad(S('end'), D + 0.3, (43, 50, 55, 59, 62), 0.020, att=0.5, rel=0.25); note(w('anyway', 4), 84, 0.050, 0); note(D - 0.42, 96, 0.050, 0)
 ir = r.normal(size=int(1.6 * SR)) * np.exp(-np.arange(int(1.6 * SR)) / SR * 4.2); ir /= np.sqrt((ir ** 2).sum()); mu.x = mu.x + 0.28 * fftconvolve(filt(mu.x, 200, 5000), ir)[:N]
+if NOMU: mu.x[:] = 0
 # ---- mix: the voice leads, everything else steps back a little under it ----
 v, _ = sf.read(B + 'voice.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v = filt(v, 70); sf.write(B + 'v.wav', v, SR)
 def lufs(x):
     sf.write(B + 'tmp.wav', x, SR); o = subprocess.run(['ffmpeg', '-i', B + 'tmp.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = o[o.rindex('Summary'):]; return float(q.split('I:')[1].split()[0]), float(q.split('Peak:')[1].split()[0])
 v *= db(-17 - lufs(v)[0]); e = np.sqrt(np.convolve(v ** 2, np.ones(4800) / 4800, 'same')); duck = 1 - 0.42 * np.clip(e / 0.05, 0, 1); k = 7200; duck = np.convolve(duck, np.ones(k) / k, 'same')
 out = v + 0.8 * fx.x * (0.35 + 0.65 * duck) + 1.15 * bedb.x * duck + 1.05 * mu.x * duck
-for n, q in (('voice', v), ('effects', fx.x), ('air', bedb.x * .75), ('music', mu.x * .85)): print(n, lufs(q))
-f = int(0.10 * SR); out[-f:] *= np.linspace(1, 0, f); out *= db(-16 - lufs(out)[0]); pk = 0.84; h = np.abs(out) > 0.6; out[h] = np.sign(out[h]) * (0.6 + (pk - 0.6) * np.tanh((np.abs(out[h]) - 0.6) / (pk - 0.6))); print('mix', lufs(out), 'limited', h.mean()); sf.write(B + 'mix.wav', out, SR, subtype='PCM_24')
+for n, q in (('voice', v), ('effects', fx.x), ('air', bedb.x * .75)) + (() if NOMU else (('music', mu.x * .85),)): print(n, lufs(q))
+f = int(0.10 * SR); out[-f:] *= np.linspace(1, 0, f); out *= db(-16 - lufs(out)[0]); pk = 0.84; h = np.abs(out) > 0.6; out[h] = np.sign(out[h]) * (0.6 + (pk - 0.6) * np.tanh((np.abs(out[h]) - 0.6) / (pk - 0.6))); print('mix', lufs(out), 'limited', h.mean()); sf.write(B + ('mix_nomusic.wav' if NOMU else 'mix.wav'), out, SR, subtype='PCM_24')
