@@ -26,7 +26,7 @@ export function ghost(Q) { // makes a person's own see-through copy of every mat
 }
 const twoTone = (c, a, b, w, h, n) => { for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? a : b; c.fillRect(0, i * h / n, w, h / n + 1); } };
 export function makeScarf(P) { // his striped scarf: one tail on ONE side, so you can see that the mirror is a mirror
-  const g = new THREE.Group(), k = P.w / 0.122, R = 0.094 * k ** 0.5, A = 0xe8463c, B = 0xfff0d2; for (let i = 0; i < 14; i++) tor(g, R, 0.035, i % 2 ? A : B, 0, 0.022, 0.004, [PI / 2 - 0.12, 0, i * PI / 7], 0.55, PI / 7 + 0.02).scale.z = 1.25;
+  const g = new THREE.Group(), k = P.w / 0.122, R = 0.094 * k ** 0.5, A = 0xe8463c, B = 0xfff0d2; for (let i = 0; i < 14; i++) tor(g, R, 0.035, i % 2 ? A : B, 0, 0.022, 0.004, [PI / 2 - 0.12, 0, i * PI / 7], 0, PI / 7).scale.z = 1.25; tor(g, R, 0.0335, A, 0, 0.022, 0.004, [PI / 2 - 0.12, 0, 0], 0.75).scale.z = 1.25; // stripes only touch (overlapping ones flickered); one full ring inside carries the ink line
   ball(g, 0.043, A, 0.05, 0.005, R + 0.018, { ink: 0.55 }); const tail = new THREE.Group(); tail.userData.live = 1; tail.position.set(0.062, -0.012, R + 0.022); g.add(tail); const L = 0.235 * k; for (let i = 0; i < 7; i++) box(tail, 0.075, L / 7, 0.026, i % 2 ? B : A, 0.004 * i, -L * (i + 0.5) / 7, 0.012 * sin(i * 0.5) + 0.002 * i, 0.55); for (let i = 0; i < 4; i++) box(tail, 0.012, 0.035, 0.014, B, 0.006 + i * 0.019, -L - 0.016, 0.014, 0.25); bake(tail); bake(g); g.tail = tail; return g; }
 // ---- the bathroom with the big mirror. The mirror wall is z = 0; the room runs to z = 4.2 ----------------------------------------------
 export const MR = { w: 1.3, y0: 0.26, y1: 2.16, RW: 2.15, D: 4.2, H: 2.9 };
