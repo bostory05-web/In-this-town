@@ -9,7 +9,7 @@ Which one are you?
 
 #motivation #discipline #obsession #mindset #animation #shorts
 
-**Pinned comment:** Be honest: which one are you right now? 🟡 Motivation, ⚪ Discipline or 🔴 Obsession? (And did you see the hatch before Discipline stopped?)
+**Pinned comment:** Be honest: which one are you right now? 🟡 Motivation, 🔵 Discipline or 🔴 Obsession? (And did you see the hatch before Discipline stopped?)
 
 **Tags:** motivation, discipline, obsession, motivation vs discipline, motivation vs discipline vs obsession, who survives, train, mindset, self improvement, animation, stickman, 3d animation, shorts
 
