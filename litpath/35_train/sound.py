@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sound of "Who Outruns The Train?": iron wheels right behind them, a chord like a horn, steps on gravel, a rusty wheel that turns once, twice, three times. Under the tracks it is suddenly quiet."""
-import os, sys; os.environ['DUR'] = '31.9'; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kit'))
+import os, sys; os.environ['DUR'] = '32.1'; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kit'))
 from snd2 import *
 def horn(t, d, g): [mu.add(t, strings(m, d, .03, .35), g, 0, .45) for m in (53, 56, 59, 65, 68)]; mu.add(t, bass(41, d), g * 1.6, 0, .1); fx.add(t, S('moan', 0, d, .55, .02, .3), g * 1.1, 0, .4)
 def boom(t, g): fx.add(t, S('boomfar', pitch=.72), 1.05 * g, 0, .45); fx.add(t, S('slam', pitch=.6), .85 * g, 0, .4); mu.add(t, drum(150, 28, 1.2), 1. * g)
@@ -41,15 +41,14 @@ for e in EV:
     if n == 'title': [mu.add(t + .06 * k, piano(m, 2.4), .16, 0, .5) for k, m in enumerate((62, 65, 69, 74) if t > 5 else (50, 53, 56))]; continue
     std(t, n, v, p)
 # wheels on iron: close in the chase, far when it is stuck, coming back, gone
-bed('rolling', 0., 9.6, .30, 2600, .8); bed('rumble', 0., 9.6, .30, 900, .9); bed('rolling', 13.0, 4.6, .14, 1200, .7); bed('rumble', 13.0, 4.6, .22, 700, .8); bed('rolling', 17.3, 3.9, .30, 2400, .8); bed('rumble', 17.3, 3.9, .34, 900, .9)
-for t in np.arange(0, 9.5, .36): [fx.add(t + q, S('clash3', 0, .18, .42, .002, .12), .10, -.2, .2) for q in (0, .1)]
-bed('stepcave1', 22., .1, 0.); bed('fire', 21.6, 10.2, .03, 5000, 1.)
-for k, q in enumerate(np.arange(21.9, 23.9, .62)): fx.add(q, drum(70, 38, .3), .6, 0, .2); fx.add(q + .17, drum(62, 36, .3), .4, 0, .2)
-# --- music: D minor chase, a breath, the same chase tighter, warm F major below
-drive(0.02, 1.6, 1.1, (38,), (1,), 2, bar=1.6); drive(1.6, 7.6, 1.15, (38, 34, 36, 33), (1, 0, 0, 0), 3, bar=1.5); mel(2.1, ((0, 74), (.5, 77), (1., 81), (1.75, 79), (2.25, 77), (3., 74), (3.5, 77), (4., 82), (4.75, 81)), .17, 1.); drive(8.7, 10.5, 1.2, (38, 34), (1, 0), 3, bar=.9)
-pad(10.4, 1.7, (53, 60, 65), .07, .4, .2); mel(10.5, ((0, 77), (.4, 81), (.8, 84)), .16, 1.4)
-pad(12.2, 1.4, (50, 56, 62), .06, .3, .3); drive(13.1, 16.9, 1.1, (38, 38, 34, 33), (1, 1, 0, 0), 2, bar=.95); rise(16., 17.45, .7, 50)
-drive(17.5, 20.9, 1.3, (38, 36, 34, 33), (1, 0, 0, 0), 3, bar=.85); mel(17.5, ((0, 81), (.42, 84), (.85, 86), (1.7, 84), (2.1, 86), (2.55, 89), (3., 93)), .18, .9)
-mu.add(21.36, piano(38, 3.), .34, 0, .5); pad(22.3, 3.8, (50, 57, 62), .05, .8, .6); mel(24.6, ((0, 69), (.5, 72)), .18, 2.)
-pad(26.15, 2.7, (53, 60, 65, 69), .10, .3, .5); mel(26.25, ((0, 77), (.35, 81), (.7, 84), (1.4, 89)), .22, 2.); warm(27.7, ('F', 'C', 'Dm'), 1.1, .9); rise(31.0, 31.88, .8, 50)
+bed('rolling', 0., 11.1, .30, 2600, .8); bed('rumble', 0., 11.1, .30, 900, .9); bed('rolling', 14.2, 3.3, .14, 1200, .7); bed('rumble', 14.2, 3.3, .22, 700, .8); bed('rolling', 17.1, 4.3, .30, 2400, .8); bed('rumble', 17.1, 4.3, .34, 900, .9)
+for t in np.arange(0, 11., .36): [fx.add(t + q, S('clash3', 0, .18, .42, .002, .12), .10, -.2, .2) for q in (0, .1)]
+bed('fire', 21.8, 10.2, .03, 5000, 1.)
+for k, q in enumerate(np.arange(22.1, 24.1, .62)): fx.add(q, drum(70, 38, .3), .6, 0, .2); fx.add(q + .17, drum(62, 36, .3), .4, 0, .2)
+# --- music: D minor chase, a breath at the wall, the same chase tighter, warm F major below
+drive(0.02, 2.0, 1.1, (38,), (1,), 2, bar=2.); drive(2.0, 8., 1.15, (38, 34, 36, 33), (1, 0, 0, 0), 3, bar=1.5); mel(2.1, ((0, 74), (.5, 77), (1., 81), (1.75, 79), (2.25, 77), (3., 74), (3.5, 77), (4., 82), (4.75, 81)), .17, 1.); drive(8.5, 13.2, 1.2, (38, 34, 36, 33), (1, 0, 0, 0), 3, bar=1.18); mel(11.2, ((0, 77), (.4, 81), (.8, 84), (1.4, 86)), .16, 1.2)
+pad(13.4, 1.2, (50, 56, 62), .06, .3, .3); drive(14.2, 17.05, 1.1, (38, 34, 33), (1, 0, 0), 2, bar=.95); rise(16.2, 17.1, .7, 50)
+drive(17.12, 21.1, 1.3, (38, 36, 34, 33), (1, 0, 0, 0), 3, bar=1.); mel(17.7, ((0, 81), (.42, 84), (.85, 86), (1.7, 84), (2.1, 86), (2.55, 89), (3., 93)), .18, .9)
+mu.add(21.56, piano(38, 3.), .34, 0, .5); pad(22.5, 3.8, (50, 57, 62), .05, .8, .6); mel(24.8, ((0, 69), (.5, 72)), .18, 2.)
+pad(26.35, 2.7, (53, 60, 65, 69), .10, .3, .5); mel(26.45, ((0, 77), (.35, 81), (.7, 84), (1.4, 89)), .22, 2.); warm(27.9, ('F', 'C', 'Dm'), 1.1, .9); rise(31.2, 32.08, .8, 50)
 finish(gm=.44)
