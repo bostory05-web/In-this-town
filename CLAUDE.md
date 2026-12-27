@@ -409,6 +409,8 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   frames, dark frames, shots that stand still; 11 s for the film). What it found here: captions on faces in crowd shots (tip the camera 1 to 3 degrees so the crowd stands higher), hands "over the eyes" that covered the forehead (`seek()`: 0.42 arm lengths up, palms in, closed fingers `fing(G, s, [1,1,1,1,1], 0.35)`, eyes shut and
   `wide: 0.6` or lashes stick out), a boy upside down whose fringe looked like teeth (`fringe(Q, 0)` hides it), arms stretched out to roofs that looked like a T-pose (hands on the knees: `knees(k)`), a foot sliding through its shoe (foot scale 0.7, from above, toes down), an eye that stood still for 0.7 s (a slow squint and two small looks).
   A piece must start 0.0002 s after its shot (`pieces.sh plan` does), or its first frame still shows the shot before.
+  **From the check of all 2911 finished frames:** a hit, a shake or a count that jumps in one frame gives ghost pictures under motion blur: let it build up over 2 frames (`hits` in `act.js` and `cam` shake do now). A prop must touch the hand that holds it: side 1 is the hand on the RIGHT of the picture.
+  A "shh" finger ends on the lips (up 0.25 to 0.27), cupped hands for a shout beside the mouth (`both(id, 0, 0.27, 0.62)`), open palms face the camera. Hands behind a big head stick out like ears: put them on the ground. A splash is blue drops in 3 sizes, no outlines (outlined pale balls look like marbles).
 
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
