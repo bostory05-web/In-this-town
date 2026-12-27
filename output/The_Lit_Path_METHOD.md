@@ -82,7 +82,10 @@ Use this list for every next video. Made on Dec 27, 2026.
 - [ ] Nobody cut off, no name covered, no flicker, sound at the right level.
 - [ ] **Score each part 1 to 10 (idea, hook, light, camera, events, ending). Under 8: fix it first.**
 
-### 11. After posting
+### 11. Posting and after
+- [ ] One video a day, always at the same time. Two at most, with 5 hours or more between them.
+- [ ] 0 views in the first hour or two is no verdict. Check that it is Public and that the checks are finished. Do not delete and post again.
+- [ ] Judge the channel after about 15 videos. Channels that made it had their first big one between video 1 and 12.
 - [ ] Look after 3 hours, then after 24.
 - [ ] "Stayed to watch": our best is 64.7 % (2027 Is A Trap). Goal: 70 %.
 - [ ] Low "stayed" means the hook is wrong. Good "stayed" but short watch time means the middle is wrong.
