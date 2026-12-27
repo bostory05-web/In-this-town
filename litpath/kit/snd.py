@@ -3,7 +3,7 @@
 import json, sys, os, subprocess, numpy as np
 from scipy import signal
 import scipy.io.wavfile as wf
-SR = 48000; DUR = 36.0; N = int(DUR * SR); R = np.random.default_rng(5); EV = json.load(open(sys.argv[1])); PI2 = 2 * np.pi; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'audio', 'sfx')
+SR = 48000; DUR = float(os.environ.get('DUR', 36)); N = int(DUR * SR); R = np.random.default_rng(5); EV = json.load(open(sys.argv[1])); PI2 = 2 * np.pi; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'audio', 'sfx')
 T = lambda d: np.arange(int(d * SR)) / SR
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 F = lambda x, f, k='low', o=2: signal.sosfilt(signal.butter(o, f, k, fs=SR, output='sos'), x, axis=0)
