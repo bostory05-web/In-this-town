@@ -1,4 +1,4 @@
-# Unmasked 01: Everyone Wore The Same Mask Into 2027
+# The Lit Path 36: Everyone Wore The Same Mask Into 2027
 
 **Post on:** December 28 or 29 (before New Year), at your usual time
 
@@ -13,4 +13,4 @@ The real 2027 is the road nobody takes.
 **Pinned comment:**
 Did you see the broken lamp the first time? What is your mask called? 👇
 
-**Tags:** motivation, 2027, new year motivation, discipline, tomorrow, procrastination, stop procrastinating, unmasked, motivational animation, 3d animation, mindset, self improvement, new year 2027
+**Tags:** motivation, 2027, new year motivation, discipline, tomorrow, procrastination, stop procrastinating, the lit path, motivational animation, 3d animation, mindset, self improvement, new year 2027
