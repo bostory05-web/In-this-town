@@ -15,16 +15,16 @@ If you had one pull, which stop would you choose? 👇
 
 0:00 The bus that comes at midnight
 0:18 My brother Leo
-0:47 Three rules
-1:29 Stop 1: Smile, or else
-2:18 Stop 2: The children are in charge
-3:04 Stop 3: Always yesterday
-3:55 Stop 4: Everything falls up
-4:44 The last stop
-5:14 Sixty years
-6:14 Back to Tuesday
-6:41 One minute before midnight
-7:20 I'm thirty now
+0:48 Three rules
+1:26 Stop 1: Smile, or else
+2:12 Stop 2: The children are in charge
+2:53 Stop 3: Always yesterday
+3:39 Stop 4: Everything falls up
+4:24 The last stop
+4:52 Sixty years
+5:48 Back to Tuesday
+6:13 One minute before midnight
+6:50 I'm thirty now
 
 Voices built from LibriTTS-R (CC BY 4.0), based on LibriVox recordings.
 

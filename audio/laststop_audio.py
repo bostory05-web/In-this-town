@@ -238,6 +238,11 @@ v, _ = sf.read(B + 'voice.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v =
 def lufs(x):
     sf.write(B + 'tmp.wav', x, SR); o = subprocess.run(['ffmpeg', '-i', B + 'tmp.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = o[o.rindex('Summary'):]; return float(q.split('I:')[1].split()[0]), float(q.split('Peak:')[1].split()[0])
 v *= db(-17 - lufs(v)[0]); e = np.sqrt(np.convolve(v ** 2, np.ones(4800) / 4800, 'same')); duck = 1 - 0.42 * np.clip(e / 0.05, 0, 1); k = 7200; duck = np.convolve(duck, np.ones(k) / k, 'same')
-out = v + 1.05 * fx.x * (0.35 + 0.65 * duck) + 1.5 * bedb.x * duck + 1.55 * mu.x * duck
+bed = 1.5 * fx.x * (0.35 + 0.65 * duck) + 1.5 * bedb.x * duck + 1.55 * mu.x * duck
+g = np.ones(len(v))  # no effect or note covers a word: under each word the rest stays at least 7 dB below the voice, with soft edges
+for ws in json.load(open(B + 'timing.json'))['WT'].values():
+    for w_, a_, b_ in ws:
+        i_, j_ = int(a_ * SR), int(b_ * SR); q_ = lambda x: np.sqrt((x[i_:j_] ** 2).mean() + 1e-10); w0 = 0.447 * max(q_(v), 0.03) / q_(bed); g[max(0, i_ - 1200):j_ + 1200] = np.minimum(g[max(0, i_ - 1200):j_ + 1200], min(1, w0))
+k = 2400; bed *= np.convolve(np.minimum(g, 1), np.ones(k) / k, 'same'); out = v + bed
 for n, q in (('voice', v), ('effects', fx.x), ('air', bedb.x * .75)) + (() if NOMU else (('music', mu.x * .85),)): print(n, lufs(q))
 f = int(0.10 * SR); out[-f:] *= np.linspace(1, 0, f); out *= db(-16 - lufs(out)[0]); pk = 0.84; h = np.abs(out) > 0.6; out[h] = np.sign(out[h]) * (0.6 + (pk - 0.6) * np.tanh((np.abs(out[h]) - 0.6) / (pk - 0.6))); print('mix', lufs(out), 'limited', h.mean()); sf.write(B + ('mix_nomusic.wav' if NOMU else 'mix.wav'), out, SR, subtype='PCM_24')

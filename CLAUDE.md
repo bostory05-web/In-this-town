@@ -381,6 +381,16 @@ deliverables to `output/` (mp4s are git-ignored; thumbnails and YouTube copy are
   1 old narrator, 2 turbo narrator, 3 old teller, 4 turbo teller, 5 turbo host, 6 turbo captain, 7 turbo mate (woman), 8 turbo bosun.
   **Picked for the long film: voice 01 (old model, ref `narrator`, exaggeration per emotion) at 1.10x with the pitch rising** (`asetrate` x1.10; sample `Emotion_Voice_01_110.mp3`), not 1.25x. The long idea must carry a whole story (beginning, middle, end), not one gag.
 
+- **First long "In this town" film: The Last Stop** (`script/town/laststop/`, `EP=laststop`, `film/js/eplaststop/shots.js`, 231 shots, 7:14, 1920x1080 at 24 fps): a midnight bus from which nobody comes back; Max, 11, told his brother Leo, 8, to go away, and Leo did.
+  Four stops: everybody must smile (the clown stays), children in charge (the man with the briefcase stays), always yesterday (the old lady stays, gives him her second ticket), everything falls up (the driver catches him: one green sock). The last stop is home, sixty years late; the driver is Leo. One ticket left: Tuesday, midnight.
+  The three clues are fair: the driver knows his name, the green sock, the hand-written TUESDAY MIDNIGHT. Every passenger finds what he was missing at a stop. The end keeps one open question (who waves back?), last word to black 1.3 s.
+  Voice: free Chatterbox voice 01 at 1.10x with the pitch rising. `audio/laststop_say.py <part> <parts> <takes> [ids]`, then `audio/laststop_timing.py` listens to all takes and picks. Two or three takes a line, then up to 10 only for the lines more than 3 semitones off.
+  Places and people `film/js/town/laststop.js` (the bus with open sides and live doors, `SQS / KID / YB` squares, floating houses, clock tunnel, arm with ink). Sheet `townstop.html`.
+  Order: say, timing, `render.mjs shots > build/eplaststop/shots.txt`, 480x270 draft at 10 fps in 3 parts (6 min), flicker test, `audio/laststop_audio.py` (`NOMUSIC=1` for the version without music), `render/laststop_parts.sh plan`, `render/laststop_parts.sh` (about 5 h, `STOP=5700` per background command), `render/laststop_cover.py`, `render/laststop_yt.py`.
+  **Flicker test for a whole film:** `render.mjs flick <times>` (5 pictures 1/3000 s apart at each time) and `render/flick.py <dir> <sheet>` give one number per shot and the 12 worst with the spot in magenta. At most 30 times per browser, or it runs out of memory. It found two real faults: door leaves in the same plane as the door posts, and two boxes sharing one underside (seen only because the house floats).
+  **Render budget:** fast shots `BLUR=4 SHUT=0.6`, quiet ones `BLUR=2 SHUT=0.36` (the moments inside a frame stay equally close): 26,000 pictures instead of 52,000 (30 fps, BLUR 4).
+  Traps: cut points set from the END of a line move when the real voice comes: after the final timing list every shot under 0.65 s. A sign, lamp or bus front between camera and actor: `near: <m>` in the shot's result cuts it off. The mix holds everything 7 dB under each spoken word by itself (`laststop_audio.py`, last lines); reuse that.
+
 ## Granny & Biscuit (long form, Dec 2026)
 - **This series is posted on the viewer's other channel, "Event Horizon"**, not on Lost Legends: never say "This is
   Lost Legends" in it (Ep17's cold open ends "That's the legend. But every legend has a true story."); channel art:
