@@ -14,7 +14,7 @@ const basic = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, ...o });
 export const YEL = 0xffc62e, BLU = 0x2f7fe8, DOORB = 0x3f86ea;
 Object.assign(MOODS, {
   byeday: { ...MOODS.tenday, sky: ['#4a9fe8', '#94d2f6', '#fff0d2'], cloud: ['#ffffff', '#ffe2d0'], key: 0xffeec6, sat: 1.12 },
-  byewait: { ...MOODS.room, key: 0xfff0cc, kI: 2.35, amb: 0xa8b8e6, aI: 1.75, sat: 1.06 }, byewaitn: { ...MOODS.room, key: 0xffdca8, kI: 2.4, amb: 0xa79adc, aI: 1.6, sat: 1.1 },
+  byewait: { ...MOODS.room, key: 0xfff0cc, kI: 2.35, amb: 0xa8b8e6, aI: 1.75, sat: 1.06 }, byewaitn: { ...MOODS.room, key: 0xffdcc8, kI: 1.75, amb: 0xb0a6dc, aI: 1.65, sat: 1.1 },
   byeparty: { ...MOODS.room, key: 0xffd9a8, kI: 2.5, amb: 0xa58fe0, aI: 1.6, sat: 1.1 }, byedusk: { ...MOODS.tendusk },
 });
 // ---- the people --------------------------------------------------------------------------------------------------------------------------------------
