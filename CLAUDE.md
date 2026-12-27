@@ -523,6 +523,10 @@ Develop on the session branch given in the task; commit with the attribution lin
     empty the lanes between hero and camera (`win`); a wind or rain streak next to the lens is a white bar; a falling prop needs a push away from the body.
   - About 0.9 s a frame at 1080x1920 with three parts at once.
 
+## Unmasked (the viewer's second motivation channel, Dec 27, 2026)
+- Own channel next to The Lit Path. Art: `litpath/unmasked/film.js` (stills 2 = profile 800x800, 5 = banner 2560x1440), files `output/Unmasked_Profile.png`, `output/Unmasked_Banner.jpg`. Line: EVERYONE WEARS A MASK. TAKE YOURS OFF.
+- First video: `litpath/36_mask/` (kit4). The small name in the middle of the picture is drawn in `play` in `kit4/stage.js` ("Unmasked"); the older kits still say The Lit Path. Ask which channel a new film is for.
+
 ## THE METHOD (The Lit Path, Dec 27, 2026): USE FOR EVERY NEXT SHORT
 - The viewer: "Study every competitor ... and add a list like a method i need you to use the next videos". The full checklist is **`output/The_Lit_Path_METHOD.md`: read it before the idea, tick it off before sending, score the six parts 1-10
   (under 8 = fix first)**. Where an older note above disagrees (title question that stays, end card with a question, 6-word titles, lanes), this list wins.
