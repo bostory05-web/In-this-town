@@ -13,7 +13,7 @@ for l in L:
     a, b = round(float(l[0]) * FPS), round(float(l[1]) * FPS); f = not q.match(l[3])
     if o and o[-1][2] == f and o[-1][1] - o[-1][0] + b - a <= (150 if f else 260): o[-1][1] = b
     else: o.append([a, b, f])
-open(B + '/plan.txt', 'w').write(''.join(f'p{i:03d} {p / FPS:.6f} {e / FPS:.6f} {e - p} {"4 0.6" if f else "2 0.36"}\n' for i, (p, e, f) in enumerate(o)))
+open(B + '/plan.txt', 'w').write(''.join(f'p{i:03d} {p / FPS + 0.0002:.6f} {e / FPS + 0.0002:.6f} {e - p} {"4 0.6" if f else "2 0.36"}\n' for i, (p, e, f) in enumerate(o)))
 print(len(o), 'pieces', sum(e - p for p, e, f in o), 'frames', sum((e - p) * (4 if f else 2) for p, e, f in o), 'pictures')
 P
 ;;
