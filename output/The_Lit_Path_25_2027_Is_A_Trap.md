@@ -1,6 +1,6 @@
 # Video 25: 2027 Is A Trap
 
-File: `The_Lit_Path_25_2027_Is_A_Trap_v2.mp4` (36 s, 1080x1920, 60 fps). **Post on December 27** (the film says "DEC 27 TODAY").
+File: `The_Lit_Path_25_2027_Is_A_Trap.mp4` (36 s, 1080x1920, 60 fps). **Already posted** (December 27). The code now holds a second version with the new light; it was never rendered as a video.
 
 **Title:** 2027 Is A Trap. Who Escapes?
 
