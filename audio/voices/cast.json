@@ -233,6 +233,24 @@
    },
    "f0_hz": 137.4,
    "f0_note": "the pitch of the VOICE 2 audition take the viewer picked, measured the way voicebank measures the lines (yin around the locked pitch): 137.4 Hz; the voice print is the mean of the 8 Granny takes nearest that pitch"
+  },
+  "path": {
+   "type": "narrator of The Lit Path long films: deep, calm, serious",
+   "ref": {
+    "libritts_r": "3000",
+    "clips": [
+     "3000_15664_000007_000001",
+     "3000_15664_000007_000000"
+    ],
+    "license": "CC BY 4.0 (LibriTTS-R, from public-domain LibriVox readings): credit it in the video description"
+   },
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45,
+   "tighten": {
+    "longer_s": 0.3,
+    "keep_s": 0.2
+   },
+   "f0_hz": 114.5
   }
  },
  "characters": {
@@ -249,12 +267,20 @@
   "haldor": "bosun",
   "finn": "kid",
   "_crew": "The cartoon crew (Dec 2026, voices picked by the viewer: VOICE 1 each): Captain Crane = captain, Bosun Haldor = bosun, Finn (12) = kid, First Mate Ruth = mate; narrator = narrator. They keep these voices in every episode.",
-  "doom": "villain", "dutch": "villain", "genie": "villain", "chief": "bosun", "_genie": "Ep24: the genie of the jar = villain (very deep and cold, and then curious); he and Doom never share an episode. The chief of the forty thieves speaks with HALDOR's voice on purpose: he is a character in Haldor's story, and then he steals the voice.", "_dutch": "Ep22: the Flying Dutchman's captain (dead, see-through, very deep and cold) = villain, the voice the viewer picked for Doom; the two never share an episode.",
+  "doom": "villain",
+  "dutch": "villain",
+  "genie": "villain",
+  "chief": "bosun",
+  "_genie": "Ep24: the genie of the jar = villain (very deep and cold, and then curious); he and Doom never share an episode. The chief of the forty thieves speaks with HALDOR's voice on purpose: he is a character in Haldor's story, and then he steals the voice.",
+  "_dutch": "Ep22: the Flying Dutchman's captain (dead, see-through, very deep and cold) = villain, the voice the viewer picked for Doom; the two never share an episode.",
   "_villain": "The masked villain (Doom, steel mask, green hood and cape; toon look 'doom'), Dec 2026: the viewer picked VOICE 1 (reader 1188). He keeps this voice in every episode.",
   "speed": "streamer",
   "_speed": "Speed (a cartoon of the streamer IShowSpeed, an unofficial fan parody; toon look 'speed': red number 7 shirt, tall twists), Dec 2026: the viewer picked VOICE 1 (reader 260). He keeps this voice in every episode.",
-  "mrbeast": "host", "king": "host", "_king": "Ep23: the happiest king in the world (Atlantis) = host, bright and upbeat; he and MrBeast never share an episode.",
+  "mrbeast": "host",
+  "king": "host",
+  "_king": "Ep23: the happiest king in the world (Atlantis) = host, bright and upbeat; he and MrBeast never share an episode.",
   "_mrbeast": "MrBeast (a cartoon of the YouTuber, an unofficial fan parody; toon look 'beast': light-blue hoodie, swept-up brown hair, short beard), Dec 2026: VOICE 1 (reader 2902). He keeps this voice in every episode.",
-  "_teller": "The vertical Shorts (Dec 2026, the viewer's style reference: 'What if ... ?', a countdown, short punchy lines): the viewer picked VOICE 2 of five (reader 7176, dry and funny) as the Shorts narrator. Every Short keeps this voice."
+  "_teller": "The vertical Shorts (Dec 2026, the viewer's style reference: 'What if ... ?', a countdown, short punchy lines): the viewer picked VOICE 2 of five (reader 7176, dry and funny) as the Shorts narrator. Every Short keeps this voice.",
+  "path": "path"
  }
 }

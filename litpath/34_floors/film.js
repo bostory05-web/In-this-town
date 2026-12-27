@@ -2,4 +2,4 @@
 import { play } from '/kit3/core3.js'; import { DUR, drawShot, overShot, setNow, SH } from './kit.js'; import * as A1 from './act1.js';
 for (const n of (new URLSearchParams(location.search).get('acts') || '2,3').split(',')) await import(`./act${n}.js`).catch((e) => { if (!/fetch|import/i.test(e.message)) throw e; console.error('act' + n + ' missing'); });
 SH.sort((a, b) => a.t0 - b.t0); window.SHOTS = SH.map((h) => [h.id, h.t0]);
-play({ dur: DUR, draw(t) { setNow(t); A1.reset10(); drawShot(t); }, over: overShot, cuts: SH.map((h) => h.t0) });
+const th = +(new URLSearchParams(location.search).get('thumb') || 0); if (th) { const M = await import('./thumb.js'), K = await import('./kit.js'); SH.splice(0, 99999, { t0: 0, set: th === 1 ? 'f10' : 'f1', fn: M['T' + th] }); const ov = K.overShot; play({ dur: DUR, draw(t) { setNow(t); A1.reset10(); drawShot(t); }, over: (t) => { ov(t); M.over(th); } }); } else play({ dur: DUR, draw(t) { setNow(t); A1.reset10(); drawShot(t); }, over: overShot, cuts: SH.map((h) => h.t0) });
