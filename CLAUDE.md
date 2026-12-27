@@ -516,6 +516,12 @@ Develop on the session branch given in the task; commit with the attribution lin
   - Fastest that day: "Be productive." (35K views an hour): one white hero with a thick outline in a painted, detailed room. Others: puppet-like 3D characters (9.1M), night colours with glowing figures. Lanes and split screens are common too, but the viewer does not want them.
   - **The look from video 35 v3 on**: white figures (told apart by headband, fire and the coloured name), tunnel and train almost black, only lights and important things bright. Done by turning down the colours of the set at the end of `world.js` and giving the figures an `emissive` of #5c5e66.
   - This replaces the old rule "at most two name labels, shown once". Titles and speech bubbles stay few. A sign in the set must not stand at the height of the names (NO EXIT moved up).
+- **NO OUTLINES, SOFT LIGHT (the viewer, Dec 27, 2026, on the first version of video 36: "wtf is those outline the lighting soo smooth graphics edit with three js start from beginning")**: the ink outline and flat light of `kit3` are out. New films use **`litpath/kit4/`**
+  (`body.js` = one smooth skin per figure, `walkTable` for thousands of walkers; `stage.js` = materials, key + two rim lights + 7 lamps, wet mirror floor, shadows, lens blur, bloom, film grade, `Man`, `Many`, `Puffs`, `name`). Poses still come from `kit3/man3.js`. Template: `litpath/36_mask/`.
+  - Look: almost black set, pure white hero, dark figures split from the dark by a rim light and by fog, ONE warm accent colour (here the glowing smiles and the fake 2027), red only for one clue. Close-ups with lens blur (`GR.ap`, `GR.fo`) look best: use them often.
+  - Traps: masks and props in a warm colour made everything orange, black glossy ones with glowing slits work; a white hero turns pink under an amber rim plus a red lamp; a GLSL local with the name of a uniform (`r1`) kills every material without a picture error, only `[page]` lines; build the crowd after the camera is set;
+    empty the lanes between hero and camera (`win`); a wind or rain streak next to the lens is a white bar; a falling prop needs a push away from the body.
+  - About 0.9 s a frame at 1080x1920 with three parts at once.
 
 ## THE METHOD (The Lit Path, Dec 27, 2026): USE FOR EVERY NEXT SHORT
 - The viewer: "Study every competitor ... and add a list like a method i need you to use the next videos". The full checklist is **`output/The_Lit_Path_METHOD.md`: read it before the idea, tick it off before sending, score the six parts 1-10
