@@ -516,3 +516,12 @@ Develop on the session branch given in the task; commit with the attribution lin
   - Fastest that day: "Be productive." (35K views an hour): one white hero with a thick outline in a painted, detailed room. Others: puppet-like 3D characters (9.1M), night colours with glowing figures. Lanes and split screens are common too, but the viewer does not want them.
   - **The look from video 35 v3 on**: white figures (told apart by headband, fire and the coloured name), tunnel and train almost black, only lights and important things bright. Done by turning down the colours of the set at the end of `world.js` and giving the figures an `emissive` of #5c5e66.
   - This replaces the old rule "at most two name labels, shown once". Titles and speech bubbles stay few. A sign in the set must not stand at the height of the names (NO EXIT moved up).
+
+## THE METHOD (The Lit Path, Dec 27, 2026): USE FOR EVERY NEXT SHORT
+- The viewer: "Study every competitor ... and add a list like a method i need you to use the next videos". The full checklist is **`output/The_Lit_Path_METHOD.md`: read it before the idea, tick it off before sending, score the six parts 1-10
+  (under 8 = fix first)**. Where an older note above disagrees (title question that stays, end card with a question, 6-word titles, lanes), this list wins.
+- Study: 270 Shorts of 229 channels, 91 hits (> 500K) against 130 weak ones (< 100K). Light, colour, detail and the words in the titles are the SAME in both groups. What differs: danger / trap / escape in the title (23 % against 12 %), crowd (7 % against 2 %),
+  fewer question marks (23 % against 35 %). 25 of the 40 biggest use one screen. Copies fall off fast (bear cave 56.6M, 11.7M, 3.5M ... 0.03M). Plain stairs are used up.
+- Short form: one line WHO + DANGER + WHO WINS; frame 0 = attack in progress, hero at least a third of the frame, names on; black set, white hero, ONE bright thing; contest = one camera, 0-1 cut, 22-32 s; story of one hero = 8-14 cuts, 32-42 s;
+  an event every 1.5-3 s, one at a time; first one out before the middle, second at about 60 % with a music change, lowest point 60-75 %, answer at 85-92 %; win = a picture; question to the viewer only in the pinned comment.
+- After posting: "stayed to watch" at 3 h and 24 h (best so far 64.7 %, goal 70 %), then change ONE thing in the next film.
