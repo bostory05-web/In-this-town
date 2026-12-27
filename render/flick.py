@@ -8,8 +8,9 @@ def one(t):
     for i in range(1, 4): m += (abs(q[i] - q[i - 1]) > 16) & (abs(q[i] - q[i + 1]) > 16) & (np.sign(q[i] - q[i - 1]) == np.sign(q[i] - q[i + 1]))
     return m.sum() / 3 / m.size * 1e4, t, np.argwhere(m > 0)
 R = sorted(ThreadPoolExecutor(2).map(one, T), key=lambda r: -r[0]); print(' '.join(f'{N.get(t, "")}@{float(t):g}:{v:.2f}' for v, t, _ in R[:40])); print('shots', len(R), 'over 1:', sum(v > 1 for v, _, _ in R), 'over 3:', sum(v > 3 for v, _, _ in R))
+# SKIP=12 shows the next twelve
 S = Image.new('RGB', (1920, 1080))
-for k, (v, t, a) in enumerate(R[:12]):
+for k, (v, t, a) in enumerate(R[int(os.environ.get('SKIP', 0)):][:12]):
     p = np.asarray(Image.open(f'{d}/f{t}_2.png').convert('RGB')).copy() // 2
     for dy in range(-2, 3):
         for dx in range(-2, 3): p[np.clip(a[:, 0] + dy, 0, p.shape[0] - 1), np.clip(a[:, 1] + dx, 0, p.shape[1] - 1)] = (255, 0, 255)

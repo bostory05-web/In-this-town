@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Count to Ten. One to nine climb up a scale, and nine is the note that wants to go home: ten is home. It is cut off in the first shot, heard once (when the boy says it), and never again: the film ends on nine.
+The tune is the call of every game of hide and seek (so mi la so mi): deep and far when the giant comes, plain when the game is explained, slow and brown seventy years ago, note by note for the red shoes,
+and with everybody on Sundays. In the dark somebody counts along, three octaves lower. Hits come after the last word of a line. Writes build/epten/aud/mix.wav; NOMUSIC=1 writes mix_nomusic.wav (ticks and steps still count)."""
+import os, sys; os.environ['EP'] = 'ten'; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from town_kit import *
+CNT = [69, 71, 72, 74, 76, 77, 79, 81, 83, 84]
+RHY = [79, 76, 81, 79, 76, 0, 79, 76, 81, 79, 76, 0, 77, 74, 79, 77, 74, 0, 72, 74, 76, 72, 0, 0]; RC = [(48, 55, 64), (45, 52, 60), (43, 50, 59), (48, 55, 64)]
+RHM = [76, 72, 77, 76, 72, 0, 76, 72, 77, 76, 72, 0, 74, 71, 76, 74, 71, 0, 69, 71, 72, 69, 0, 0]; RMC = [(45, 52, 60), (41, 53, 57), (40, 52, 56), (45, 52, 60)]
+def rhy(a, b, u, g, ins=box, gp=0.014, tr=0, start=0, bass=0.0, seq=RHY, ch=RC, only=None):
+    t = a; i = start
+    while t < b - 0.05:
+        n = seq[i % 24]; n and mu.add(ins(hz(n + tr)), t, g); c = ch[(i // 6) % 4]
+        if gp and i % 6 == 0: [mu.add(strg(hz(k + tr), min(6 * u + 0.4, b - t + 0.35), 0.22, 0.45), t, gp) for k in c]
+        if bass and i % 3 == 0: mu.add(pz(hz(c[0 if i % 6 == 0 else 1] + tr), 0.4), t, bass)
+        t += u; i += 1
+def num(t, k, g=0.13): tock(t, g, 0.55 + 0.075 * k)
+def cn(t, k, g=0.055, ins=box, tr=0): mu.add(ins(hz(CNT[k - 1] + tr)), t, g)
+def tweet(t, g=0.012, f=2700, n=2):
+    for k in range(n): q = np.arange(int(0.085 * SR)) / SR; fx.add(np.sin(2 * np.pi * (f * (1 + 0.08 * k) * q + 2600 * q ** 2 * (1 if k % 2 else -1))) * np.sin(np.pi * q / 0.085), t + 0.12 * k, g)
+def rattle(a, b, g=0.05, name='clay2', dt=0.062, rate=1.8): [fx.add(X(name, rate + 0.3 * r.random(), dur=0.14, fade=0.05), a + dt * k, g * (0.7 + 0.5 * r.random())) for k in range(int((b - a) / dt))]
+def rustle(a, b, g=0.06): [fx.add(X('paper', 1.5 + 0.7 * r.random(), dur=0.2, fade=0.08, lo=900), a + 0.07 * k, g * (0.6 + 0.6 * r.random())) for k in range(int((b - a) / 0.07))]
+def found(t, g=0.05): mu.add(toy(hz(91)), t, g); mu.add(toy(hz(88)), t + 0.13, g); mu.add(pz(hz(72)), t, g * 0.8); mu.add(pz(hz(67)), t + 0.13, g * 0.8)  # so mi: found you
+def scare(t, d, f, g): scream(t, d, f, g); scream(t + 0.01, d, f * 1.5, g * 0.35)
+day = lambda a, b, g=0.006: (birds(a, b, g), amb('wind', a, b, 0.012, 0.2, hi=800))
+# ======== 1. nobody is allowed to count to ten
+T10 = w('r1', 9); dt = (T10 - 0.72) / 9; day(0.0, S('ten1')); mu.add(pz(hz(67)), 0.10, 0.045)
+for k in range(9): t = 0.47 + k * dt; num(t, k + 1, 0.15); cn(t, k + 1, 0.050, toy); cn(t, k + 1, 0.030); (k % 2 == 0 and mu.add(pz(hz((45, 41, 43, 48, 43)[k // 2]), 0.4), t, 0.045))
+x = box(hz(84))[:int(0.075 * SR)]; x[-900:] *= np.linspace(1, 0, 900); mu.add(x, T10 - 0.10, 0.05)  # ten, cut off
+fx.add(X('flap', 0.8), T10 - 0.03, 0.40); fx.add(X('thump', 1.2, dur=0.3), T10 - 0.02, 0.26); fx.add(X('gasp', 1.25, dur=0.4), T10 + 0.10, 0.07); big(T10 + 0.36, 0.34); flock(T10 + 0.30, S('hide1') + 0.2, 0.10); fx.add(X('rubble', 0.7, dur=0.8, fade=0.4, hi=1500), T10 + 0.38, 0.09)
+t9 = w('r2', 1) + 0.03; num(t9, 9, 0.24); cn(t9, 9, 0.06); fx.add(X('gasp', 1.0, dur=0.4), t9 + 0.03, 0.09); boing(t9 + 0.02, 0.028, 300, 0.3); feet(t9 + 0.10, S('hide2') + 0.15, 0.062, 0.085); [pop(t9 + d, 0.15, q) for d, q in ((0.28, 1.0), (0.30, 1.25))]; [door(t9 + d, g) for d, g in ((0.40, 0.15), (0.52, 0.12), (0.66, 0.17), (0.80, 0.10))]; fx.add(X('swish', 0.9), t9 + 0.10, 0.08)
+[fx.add(X('swish', 1.9), S('hide2') + 0.12 + 0.196 * k, 0.018) for k in range(5)]; boing(S('hide2') + 0.72, 0.034, 210, 0.36)
+h = w('r3', 3); tock(S('clock1') + 0.08, 0.22, 0.75); [tock(S('clock1') + 0.22 + 0.121 * k, 0.045 + 0.012 * k, 1.15) for k in range(4)]; slide(h, 0.24, 520, 1350, 0.022); fx.add(X('zip', 1.4, dur=0.22), h, 0.07); clickon(h + 0.26, 0.26); boing(h + 0.27, 0.022, 430, 0.3); tweet(h + 0.05, 0.016); tweet(h + 0.10, 0.012, 3100); tweet(h + 0.46, 0.020, 2500, 1); tweet(h + 0.60, 0.020, 3000, 1); tweet(h + 0.80, 0.022, 2700, 2); [mu.add(pz(hz(n)), h + 0.55 + 0.17 * k, 0.045) for k, n in enumerate((55, 57, 59))]
+# ======== 2. he counts his steps: the only time the scale goes home
+D2 = S('ten1') - S('hop2'); LAND = [7.12, S('hop1') + 0.52 / 3.6, S('hop1') + 1.52 / 3.6, S('hop1') + 2.52 / 3.6] + [S('hop2') + (q - 3.4) / 2.6 * D2 for q in (3.72, 4.72, 5.72)] + [S('ten1') + 0.06, S('ten1') + 0.30, w('a2', 3)]
+for k, t in enumerate(LAND): (k < 9 and (num(t, k + 1, 0.15), fx.add(X(f'step{1 + k % 4}', 1.15, dur=0.25), t, 0.20), cn(t, k + 1, 0.055), cn(t, k + 1, 0.040, toy))); mu.add(pz(hz((45, 52, 41, 53, 43, 55, 43, 50, 43, 48)[k]), 0.45), t, 0.050)
+feet(S('hop2') + 0.1, S('ten1') + 0.4, 0.105, 0.055); TEN = LAND[9]; cn(TEN, 10, 0.095); cn(TEN, 10, 0.05, toy); [mu.add(strg(hz(n), 1.15, 0.03, 0.8), TEN, 0.026) for n in (48, 55, 64, 67, 72)]; land(TEN, 0.34); fx.add(X('poof', 1.3), TEN, 0.13)
+fx.add(X('gasp', 0.95, dur=0.4), TEN + 0.34, 0.09); [door(TEN + d, g) for d, g in ((0.42, 0.14), (0.50, 0.11), (0.61, 0.16))]; fx.add(X('jarroll', 1.1, dur=0.7, fade=0.3), S('ten2') + 0.12, 0.05)
+# ======== 3. something stands up
+amb('rumble', S('ten2') + 0.40, S('ready1') + 0.3, 0.095, 0.5, hi=300); amb('wind', S('ten2'), S('ready3'), 0.022, 0.5, hi=600); boom(S('ten2') + 0.45, 0.18, 36, 1.8); creak(S('rise1') + 0.18, 0.10); creak(S('rise1') + 0.60, 0.11); fx.add(X('rubble', 0.8, dur=1.9, fade=0.8, hi=2400), S('rise1') + 0.1, 0.09); flock(S('rise1') + 0.1, S('rise2') + 0.1, 0.10); fx.add(X('whoosh', 0.45), S('rise2') + 0.05, 0.12); big(end('a3') + 0.03, 0.46)
+pad(S('ten2') + 0.35, S('ready1') + 0.3, (33, 40, 46), 0.026, att=1.6, rel=0.3)
+for t, n, d in ((w('a4', 3), 55, 0.13), (w('a4', 3) + 0.10, 52, 0.12), (w('a4', 5), 57, 0.42), (w('a4', 6), 55, 0.12), (w('a4', 7), 55, 0.16), (w('a4', 8), 52, 0.24)): mu.add(brass(hz(n), d), t, 0.040); mu.add(strg(hz(n - 12), d + 0.15, 0.02, 0.12), t, 0.050); mu.add(strg(hz(n - 24), d + 0.15, 0.02, 0.12), t, 0.040)
+fx.add(X('whoosh', 0.6), w('a4', 3) + 0.14, 0.07); JL = S('ready3') + 0.52; fx.add(X('whoosh2', 0.55), S('ready3') + 0.08, 0.15); big(JL, 0.55); boom(JL, 0.35, 52, 0.9); fx.add(X('rubble', 0.9, dur=1.0, fade=0.5), JL + 0.02, 0.13); flock(JL, JL + 0.5, 0.08); scare(JL + 0.40, 0.36, 640, 0.050); feet(JL + 0.44, S('teach1') + 0.25, 0.085, 0.13)
+# ======== 4. three quick asks for help
+chase(JL + 0.42, S('teach2') - 0.03, 0.112, 0.054, 1); door(S('teach1') + 0.02, 0.10); rattle(S('teach1') + 0.28, S('teach1') + 0.78, 0.075); fx.add(X('plank1', 1.2, dur=0.3), S('teach1') + 0.30, 0.10); boing(S('teach2') + 0.05, 0.018, 330, 0.22); mu.add(pz(hz(48), 0.5), S('teach2') + 0.02, 0.055); shh(end('b2') + 0.02, 0.32, 0.085); shh(end('b2') + 0.10, 0.26, 0.050)
+chase(S('pol1'), S('pol2') - 0.02, 0.112, 0.054, 2); [(fx.add(X('thump', 1.6, dur=0.18), S('pol1') + d, 0.26), fx.add(X('cork', 0.75, dur=0.12), S('pol1') + d, 0.15)) for d in (0.05, 0.235, 0.42)]; rattle(S('pol1') + 0.50, S('pol1') + 0.96, 0.060, 'lid', 0.07, 1.5)
+fx.add(X('lid', 0.95, dur=0.6), S('pol2') + 0.08, 0.15); mu.add(pz(hz(50), 0.5), S('pol2') + 0.06, 0.055); fx.add(X('lid', 0.85, dur=0.6, fade=0.3), end('b4') + 0.05, 0.34); fx.add(X('cork', 0.8, dur=0.2), end('b4') + 0.05, 0.18); rattle(end('b4') + 0.14, end('b4') + 0.36, 0.040, 'lid', 0.06, 1.6)
+chase(S('gpa1'), S('gpa2') - 0.02, 0.112, 0.054, 3); feet(S('gpa1'), S('gpa1') + 0.55, 0.11, 0.12); rustle(S('gpa1') + 0.62, S('gpa2') + 0.30, 0.085); mu.add(pz(hz(51), 0.5), S('gpa2') + 0.05, 0.055); sneak(S('gpa2') + 0.30, S('gpa3') + 0.1, 0.17, 0.040, 3); boing(S('gpa2') + 0.66, 0.016, 380, 0.2)
+[fx.add(X(f'step{1 + k % 4}', 1.4, dur=0.15), S('gpa3') + 0.08 + 0.095 * k, 0.09) for k in range(9)]; rustle(S('gpa3') + 0.05, S('notice1') - 0.05, 0.055); whis(end('b6') + 0.03, (84, 88, 86, 91), 0.030, 0.145); tweet(S('gpa2') + 0.35, 0.010)
+# ======== 5. three odd clues
+sneak(S('notice1'), S('bed1') - 0.05, 0.205, 0.046); pad(S('notice1'), S('bed1') + 0.1, (45, 52, 59), 0.013, att=0.6); day(S('notice1'), S('bed1'), 0.007); blub(S('notice1') + 0.34, 0.06, 420); mu.add(box(hz(88), 1.2), S('notice1') + 0.36, 0.035)
+fx.add(X('strain', 1.2, dur=0.9, fade=0.4), S('roofs1') + 0.10, 0.028); [fx.add(X('lid', 0.62, dur=0.4), S('roofs1') + d, 0.07) for d in (0.35, 0.78)]; fx.add(X('grind', 1.3, dur=0.5, fade=0.2), S('roofs2') + 0.24, 0.075); fx.add(X('lid', 0.55, dur=0.6), S('roofs2') + 0.70, 0.13); land(S('roofs2') + 0.70, 0.10)
+[mu.add(box(hz(n), 1.6), end('c3') + 0.02 + 0.07 * k, 0.034) for k, n in enumerate((60, 66, 71))]; boom(end('c3') + 0.03, 0.18, 44, 1.0)
+amb('crickets', S('bed1'), S('stop1'), 0.013, 0.2); pad(S('bed1') - 0.02, S('stop1') + 0.05, (38, 45, 51, 56), 0.026, att=0.9, rel=0.12); [mu.add(box(hz(n), 2.2), S('bed1') + 0.15 + 0.46 * k, 0.026) for k, n in enumerate((76, 72, 77, 76, 72))]; amb('rumble', S('bed1'), S('bed2') + 0.5, 0.055, 0.4, hi=200)
+fx.add(X('thump', 0.8, dur=0.4), S('bed1') + 0.74, 0.16); creak(S('bed1') + 0.80, 0.17); creak(S('bed1') + 1.10, 0.09); fx.add(X('squelch', 0.6, dur=0.4), S('bed2') + 0.10, 0.07); fx.add(X('squelch', 0.9, dur=0.2), S('bed2') + 0.80, 0.05); boom(end('c4') + 0.03, 0.34, 37, 1.9); [thump(end('c4') + d, 0.10) for d in (0.28, 0.44)]; fx.add(X('gasp', 1.2, dur=0.4), end('c4') + 0.20, 0.08)
+# ======== 6. he stops hiding, and the sky bends down
+pop(S('stop1') + 0.03, 0.26, 0.9); fx.add(X('plank1', 1.1, dur=0.3), S('stop1') + 0.03, 0.16); [mu.add(pz(hz(n), 0.4), S('stop1') + 0.10 + 0.185 * k, 0.052) for k, n in enumerate((48, 52, 55, 60))]; boing(S('stop1') + 0.46, 0.018, 280, 0.25); land(S('stop1') + 0.84, 0.30); tock(S('stop1') + 0.80, 0.14, 0.7)
+feet(S('stop2') + 0.06, S('stop2') + 1.0, 0.19, 0.17); [mu.add(pz(hz(n), 0.45), S('stop2') + 0.06 + 0.38 * k, 0.050) for k, n in enumerate((45, 45, 44, 44, 43))]; amb('wind', S('stop2') - 0.1, S('found1'), 0.034, 0.5, hi=900); pad(S('stop2'), S('sky1') + 0.4, (45, 52, 64), 0.012, att=1.4); clickon(S('stop2') + 1.45, 0.20); fx.add(X('jarroll', 1.2, dur=0.7, fade=0.3), S('stop2') + 0.5, 0.03)
+fx.add(X('sails', 0.5, dur=1.7, fade=0.7), S('sky1') + 0.40, 0.16); fx.add(X('strain', 0.5, dur=1.4, fade=0.6, hi=900), S('sky1') + 0.45, 0.050); pad(S('sky1') + 0.3, S('found1') + 0.2, (41, 48, 53, 57, 60), 0.022, att=1.3, rel=0.4); slide(S('sky1') + 0.45, 1.5, 420, 150, 0.010); big(S('sky2') + 0.60, 0.44); fx.add(X('rubble', 0.9, dur=0.8, fade=0.4), S('sky2') + 0.62, 0.09); flock(S('sky2') + 0.6, S('found1') + 0.2, 0.06)
+# ======== 7. found you
+KB = S('found2') + 0.34; pad(S('found1'), KB, (43, 50, 57, 62), 0.020, att=0.5, rel=0.05); boing(KB, 0.060, 520, 0.30); fx.add(X('cork', 1.0, dur=0.2), KB, 0.18); mu.add(toy(hz(91)), KB, 0.05); mu.add(toy(hz(88)), KB + 0.14, 0.05); boing(KB + 0.42, 0.020, 360, 0.2)
+[mu.add(strg(hz(n), 1.3, 0.12, 0.35), S('giant1') - 0.02, 0.024) for n in (48, 55, 64, 67)]; [mu.add(soft(hz(n), 1.6), S('giant1') + 0.12 + 0.2 * k, 0.046) for k, n in enumerate((67, 72, 76, 79))]; [fx.add(X('swish', 0.8), S('giant1') + 0.40 + 0.185 * k, 0.045) for k in range(4)]; day(S('giant1'), S('scream1'), 0.006)
+scare(S('scream1') + 0.12, 0.62, 700, 0.024); scare(end('e3') + 0.02, 0.58, 760, 0.080); fx.add(X('gale', 1.3, dur=0.75, fade=0.35), end('e3') + 0.0, 0.13); flock(end('e3'), S('help1'), 0.05)
+[mu.add(pz(hz(n), 0.6), w('e4', 2) + 0.24 * k, 0.055) for k, n in enumerate((55, 52))]; [fx.add(X('swish', 0.55), w('e4', 2) + 0.24 * k, 0.05) for k in range(2)]; fx.add(X('whoosh', 0.9), S('help2') + 0.02, 0.09); fx.add(X('thud2', 0.7), S('help2') + 0.36, 0.20); rhy(S('help2') + 0.36, S('play1'), 0.185, 0.040, soft, 0.014); fx.add(X('whoosh', 0.75), end('e4') + 0.02, 0.17); slide(end('e4') + 0.02, 0.52, 300, 860, 0.018)
+# ======== 8. the game, and who was left behind
+OP = w('f1', 3) + 0.04; rhy(S('play1') + 0.02, S('dinner1') - 0.05, 0.158, 0.050, toy, 0.014, bass=0.045); pop(OP, 0.18, 0.9); fx.add(X('swish', 1.0), OP, 0.08); ho(end('f1') + 0.02, 2, 118, 0.060); day(S('play1'), S('year1'), 0.006)
+pop(S('year1') + 0.06, 0.18, 0.65); creak(S('year1') + 0.05, 0.10); birds(S('year1'), S('year2'), 0.010); amb('crickets', S('year2'), S('year3'), 0.014, 0.05, rate=1.25); rustle(S('year3'), S('year4'), 0.085); amb('gale', S('year4'), S('dinner1'), 0.060, 0.08, hi=1600); [tock(S(n), 0.07, 0.8) for n in ('year2', 'year3', 'year4', 'dinner1')]
+rhy(S('dinner1') + 0.02, S('dusk1') + 0.75, 0.232, 0.046, box, 0.020); feet(S('dinner1') + 0.05, S('dinner2') - 0.1, 0.085, 0.080); [fx.add(X('bell', 1.75, dur=0.3), S('dinner1') + 0.08 + 0.17 * k, 0.050) for k in range(5)]; giggle(S('dinner1') + 0.25, 4, 700, 0.012); [fx.add(X('clay2', 1.7), S('dinner2') + d, 0.09) for d in (0.12, 0.36, 0.66)]; fx.add(X('chew', 1.2, dur=0.35), end('f3') + 0.02, 0.10)
+amb('wind', S('dusk1'), S('tell1'), 0.030, 0.4, hi=700); amb('crickets', S('dusk1') + 0.2, S('real1'), 0.012, 0.4); pad(S('dusk1') + 0.5, S('tell1') + 0.1, (41, 48, 56, 60), 0.024, att=0.7, rel=0.2); [mu.add(soft(hz(n)), end('f4') + 0.06 + 0.30 * k, 0.046) for k, n in enumerate((79, 76))]
+# ======== 9. tell him / don't you dare
+sneak(S('tell1'), S('dare1') - 0.05, 0.128, 0.050, 4); feet(S('tell1'), S('tell1') + 0.35, 0.05, 0.075); mur(S('tell1') + 0.05, S('tell2') + 0.05, 0.05); mur(w('g1', 4) - 0.03, S('dare1') + 0.05, 0.16); [fx.add(X('swish', 1.3), S('tell2') + 0.05 * k, 0.045) for k in range(4)]; land(S('tell2') + 0.08, 0.14)
+fx.add(X('twang', 0.9, dur=0.7, fade=0.3), S('dare1') + 0.03, 0.055); amb('wind', S('dare1'), S('lift1'), 0.020, 0.2, hi=1200); mu.add(pz(hz(57), 0.6), S('dare1') + 0.06, 0.050); [fx.add(X('swish', 1.7), S('dare2') + 0.16 + 0.12 * k, 0.040) for k in range(4)]; clickon(end('g2') + 0.04, 0.14); [mu.add(pz(hz(n), 0.5), end('g2') + 0.05 + 0.2 * k, 0.050) for k, n in enumerate((53, 52))]; tweet(end('g2') + 0.36, 0.012)
+# ======== 10. he looks for them
+TB = lambda f, d=0.3: filt(((np.arange(int(0.34 * SR)) / SR * f * 0.25) % 1) * 2 - 1, None, 700) * np.minimum(1, np.minimum(np.arange(int(0.34 * SR)) / SR * 45, (0.34 - np.arange(int(0.34 * SR)) / SR) * 12))
+def march(a, b, u, g, start=0): rhy(a, b, u, g, TB, 0, start=start); rhy(a, b, u, g * 0.55, toy, 0, 0, start=start)
+march(S('lift1') + 0.02, S('lift2') + 0.85, 0.172, 0.062); creak(S('lift1') + 0.12, 0.14); crackle(S('lift1') + 0.30, 0.10, 0.85); fx.add(X('plank1', 0.6, dur=0.5), S('lift1') + 0.31, 0.18); fx.add(X('whoosh', 0.8), S('lift1') + 0.36, 0.09); fx.add(X('gasp', 1.1, dur=0.4), S('lift1') + 0.50, 0.05); fx.add(X('swish', 0.55), S('lift2') + 0.42, 0.06); fx.add(X('swish', 0.55), S('lift2') + 0.66, 0.06)
+HL = S('baker1') - 0.05; slide(HL - 0.18, 0.18, 760, 230, 0.022); thump(HL, 0.46); fx.add(X('jarbreak', 1.1, dur=0.8, fade=0.4), HL + 0.02, 0.09); rattle(HL + 0.08, HL + 0.40, 0.050)
+creak(S('baker1') + 0.20, 0.12); pop(S('baker1') + 0.23, 0.20, 0.7); found(S('baker1') + 0.42); march(S('baker1') + 0.72, S('police1') + 0.05, 0.172, 0.055, 6)
+fx.add(X('lid', 0.80, dur=0.7, fade=0.3), S('police1') + 0.17, 0.22); pop(S('police1') + 0.18, 0.14, 0.8); found(S('police1') + 0.34); march(S('police1') + 0.68, S('mayor1') + 0.1, 0.172, 0.055, 12)
+creak(S('mayor1') + 0.16, 0.16); fx.add(X('olddoor', 0.9, dur=0.5, fade=0.2), S('mayor1') + 0.20, 0.09); hiss(S('mayor1') + 0.32, 1.2, 0.020); fx.add(X('splash', 1.5, dur=0.6, fade=0.3), S('mayor1') + 0.56, 0.12); found(S('mayor1') + 0.60); squeak(end('h4') + 0.04, 0.060); squeak(end('h4') + 0.22, 0.045, 1320)
+march(S('mayor2') + 0.05, S('miss1') - 0.3, 0.172, 0.055, 18); [fx.add(X(f'drip{1 + k % 3}', 1.0, dur=0.4), S('mayor2') + d, 0.09) for k, d in enumerate((0.35, 1.0, 1.7))]; ho(end('h5') + 0.06, 3, 112, 0.110); squeak(end('h5') + 0.52, 0.045, 1250); day(S('lift1'), S('miss1'), 0.005)
+# ======== 11. one is still missing
+pad(S('miss1'), S('chalk1') + 0.2, (40, 47, 52, 59), 0.022, att=0.5); [(fx.add(X('thud2', 0.62), t, 0.24), boom(t, 0.18, 46, 0.7), mu.add(deep(47, 0.5), t, 0.040)) for t in (S('miss1') + 0.62, S('miss1') + 0.90, S('miss1') + 1.16)]; amb('wind', S('miss1'), S('door1'), 0.026, 0.4, hi=700)
+pad(S('chalk1') + 0.1, S('search1') + 0.1, (45, 52, 60, 64), 0.018, att=0.4); [mu.add(box(hz(n), 2.2), S('chalk1') + 0.16 + 0.27 * k, 0.040) for k, n in enumerate((79, 76, 81, 79, 76))]; fx.add(X('scrape2', 0.8, dur=0.65, fade=0.25), S('chalk1') + 0.55, 0.075)
+chase(S('search1'), S('cry1') - 0.05, 0.098, 0.054, 4); fx.add(X('whoosh', 1.0), S('search1') - 0.03, 0.16); fx.add(X('coal', 1.2), S('search1') + 0.06, 0.11); fx.add(X('whoosh2', 1.0), S('search2') - 0.04, 0.10); fx.add(X('moo', 1.25, dur=0.9, fade=0.3), S('search2') + 0.12, 0.17); fx.add(X('cork', 0.5, dur=0.6), S('search3') + 0.04, 0.24); splash(S('search3') + 0.12, 0.20)
+# ======== 12. he starts to cry
+TC = w('i4', 4) - 0.1; rhy(S('cry1') + 0.10, S('door1') + 0.1, 0.285, 0.052, soft, 0.019, seq=RHM, ch=RMC); fx.add(X('snort2', 0.6, dur=0.6), S('cry1') + 0.08, 0.05); wail(end('i4') - 0.02, 0.46, 165, 0.070)
+slide(S('flood1') + 0.02, 0.34, 1500, 280, 0.014); SPL = S('flood1') + 0.36; splash(SPL, 0.52); boom(SPL, 0.32, 44, 1.4); water(SPL + 0.05, S('door1') + 0.3, 0.075); wail(end('i5') + 0.03, 0.82, 160, 0.115); wail(S('flood2') + 0.1, 0.8, 175, 0.030); [fx.add(X(f'drip{1 + k % 3}', 0.9 + 0.3 * r.random(), dur=0.4), S('flood2') + 0.13 * k, 0.05) for k in range(13)]
+# ======== 13. the red shoes: the call comes back, one note for each step
+[fx.add(X(f'drip{1 + k % 3}', 0.9 + 0.3 * r.random(), dur=0.4), S('door1') + 0.21 * k, 0.045) for k in range(13)]; DO = w('j1', 3) - 0.16; fx.add(X('olddoor', 1.05, dur=0.7, fade=0.3), DO, 0.17); [fx.add(X(f'step{1 + k}', 0.95, dur=0.25), DO + 0.30 + 0.24 * k, 0.12) for k in range(2)]
+SA = w('j2', 1) - 0.02; [(fx.add(X('cork', 1.05, dur=0.2), t, 0.17), fx.add(X('mattress', 1.8, dur=0.25), t, 0.07), land(t + 0.03, 0.12)) for t in (SA + 0.20, SA + 0.56)]
+[mu.add(box(hz(n), 2.6), t, 0.050) for n, t in ((79, DO + 0.02), (76, DO + 0.50), (81, S('door2') + 0.24), (79, SA + 0.20), (76, SA + 0.56))]; pad(DO, S('shoes2') + 0.2, (45, 52, 57), 0.015, att=1.0); CL = S('shoes2') + 0.53; [tock(CL + d, 0.34, 0.7) for d in (0.0, 0.05)]; shine(CL + 0.02, 0.040, (72, 76, 79, 84)); pad(S('shoes2') + 0.1, S('behind1') + 0.3, (48, 55, 64, 67), 0.022, att=0.4)
+water(S('door1') + 0.3, S('behind3'), 0.030); pad(S('behind1') + 0.05, S('behind3') + 0.02, (43, 50, 57, 62, 65), 0.022, att=0.9, rel=0.05); fx.add(X('strain', 0.45, dur=0.8, fade=0.4, hi=800), S('behind2') + 0.80, 0.045); fx.add(X('swish', 0.4), S('behind2') + 0.82, 0.08)
+JO = S('behind3') + 0.34; fx.add(X('gasp', 0.62, dur=0.7), S('behind3') + 0.03, 0.15); [mu.add(strg(hz(n), 1.6, 0.06, 0.7), JO - 0.06, 0.030) for n in (41, 53, 57, 60, 65, 69)]; ho(JO + 0.08, 3, 130, 0.100)
+# ======== 14. every Sunday
+PL = S('tree1') + 0.42; rhy(JO, PL - 0.05, 0.150, 0.052, toy, 0.018, tr=5, bass=0.055); [(boom(S('sunday1') + d, 0.20, 42, 0.8), fx.add(X('thud2', 0.7), S('sunday1') + d, 0.15)) for d in (0.572, 1.372)]; day(JO, S('night1'), 0.008); big(PL, 0.42); boing(PL + 0.02, 0.040, 120, 0.55); fx.add(X('poof', 0.8), PL, 0.14)
+BL = S('tree1') + 1.5; [fx.add(X('flap', 1.6, dur=0.12), BL - 0.52 + 0.1 * k, 0.050) for k in range(5)]; tock(BL, 0.10, 1.2); creak(BL + 0.05, 0.17); boing(BL + 0.06, 0.018, 260, 0.35); tweet(end('k2') + 0.04, 0.020); [mu.add(pz(hz(n), 0.5), end('k2') + 0.10 + 0.16 * k, 0.046) for k, n in enumerate((55, 52))]
+sneak(S('where1') + 0.05, w('k3', 3) - 0.05, 0.150, 0.046, 5); [(mu.add(toy(hz(n)), t, 0.060), mu.add(box(hz(n)), t, 0.035)) for n, t in ((84, w('k3', 3)), (81, w('k3', 4)), (86, w('k3', 5)), (84, w('k3', 6)), (81, w('k3', 6) + 0.15))]; rustle(S('where2') + 0.1, end('k3') + 0.02, 0.040)
+BU = end('k3') + 0.02; fx.add(X('poof', 0.7), BU, 0.42); boom(BU, 0.26, 54, 0.9); shine(BU + 0.01, 0.050, (77, 81, 84, 89, 93)); [mu.add(strg(hz(n), 0.75, 0.03, 0.4), BU, 0.026) for n in (41, 53, 60, 65, 69)]; rustle(BU, S('night1'), 0.070); ho(BU + 0.08, 4, 124, 0.115); giggle(BU + 0.10, 5, 640, 0.026); giggle(BU + 0.16, 4, 780, 0.020)
+# ======== 15. last night
+NT = [at('l1') + 0.42, at('l1') + 0.95, at('l1') + 1.42, at('l2') + 0.12, at('l2') + 0.74, at('l2') + 1.36, at('l3') - 0.18, at('l3') + 1.0, at('m1') - 0.1]; amb('crickets', S('night1'), D, 0.013, 0.2); amb('wind', S('night1'), D, 0.016, 0.4, hi=500)
+for k, t in enumerate(NT):
+    if k < 5: num(t, k + 1, 0.13); cn(t, k + 1, 0.075); cn(t, k + 1, 0.030, toy)
+    if k > 2: G = (0, 0, 0, 0.45, 0.65, 0.85, 0.95, 1.0, 1.1)[k]; mu.add(deep(CNT[k] - 36, 1.7), t + 0.10, 0.115 * G); mu.add(strg(hz(CNT[k] - 24), 1.1, 0.03, 0.8), t + 0.10, 0.050 * G); boom(t + 0.10, 0.26 * G, 40, 1.4); fx.add(X('thud2', 0.5, hi=600), t + 0.10, 0.14 * G)
+amb('rumble', S('night2') + 0.05, S('hide3'), 0.075, 0.9, hi=170); pad(S('night2') + 0.1, S('hide3') + 0.1, (33, 40, 46), 0.020, att=1.6, rel=0.2); fx.add(X('whoosh', 0.35), S('night2') + 0.15, 0.10); [thump(end('l2') + d, 0.11) for d in (0.12, 0.29)]
+EY = w('l3', 4) - 0.1 + 0.72; boom(EY + 0.02, 0.34, 36, 1.8); fx.add(X('gasp', 1.1, dur=0.4), EY + 0.12, 0.07); [tock(S('hide3') + 0.05 + 0.061 * k, 0.030, 1.5) for k in range(24)]; pad(S('hide3'), S('last') + 0.35, (35, 41, 47, 53), 0.026, att=0.3, rel=0.25); big(end('m1') + 0.03, 0.42); fx.add(X('rubble', 0.7, dur=0.7, fade=0.4, hi=1200), end('m1') + 0.05, 0.09); big(end('m1') + 0.42, 0.24)
+[mu.add(pz(hz(n)), t, 0.050) for n, t in ((62, S('last') + 0.28), (64, S('last') + 0.46), (65, S('last') + 0.65))]
+master(loud=-15)
