@@ -16,7 +16,7 @@ def S(n, a=0., b=None, pitch=1., fi=.003, fo=.05):
     t = np.arange(len(x)) / SR; return x * np.clip(t / fi, 0, 1) * np.clip((len(x) / SR - t) / fo, 0, 1)
 def wide(x, d=.017): y = np.concatenate([np.zeros(int(d * SR)), x])[:len(x)]; return np.stack([x * .8 + y * .35, x * .35 + y * .8], 1)
 class Bus:
-    def __init__(s): s.d = np.zeros((N + 8 * SR, 2)); s.w = s.d.copy()
+    def __init__(s): s.d = np.zeros((N + 8 * SR, 2), 'f4' if DUR > 120 else float); s.w = s.d.copy()  # a long film in 32 bit: half the memory
     def add(s, t, x, g=1., pan=0., wet=.12):
         if x.ndim == 1: a = (np.clip(pan, -1, 1) + 1) * np.pi / 4; x = np.stack([x * np.cos(a), x * np.sin(a)], 1) * 1.2
         i = int(t * SR); x = x[max(0, -i):]; i = max(i, 0); x = x[:len(s.d) - i]; s.d[i:i + len(x)] += x * g; s.w[i:i + len(x)] += x * g * wet
