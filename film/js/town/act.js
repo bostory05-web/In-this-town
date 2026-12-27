@@ -3,7 +3,7 @@
 // and the mouth follows the loudness of the real voice. Walking comes by itself when a key moves x / z.
 import * as THREE from 'three';
 const V = (...a) => new THREE.Vector3(...a), PI = Math.PI, sin = Math.sin, cos = Math.cos, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), io = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-const N0 = { sad: 0, angry: 0, up: 0, asym: 0, lid: 0, wide: 1, pup: 1, lx: 0, ly: 0, shut: 0, joy: 0, curve: 0.6, open: 0, mw: 1, wob: 0, wet: 0, tear: 0, teeth: 0 };
+const N0 = { sad: 0, angry: 0, up: 0, asym: 0, lid: 0, wide: 1, pup: 1, lx: 0, ly: 0, shut: 0, joy: 0, curve: 0.6, open: 0, mw: 1, wob: 0, wet: 0, tear: 0, teeth: 0, om: 1.15 };
 export const FP = {
   calm: {}, warm: { curve: 1, open: 0.2, lid: 0.06, sad: 0.2, mw: 1.15 }, happy: { curve: 1, open: 0.5, up: 3, mw: 1.25 }, joy: { shut: 1, joy: 1, curve: 1, open: 0.62, up: 4, mw: 1.3 }, proud: { shut: 1, joy: 1, curve: 1, up: 4 },
   shock: { pup: 0.52, wide: 1.12, up: 7, curve: -0.1, open: 0.8, mw: 0.62 }, scared: { sad: 1.2, pup: 0.55, wide: 1.1, up: 4, curve: -0.9, open: 0.42, mw: 1.15, wob: 0.3 }, yell: { up: 5, wide: 1.08, pup: 0.8, curve: 0.2, open: 1, mw: 1.35, angry: 0.3 },
@@ -38,7 +38,7 @@ export function drawFace2(c, e, P) {
   if (P.beard) { c.fillStyle = 'rgba(60,34,50,0.17)'; c.beginPath(); c.ellipse(X(0), Y(-48), 46 * PX, 21 * PX, 0, 0, 7); c.fill(); }
   if (P.cream) { c.fillStyle = '#fff6ea'; c.strokeStyle = 'rgba(120,80,110,0.6)'; c.lineWidth = 1.1 * PX; for (const [a, b, r] of [[-17, -31, 5], [-13, -39, 4.4], [15, -29, 5.2], [12, -40, 4], [18, -37, 3.4], [-21, -37, 3], [0, -44, 3.6]]) { c.beginPath(); c.ellipse(X(a), Y(b), r * PX * 1.15, r * PX * 0.85, a, 0, 7); c.fill(); c.stroke(); } }
   // one mouth for everything: corners go up or down with the smile, the lower lip drops with the voice
-  const cx = X(0), cy = Y(P.mouthY || -33), o = clamp(e.open, 0, 1.15), w = 9 * e.mw * (1 - 0.12 * o) * PX, k = e.curve, up = -k * 3.2 * PX, wb = e.wob * 2.4 * PX, top = k * 3 * PX - o * 3.2 * PX, low = Math.max(k * 5.5 * PX, 0) * (o > 0.05 ? 1 : 1) + o * 17 * PX + Math.min(k, 0) * 4 * PX * (1 - o);
+  const cx = X(0), cy = Y(P.mouthY || -33), o = clamp(e.open, 0, e.om || 1.15), w = 9 * e.mw * (1 - 0.12 * o) * PX, k = e.curve, up = -k * 3.2 * PX, wb = e.wob * 2.4 * PX, top = k * 3 * PX - o * 3.2 * PX, low = Math.max(k * 5.5 * PX, 0) * (o > 0.05 ? 1 : 1) + o * 17 * PX + Math.min(k, 0) * 4 * PX * (1 - o);
   c.strokeStyle = INKC; c.lineWidth = 2.2 * PX; c.lineJoin = 'round'; c.beginPath();
   if (o < 0.07) { c.moveTo(cx - w, cy + up); wb > 0.3 ? c.bezierCurveTo(cx - w * 0.4, cy + top - wb * 2, cx - w * 0.15, cy + wb * 2, cx + w * 0.1, cy - wb) : c.quadraticCurveTo(cx, cy + low * 1.15 + Math.min(k, 0) * 3 * PX, cx + w, cy + up); wb > 0.3 && c.bezierCurveTo(cx + w * 0.35, cy - wb * 2, cx + w * 0.7, cy - wb, cx + w, cy + up); c.stroke(); return; }
   const lp = new Path2D(); lp.moveTo(cx - w, cy + up); lp.bezierCurveTo(cx - w * 0.5, cy + top, cx + w * 0.5, cy + top, cx + w, cy + up); lp.bezierCurveTo(cx + w * 0.92, cy + low, cx - w * 0.92, cy + low, cx - w, cy + up); lp.closePath(); c.fillStyle = '#5a1226'; c.fill(lp); c.save(); c.clip(lp);
@@ -47,7 +47,8 @@ export function drawFace2(c, e, P) {
   c.restore(); c.strokeStyle = INKC; c.lineWidth = 2.2 * PX; c.stroke(lp);
 }
 export function setFace2(Q, e) {
-  if (!Q.f2) { const cv = document.createElement('canvas'); cv.width = FW; cv.height = FH; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16; Q.f2 = { c: cv.getContext('2d'), tx, key: '' }; }
+  const hd = Q.hd ? 2 : 1; if (Q.f2 && Q.f2.hd !== hd) { Q.f2.tx.dispose(); Q.f2 = null; } // Q.hd: twice the sharpness, for a face that fills the picture
+  if (!Q.f2) { const cv = document.createElement('canvas'); cv.width = FW * hd; cv.height = FH * hd; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16; Q.f2 = { c: cv.getContext('2d'), tx, key: '', hd }; Q.f2.c.scale(hd, hd); }
   const key = Object.values(e).map((v) => v.toFixed(2)).join() + (Q.P.cream || 0); if (key !== Q.f2.key) { Q.f2.key = key; drawFace2(Q.f2.c, e, Q.P); Q.f2.tx.needsUpdate = true; } if (Q.faceMat.map !== Q.f2.tx) { const f = !Q.faceMat.map; Q.faceMat.map = Q.f2.tx; if (f) Q.faceMat.needsUpdate = true; }
 }
 const spring = (u, ant = 0.06) => { if (u <= 0) return 0; if (u < 0.22) return -ant * sin(PI * u / 0.22); u -= 0.2; return u > 2 ? 1 : 1 - Math.exp(-3.7 * u) * cos(4.3 * u); };
