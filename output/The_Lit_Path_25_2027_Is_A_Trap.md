@@ -5,7 +5,7 @@
 **Title:** 2027 Is A Trap.
 
 **Description:**
-Everybody waits for 2027. He starts today.
+Everybody waits for 2027. He starts today. 🔨
 What are you starting before January?
 #motivation #discipline #2027
 
