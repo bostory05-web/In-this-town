@@ -25,5 +25,5 @@ redo) for s in "$@"; do read a b < <(awk -v s=$s '$4==s{print $1,$2}' $B/shots.t
 join) set -e; I=(); F=; k=0
  for n in $(awk '{print $1}' $B/plan.txt); do [ -f $B/$n.ok ] || { echo "missing $n"; exit 1; }; I+=(-i $B/$n.mp4); F="$F[$k:v]"; k=$((k+1)); done
  ffmpeg -v error -y "${I[@]}" -filter_complex "${F}concat=n=$k:v=1[v]" -map '[v]' -r $FPS -c:v libx264 -preset medium -crf 15 -maxrate ${RATE:-18000k} -bufsize 36000k -pix_fmt yuv420p $B/film.mp4
- for v in ":mix" "_no_music:mix_nomusic"; do ffmpeg -v error -y -i $B/film.mp4 -i $B/aud/${v#*:}.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart output/$OUT${v%%:*}.mp4; done; ls -la output/$OUT*.mp4 ;;
+ for v in ":mix" "_no_music:mix_nomusic"; do ffmpeg -v error -y -i $B/film.mp4 -i $B/aud/${v#*:}.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart output/$OUT${v%%:*}.mp4; done; ls -la output/$OUT*.mp4 ;;
 esac
