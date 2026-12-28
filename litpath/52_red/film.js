@@ -92,3 +92,5 @@ for (const [a, d] of CL) ev(a, 'gate', 0.5 + d); { const f = (F, a, b, v) => { l
 play({ dur: DUR, draw, over, cuts: [C1, C2, C3, C4, C5, C6, C7, C8] }).then(() => S.signLater());
 window.DOOR = S.DOOR; window.SC = scene;
 window.JD0 = () => JD.O;
+
+window.MARK = 'Unmasked'; // this film is for the second channel
