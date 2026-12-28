@@ -4,12 +4,20 @@ const Q = new URLSearchParams(location.search); export const W = +(Q.get('w') ||
 const gl = document.createElement('canvas'), R = new T.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H, false); R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.autoClear = false; export { R };
 export const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, W / H, 0.12, 700); export const EV = (window.EVENTS = []), ev = (t, n, v = 1, p = 0) => EV.push({ t: +t.toFixed(3), n, v, p }); export const lin = (c, k = 1) => new T.Color(c).multiplyScalar(k), v3 = (a) => new T.Vector3(...a);
 // ---- the light, shared by everything
-const u = (v) => ({ value: v }), NL = 7; export const L = { kd: u(v3([0, 1, 0])), kc: u(lin('#fff')), sky: u(lin('#333')), gnd: u(lin('#111')), r1: u(v3([1, 0, 0])), c1: u(lin('#000')), r2: u(v3([-1, 0, 0])), c2: u(lin('#000')), lp: u(Array.from({ length: NL }, () => new T.Vector4())), lc: u(Array.from({ length: NL }, () => new T.Vector4(0, 0, 0, 0))), fc: u(lin('#05060b')), fd: u(0.02), gp: u(v3([0, 0, 0])), gc: u(lin('#000')), ga: u(new T.Vector2(20, 1)), foot: u(0), ps: u(0), sm: u(null), sM: u(new T.Matrix4()), sr: u(0.0016), rf: u(null), vp: u(new T.Vector2(W, H)), nz: u(null), wet: u(0), tm: u(0), fl: u(0) };
+const u = (v) => ({ value: v }), NL = 7; export const L = { kd: u(v3([0, 1, 0])), kc: u(lin('#fff')), sky: u(lin('#333')), gnd: u(lin('#111')), r1: u(v3([1, 0, 0])), c1: u(lin('#000')), r2: u(v3([-1, 0, 0])), c2: u(lin('#000')), lp: u(Array.from({ length: NL }, () => new T.Vector4())), lc: u(Array.from({ length: NL }, () => new T.Vector4(0, 0, 0, 0))), fc: u(lin('#05060b')), fd: u(0.02), gp: u(v3([0, 0, 0])), gc: u(lin('#000')), ga: u(new T.Vector2(20, 1)), foot: u(0), ps: u(0), sm: u(null), sM: u(new T.Matrix4()), sr: u(0.0016), rf: u(null), vp: u(new T.Vector2(W, H)), nz: u(null), wet: u(0), tm: u(0), fl: u(0), sea: u(new T.Vector4(0, 0, 0, 0)) };
 const VS = `attribute vec4 iC;attribute float iP;attribute float aI;varying vec3 wp,wn;varying vec2 uvv;varying vec4 vc;uniform float ps;
 #ifdef VAT
 uniform sampler2D tP,tN;uniform vec3 tS;vec4 ft(sampler2D t,float i){return texelFetch(t,ivec2(mod(i,1024.),floor(i/1024.)),0);}
 #endif
-void main(){vec3 p=position,n=normal;uvv=uv;vc=vec4(1.,1.,1.,1.);
+#ifdef CAPS
+attribute vec4 iA,iB;uniform float ow,pw;
+#endif
+void main(){vec3 p=position,n=normal;vc=vec4(1.,1.,1.,1.);
+#ifdef CAPS
+vec3 ax=iB.xyz-iA.xyz;float al2=length(ax);ax=al2>1e-4?ax/al2:vec3(0.,1.,0.);vec3 u1=normalize(cross(abs(ax.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.),ax)),u2=cross(u1,ax);vec3 nn=u1*p.x+ax*p.y+u2*p.z;float en=uv.x,rr0=mix(iA.w,iB.w,en);vec3 c0=mix(iA.xyz,iB.xyz,en);vc=iC;uvv=vec2(0.);float ex=ow>0.?max(ow,pw*(-(viewMatrix*vec4(c0,1.)).z)):0.;wp=c0+nn*(rr0+ex);wn=nn;vec4 vv=viewMatrix*vec4(wp,1.);gl_Position=projectionMatrix*vv;if(ow>0.){vv.z-=rr0*.8;vec4 q=projectionMatrix*vv;gl_Position.z=q.z/q.w*gl_Position.w;}return;
+#else
+uvv=uv;
+#endif
 #ifdef VAT
 float f=fract(iP)*tS.y,a=floor(f),b=mod(a+1.,tS.y);f-=a;p=mix(ft(tP,a*tS.x+aI).xyz,ft(tP,b*tS.x+aI).xyz,f);n=normalize(mix(ft(tN,a*tS.x+aI).xyz,ft(tN,b*tS.x+aI).xyz,f));
 #endif
@@ -18,10 +26,17 @@ mat4 m=modelMatrix;
 m=m*instanceMatrix;vc=iC;
 #endif
 vec4 w=m*vec4(p,1.);wp=w.xyz;wn=mat3(m)*n;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS = `precision highp float;precision highp sampler2DShadow;varying vec3 wp,wn;varying vec2 uvv;varying vec4 vc;uniform vec3 col,emi;uniform float ro,me,em,al;uniform sampler2D map,nz,rf;uniform vec2 rep;uniform vec3 kd,kc,sky,gnd,r1,c1,r2,c2,fc,gp,gc;uniform vec2 ga,vp;uniform float fd,foot,ps,sr,wet,tm,fl;uniform vec4 lp[${NL}],lc[${NL}];uniform sampler2DShadow sm;uniform mat4 sM;
+const FS = `precision highp float;precision highp sampler2DShadow;varying vec3 wp,wn;varying vec2 uvv;varying vec4 vc;uniform vec3 col,emi;uniform float ro,me,em,al;uniform sampler2D map,nz,rf;uniform vec2 rep;uniform vec3 kd,kc,sky,gnd,r1,c1,r2,c2,fc,gp,gc;uniform vec2 ga,vp;uniform float fd,foot,ps,sr,wet,tm,fl;uniform vec4 sea;uniform vec4 lp[${NL}],lc[${NL}];uniform sampler2DShadow sm;uniform mat4 sM;
 float shd(vec3 p,vec3 n){vec4 q=sM*vec4(p+n*.045,1.);vec3 c=q.xyz*.5+.5;if(c.x<.01||c.y<.01||c.x>.99||c.y>.99||c.z>1.)return 1.;float s=0.;for(int i=0;i<14;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/14.);s+=texture(sm,vec3(c.xy+vec2(cos(a),sin(a))*r*sr*2.4,c.z-.0012));}return s/14.;}
 float nse(vec2 p){return texture2D(nz,p).r;}
-void main(){if(ps>.5&&ps<1.5){gl_FragColor=vec4(1.);return;}if(ps>1.5&&wp.y<.0)discard;vec3 N=normalize(wn),A=col*vc.rgb;if(!gl_FrontFacing)N=-N;vec3 V=normalize(cameraPosition-wp);float rr=ro,mt=me;vec3 Em=emi*vc.a;
+void main(){if(ps>.5&&ps<1.5){
+#ifdef INK
+discard;
+#endif
+gl_FragColor=vec4(1.);return;}if(ps>1.5&&wp.y<.0)discard;vec3 N=normalize(wn),A=col*vc.rgb;if(!gl_FrontFacing)N=-N;vec3 V=normalize(cameraPosition-wp);float rr=ro,mt=me;vec3 Em=emi*vc.a;
+#ifdef INK
+{float hd=length(cameraPosition-wp);float f=1.-exp(-pow(hd*fd,1.6));gl_FragColor=vec4(mix(col,fc,f),1.);return;}
+#endif
 #ifdef MAP
 vec4 mp=texture2D(map,uvv*rep);if(mp.a<.5)discard;A*=mp.rgb;
 #endif
@@ -43,10 +58,13 @@ float w1=nse(wp.xz*.045),w2=nse(wp.xz*.21+.3),w3=nse(wp.xz*1.7);float pud=smooth
 #else
 c=A*d*(1.-mt*.75)*ft+mix(vec3(1.),A,mt)*sp*(F+mt*.4)*ft+(c1*a1+c2*a2)*fr*fr*.5*ft;
 #endif
+#ifdef SEA
+{float n1=nse(wp.xz*.031+tm*.011),n2=nse(wp.zx*.047-tm*.013),cs=1.-abs(n1-n2)*7.;cs=smoothstep(.1,1.,cs);float dd=length(wp.xz-sea.xy);float on=smoothstep(sea.z,sea.z-7.,dd)*sea.w;float ed=exp(-pow((dd-sea.z+2.)*.45,2.))*sea.w;Em=emi*(on*(.28+.95*cs)+ed*1.2)/(1.+dd*.018);c+=sky*fr*.9*(.6+cs*.8);}
+#endif
 c=min(c,vec3(1.6))+Em;
 vec3 vd=-V;float f=1.-exp(-pow(hd*fd,1.6));vec3 td=gp-cameraPosition;float tl=length(td);float sc2=pow(max(dot(vd,td/tl),0.),ga.x)*ga.y;vec3 fg=fc+gc*sc2;c=mix(c,fg,f);c+=gc*sc2*.12*clamp(hd/tl,0.,1.);gl_FragColor=vec4(c,al);}`;
 /** every surface: mat({ c, ro, me, emi, em, map, rock, floor, mask, side }) */
-export const mat = (o = {}) => { const m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: o.side ?? T.FrontSide, transparent: o.al < 1, defines: { ...(o.vat ? { VAT: 1 } : {}), ...(o.map && !o.mask ? { MAP: 1 } : {}), ...(o.mask ? { MASK: 1 } : {}), ...(o.rock ? { ROCK: 1 } : {}), ...(o.floor ? { FLOOR: 1 } : {}) }, uniforms: { ...L, col: u(lin(o.c || '#fff')), ro: u(o.ro ?? 0.6), me: u(o.me ?? 0), emi: u(lin(o.emi || '#000', o.em ?? 1)), al: u(o.al ?? 1), map: u(o.map || null), rep: u(new T.Vector2(...(o.rep || [1, 1]))), ...(o.vat ? { tP: u(o.vat.tP), tN: u(o.vat.tN), tS: u(new T.Vector3(o.vat.n, o.vat.np, 0)) } : {}) } }); return m; };
+export const mat = (o = {}) => { const m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: o.side ?? T.FrontSide, transparent: o.al < 1, defines: { ...(o.vat ? { VAT: 1 } : {}), ...(o.map && !o.mask ? { MAP: 1 } : {}), ...(o.mask ? { MASK: 1 } : {}), ...(o.rock ? { ROCK: 1 } : {}), ...(o.floor ? { FLOOR: 1 } : {}), ...(o.caps ? { CAPS: 1 } : {}), ...(o.ink ? { INK: 1 } : {}), ...(o.sea ? { SEA: 1 } : {}) }, uniforms: { ...L, ow: u(o.ow ?? 0), pw: u(o.pw ?? 0), col: u(lin(o.c || '#fff')), ro: u(o.ro ?? 0.6), me: u(o.me ?? 0), emi: u(lin(o.emi || '#000', o.em ?? 1)), al: u(o.al ?? 1), map: u(o.map || null), rep: u(new T.Vector2(...(o.rep || [1, 1]))), ...(o.vat ? { tP: u(o.vat.tP), tN: u(o.vat.tN), tS: u(new T.Vector3(o.vat.n, o.vat.np, 0)) } : {}) } }); return m; };
 export const tex = (w, h, f, o = {}) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = o.raw ? T.NoColorSpace : T.SRGBColorSpace; t.anisotropy = 4; const { raw, ...q } = o; Object.assign(t, q); return t; };
 { const n = 256, a = new Uint8Array(n * n * 4), G = (x, y, f, s) => { const X = Math.floor(x), Y = Math.floor(y), u_ = sm(x - X), v = sm(y - Y), r = (i, j) => rnd(((i % f) + f) % f + 131 * (((j % f) + f) % f), s); return mix(mix(r(X, Y), r(X + 1, Y), u_), mix(r(X, Y + 1), r(X + 1, Y + 1), u_), v); }; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0, k = 0.5; for (const f of [4, 8, 16, 32, 64]) { s += k * G(x / n * f, y / n * f, f, f); k *= 0.55; } a.fill(cl(s / 1.06) * 255, (y * n + x) * 4, (y * n + x) * 4 + 4); } const t = new T.DataTexture(a, n, n); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; L.nz.value = t; }
 export const rbox = (w, h, d, r = 0.04, s = 3) => { const G = new T.BoxGeometry(w, h, d, s * 2, s * 2, s * 2), p = G.attributes.position, n = G.attributes.normal, v = new T.Vector3(), q = new T.Vector3(), S = [w, h, d].map((x) => x / 2); r = Math.min(r, ...S); const rm = (c, a) => { const i = Math.round((c / a + 1) / 2 * s * 2), k = s * 2; return i <= 0 ? -a : i >= k ? a : i <= s - 1 ? -a + r * (1 - Math.cos(i / (s - 1) * Math.PI / 2)) * (s > 1 ? 1 : 0) : i >= s + 1 ? a - r * (1 - Math.cos((k - i) / (s - 1) * Math.PI / 2)) : 0; }; for (let i = 0; i < p.count; i++) { v.set(rm(p.getX(i), S[0]), rm(p.getY(i), S[1]), rm(p.getZ(i), S[2])); q.set(cl(v.x, -S[0] + r, S[0] - r), cl(v.y, -S[1] + r, S[1] - r), cl(v.z, -S[2] + r, S[2] - r)); v.sub(q); if (v.lengthSq() < 1e-9) v.fromBufferAttribute(n, i); v.normalize(); n.setXYZ(i, v.x, v.y, v.z); p.setXYZ(i, q.x + v.x * r, q.y + v.y * r, q.z + v.z * r); } return G; };
@@ -84,4 +102,4 @@ export function present(t) { scene.updateMatrixWorld(); cam.updateMatrixWorld();
   const f = fin.uniforms; f.uB.value = GR.bloom; f.uE.value = GR.ex; f.uA.value = GR.ao; f.uF.value = GR.fade; f.uS.value = GR.sat; f.uD.value = GR.ap > 0 ? 1 : 0; f.uT.value = (t * 7.13) % 5; f.uV.value = GR.vig; pass(fin, LD); pass(fxa, null); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(gl, 0, 0); }
 const pv = new T.Vector3(); export const scr = (p) => { pv.set(...p).project(cam); return [(pv.x * 0.5 + 0.5) * W, (0.5 - pv.y * 0.5) * H, pv.z]; }; export const pp = (t, a, b = 99, i = 0.2, o = 0.15) => Math.min(sg(t, a, a + i), 1 - sg(t, b - o, b));
 /** a small clean name over a head: soft shade behind, no outline */ export function name(s, p, k = 1, o = {}) { if (k <= 0) return; const [x, y, z] = scr(p); if (z > 1) return; const q = (o.size || 46) * Z; g.save(); g.globalAlpha = cl(k); g.font = `600 ${q}px Lab`; g.letterSpacing = `${q * 0.12}px`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = q * 0.5; g.fillStyle = o.c || '#fff'; g.fillText(s, x, y + (1 - E.o(cl(k))) * 14 * Z); g.fillText(s, x, y + (1 - E.o(cl(k))) * 14 * Z); g.restore(); }
-export async function play({ dur, draw, over, art }) { EV.sort((a, b) => a.t - b.t); window.shot = (t, ty = 'image/jpeg') => { t = Math.min(t, dur - 0.001); draw(t); present(t); if (over) over(t); if (!art && !Q.get('nomark')) { g.font = `600 ${27 * Z}px Lab`; g.letterSpacing = '0px'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.2)'; g.fillText('The Lit Path', W / 2, H * 0.795); } return cv.toDataURL(ty, 0.95); }; await document.fonts.load('600 40px Lab'); window.READY = true; if (!Q.get('render')) { const t0 = performance.now(), f = () => { window.shot(((performance.now() - t0) / 1000) % dur); requestAnimationFrame(f); }; f(); } }
+export async function play({ dur, draw, over, art }) { EV.sort((a, b) => a.t - b.t); let warm = 0; window.shot = (t, ty = 'image/jpeg') => { t = Math.min(t, dur - 0.001); if (!warm++) { draw(t); present(t); } draw(t); present(t); if (over) over(t); if (!art && !Q.get('nomark')) { g.font = `600 ${27 * Z}px Lab`; g.letterSpacing = '0px'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.2)'; g.fillText('The Lit Path', W / 2, H * 0.795); } return cv.toDataURL(ty, 0.95); }; await document.fonts.load('600 40px Lab'); window.READY = true; if (!Q.get('render')) { const t0 = performance.now(), f = () => { window.shot(((performance.now() - t0) / 1000) % dur); requestAnimationFrame(f); }; f(); } }
