@@ -548,3 +548,6 @@ Develop on the session branch given in the task; commit with the attribution lin
     A film can be built while the one before it renders, because the snapshot does not change.
   - Traps: `Shards.burst` needs a speed (number = every direction, vector = one way); a wrong value drew nothing and gave no error, so look at a still of every burst. A knocked-out figure must land inside the 9:16 picture (about 1.2 m from the middle at distance 6), or the scene is empty. Names stay below the big line at the top.
   - The competitors that week: the biggest film ("He Won Everything. And Lost.", 8M) changes the lead every 2-3 s, turns a win round and ends on a grand picture.
+- **Video 48 "Who Is Purple? Part 2" (`litpath/48_purple2/`, Unmasked Motion, Dec 28, 2026)**: the viewer said part 1 did not hold people (four small runners, the question only at 35 s). So: a close punch in frame 0 with "WHO IS HE?" at once, only two fighters (Purple, DOUBT) in one ring, one clue per round (light in the cracked visor,
+  white hand, gold band), knocked down at 60 %, half a face at the end with "Y _ U"; his last punch at the lens runs into frame 0. Reusable: `kit6/fight.js` (fighting poses `P`, `seq`, `num`), the torn hood `HOOD`, the ring, `fig({}, { hc })` (another head colour).
+  Watermark: `EXTRA='&mark=Unmasked%20Motion'`.
