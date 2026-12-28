@@ -558,3 +558,4 @@ Develop on the session branch given in the task; commit with the attribution lin
   Traps: `E` has no `io`; posts on the camera side must stay below the floor in side views; a glow sprite of the gate washes everything out when the camera stands in front of it (`gl: 0`).
   The viewer on the first version: "Do better animation in the beginning with the legs". A lying pose (`P` = 90 degrees) turns the feet round the hips too, so `fL [x, 0.04, 0]` folds the legs into a stump: write feet with `back(x, distance behind the hips, height)` as in `PRONE` (v2). `lie` in `kit6/acts.js` has the same fault.
   A dragging step: the foot moves first and stays planted, the hips follow. Look at the legs in every motion strip.
+  A glow sprite whose middle lies behind the camera switches on and off (a colour jump of the whole picture): hide it in that shot (`gl2.visible`). `litpath/kit6/tools/bgj.py <mp4>` lists every background jump; only cuts may be in the list.
