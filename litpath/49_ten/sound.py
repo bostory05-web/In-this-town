@@ -1,0 +1,41 @@
+import os, sys; os.environ['DUR'] = '31'; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kit'))
+from snd2 import *; from song import Song
+for e in EV:
+    t, n, v, p = e['t'], e['n'], e['v'], e['p']
+    if n == 'toll': fx.add(t, S('bell', pitch=.75), .55 * v, 0, .3); mu.add(t, drum(120, 36, 1.), .6 * v)
+    elif n == 'tick': fx.add(t, S('clocktick', 0, .3, .9), .3 * v, 0, .15)
+    elif n == 'grab': fx.add(t, S('thump', pitch=1.1), .7 * v); fx.add(t, S('flap', 0, .3, .8, .01, .1), .4 * v); fx.add(t + .03, S('grunt', 0, .5, 1.05), .22 * v)
+    elif n == 'fall': fx.add(t, S('thud', pitch=.75), .8 * v); fx.add(t, S('slam', pitch=.85), .4 * v, 0, .2); fx.add(t + .25, S('scrape', 0, .8, .8, .05, .4), .22 * v)
+    elif n == 'kick': fx.add(t, S('punch', pitch=.85), .95 * v); fx.add(t, S('thump', pitch=.75), .7 * v); mu.add(t, drum(150, 40, .7), .7 * v)
+    elif n == 'slamd': fx.add(t, S('slam', pitch=.6), .9 * v, 0, .3); fx.add(t, S('boomfar', pitch=.8), .9 * v); fx.add(t + .03, S('rubble', 0, 1., .9, .01, .5), .35); mu.add(t, drum(150, 32, 1.1), .9 * v)
+    elif n == 'glass': fx.add(t, S('jarbreak', pitch=.7), .8 * v); fx.add(t, S('crash', pitch=1.1), .45 * v); fx.add(t, S('punch', pitch=.8), .8); fx.add(t + .08, S('jarbreak', pitch=1.1), .35)
+    elif n == 'slide': fx.add(t, S('scrape', 0, .45, .7, .02, .15), .45 * v); fx.add(t + .35, S('woodhit', pitch=.7), .4)
+    elif n == 'leap': fx.add(t, S('whoosh', pitch=.95), .42 * v); fx.add(t, S('step1', pitch=.8), .5)
+    elif n == 'bedf': fx.add(t, S('mattress', pitch=.85), .95 * v); fx.add(t + .35, S('mattress', pitch=1.1), .25)
+    elif n == 'chainf': fx.add(t, S('chain', 0, .7, 1.1, .01, .2), .5 * v); fx.add(t, S('whoosh2', pitch=1.2), .25)
+    elif n == 'chainh': fx.add(t, S('chaindrop', 0, .8, 1., .003, .3), .65 * v); fx.add(t + .1, S('strain', 0, 1.1, .95, .05, .3), .22)
+    elif n == 'crumble': fx.add(t, S('crack1', pitch=.7), .6); fx.add(t, S('rubble', 0, 1.5, .8, .01, .7), .6); fx.add(t + .12, S('crack2', pitch=.6), .5)
+    elif n == 'handon': fx.add(t, S('thump', pitch=1.2), .8); fx.add(t, S('clay', 0, .2, .8), .35); fx.add(t + .04, S('grunt', 0, .5, 1.), .25)
+    elif n == 'slip': fx.add(t, S('scrape2', 0, .3, 1.1, .005, .1), .5); [fx.add(t + .1 * i, S(f'piece{i + 1}', 0, .3, 1.1), .25) for i in range(4)]
+    elif n == 'pull': fx.add(t, S('strain', 0, .6, 1., .03, .2), .25); fx.add(t + .4, S('step2'), .4)
+    elif n == 'slideg': fx.add(t, S('scrape', 0, .9, 1., .02, .4), .5); fx.add(t, S('swish', pitch=.7), .4)
+    elif n == 'smash': fx.add(t, S('slam', pitch=.5), 1., 0, .35); fx.add(t, S('boomfar', pitch=.65), 1.1); fx.add(t, wide(S('crash', pitch=.65)), .5); fx.add(t + .05, S('rubble', 0, 1.2, .8, .01, .6), .5); mu.add(t, drum(150, 30, 1.3), 1.)
+    elif n == 'dragstep': fx.add(t, S('boots', 0, .4, .8, .01, .1), .6 * v); fx.add(t, S('thud2', pitch=.8), .6 * v); fx.add(t - .2, S('scrape', .1, .5, .7, .05, .2), .3 * v); fx.add(t - .1, S('cracks', 0, .5, 1.1, .01, .2), .4 * v); mu.add(t, drum(120, 38, .8), .75 * v)
+    elif n == 'dusty': fx.add(t, S('debris1', pitch=1.1), .6); fx.add(t, S('poof'), .4)
+    elif n == 'gate': fx.add(t - .5, S('grind', 0, .5, .8, .05, .05), .5); fx.add(t, S('bigdoor', pitch=.6), 1.1, 0, .35); fx.add(t, S('slam', pitch=.45), 1., 0, .3); fx.add(t, S('boomfar', pitch=.6), 1.1); mu.add(t, drum(150, 30, 1.4), 1.)
+    elif n == 'dawn': [mu.add(t + .09 * i, piano([62, 66, 69, 74, 78, 81][i], 1.8), .13, (-1) ** i * .3, .5) for i in range(6)]
+    elif n == 'burst': fx.add(t, S('crack1', pitch=.8), .8); fx.add(t, S('debris2', pitch=.9), .6); fx.add(t + .06, S('thump', pitch=1.), .8); mu.add(t, drum(150, 34, 1.), .9)
+    else: std(t, n, v, p)
+bed('rumble', 0, 26.6, .10, 700, 1.); bed('wind', 0, 31, .03, 900, 1.)
+K = 2.6; s = Song(240 / K * 1.0, 38)  # one bar for every number; d minor
+R8 = (0, 7, 4, 7, 2, 7, 4, 7)
+s.hit(.02, 0, 122); s.ost(.05, [0], 'str', 88, 1, 4, R8); s.low(0, [0], 'cello', 100, 0, 1)
+s.ost(K, [0, 5, 3], 'str', 94, 1, 4, R8); s.drums(K, 3, 'pulse', 108); s.low(K, [0, 5, 3], 'cello', 102, 0, 2); s.pads(3 * K, [3], 'choir', 50, 1)
+s.ost(4 * K, [0, 5], 'str', 100, 1, 4, R8); s.drums(4 * K, 2, 'epic', 108); s.low(4 * K, [0, 5], 'cello', 106, 0, 2); s.tune(4 * K, [(0, 2, 7), (2, 2, 9), (4, 2, 11), (6, 2, 9)], 'horn', 92, 0)
+s.ost(6 * K, [4], 'str', 106, 1, 4, R8); s.drums(6 * K, 1, 'epic', 114); s.low(6 * K, [4], 'cello', 108, 0, 1); s.roll(17.2, 18.4, 30, 110); s.hit(19.32, 0, 120)
+s.pads(19.5, [5], 'choir', 46, 1, 1.9); s.tune(19.6, [(0, 1.2, 4), (1.2, 1.2, 2)], 'cello', 84, 1); s.drums(21.2, 1, 'heart', 104); s.swell(21.4, 23.8, 0, 'trem', 1); s.tune(22.2, [(0, 1.2, 4), (1.2, 1.3, 7)], 'cello', 92, 1)
+s.ost(23.8, [4], 'str', 112, 1, 4, R8); s.roll(23.9, 26.4, 30, 126); s.low(23.8, [4], 'cello', 110, 0, 1); s.swell(24, 26.5, 4, 'trem', 1); s.hit(26.55, 5, 127)
+s.sc = [0, 2, 4, 5, 7, 9, 11]; s.full(28.05, [0], [(0, 1.6, 7), (1.6, 1.2, 9)], .8); s.pads(26.7, [0], 'choir', 56, 1, 1.4); s.pads(26.7, [0], 'slow', 60, 1, 1.4)
+s.ev = [e for e in s.ev if e[1] < 29.6 or e[1] > 40]
+s.roll(29.7, 30.95, 40, 118)
+mu.add(0, s.render(sys.argv[2] + '.song.wav'), 2.4, 0, .05); finish(.2, 1.0, 1.)
