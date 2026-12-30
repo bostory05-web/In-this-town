@@ -1,0 +1,15 @@
+# 61: One Arrow Left
+import os, sys; os.environ['DUR'] = '27.0'; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kit'))
+from riser import *
+fx.add(0, riser(1.94, 120, 4800, (82, 392)), 1.5)
+effects(EV)
+bed('wind', 0, 27, .14, 1100, .85)
+s = Song(122, 40)
+s.hit(0, 0, 114); s.ost(0, [0], 'str', 82, 1, 2, (0, 2, 0, 3, 0, 2, 0, 4)); s.hit(1.95, 0, 120)
+s.arp(2.2, [0], 'pizz', 70, 1); s.hit(4.7, 5, 116); s.pads(4.8, [5], 'brass', 60, 0)
+s.arp(6.3, [3], 'pizz', 70, 1); s.pads(7.7, [3], 'warm', 62, 1); s.pads(9.3, [0], 'cello', 66, 0)
+B = 4 * s.b; s.low(10.4, [0, 5], 'cello', 98, -1, 2, .7); s.ost(10.4, [0, 5], 'str', 86, 1, 4, (0, 0, 2, 0)); s.drums(10.4, 2, 'rock', 98)
+s.hit(14.4, 0, 114); s.pads(14.5, [0], 'warm', 64, 0); s.drums(14.5, 1, 'heart', 90); s.pads(16.9, [5], 'choir', 66, 1); s.roll(18.6, 19.5, 30, 108)
+s.hit(19.5, 3, 114); s.pads(20.6, [3], 'choir', 60, 2, 1)
+s.hit(21.3, 5, 124); s.full(21.3, [5, 6], [(0, 1.5, 4), (1.5, .5, 5), (2, 2, 7), (4, 1.5, 6), (5.5, 1.5, 8)], 1.); s.pads(25.0, [0], 'brass', 70, 0); s.roll(25.4, 26.95, 36, 120)
+end(s, rise=1.92)
