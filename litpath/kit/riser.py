@@ -53,3 +53,30 @@ def end(s, song=2.4, rise=1.92, vol=3.2, gm=.2):
     import subprocess; mu.add(0, s.render(sys.argv[2] + '.song.wav'), song, 0, .05); finish(gm, 1.0, 1.); o = sys.argv[2]; os.replace(o, o + '.a.wav')
     env = f"asetnsamples=256,volume='if(lt(t,0.12),1,if(lt(t,0.4),1-0.68*(t-0.12)/0.28,if(lt(t,{rise}),0.32+0.88*pow((t-0.4)/{rise - .4},1.5),if(lt(t,{rise + .38}),1.2-0.2*(t-{rise})/0.38,1))))':eval=frame," if rise else ''
     subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', o + '.a.wav', '-af', f'{env}volume={vol}dB,alimiter=limit=0.82:attack=4:release=60:level=0:latency=1', '-ar', str(SR), '-c:a', 'pcm_s24le', o], check=True)
+class Rise(Song):
+    """a song that climbs with the story (the viewer: 'music motivation like rise music')"""
+    def sec(s, a, b, f):
+        i = len(s.ev); f(int(np.ceil((b - a) / (4 * s.b) + .01))); s.ev[i:] = [(n, t, min(d, b - t), m, v) for n, t, d, m, v in s.ev[i:] if t < b - .04]
+    def climb(s, steps, low, up, drop, end, mel, prog=(0, 5, 3, 4), full=(0, 5, 2, 6), pat=(0, 2, 4, 7, 4, 2, 4, 2)):
+        """steps: times where the story takes a step (each adds a layer); low: it goes quiet; up: the climb starts; drop: the winning move; end"""
+        T = list(steps) + [low]; P = lambda n, k=0: [prog[(i + k) % len(prog)] for i in range(n)]
+        for q, (a, b) in enumerate(zip(T, T[1:])):
+            s.hit(a, prog[q % len(prog)], 106 + 3 * min(q, 5)); K = ['pulse', 'half', 'epic', 'epic', 'epic', 'epic'][min(q, 5)]
+            s.sec(a, b, lambda n: (s.low(a, P(n, q), 'cello', 92 + 3 * min(q, 5), -1, 2, .7), s.drums(a, n, K, 92 + 4 * min(q, 4)), s.ost(a, P(n, q), 'str', 74 + 5 * min(q, 4), 1, 2 if q == 0 else 4, pat)))
+            if q >= 2: s.sec(a, b, lambda n: (s.pads(a, P(n, q), 'horn', 62 + 4 * q, 0), s.drums(a, n, 'trap', 66)))
+            if q >= 3: s.sec(a, b, lambda n: (s.pads(a, P(n, q), 'choir', 74, 1), s.ost(a, P(n, q), 'violin', 70 + 3 * q, 2, 4, pat)))
+            if q >= 4: s.sec(a, b, lambda n: (s.pads(a, P(n, q), 'brass', 66, 0), s.low(a, P(n, q), 'bass', 88, -1, 2, .8)))
+            s.roll(max(a, b - .55), b - .03, 40, 84 + 5 * min(q, 5), 38) if q and b - a > 1.5 else None
+        for i, d in enumerate((0, 2, 4, 2, 3, 4)):
+            t = low + .25 + i * s.b * 1.5
+            if t < up + .3: s.n('piano', t, 1.8, s.deg(d) + 12, 62); i % 2 == 0 and s.n('piano', t, 2.4, s.deg(0) - 12, 50)
+        s.sec(low + .2, up, lambda n: s.drums(low + .2, n, 'heart', 66)); g = drop - .1; L = g - up
+        for i, d in enumerate((0, 2, 4, 7)): s.n('trem', up + i * L / 4, L - i * L / 4, s.deg(d) + 12, 60 + 12 * i); s.n('choir', up + i * L / 4, L - i * L / 4, s.deg(d) + 12, 56 + 12 * i)
+        k = int(L / (s.b / 2)); [s.n('cello', up + i * L / k, L / k * .7, s.deg(int(7 * i / k)), 62 + 50 * i / k) for i in range(k)]; s.roll(up + L * .35, g, 24, 118, 38); [s.dr(up + i * s.b, 36, 60 + 50 * i * s.b / L) for i in range(int(L / s.b))]
+        s.hit(drop, 0, 127); s.dr(drop, 57, 120); s.sec(drop, end, lambda n: (s.full(drop, [full[i % 4] for i in range(n)], [(b + 16 * r, l, d) for r in range(-(-n // 4)) for b, l, d in mel], 1.02), s.ost(drop, [full[i % 4] for i in range(n)], 'violin', 84, 2, 4, (7, 4, 2, 4)), s.drums(drop, n, 'trap', 78))); s.hit(end, 0, 120)
+    def loop(s, b, n=5): """the hits that lead back into frame 0""" ; [s.hit(b - 1.6 + 1.5 * i / n, 0, 96 + 5 * i) for i in range(n)] if 0 else None; s.roll(b - 1.5, b - .04, 30, 116, 38); s.sec(b - 1.9, b, lambda k: (s.drums(b - 1.9, k, 'epic', 96), s.ost(b - 1.9, [0] * k, 'str', 84, 1, 4, (0, 0, 1, 0))))
+MEL = [(0, 1.5, 4), (1.5, .5, 5), (2, 2, 7), (4, 1.5, 8), (5.5, .5, 7), (6, 2, 5), (8, 1.5, 6), (9.5, .5, 7), (10, 2, 9), (12, 1, 8), (13, 1, 7), (14, 2, 8)]
+MEL2 = [(0, 1, 7), (1, 1, 4), (2, 1.5, 9), (3.5, .5, 8), (4, 2, 7), (6, 1, 5), (7, 1, 7), (8, 1, 6), (9, 1, 9), (10, 2, 11), (12, 1.5, 10), (13.5, .5, 9), (14, 2, 8)]
+def start(s, d=1.92):
+    """under the opening riser"""
+    fx.add(0, riser(d, 95, 4500, (82, 392)), 1.5); s.hit(0, 0, 112); s.sec(0, d, lambda n: (s.ost(0, [0] * n, 'str', 84, 1, 4, (0, 0, 1, 0, 2, 0, 1, 0)), s.drums(0, n, 'epic', 92)))
