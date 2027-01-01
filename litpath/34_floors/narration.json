@@ -1,0 +1,677 @@
+{
+ "lines": [
+  {
+   "id": "a1",
+   "who": "path",
+   "hold": 0.5,
+   "text": "The floor is falling, and he is still asleep."
+  },
+  {
+   "id": "a2",
+   "who": "path",
+   "hold": 3.2,
+   "text": "This tower has one hundred floors."
+  },
+  {
+   "id": "a3",
+   "who": "path",
+   "hold": 0.3,
+   "text": "It has only one door, and that door is at the very top."
+  },
+  {
+   "id": "a4",
+   "who": "path",
+   "hold": 0.6,
+   "text": "Five strangers woke up at the bottom today."
+  },
+  {
+   "id": "a5",
+   "who": "path",
+   "hold": 0.5,
+   "text": "This is Talent. He has never had to try."
+  },
+  {
+   "id": "a6",
+   "who": "path",
+   "hold": 0.4,
+   "text": "This is Anger. He breaks what he can't open."
+  },
+  {
+   "id": "a7",
+   "who": "path",
+   "hold": 0.4,
+   "text": "This is Motivation. Nobody starts faster than he does."
+  },
+  {
+   "id": "a8",
+   "who": "path",
+   "hold": 0.4,
+   "text": "This is Discipline. He counts every step he takes."
+  },
+  {
+   "id": "a9",
+   "who": "path",
+   "hold": 0.7,
+   "text": "And this one has no name at all."
+  },
+  {
+   "id": "a10",
+   "who": "path",
+   "hold": 0.3,
+   "text": "The others looked at him once, and never again."
+  },
+  {
+   "id": "a11",
+   "who": "path",
+   "hold": 0.7,
+   "text": "On the wall, somebody had written the only rule."
+  },
+  {
+   "id": "a12",
+   "who": "path",
+   "hold": 1.6,
+   "text": "Only one gets out."
+  },
+  {
+   "id": "a13",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Then the tower took the first floor back."
+  },
+  {
+   "id": "a14",
+   "who": "path",
+   "hold": 4.4,
+   "text": "There is no way down anymore. There is only up."
+  },
+  {
+   "id": "a15",
+   "who": "path",
+   "hold": 0.6,
+   "text": "By the end, you will know who he is."
+  },
+  {
+   "id": "a16",
+   "who": "path",
+   "hold": 0.3,
+   "text": "And you will wish that you had looked more closely."
+  },
+  {
+   "id": "b1",
+   "who": "path",
+   "hold": 1.6,
+   "text": "Floor ten belongs to Fear."
+  },
+  {
+   "id": "b2",
+   "who": "path",
+   "hold": 0.4,
+   "text": "One narrow beam, over ten floors of nothing."
+  },
+  {
+   "id": "b3",
+   "who": "path",
+   "hold": 0.6,
+   "text": "And down there in the dark, something is looking back."
+  },
+  {
+   "id": "b4",
+   "who": "path",
+   "hold": 1.2,
+   "text": "Talent crosses it in three jumps."
+  },
+  {
+   "id": "b5",
+   "who": "path",
+   "hold": 1.0,
+   "text": "Anger crosses it shouting."
+  },
+  {
+   "id": "b6",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Motivation runs, and he does not look down."
+  },
+  {
+   "id": "b7",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Discipline takes forty steps, and he counts all of them."
+  },
+  {
+   "id": "b8",
+   "who": "path",
+   "hold": 1.0,
+   "text": "The one without a name can't even stand up."
+  },
+  {
+   "id": "b9",
+   "who": "path",
+   "hold": 0.4,
+   "text": "So he goes on his hands and knees."
+  },
+  {
+   "id": "b10",
+   "who": "path",
+   "hold": 1.3,
+   "text": "And halfway across, he looks down."
+  },
+  {
+   "id": "b11",
+   "who": "path",
+   "hold": 2.6,
+   "text": "Fear does not push you. Fear waits until you stop moving."
+  },
+  {
+   "id": "b12",
+   "who": "path",
+   "hold": 1.6,
+   "text": "He is shaking the whole way, but he is moving."
+  },
+  {
+   "id": "b13",
+   "who": "path",
+   "hold": 2.4,
+   "text": "He is last again. But he is across."
+  },
+  {
+   "id": "c1",
+   "who": "path",
+   "hold": 1.8,
+   "text": "On floor twenty five, nothing attacks them."
+  },
+  {
+   "id": "c2",
+   "who": "path",
+   "hold": 0.4,
+   "text": "There is a fire, there are five warm beds, and the door is wide open."
+  },
+  {
+   "id": "c3",
+   "who": "path",
+   "hold": 0.5,
+   "text": "That makes it the most dangerous room in the tower."
+  },
+  {
+   "id": "c4",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Five minutes, they tell each other. Only five minutes."
+  },
+  {
+   "id": "c5",
+   "who": "path",
+   "hold": 1.0,
+   "text": "And nobody sees that the door is getting smaller."
+  },
+  {
+   "id": "c6",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Motivation falls asleep first, and his fire goes down with him."
+  },
+  {
+   "id": "c7",
+   "who": "path",
+   "hold": 0.4,
+   "text": "He was the fastest of them all, as long as it was new."
+  },
+  {
+   "id": "c8",
+   "who": "path",
+   "hold": 1.0,
+   "text": "Discipline gets up, because it is time to get up."
+  },
+  {
+   "id": "c9",
+   "who": "path",
+   "hold": 0.3,
+   "text": "He does not feel like it. He never said that he did."
+  },
+  {
+   "id": "c10",
+   "who": "path",
+   "hold": 0.9,
+   "text": "The one without a name can't open his eyes."
+  },
+  {
+   "id": "c11",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Then something burns his hand."
+  },
+  {
+   "id": "c12",
+   "who": "path",
+   "hold": 0.7,
+   "text": "It is one small spark, the last one that Motivation had."
+  },
+  {
+   "id": "c13",
+   "who": "path",
+   "hold": 0.7,
+   "text": "He takes it with him, and he runs for the door."
+  },
+  {
+   "id": "c14",
+   "who": "path",
+   "hold": 4.2,
+   "text": "Now there are only four of them."
+  },
+  {
+   "id": "d1",
+   "who": "path",
+   "hold": 1.6,
+   "text": "Floor forty is full of people, and they are all clapping."
+  },
+  {
+   "id": "d2",
+   "who": "path",
+   "hold": 0.4,
+   "text": "But they are not clapping for everyone. They are clapping for Talent."
+  },
+  {
+   "id": "d3",
+   "who": "path",
+   "hold": 0.6,
+   "text": "Every screen shows him winning, again and again."
+  },
+  {
+   "id": "d4",
+   "who": "path",
+   "hold": 0.6,
+   "text": "The stairs are right behind him. He only has to turn around."
+  },
+  {
+   "id": "d5",
+   "who": "path",
+   "hold": 0.6,
+   "text": "One more minute, he says. They love me here."
+  },
+  {
+   "id": "d6",
+   "who": "path",
+   "hold": 0.9,
+   "text": "The one without a name pulls at his arm."
+  },
+  {
+   "id": "d7",
+   "who": "path",
+   "hold": 0.9,
+   "text": "But nobody can pull Talent away from himself."
+  },
+  {
+   "id": "d8",
+   "who": "path",
+   "hold": 1.2,
+   "text": "Nobody beat him. He simply stopped climbing."
+  },
+  {
+   "id": "d9",
+   "who": "path",
+   "hold": 2.6,
+   "text": "Then the screens turn to the one without a name, and the clapping stops."
+  },
+  {
+   "id": "d10",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Not one person in that room believes that he will make it."
+  },
+  {
+   "id": "d11",
+   "who": "path",
+   "hold": 1.0,
+   "text": "He looks at them, and then he takes the stairs."
+  },
+  {
+   "id": "m1",
+   "who": "path",
+   "hold": 1.8,
+   "text": "Floor forty four is water."
+  },
+  {
+   "id": "m2",
+   "who": "path",
+   "hold": 2.2,
+   "text": "Floor forty nine is fire."
+  },
+  {
+   "id": "m3",
+   "who": "path",
+   "hold": 2.2,
+   "text": "Floor fifty three is cold, and it stays cold for a long time."
+  },
+  {
+   "id": "m4",
+   "who": "path",
+   "hold": 1.0,
+   "text": "He is still last. But he is not as far behind as he was."
+  },
+  {
+   "id": "e1",
+   "who": "path",
+   "hold": 1.6,
+   "text": "On floor sixty, somebody is already waiting for them."
+  },
+  {
+   "id": "e2",
+   "who": "path",
+   "hold": 0.5,
+   "text": "He has your size, your hands, and your shape."
+  },
+  {
+   "id": "e3",
+   "who": "path",
+   "hold": 0.4,
+   "text": "And whatever you do, he does it at the same moment."
+  },
+  {
+   "id": "e4",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Anger hits first. Anger always hits first."
+  },
+  {
+   "id": "e5",
+   "who": "path",
+   "hold": 1.0,
+   "text": "And the punch comes right back."
+  },
+  {
+   "id": "e6",
+   "who": "path",
+   "hold": 0.8,
+   "text": "So he hits harder, and it comes back harder."
+  },
+  {
+   "id": "e7",
+   "who": "path",
+   "hold": 1.6,
+   "text": "He is the strongest of them all, and he is losing to himself."
+  },
+  {
+   "id": "e8",
+   "who": "path",
+   "hold": 0.9,
+   "text": "The one without a name is on the ground as well."
+  },
+  {
+   "id": "e9",
+   "who": "path",
+   "hold": 0.6,
+   "text": "He lifts his fists, and the other one lifts his."
+  },
+  {
+   "id": "e10",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Then he has an idea that Anger never had."
+  },
+  {
+   "id": "e11",
+   "who": "path",
+   "hold": 0.5,
+   "text": "He puts his hands down."
+  },
+  {
+   "id": "e12",
+   "who": "path",
+   "hold": 1.8,
+   "text": "There is nobody left to fight, and the wall begins to open."
+  },
+  {
+   "id": "e13",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Anger can't hear them. He is still hitting."
+  },
+  {
+   "id": "e14",
+   "who": "path",
+   "hold": 1.0,
+   "text": "And with his last punch, he breaks the way open for the other two."
+  },
+  {
+   "id": "e15",
+   "who": "path",
+   "hold": 2.8,
+   "text": "Now there are two of them, and thirty floors of stairs."
+  },
+  {
+   "id": "f1",
+   "who": "path",
+   "hold": 1.0,
+   "text": "No monster lives here, and nobody is watching."
+  },
+  {
+   "id": "f2",
+   "who": "path",
+   "hold": 0.5,
+   "text": "It is the same step, ten thousand times."
+  },
+  {
+   "id": "f3",
+   "who": "path",
+   "hold": 0.8,
+   "text": "This is where most people sit down."
+  },
+  {
+   "id": "f4",
+   "who": "path",
+   "hold": 1.2,
+   "text": "On floor seventy, his legs stop."
+  },
+  {
+   "id": "f5",
+   "who": "path",
+   "hold": 0.7,
+   "text": "Go on without me, he says."
+  },
+  {
+   "id": "f6",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Discipline does not give a speech. He only says, next step."
+  },
+  {
+   "id": "f7",
+   "who": "path",
+   "hold": 1.4,
+   "text": "So they stop counting floors, and they count one step."
+  },
+  {
+   "id": "f8",
+   "who": "path",
+   "hold": 1.4,
+   "text": "Floor seventy five. Floor eighty. Floor eighty five."
+  },
+  {
+   "id": "f9",
+   "who": "path",
+   "hold": 1.6,
+   "text": "And on floor ninety, the stairs end."
+  },
+  {
+   "id": "f10",
+   "who": "path",
+   "hold": 1.2,
+   "text": "There is a hole in the tower, and there is no next step."
+  },
+  {
+   "id": "f11",
+   "who": "path",
+   "hold": 0.6,
+   "text": "For the first time, Discipline does not know what to do."
+  },
+  {
+   "id": "f12",
+   "who": "path",
+   "hold": 0.8,
+   "text": "The floor is breaking, and the gap is too wide for him."
+  },
+  {
+   "id": "f13",
+   "who": "path",
+   "hold": 0.8,
+   "text": "So Discipline kneels down, and he puts his hands together."
+  },
+  {
+   "id": "f14",
+   "who": "path",
+   "hold": 0.6,
+   "text": "If there is no next step, he says, then I will be the step."
+  },
+  {
+   "id": "f15",
+   "who": "path",
+   "hold": 1.2,
+   "text": "And the one without a name jumps, the way that Talent jumps."
+  },
+  {
+   "id": "f16",
+   "who": "path",
+   "hold": 3.6,
+   "text": "When he looks back, there is nobody there."
+  },
+  {
+   "id": "f17",
+   "who": "path",
+   "hold": 0.9,
+   "text": "There is only a headband in his hand."
+  },
+  {
+   "id": "g1",
+   "who": "path",
+   "hold": 2.2,
+   "text": "Floor ninety nine is completely dark."
+  },
+  {
+   "id": "g2",
+   "who": "path",
+   "hold": 0.6,
+   "text": "And in the dark there is a voice, and he knows it very well."
+  },
+  {
+   "id": "g3",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Talent was faster than you, it says. Anger was stronger than you."
+  },
+  {
+   "id": "g4",
+   "who": "path",
+   "hold": 0.6,
+   "text": "Discipline is gone, because he had to carry you."
+  },
+  {
+   "id": "g5",
+   "who": "path",
+   "hold": 0.7,
+   "text": "You were last on every single floor. So why should it be you?"
+  },
+  {
+   "id": "g6",
+   "who": "path",
+   "hold": 1.6,
+   "text": "He has no answer. He only has what they left him."
+  },
+  {
+   "id": "g7",
+   "who": "path",
+   "hold": 0.9,
+   "text": "He opens his hand, and the spark is still there."
+  },
+  {
+   "id": "g8",
+   "who": "path",
+   "hold": 0.9,
+   "text": "He ties the headband, and he takes one step."
+  },
+  {
+   "id": "g9",
+   "who": "path",
+   "hold": 1.0,
+   "text": "The way is blocked, so he hits it the way that Anger did."
+  },
+  {
+   "id": "g10",
+   "who": "path",
+   "hold": 1.8,
+   "text": "The floor breaks, so he jumps the way that Talent did."
+  },
+  {
+   "id": "g11",
+   "who": "path",
+   "hold": 3.6,
+   "text": "And for the first time, there is nobody in front of him."
+  },
+  {
+   "id": "h1",
+   "who": "path",
+   "hold": 3.4,
+   "text": "Floor one hundred. One door. And only one gets out."
+  },
+  {
+   "id": "h2",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Now go back to the first minute, and look at the floor."
+  },
+  {
+   "id": "h3",
+   "who": "path",
+   "hold": 0.8,
+   "text": "Five of them woke up there. Only one of them has a shadow."
+  },
+  {
+   "id": "h4",
+   "who": "path",
+   "hold": 2.2,
+   "text": "They were never five people."
+  },
+  {
+   "id": "h5",
+   "who": "path",
+   "hold": 0.7,
+   "text": "They were one person, and everything that he had inside him."
+  },
+  {
+   "id": "h6",
+   "who": "path",
+   "hold": 0.9,
+   "text": "Take every colour of light and put them together, and you get white."
+  },
+  {
+   "id": "h7",
+   "who": "path",
+   "hold": 1.6,
+   "text": "That is why he has no name. It was yours the whole time."
+  },
+  {
+   "id": "h8",
+   "who": "path",
+   "hold": 1.2,
+   "text": "Only one gets out. But nobody was left behind."
+  },
+  {
+   "id": "h9",
+   "who": "path",
+   "hold": 3.6,
+   "text": "Outside there is another tower, and it is even higher."
+  },
+  {
+   "id": "h10",
+   "who": "path",
+   "hold": 0.6,
+   "text": "But this time, he knows who is coming with him."
+  },
+  {
+   "id": "h11",
+   "who": "path",
+   "hold": 1.2,
+   "text": "So tell me, which floor are you on?"
+  }
+ ],
+ "tail": 5.0
+}

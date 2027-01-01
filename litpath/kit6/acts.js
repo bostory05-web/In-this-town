@@ -1,0 +1,9 @@
+// Poses that several films need: swimming, climbing, pushing, sitting, lying, digging.
+import { pose, blend, mix, cl, sm, sg, TAU, STAND } from './kit.js';
+const loop = (T_) => (u) => { u -= Math.floor(u); let i = 0; while (i + 1 < T_.length && T_[i + 1][0] <= u) i++; const a = T_[i], b = T_[(i + 1) % T_.length], h = (b[0] <= a[0] ? 1 : b[0]) - a[0], k = sm((u - a[0]) / h); return a[1].map((v, j) => mix(v, b[1][j], k)); };
+const STR = loop([[0, [0.02, 0.52, 0.12]], [0.18, [0.3, 0.44, 0.1]], [0.42, [0.42, -0.12, 0.05]], [0.55, [0.12, -0.42, 0.12]], [0.75, [0.0, -0.02, 0.26]]]);
+/** swimming: u strokes, P = 1.57 level, 2.8 head down, 0.2 up. */ export const swim = (u, o = {}) => { const h = STR(u), k = Math.sin(u * TAU * 2.5) * 0.17, s = o.kick ?? 1; return pose({ hy: 0.87, lean: 0.02, curl: 0.05, hp: -0.35, P: 2.7, fL: [-0.09, 0.05, 0.06 + k * s], fR: [0.09, 0.05, 0.06 - k * s], tL: 1.1, tR: 1.1, kL: [-0.1, 0.05, 1], kR: [0.1, 0.05, 1], hL: h.slice(), hR: h.slice(), eL: [0.9, 0.1, -0.5], eR: [0.9, 0.1, -0.5], ...o }); };
+export const float_ = (t, o = {}) => pose({ hy: 0.87, lean: 0.12, curl: 0.2, hp: 0.2, fL: [-0.12, 0.12 + 0.05 * Math.sin(t * 1.7), 0.12], fR: [0.12, 0.05 + 0.05 * Math.sin(t * 1.7 + 2), -0.12], tL: 0.9, tR: 0.9, hL: [0.36, -0.05 + 0.06 * Math.sin(t * 1.9), 0.2], hR: [0.36, 0.0 + 0.06 * Math.sin(t * 1.9 + 1), 0.2], ...o });
+export const sit = (o = {}) => pose({ hy: 0.42, lean: 0.12, fL: [-0.12, 0, 0.42], fR: [0.12, 0, 0.42], hL: [0.06, -0.38, 0.28], hR: [0.06, -0.38, 0.28], ...o });
+export const lie = (o = {}) => pose({ hy: 0.13, P: -Math.PI / 2, lean: 0, curl: 0, hp: 0.12, fL: [-0.12, 0.06, 0.03], fR: [0.12, 0.06, 0.03], hL: [0.16, -0.45, 0.02], hR: [0.16, -0.45, 0.02], ...o });
+export const cheer = (t, o = {}) => pose({ hy: 0.86 + 0.02 * Math.abs(Math.sin(t * 7)), hL: [0.16, 0.5 + 0.03 * Math.sin(t * 14), 0.05], hR: [0.16, 0.5 + 0.03 * Math.cos(t * 14), 0.05], eL: [0.8, 0, 0.1], eR: [0.8, 0, 0.1], hp: -0.15, ...o });

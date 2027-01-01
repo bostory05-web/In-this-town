@@ -1,0 +1,2 @@
+# sh.sh <film> <name> <cols> "t t t" "t t t" ... parallel stills at 540 wide, joined
+cd /home/user/In-this-town/litpath; f=$1; n=$2; c=$3; shift 3; d=/tmp/claude-0/s/184770007140/scratchpad/o_$n; rm -rf $d; mkdir -p $d; p=(); for g in "$@"; do (W=${W:-540} H=${H:-960} FILM=$f timeout 110 node kit/render.mjs stills $d $g 2>&1 | head -12) & done; wait; k=$(ls $d | wc -l); ffmpeg -y -v error -pattern_type glob -i "$d/*.jpg" -vf "scale=${S:-300}:-2,tile=${c}x$(( (k+c-1)/c ))" -frames:v 1 $d.jpg; ls $d | tr '\n' ' '

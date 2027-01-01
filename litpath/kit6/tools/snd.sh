@@ -1,0 +1,1 @@
+cd /home/user/In-this-town/litpath; O=/tmp/claude-0/s/184770007140/scratchpad/$1; mkdir -p $O; FILM=$1 W=270 H=480 timeout 100 node kit/render.mjs events $O/ev.json && /root/cb/bin/python $1/sound.py $O/ev.json $O/mix.wav 2>&1 | grep -v Warn; ffmpeg -nostdin -i $O/mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I:|Peak"

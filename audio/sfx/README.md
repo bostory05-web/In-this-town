@@ -105,3 +105,32 @@ All clips are CC0 (public domain) recordings by Freesound users, taken from the 
 | sails | [280205](https://freesound.org/s/280205/) | flapping cloth.wav | memuse |
 | ignite | [386385](https://freesound.org/s/386385/) | Torch - Ignite flame on soft | ldezem |
 | gull | [263786](https://freesound.org/s/263786/) | Seagull single call | isteak |
+| ball1 | [88499](https://freesound.org/s/88499/) | ball tap catch basketball.wav | shakaharu |
+| ball2 | [88499](https://freesound.org/s/88499/) | ball tap catch basketball.wav | shakaharu |
+| ball3 | [88499](https://freesound.org/s/88499/) | ball tap catch basketball.wav | shakaharu |
+| balldrop | [330523](https://freesound.org/s/330523/) | Ball dropping on bench.wav | casemundy |
+| net1 | [75536](https://freesound.org/s/75536/) | swish Bamboo pole w insect net 04.wav | ra_gun |
+| net2 | [75544](https://freesound.org/s/75544/) | swish Bamboo pole w insect net 12.wav | ra_gun |
+| grassrun | [127955](https://freesound.org/s/127955/) | Running on grass with wet feet.aif | nathanaelsams |
+| grasswalk | [429802](https://freesound.org/s/429802/) | Pasos Tierra.wav | Camilo_Vargas13 |
+| sizzle | [405756](https://freesound.org/s/405756/) | sizzle1-water-into-hot-pan.wav | davidh4976 |
+| goalcrowd | [113698](https://freesound.org/s/113698/) | goalloop.wav | huubjeroen |
+| maracana | [369419](https://freesound.org/s/369419/) | Maraca_05.aif | _vk |
+| crowdroar | [130568](https://freesound.org/s/130568/) | RoaringCrowd.wav | benfree |
+| crowdclap | [410868](https://freesound.org/s/410868/) | crowd_cheering_and_clapping.wav | djnicke |
+| crowdaww | [124996](https://freesound.org/s/124996/) | aww.wav | phmiller42 |
+| crowdlaugh | [324894](https://freesound.org/s/324894/) | Crowd laugh.wav | Adam_N |
+| chant | [426761](https://freesound.org/s/426761/) | Académica | cgoulao |
+| piece1 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| piece2 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| piece3 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| piece4 | [327817](https://freesound.org/s/327817/) | wood on wood taps.flac | arseniiv |
+| desk1 | [250139](https://freesound.org/s/250139/) | Tapping on Desk | Hephaestus |
+| desk2 | [250139](https://freesound.org/s/250139/) | Tapping on Desk | Hephaestus |
+| woodhit | [217391](https://freesound.org/s/217391/) | Tapping Wood1.wav | 18hiltc |
+| pencil | [337089](https://freesound.org/s/337089/) | writing - pencil 01.wav | Anthousai |
+| page | [211246](https://freesound.org/s/211246/) | PageRustle | Tomoyo Ichijouji |
+| news | [429508](https://freesound.org/s/429508/) | Crumpling Newspaper.aif | settings |
+| flutter | [382654](https://freesound.org/s/382654/) | Paper Fluttering.wav | bbrocer |
+| flutter2 | [382654](https://freesound.org/s/382654/) | Paper Fluttering.wav | bbrocer |
+| clocktick | [418896](https://freesound.org/s/418896/) | Clock Tick-Tock.wav | Lynx_5969 |
