@@ -43,7 +43,7 @@ room = lambda b: (b.d + np.stack([signal.fftconvolve(b.w[:, i], ir[:, i])[:len(b
 def finish(gm=.40, gf=1.0, ga=1.1):
     m, f, a = room(mu), room(fx), room(am); db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print('music %.1f effects %.1f places %.1f' % (db(m), db(f), db(a)))
     __import__('os').environ.get('STEM') and np.save(__import__('os').environ['STEM'], (f * gf + a * ga).astype(np.float32))
-    a = F(a, 90, 'high'); air = wide(S('wind', 0, 6, .5))[:N]; air = np.tile(air, (4, 1))[:N] * .006
+    a = F(a, 90, 'high'); air = wide(S('wind', 0, 6, .5))[:N]; air = np.tile(air, (N // len(air) + 1, 1))[:N] * .006
     y = F(m * gm + f * gf + a * ga + air, 32, 'high'); y += .4 * F(y, 2500, 'high', 1); t = np.arange(N) / SR; y *= np.clip((DUR - t) / .04, 0, 1)[:, None]; 
     # a smooth limiter with a look ahead of 4 ms: small hits keep their point, big ones stay bigger
     from scipy.ndimage import maximum_filter1d, uniform_filter1d
