@@ -1,0 +1,8 @@
+<style>@font-face{font-family:Lil;src:url(LilitaOne-Regular.ttf)}body{margin:0}</style><canvas id=c width=1920 height=1080></canvas><script src=pen.js></script><script src=lib.js></script><script src=help.js></script><script src=world.js></script><script src=shots.js></script><script src=s2.js></script><script src=lines.js></script><script src=film.js></script>
+<script>const cc=document.getElementById('c').getContext('2d');document.fonts.load('40px Lil').then(()=>{window.ok=1});
+window.fr=(t,w)=>{C=cc;C.setTransform(1,0,0,1,0,0);C.lineJoin='round';const M=MOOD.day;sky(M,2,1700,150);L({x:0,y:40,z:1.15},.16,()=>mount(M));L({x:0,y:40,z:1.15},.36,()=>hills(M));L({x:0,y:0,z:1.05},1,()=>{ground(M);grass(M,2)});glow(1330,560,800,'#fff6c8',.6);
+at(1950,1260,-1,()=>mammoth(0,0,1.2,.4,{walk:0,ph:.6,look:[.7,.4]}));
+you(385,1700,3.2,{f:'wow',look:[.85,-.15],rot:-.08,hands:[[-118,-262],[92,-236]],elb:[-26,30]},.5,0);
+C.save();C.shadowColor='rgba(0,0,0,.35)';C.shadowBlur=18;C.shadowOffsetY=10;C.restore();
+words(T1,960,175,195,'#ffcf33',-.03,'center',.17);
+const d=document.createElement('canvas');d.width=w||1920;d.height=d.width*9/16;const x=d.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cc.canvas,0,0,d.width,d.height);return d.toDataURL('image/jpeg',.94).split(',')[1]};window.T1='GOOD MORNING?';draw=()=>{}</script>
